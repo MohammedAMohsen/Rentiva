@@ -72,5 +72,99 @@
   "application_and_security_settings_unchanged": true,
   "fix_path": "backend/apps/accounts/test_browser_sessions.py",
   "fix": "Explicit trusted-origin CORS allowlist in only the affected test override",
-  "ruff_exit_code": 0
+  "ruff_exit_code": 0,
+  "validated_remote_run": {
+    "id": 42392155865,
+    "url": "https://github.com/MohammedAMohsen/Rentiva/actions/runs/42392155865",
+    "head_sha": "08752c0841250f8bf03efd799d58608c354e288f",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_configuration": "Python 3.12 / PostgreSQL 16",
+    "jobs": [
+      {
+        "name": "Backend (Django)",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Initialize containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pip install -r requirements.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py compilemessages --ignore=.venv",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pip install pip-audit",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pip-audit -r requirements.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pip install ruff && ruff check .",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py makemigrations --check --dry-run",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py test",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py check --deploy --fail-level ERROR",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py test",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python manage.py check --deploy --fail-level ERROR",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Stop containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "checked_at_utc": "2026-11-07T16:39:51.464707+00:00",
+    "summary_log": "logs/github-validated-ci-summary.log"
+  }
 }

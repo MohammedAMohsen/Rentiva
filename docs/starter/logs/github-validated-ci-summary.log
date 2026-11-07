@@ -1,0 +1,7 @@
+Backend (Django)	Run pip-audit -r requirements.txt	2026-11-07T16:37:55.0259233Z No known vulnerabilities found
+Backend (Django)	Run pip install ruff && ruff check .	2026-11-07T16:37:56.3229179Z All checks passed!
+Backend (Django)	Run python manage.py makemigrations --check --dry-run	2026-11-07T16:37:57.1218604Z No changes detected
+Backend (Django)	Run python manage.py test	2026-11-07T16:38:03.3260984Z Ran 169 tests in 4.856s
+Backend (Django)	Run python manage.py test	2026-11-07T16:38:03.3269032Z OK (skipped=2)
+Backend (Django)	Run python manage.py test	2026-11-07T16:38:10.7880223Z Ran 169 tests in 5.156s
+Backend (Django)	Run python manage.py test	2026-11-07T16:38:10.7881057Z OK

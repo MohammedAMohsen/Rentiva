@@ -443,7 +443,7 @@
     },
     {
       "path": "CHANGES-FROM-STARTER.md",
-      "sha256": "e3f1e50af30711187de43efc5b4bbc6c531ca26cc0c685ea457ecbed63985442"
+      "sha256": "822bb61672415f9436b1db1ef1487c6084a541494f765f78a7de10993706689d"
     },
     {
       "path": "backend/apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py",
@@ -511,7 +511,7 @@
     },
     {
       "path": "docs/starter/CI-PUBLICATION-RESULTS.json",
-      "sha256": "1793858b603c8095f20cb002c843601c718e092703969afbec6a8279c8d3752a"
+      "sha256": "fb4bc85d35f5dffb0484b8fcacaea4531796158ee05bb7c61bed833797560ec7"
     },
     {
       "path": "docs/starter/EMAIL-VISUAL-RESULTS.json",
@@ -519,15 +519,15 @@
     },
     {
       "path": "docs/starter/FINAL.md",
-      "sha256": "61bc0ed849c8709ec984d82cc80409cd0dcfce37aa0ad0988856a248d14ab0b4"
+      "sha256": "f39df44d2a15cf482102f05d4a060babf2b6bced2e2d2337c373e0b581ac2cfc"
     },
     {
       "path": "docs/starter/PLAN.md",
-      "sha256": "8278ac1b85419d79cb32bbb390e2caed5d3bd9bccc0817bfb46bd0217234fec1"
+      "sha256": "34abde271e6639a9bed7cd63b1c6792612b1733d78e2722ab4159049543d89cf"
     },
     {
       "path": "docs/starter/REPOSITORY.md",
-      "sha256": "9da89cde7c201314dc91df0965fc1aaba55b0ab7d54b84b77f2d7baec658f760"
+      "sha256": "edbcf09eb2036293d906cf5345d334bfbd9b3c951c1616c1e6d0ab1db0d66f28"
     },
     {
       "path": "docs/starter/RETIRED-TESTS.json",
@@ -539,7 +539,7 @@
     },
     {
       "path": "docs/starter/STATUS.md",
-      "sha256": "d719184c2bdfd8d144e07bfc8e3a6812e22592e6681245f78c2384e55e793a9d"
+      "sha256": "8a9059088d445d02cf1d8444f56f7f2bf252b6c4c41738c3e6d3d0501622ad26"
     },
     {
       "path": "docs/starter/logs/adaptation-audit.log",
@@ -656,6 +656,10 @@
     {
       "path": "docs/starter/logs/deploy-check.log",
       "sha256": "b4b43c909eb542d727834eb9aea483db71329c2e019dccee0393259b99f1f408"
+    },
+    {
+      "path": "docs/starter/logs/github-validated-ci-summary.log",
+      "sha256": "7181c3ce00d6cc1f21aa42eb6c7ae6a265b6d1d4710e931358f749c1892a2a86"
     },
     {
       "path": "docs/starter/logs/migrate.log",
@@ -839,11 +843,15 @@
     "branch": "main",
     "local_git_initialized": true,
     "initial_snapshot_commit": "c063b8e82a7fb53035c660fd95c1396200d944e9",
-    "push_state": "initial_snapshot_pushed_and_remote_sha_verified",
+    "push_state": "initial_and_corrective_checkpoints_pushed",
     "stage_05_started": false,
     "initial_snapshot_commit_url": "https://github.com/MohammedAMohsen/Rentiva/commit/c063b8e82a7fb53035c660fd95c1396200d944e9",
     "initial_sync_verified_at_utc": "2026-11-07T16:28:27.626309+00:00",
-    "work_state": "Stage 04 published; final publication-record commit is separate; stage 05 unstarted"
+    "work_state": "Stage 04 validated and published; final documentation-only record follows; stage 05 unstarted",
+    "validated_stage_04_commit": "08752c0841250f8bf03efd799d58608c354e288f",
+    "validated_stage_04_commit_url": "https://github.com/MohammedAMohsen/Rentiva/commit/08752c0841250f8bf03efd799d58608c354e288f",
+    "validated_remote_ci": "https://github.com/MohammedAMohsen/Rentiva/actions/runs/42392155865",
+    "validated_remote_ci_conclusion": "success"
   },
   "version_control_revisions": [
     {
@@ -983,6 +991,57 @@
         "docs/starter/logs/publication-cors-reproduction.log",
         "docs/starter/logs/publication-cors-targeted.log"
       ]
+    },
+    {
+      "at_utc": "2026-11-07T16:40:53.073390+00:00",
+      "scope": "Verified publication-record closure",
+      "modified_files": [
+        {
+          "path": "CHANGES-FROM-STARTER.md",
+          "before": "e3f1e50af30711187de43efc5b4bbc6c531ca26cc0c685ea457ecbed63985442",
+          "after": "822bb61672415f9436b1db1ef1487c6084a541494f765f78a7de10993706689d"
+        },
+        {
+          "path": "docs/starter/CI-PUBLICATION-RESULTS.json",
+          "before": "1793858b603c8095f20cb002c843601c718e092703969afbec6a8279c8d3752a",
+          "after": "fb4bc85d35f5dffb0484b8fcacaea4531796158ee05bb7c61bed833797560ec7"
+        },
+        {
+          "path": "docs/starter/FINAL.md",
+          "before": "61bc0ed849c8709ec984d82cc80409cd0dcfce37aa0ad0988856a248d14ab0b4",
+          "after": "f39df44d2a15cf482102f05d4a060babf2b6bced2e2d2337c373e0b581ac2cfc"
+        },
+        {
+          "path": "docs/starter/PLAN.md",
+          "before": "8278ac1b85419d79cb32bbb390e2caed5d3bd9bccc0817bfb46bd0217234fec1",
+          "after": "34abde271e6639a9bed7cd63b1c6792612b1733d78e2722ab4159049543d89cf"
+        },
+        {
+          "path": "docs/starter/REPOSITORY.md",
+          "before": "9da89cde7c201314dc91df0965fc1aaba55b0ab7d54b84b77f2d7baec658f760",
+          "after": "1b002e56567cda2431cbd10242ba526569833e072c537a5448595b978296e691"
+        },
+        {
+          "path": "docs/starter/STATUS.md",
+          "before": "d719184c2bdfd8d144e07bfc8e3a6812e22592e6681245f78c2384e55e793a9d",
+          "after": "8a9059088d445d02cf1d8444f56f7f2bf252b6c4c41738c3e6d3d0501622ad26"
+        }
+      ],
+      "added_files": [
+        "docs/starter/logs/github-validated-ci-summary.log"
+      ]
+    },
+    {
+      "at_utc": "2026-11-07T16:42:50.763753+00:00",
+      "scope": "Verified publication-record closure",
+      "modified_files": [
+        {
+          "path": "docs/starter/REPOSITORY.md",
+          "before": "1b002e56567cda2431cbd10242ba526569833e072c537a5448595b978296e691",
+          "after": "edbcf09eb2036293d906cf5345d334bfbd9b3c951c1616c1e6d0ab1db0d66f28"
+        }
+      ],
+      "added_files": []
     }
   ]
 }
