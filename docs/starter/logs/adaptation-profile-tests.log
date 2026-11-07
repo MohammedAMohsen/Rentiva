@@ -1,0 +1,36 @@
+Creating test database for alias 'default'...
+.....F..ss..........................E..........................F................................................................
+======================================================================
+ERROR: test_a_missing_page_is_a_clean_404 (apps.accounts.tests.ErrorShapeTests.test_a_missing_page_is_a_clean_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests.py", line 2030, in test_a_missing_page_is_a_clean_404
+    self.assertIn("code", response.data)
+                          ^^^^^^^^^^^^^
+AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+======================================================================
+FAIL: test_a_known_version_serves (apps.accounts.tests.ApiVersionTests.test_a_known_version_serves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests.py", line 856, in test_a_known_version_serves
+    self.assertEqual(APIClient().get("/api/v1/profile/").status_code, status.HTTP_200_OK)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 200
+
+======================================================================
+FAIL: test_no_write_route_to_another_profile_exists (apps.accounts.tests.OneUserCannotTouchAnotherTests.test_no_write_route_to_another_profile_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests.py", line 1997, in test_no_write_route_to_another_profile_exists
+    self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 405
+
+----------------------------------------------------------------------
+Ran 128 tests in 7.285s
+
+FAILED (failures=2, errors=1, skipped=2)
+Destroying test database for alias 'default'...
+Found 128 test(s).
+System check identified no issues (0 silenced).

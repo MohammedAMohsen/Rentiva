@@ -1,0 +1,14 @@
+[Unit]
+Description=Rentiva nightly backup (database dump + off-server copy)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=rentiva
+Group=rentiva
+ExecStart=/usr/bin/bash /srv/rentiva/app/deploy/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/rentiva

@@ -1,0 +1,16 @@
+Creating test database for alias 'default'...
+.................................ss.........................................................................................................ERROR 2026-11-07 10:55:20,065 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-07 10:55:20,068 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-07 10:55:20,071 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-07 10:55:20,085 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-07 10:55:20,099 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-07 10:55:20,146 django.request Service Unavailable: /api/ready/
+....................ERROR 2026-11-07 10:55:24,755 django.request Service Unavailable: /api/ready/
+.
+----------------------------------------------------------------------
+Ran 169 tests in 7.414s
+
+OK (skipped=2)
+Destroying test database for alias 'default'...
+Found 169 test(s).
+System check identified no issues (0 silenced).

@@ -1,0 +1,17 @@
+{
+  "approved_on": "2026-11-07",
+  "reason": "A-01 removed social profile fields, pictures/default seeding and people search",
+  "tests": [
+    "BioIsBoundedTests.test_a_normal_bio_is_accepted",
+    "BioIsBoundedTests.test_an_oversized_bio_is_refused",
+    "PeopleSearchTests.test_inactive_accounts_are_not_found",
+    "PeopleSearchTests.test_no_term_lists_nobody",
+    "PeopleSearchTests.test_username_and_names_match_by_prefix",
+    "ProfilePictureClearingTests.test_a_profile_always_reports_a_picture",
+    "ProfilePictureClearingTests.test_clearing_a_cover_restores_the_default",
+    "ProfilePictureClearingTests.test_clearing_an_avatar_restores_the_default",
+    "ProfilePictureClearingTests.test_not_asking_to_clear_leaves_the_picture_alone",
+    "ProfilePictureClearingTests.test_the_verified_badge_cannot_be_self_awarded",
+    "SeedMediaDefaultsTests.test_defaults_are_copied_into_media_root"
+  ]
+}

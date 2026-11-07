@@ -1,0 +1,103 @@
+# Changes from DjangoStarter
+
+The original source commit and 71 file hashes are in [BASELINE.json](docs/starter/BASELINE.json). DjangoStarter itself remains read-only. No Git initialization, commit or deployment is authorized.
+
+## 2026-11-07 — Scoped dependency-security remediation
+
+- Authorization: the owner approved repairing the failed dependency baseline in the Rentiva copy, preserving existing protections. A breaking change or wider remediation requires another decision before implementation.
+- Why: the original audit returned 44 known vulnerability records in DRF, Pillow and social-auth-core. See [the retained original results](docs/starter/BASELINE.md).
+- Files: [requirements.txt](backend/requirements.txt), [CI](.github/workflows/ci.yml), [account tests](backend/apps/accounts/tests.py). At that security checkpoint these were the only three inherited files changed; application settings, views, serializers, validators and six migrations still matched their baseline hashes. Subsequent approved adaptation differences are listed below and in the final inventory.
+- Security effect: patched dependencies, deterministic pins for the affected social-auth chain, and removal of all five inherited vulnerability exclusions from Rentiva CI. No protection or existing test was removed or relaxed.
+- Upstream suitability: yes, these fixes benefit the base generally. DjangoStarter is unchanged; applying them there requires its own authorization.
+
+### Dependency choices and compatibility
+
+| Package | Before | After | Reason and compatibility evidence | License |
+|---|---|---|---|---|
+| djangorestframework | 3.17.2 | 3.18.3 | Includes 3.18.2 security fixes and its follow-up ordering correction. Current code has no list-input serializer contract affected by the 3.18 change. Existing API/security tests pass. | BSD-3-Clause |
+| Pillow | 12.3.0 | 13.0.0 | Fixes audited decoder/EXIF issues. Reviewed removals are not used by the image validator. Python 3.12 in CI and local 3.14 satisfy its Python requirement. | MIT-CMU |
+| Djoser | 2.3.3 | 2.3.5 | Officially widens social-auth-app-django to `<8`. Wheel comparison found only a settings-dictionary copy fix outside its social-auth module. Custom account/JWT flows remain covered. | MIT |
+| social-auth-app-django | 5.9.0 | 7.2.0 | Supported by Djoser's published range; requires Django >=5.2 and social-auth-core >=6.2,<7. Django stays pinned at 6.0.8. | BSD-3-Clause |
+| social-auth-core | 4.9.1 | 6.2.0 | Patched candidate for both new audit findings and the five inherited exclusions. Explicit pins prevent the resolver retaining older installed versions allowed by Djoser's broad range. | BSD-3-Clause |
+
+Only these five installed package versions changed from the saved environment. Their licenses remain permissive and were checked in installed or downloaded wheel metadata. Dependency installation used the normal resolver, without `--no-deps`, metadata rewriting or a fork. No dependency lock file exists in the base; this pass follows its exact-pin requirements convention and records the installed environment separately.
+
+The major social-auth changes apply to an unused integration: `social_django` is absent from `INSTALLED_APPS`, authentication backends and mounted URLs. Google authentication continues through the existing `google-auth` ID-token verification and existing account guards. No provider was enabled. DRF's dropped Django versions and Pillow's dropped Python version do not include this project's local or CI targets. No project-contract breaking change was found in the review or test runs.
+
+Primary publisher evidence: [DRF release notes](https://www.django-rest-framework.org/community/release-notes/#3183), [Pillow 13 changes](https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html), [Djoser 2.3.5 changes](https://raw.githubusercontent.com/sunscrapers/djoser/2.3.5/CHANGELOG.rst), [Djoser published constraints](https://raw.githubusercontent.com/sunscrapers/djoser/2.3.5/pyproject.toml), [social-app 7.2 metadata](https://pypi.org/pypi/social-auth-app-django/7.2.0/json), [social-core 6.2 release](https://github.com/python-social-auth/social-core/releases/tag/6.2.0).
+
+### Tests and actual verification
+
+Four tests were added in `ImageUploadSecurityTests`:
+
+- `test_each_allowed_format_is_resized_and_stored_as_webp`: actual JPEG/PNG/WebP uploads pass through the application validator and reach the avatar ceiling.
+- `test_orientation_is_applied_and_private_exif_is_removed`: a rotated JPEG is corrected and its metadata is absent from the stored WebP.
+- `test_a_disallowed_decoder_is_refused_despite_an_allowed_extension`: a BMP disguised as PNG is rejected.
+- `test_the_byte_ceiling_is_enforced_before_decoding`: an oversized upload is refused by the byte guard.
+
+All 124 inherited tests remain unchanged. Existing pixel-ceiling, request-size, authentication, token revocation, Axes, ownership, email and error-contract guards remain in the suite. Incremental DRF verification passed the 124-test suite; Pillow verification passed ten image tests, including the four additions. The final suite has 128 tests: default mode passes with the original two Axes skips; Axes-enabled mode passes all 128. Ruff, dependency compatibility, migration drift and both deployment checks pass. The deployment checks still report the original three `drf_spectacular.W001` bearer-format warnings; no additional suppression was added.
+
+The strict dependency audit passed with exit code 0 and `No known vulnerabilities found`, without any vulnerability exclusions. All eight final gate/compatibility commands and both incremental checks passed. [Exact commands, exit codes, environment changes and logs](docs/starter/SECURITY-RESULTS.json).
+
+### Environment and remaining scope
+
+Verification is local on Python 3.14.4 / PostgreSQL 18.6, not an executed GitHub CI run on Python 3.12 / PostgreSQL 16. One Pillow download timed out before installation; a normal resumed-capable retry succeeded. The unused `requests==2.34.0` wheel downloaded during metadata review was not installed; the existing `requests 2.34.2` already satisfies the chain.
+
+The original failed baseline command data, inventory and logs are retained. After the full gate passed, [ADAPTATION-PLAN.md](ADAPTATION-PLAN.md) was prepared for owner review. It proposes changes but does not implement them. Product O-01 through O-05 remain open except for any narrower choice the owner subsequently approves.
+
+## 2026-11-07 — Approved adaptation batch 1: private rental profile
+
+- Authorization: the owner approved ADAPTATION-PLAN.md and recommended A-01 through A-05 with “ممتاز اكمل”.
+- Replaced nine inherited social-profile fields with private phone, organization name, language and theme. Public list/lookup routes and their serializer, profile-image defaults and seeding command were removed. User identity, all token guards and profile creation/repair remain.
+- Migration 0007 was generated and inspected; its nine removals and four additions match A-01. Before applying it to rentiva_db, a count verified zero profile rows. Historical migrations 0001–0006 are unchanged. No production database was used.
+- Eleven removed-feature tests are enumerated in [RETIRED-TESTS.json](docs/starter/RETIRED-TESTS.json). Eleven private-profile tests replace them. Existing body-size, missing-profile, version and ownership tests were retargeted to the remaining contract; image tests now use the retained generic validator and keep their security assertions.
+- Initial test failures exposed assumptions about the removed lookup routes and DRF response objects. Version/ownership tests now check the retained private route and absent public lookup. Unmatched API routes receive a flat JSON 404 and API responses are no-store in the existing middleware. The JSON-wire assertion uses response.json(). No security outcome was dropped.
+- Actual complete suite: Ran 128 tests, OK (skipped=2). Logs and prior failures are retained in [ADAPTATION-RESULTS.json](docs/starter/ADAPTATION-RESULTS.json).
+- Removed the obsolete seed command call from deploy/setup documentation and script; deployment health/rollback behavior is unchanged. This is a feature-reference cleanup required by A-01.
+- Upstream suitability: profile/product choices are Rentiva-specific; the generic JSON 404/cache protection may benefit the base after separate review.
+
+## 2026-11-07 — Approved adaptation batches 2–5
+
+| Batch | Change and reason | Files/tests | Security / upstream suitability |
+|---|---|---|---|
+| A-02 closure and storage | Retain current-password validation, then 409 without deletion/deactivation. Block Admin user deletion/bulk deletion. Validate separate public/private roots, including symlinks and the production code boundary | accounts views/admin, config/storage/settings, examples, CI; eight closure/storage tests | Protect future history; private writer/API remain in 05. Generic storage boundary may benefit the base |
+| A-03 browser sessions | Access remains bearer JWT; refresh moves from JSON to host-only HttpOnly SameSite=Lax cookie, Secure outside DEBUG, path /api/v1/auth/. Explicit CSRF for login/Google/refresh/logout, bootstrap and login CSRF rotation; existing ownership, blacklist, active/hash/ban safeguards retained | accounts/sessions/views, URL map/settings, Nginx sensitive-route pattern, transport adaptations in inherited tests; 15 enforced-CSRF/session tests | Approved intentional API transport change. No JSON fallback, extra provider or auth framework. Consider upstream only as a separately reviewed choice |
+| A-04 initial authentication | Empty Google client ID retained; verified email/password initially, phone completion is not phone verification | Existing Google tests and settings retained | No provider credentials or SMS integration. First-booking phone/activation guards belong in 05 |
+| A-05 email/site | Rentiva brand, Arabic fallback and explicit English/account preference for all five subjects/text/escaped HTML, correct RTL/LTR; keep both email-change destinations and on_commit/ID-only task scheduling | emails/tasks, six templates, Arabic .po/.mo catalog, settings/examples, six language tests; CI and deploy template compile catalogs with GNU gettext | No Python dependency added. Account broker-outage limitation remains documented; durable domain delivery belongs in 05 |
+| Readiness | Unversioned ready checks app initialization, PostgreSQL write mode, migration history/tables and table privileges; uses only read probes/transaction-local timeouts. Keep health DB/cache semantics; ready never invokes cache/broker/throttling through Redis | config/readiness/URLs/settings, ten readiness tests including actual PostgreSQL read-only session | Conservative release readiness, not a guarantee of every future write. Nginx/HTTP bounds and real outage deployment rehearsal remain 07 |
+| Identity isolation | Staff account API remains scoped to its own identity; explicit 404 JSON for removed routes and no-store API responses | Existing middleware, UserViewSet queryset and one staff-directory regression | Maintenance access remains in Admin until scoped 05 staff APIs exist |
+
+The full suite passed at each completed batch: 136 after closure/storage, 151 after sessions, 167 after locale/readiness. An additional staff-identity test brought it to 168. Final review found that the new unknown-field whitelist needed to defer non-object JSON to DRF's native validation; it was corrected and a new test now proves 400 without profile changes. Earlier failed results remain recorded, rather than replaced by a claim of uninterrupted success.
+
+## 2026-11-07 — Deployment templates, documentation and final audit
+
+- Renamed project paths, service/template names and public domain placeholders to Rentiva/rentiva.example.invalid; preserved service hardening, proxy headers and independent rate zones. Extended the sensitive Nginx pattern to refresh/logout; no private media alias exists. Private-looking paths are excluded from the SPA and explicitly refused by Nginx templates.
+- Deployment script differences are naming, compilation of the required message catalog and removal of the deleted seed command. Its inherited health/systemctl/rollback behavior is deliberately unchanged for stage 07. No deployment, Nginx reload, service or provider configuration command was run.
+- README describes the actual base and changed API. VARIABLES/DEPLOY/SCALING and inherited guides identify stage responsibilities and placeholders. Added private-media ignore rule; preserved all environment/media exclusions. No Git repository or commit was created.
+- Complete file inventory, retired tests, gate results, limitations and open choices are in [the final stage report](docs/starter/FINAL.md). Authoritative commands/logs are [ADAPTATION-RESULTS.json](docs/starter/ADAPTATION-RESULTS.json).
+
+- Final visual review: 20 Chromium layouts (five emails × two languages × two widths) fit without overflow; mobile Arabic and desktop English screenshots were inspected. Fixed an inherited multiline template-comment rendering bug, added assertions against leaked template markers and reran both full suites: 169 tests, OK. No actual email client/provider was used. Only our initial known screenshot artifact was moved from the reference tool-output directory to /tmp; reference documents remain unchanged. Evidence: [EMAIL-VISUAL-RESULTS.json](docs/starter/EMAIL-VISUAL-RESULTS.json).
+
+## 2026-11-07 — Owner review amendment A-01R and account-field recommendations
+
+- Accepted product decision: the owner's request to restore the personal avatar as an option with a fallback supersedes only the avatar-removal part of A-01. It does not restore public profiles, people search, cover/social/identity fields or use a photo as pickup/identity proof.
+- Documentation: amended ADAPTATION-PLAN.md; added [ACCOUNT-REVIEW.md](docs/starter/ACCOUNT-REVIEW.md); synchronized README, status/plan and the historical handoff note. This amendment changes no code, dependency, migration or asset. The original 169-test results remain historical evidence for the unchanged runtime.
+- Recommended sequencing, pending review: implement the optional Profile file reference through the shared private-file foundation in 05 slice 1; render the fallback/select/replace/remove flow in 06. Use a new migration after 0007, without undoing the original history or restoring public default-image seeding.
+- Recommended field scope, pending review: keep existing identity/contact/preferences and optional organization name; select personal/organization per agreement and preserve the reviewed values in its snapshot. Defer customer location/address, organization website and legal/billing additions until a specific approved purpose exists. Do not create organization-wide account access or a shared wallet.
+- Security and tests proposed: actual-image validation and EXIF stripping, owned/ready/avatar-purpose linking, private download authorization, safe replacement/removal/fallback and no shared cache. No implementation or renewed product test run is claimed here; runtime/test hashes are compared to the prior final inventory.
+- Upstream suitability: the avatar is a Rentiva product choice. DjangoStarter and the approved reference documents are unchanged. Stage 05 has not started.
+
+## 2026-11-07 — Account-review recommendations and sequencing approved
+
+- Approval source: the owner approved the recommendations in ACCOUNT-REVIEW.md, explicitly including the optional avatar in 05 slice 1 using the unified file system, and requested updating this handoff then stopping. The owner will start 05 in a new session. The pending recommendations recorded in the preceding entry are now approved future decisions.
+- Accepted scope: optional private avatar/fallback, owned/ready/avatar-purpose linking, preserved image guards and 512 px derivative, private authorized delivery and reference-aware cleanup through the unified file system; fallback/account display belongs to 06. Keep the eight other profile removals and closed public people routes. Keep existing contact/preferences and optional organization name; choose personal/organization per agreement with a reviewed contact/organization snapshot. Defer customer locality/address, organization website and additional legal/billing fields until an approved need exists. No shared organization wallet/access is introduced.
+- Updated handoff documents: ACCOUNT-REVIEW.md, ADAPTATION-PLAN.md, README.md, STATUS.md, PLAN.md and FINAL.md. The final inventory records this approval-only revision and verifies unchanged runtime/test files. Existing historical audit/test evidence is preserved.
+- Implementation status: no avatar endpoint/field, migration, file writer, asset or stage 05 build plan was implemented. No product test rerun is claimed for a text-only update; the prior 169-test result still describes the unchanged 04 code. DjangoStarter/reference documents and Git/deployment state remain unchanged.
+- Current stop: no further work in this session after the documentation/link/inventory checks. The next session follows the original 05 protocol and the accepted review without reopening its settled choices.
+
+## Owner-authorized stage 04 Git/GitHub publication
+
+- Scope: the owner authorized local Git initialization, a private Rentiva repository on their GitHub account, an initial stage 04 commit/push and a versioned repository/branch/commit/work-state handoff. No phase 05 build plan, product code, provider or deployment is included.
+- Repository creation/identity: authenticated GitHub account MohammedAMohsen matches the connected account and existing Git identity; repository MohammedAMohsen/Rentiva was created private and verified. Main follows the existing Git init default and CI filter. No global Git identity/account setting changed.
+- Packaging: a narrow .gitignore exception includes only the 46 reviewed docs/starter/logs/*.log check outputs, so report evidence links survive the push. Runtime logs, .env, virtual environments, media/private uploads and caches remain ignored. A scoped redacted-pattern scan of the intended source/evidence found no private-key, GitHub-token, AWS-key, literal-JWT or credential-URL matches.
+- [REPOSITORY.md](docs/starter/REPOSITORY.md) records actual commit/push state after creation. A follow-up documentation commit records the initial snapshot SHA rather than attempting a self-referential hash. Historical baseline/test snapshots remain unchanged; the current final inventory is refreshed for publication metadata and included evidence.

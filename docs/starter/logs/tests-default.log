@@ -1,0 +1,11 @@
+Creating test database for alias 'default'...
+........ss..................................................................................................................
+----------------------------------------------------------------------
+Ran 124 tests in 6.561s
+
+OK (skipped=2)
+Destroying test database for alias 'default'...
+Found 124 test(s).
+System check identified no issues (0 silenced).
+copied   user/avatars/default.png
+copied   user/cover/defaultCover.png

@@ -1,0 +1,300 @@
+{
+  "date": "2026-11-07",
+  "results": [
+    {
+      "name": "drf-compatibility",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 5.36,
+      "log": "logs/security-drf-compatibility.log"
+    },
+    {
+      "name": "image-compatibility",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "apps.accounts.tests.ShrinkTests",
+        "apps.accounts.tests.DecompressionBombTests",
+        "apps.accounts.tests.ImageUploadSecurityTests",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 3.54,
+      "log": "logs/security-image-compatibility.log"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.45,
+      "log": "logs/security-pip-check.log"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.07,
+      "log": "logs/security-ruff.log"
+    },
+    {
+      "name": "migration-drift",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 1.0,
+      "log": "logs/security-migration-drift.log"
+    },
+    {
+      "name": "tests-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 5.6,
+      "log": "logs/security-tests-default.log"
+    },
+    {
+      "name": "tests-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 5.75,
+      "log": "logs/security-tests-axes.log"
+    },
+    {
+      "name": "deploy-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com"
+      },
+      "exit_code": 0,
+      "seconds": 0.96,
+      "log": "logs/security-deploy-check.log"
+    },
+    {
+      "name": "deploy-check-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 1.01,
+      "log": "logs/security-deploy-check-axes.log"
+    },
+    {
+      "name": "dependency-audit",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/pip-audit",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/tmp/rentiva-audit-cache",
+        "--progress-spinner",
+        "off"
+      ],
+      "overrides": {
+        "PIP_INDEX_URL": "https://pypi.org/simple",
+        "PIP_CACHE_DIR": "/tmp/rentiva-pip-cache"
+      },
+      "exit_code": 0,
+      "seconds": 20.37,
+      "log": "logs/security-dependency-audit.log"
+    }
+  ],
+  "gate_status": "passed_after_authorized_security_remediation",
+  "source_commit": "06bd74512ba8f31338e6cad15407ae9dda41d487",
+  "source_inventory_verified_count": 71,
+  "source_unchanged": true,
+  "changed_inherited_files": {
+    ".github/workflows/ci.yml": "a70f96511f1278e35601f1c0f0cdd7e0efe5848ff10be317d1512fed7de2728f",
+    "backend/apps/accounts/tests.py": "965e08fe48e171088e1a6e0c14e7164d9046a3ca92bf06f3669479321bd0e8c9",
+    "backend/requirements.txt": "f72b118bb7562bb7ec2fb30e0feb96b08b301f7c31ffeaae629b081740047520"
+  },
+  "unchanged_inherited_files": 68,
+  "dependency_changes": {
+    "social-auth-core": {
+      "before": "4.9.1",
+      "after": "6.2.0"
+    },
+    "djangorestframework": {
+      "before": "3.17.2",
+      "after": "3.18.3"
+    },
+    "pillow": {
+      "before": "12.3.0",
+      "after": "13.0.0"
+    },
+    "djoser": {
+      "before": "2.3.3",
+      "after": "2.3.5"
+    },
+    "social-auth-app-django": {
+      "before": "5.9.0",
+      "after": "7.2.0"
+    }
+  },
+  "vulnerability_exclusions": [],
+  "test_counts": {
+    "original_inherited_unchanged": 124,
+    "new_image_security_tests": 4,
+    "default": {
+      "total": 128,
+      "skipped": 2,
+      "result": "OK"
+    },
+    "axes_enabled": {
+      "total": 128,
+      "skipped": 0,
+      "result": "OK"
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "postgresql": "18.6",
+    "packages": {
+      "CacheControl": "0.14.4",
+      "Django": "6.0.8",
+      "Faker": "40.36.0",
+      "PyJWT": "2.15.1",
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "amqp": "5.4.2",
+      "asgiref": "3.13.0",
+      "attrs": "26.1.0",
+      "billiard": "4.3.2",
+      "boolean.py": "5.0",
+      "celery": "5.6.3",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "click-didyoumean": "0.3.1",
+      "click-plugins": "1.1.1.2",
+      "click-repl": "0.4.1",
+      "cryptography": "50.0.2",
+      "cyclonedx-python-lib": "11.12.0",
+      "defusedxml": "0.7.1",
+      "django-axes": "8.3.1",
+      "django-cleanup": "9.0.0",
+      "django-cors-headers": "4.9.0",
+      "django-extensions": "4.1",
+      "django-filter": "26.1",
+      "django-redis": "7.0.0",
+      "django-silk": "5.5.0",
+      "djangorestframework": "3.18.3",
+      "djangorestframework_simplejwt": "5.5.1",
+      "djoser": "2.3.5",
+      "drf-spectacular": "0.30.0",
+      "factory_boy": "3.3.3",
+      "filelock": "4.2.9",
+      "google-auth": "2.56.3",
+      "gprof2dot": "2025.4.14",
+      "gunicorn": "26.2.0",
+      "hiredis": "3.4.0",
+      "idna": "3.20",
+      "inflection": "0.5.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kombu": "5.7.0",
+      "license-expression": "30.4.4",
+      "markdown-it-py": "4.2.0",
+      "mdurl": "0.1.2",
+      "msgpack": "1.2.4",
+      "oauthlib": "4.0.1",
+      "packageurl-python": "0.17.6",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "pip": "25.1.1",
+      "pip-requirements-parser": "32.0.1",
+      "pip_api": "0.0.35",
+      "pip_audit": "2.10.1",
+      "platformdirs": "4.14.5",
+      "prompt_toolkit": "3.0.53",
+      "psycopg": "3.3.5",
+      "psycopg-binary": "3.3.5",
+      "py-serializable": "2.2.0",
+      "pyasn1": "0.6.5",
+      "pyasn1_modules": "0.4.2",
+      "pycparser": "3.12",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.2",
+      "python3-openid": "3.2.0",
+      "redis": "8.0.1",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "requests-oauthlib": "2.0.0",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "ruff": "0.17.4",
+      "sentry-sdk": "2.70.0",
+      "social-auth-app-django": "7.2.0",
+      "social-auth-core": "6.2.0",
+      "sortedcontainers": "2.4.0",
+      "sqlparse": "0.6.1",
+      "tomli": "2.5.0",
+      "tomli_w": "1.2.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "tzlocal": "5.4.5",
+      "uritemplate": "4.2.0",
+      "urllib3": "2.8.0",
+      "vine": "5.1.0",
+      "wcwidth": "0.9.4"
+    },
+    "ci_matrix_executed": false
+  }
+}

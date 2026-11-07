@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-07",
+  "results": [
+    {
+      "name": "pip-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.71,
+      "log": "logs/pip-check.log"
+    },
+    {
+      "name": "migrate",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "migrate",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 2.6,
+      "log": "logs/migrate.log"
+    },
+    {
+      "name": "seed-media",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "seed_media_defaults"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 1.45,
+      "log": "logs/seed-media.log"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.07,
+      "log": "logs/ruff.log"
+    },
+    {
+      "name": "migration-drift",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 1.45,
+      "log": "logs/migration-drift.log"
+    },
+    {
+      "name": "tests-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 8.88,
+      "log": "logs/tests-default.log"
+    },
+    {
+      "name": "tests-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 9.23,
+      "log": "logs/tests-axes.log"
+    },
+    {
+      "name": "deploy-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com"
+      },
+      "exit_code": 0,
+      "seconds": 1.32,
+      "log": "logs/deploy-check.log"
+    },
+    {
+      "name": "deploy-check-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 1.35,
+      "log": "logs/deploy-check-axes.log"
+    },
+    {
+      "name": "dependency-audit",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/pip-audit",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/tmp/rentiva-audit-cache",
+        "--progress-spinner",
+        "off",
+        "--ignore-vuln",
+        "CVE-2026-57175",
+        "--ignore-vuln",
+        "CVE-2026-57176",
+        "--ignore-vuln",
+        "CVE-2026-57177",
+        "--ignore-vuln",
+        "CVE-2026-57178",
+        "--ignore-vuln",
+        "CVE-2026-57179"
+      ],
+      "overrides": {},
+      "exit_code": 1,
+      "seconds": 353.1,
+      "log": "logs/dependency-audit.log"
+    }
+  ],
+  "ignored_vulnerabilities_from_source_ci": [
+    "CVE-2026-57175",
+    "CVE-2026-57176",
+    "CVE-2026-57177",
+    "CVE-2026-57178",
+    "CVE-2026-57179"
+  ]
+}

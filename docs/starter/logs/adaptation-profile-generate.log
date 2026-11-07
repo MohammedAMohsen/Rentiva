@@ -1,0 +1,15 @@
+Migrations for 'accounts':
+  apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py
+    - Remove field avatar from profile
+    - Remove field bio from profile
+    - Remove field birth_date from profile
+    - Remove field cover from profile
+    - Remove field github from profile
+    - Remove field is_identity_verified from profile
+    - Remove field linkedin from profile
+    - Remove field location from profile
+    - Remove field website from profile
+    + Add field organization_name to profile
+    + Add field phone to profile
+    + Add field preferred_language to profile
+    + Add field theme to profile

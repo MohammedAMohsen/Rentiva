@@ -1,0 +1,25 @@
+[Unit]
+Description=Rentiva background worker (Celery, with the beat scheduler)
+After=network.target redis-server.service postgresql.service
+Wants=redis-server.service postgresql.service
+
+[Service]
+User=rentiva
+Group=rentiva
+WorkingDirectory=/srv/rentiva/app/backend
+# -B runs the beat scheduler inside this worker. Correct for exactly one
+# worker process, which is what a single server runs. Add a second worker
+# and every scheduled job fires twice — beat then needs a unit of its own.
+ExecStart=/srv/rentiva/app/backend/.venv/bin/celery -A config worker -B \
+    --loglevel=info \
+    --concurrency=2 \
+    --schedule=/srv/rentiva/celerybeat-schedule
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/rentiva
+
+[Install]
+WantedBy=multi-user.target
