@@ -443,7 +443,7 @@
     },
     {
       "path": "CHANGES-FROM-STARTER.md",
-      "sha256": "70b716bb2022d61accca9c263f8cd33ca54d1acbd802ede4921adeebb847c18a"
+      "sha256": "e3f1e50af30711187de43efc5b4bbc6c531ca26cc0c685ea457ecbed63985442"
     },
     {
       "path": "backend/apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py",
@@ -455,7 +455,7 @@
     },
     {
       "path": "backend/apps/accounts/test_browser_sessions.py",
-      "sha256": "08ab9740241bee37221a5694f21697ca13c34bd55dc9e9a63dc7be64a25f6de6"
+      "sha256": "9878307550d2cc9b8a03846fc3595d0e108af6f63813e07d7087af49c8a270e8"
     },
     {
       "path": "backend/apps/accounts/test_closure_storage.py",
@@ -510,20 +510,24 @@
       "sha256": "9a45340acdea5efdae9add88fa99066da894de3b45cf1f84abb408aa55a35290"
     },
     {
+      "path": "docs/starter/CI-PUBLICATION-RESULTS.json",
+      "sha256": "1793858b603c8095f20cb002c843601c718e092703969afbec6a8279c8d3752a"
+    },
+    {
       "path": "docs/starter/EMAIL-VISUAL-RESULTS.json",
       "sha256": "f3bcd4baa49b2b04b35289407dbcac91c04fe82cbc9f9cca2d9c96c5599c88ad"
     },
     {
       "path": "docs/starter/FINAL.md",
-      "sha256": "0ddedf0a3e5aebf2f9068a478f04f19484d8549e5c92bb270f37e3c52082df94"
+      "sha256": "61bc0ed849c8709ec984d82cc80409cd0dcfce37aa0ad0988856a248d14ab0b4"
     },
     {
       "path": "docs/starter/PLAN.md",
-      "sha256": "2944f8a43d7670900fbedfc8ed800525087c78976323a5857b16fdbee0b80c70"
+      "sha256": "8278ac1b85419d79cb32bbb390e2caed5d3bd9bccc0817bfb46bd0217234fec1"
     },
     {
       "path": "docs/starter/REPOSITORY.md",
-      "sha256": "f16efc83ef59d526df9362732d05ad7a22073b7db88c5b67e24fd9a9daeb0911"
+      "sha256": "9da89cde7c201314dc91df0965fc1aaba55b0ab7d54b84b77f2d7baec658f760"
     },
     {
       "path": "docs/starter/RETIRED-TESTS.json",
@@ -535,7 +539,7 @@
     },
     {
       "path": "docs/starter/STATUS.md",
-      "sha256": "d273439ded53a91996ffcdf887e2b871f9903ad88fe314fd33aea9725b4a46ec"
+      "sha256": "d719184c2bdfd8d144e07bfc8e3a6812e22592e6681245f78c2384e55e793a9d"
     },
     {
       "path": "docs/starter/logs/adaptation-audit.log",
@@ -664,6 +668,22 @@
     {
       "path": "docs/starter/logs/pip-check.log",
       "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "docs/starter/logs/publication-clean-cors-axes.log",
+      "sha256": "e9ccadf4c5fed60f890aa34d9238730c14e173dc5f6be9d9f2f2a1dd9a085e5f"
+    },
+    {
+      "path": "docs/starter/logs/publication-clean-cors-default.log",
+      "sha256": "ee86ae0662f5dac6095de7e10ca564548b6ecceaa59e6eb79a73aea17dc58c52"
+    },
+    {
+      "path": "docs/starter/logs/publication-cors-reproduction.log",
+      "sha256": "37a3f55ebdd3f5b27f31c2b1dae36a3f91cd1ec83e42a03abaaa67f765f7eb0e"
+    },
+    {
+      "path": "docs/starter/logs/publication-cors-targeted.log",
+      "sha256": "0baed30ace53f95978c686993f91e3426081b79956b09ec971d6b19977450ec9"
     },
     {
       "path": "docs/starter/logs/ruff.log",
@@ -818,9 +838,12 @@
     "visibility_verified": "private",
     "branch": "main",
     "local_git_initialized": true,
-    "initial_snapshot_commit": null,
-    "push_state": "prepared_not_yet_pushed",
-    "stage_05_started": false
+    "initial_snapshot_commit": "c063b8e82a7fb53035c660fd95c1396200d944e9",
+    "push_state": "initial_snapshot_pushed_and_remote_sha_verified",
+    "stage_05_started": false,
+    "initial_snapshot_commit_url": "https://github.com/MohammedAMohsen/Rentiva/commit/c063b8e82a7fb53035c660fd95c1396200d944e9",
+    "initial_sync_verified_at_utc": "2026-11-07T16:28:27.626309+00:00",
+    "work_state": "Stage 04 published; final publication-record commit is separate; stage 05 unstarted"
   },
   "version_control_revisions": [
     {
@@ -916,6 +939,49 @@
         "docs/starter/logs/seed-media.log",
         "docs/starter/logs/tests-axes.log",
         "docs/starter/logs/tests-default.log"
+      ]
+    },
+    {
+      "at_utc": "2026-11-07T16:36:09.589732+00:00",
+      "scope": "Publication CI test-isolation correction",
+      "modified_files": [
+        {
+          "path": "CHANGES-FROM-STARTER.md",
+          "before": "70b716bb2022d61accca9c263f8cd33ca54d1acbd802ede4921adeebb847c18a",
+          "after": "e3f1e50af30711187de43efc5b4bbc6c531ca26cc0c685ea457ecbed63985442"
+        },
+        {
+          "path": "backend/apps/accounts/test_browser_sessions.py",
+          "before": "08ab9740241bee37221a5694f21697ca13c34bd55dc9e9a63dc7be64a25f6de6",
+          "after": "9878307550d2cc9b8a03846fc3595d0e108af6f63813e07d7087af49c8a270e8"
+        },
+        {
+          "path": "docs/starter/FINAL.md",
+          "before": "0ddedf0a3e5aebf2f9068a478f04f19484d8549e5c92bb270f37e3c52082df94",
+          "after": "61bc0ed849c8709ec984d82cc80409cd0dcfce37aa0ad0988856a248d14ab0b4"
+        },
+        {
+          "path": "docs/starter/PLAN.md",
+          "before": "2944f8a43d7670900fbedfc8ed800525087c78976323a5857b16fdbee0b80c70",
+          "after": "8278ac1b85419d79cb32bbb390e2caed5d3bd9bccc0817bfb46bd0217234fec1"
+        },
+        {
+          "path": "docs/starter/REPOSITORY.md",
+          "before": "f16efc83ef59d526df9362732d05ad7a22073b7db88c5b67e24fd9a9daeb0911",
+          "after": "9da89cde7c201314dc91df0965fc1aaba55b0ab7d54b84b77f2d7baec658f760"
+        },
+        {
+          "path": "docs/starter/STATUS.md",
+          "before": "d273439ded53a91996ffcdf887e2b871f9903ad88fe314fd33aea9725b4a46ec",
+          "after": "d719184c2bdfd8d144e07bfc8e3a6812e22592e6681245f78c2384e55e793a9d"
+        }
+      ],
+      "added_files": [
+        "docs/starter/CI-PUBLICATION-RESULTS.json",
+        "docs/starter/logs/publication-clean-cors-axes.log",
+        "docs/starter/logs/publication-clean-cors-default.log",
+        "docs/starter/logs/publication-cors-reproduction.log",
+        "docs/starter/logs/publication-cors-targeted.log"
       ]
     }
   ]

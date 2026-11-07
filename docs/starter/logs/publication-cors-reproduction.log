@@ -1,0 +1,26 @@
+Creating test database for alias 'default'...
+E
+======================================================================
+ERROR: test_trusted_development_origin_supports_credentials (apps.accounts.test_browser_sessions.BrowserSessionTests.test_trusted_development_origin_supports_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/test/utils.py", line 458, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/test_browser_sessions.py", line 181, in test_trusted_development_origin_supports_credentials
+    self.assertEqual(response["Access-Control-Allow-Origin"], "http://localhost:5173")
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/http/response.py", line 204, in __getitem__
+    return self.headers[header]
+           ~~~~~~~~~~~~^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/datastructures.py", line 310, in __getitem__
+    return self._store[key.lower()][1]
+           ~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'access-control-allow-origin'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (errors=1)
+Destroying test database for alias 'default'...
+Found 1 test(s).
+System check identified no issues (0 silenced).

@@ -4,7 +4,7 @@ Updated on 2026-11-07.
 
 ## Current checkpoint
 
-The original stage 04 implementation and audit are complete. **The owner approved ACCOUNT-REVIEW.md and all its recommendations**, explicitly including A-01R: optional customer avatar/fallback through the unified file system in 05 slice 1, with display in 06. The avatar and other future agreement changes are documented, not implemented. **The owner instructed stopping after this handoff update and will start 05 in a new session.** No domain application, stage 05 build plan or deployment has started. The owner subsequently authorized local Git initialization, a private GitHub repository and stage 04 commits/push; publication is in progress on main. See [REPOSITORY.md](REPOSITORY.md).
+The original stage 04 implementation and audit are complete. **The owner approved ACCOUNT-REVIEW.md and all its recommendations**, explicitly including A-01R: optional customer avatar/fallback through the unified file system in 05 slice 1, with display in 06. The avatar and other future agreement changes are documented, not implemented. **The owner instructed stopping after this handoff update and will start 05 in a new session.** No domain application, stage 05 build plan or deployment has started. The owner subsequently authorized local Git initialization, a private GitHub repository and stage 04 commits/push; the initial snapshot is committed and pushed on main. See [REPOSITORY.md](REPOSITORY.md).
 
 ## Completed
 
@@ -30,7 +30,7 @@ Local tests used Python 3.14.4 / PostgreSQL 18.6; those local results do not cla
 
 O-01 still needs HQ timezone/currency/calendar/limits; O-02 file types/limits, retention and final closure; later provider/phone-verification changes remain separate from approved O-03 initial choices. O-04 language fallback is Arabic with English support, but reminder/support times remain open. O-05 providers, budget/caps and retention remain open. Persistence stays UTC, not an inferred HQ timezone.
 
-The account-review decision and sequencing are settled. The 04 runtime remains the 169-test audited baseline; no new test run is claimed for these documentation-only updates. A-01R must be implemented and tested in its approved future location. The owner explicitly chose to start 05 in a new session; do not start it during this handoff update. The current Git/GitHub authorization covers this stage 04 publication only; external providers, deployment and future stage 05 Git scope remain separate.
+The account-review decision and sequencing are settled. The original review updates were documentation-only. Publication exposed a CORS test-fixture dependency on local .env; its explicit allowlist fixture was corrected without changing application policy or assertions. Both 169-test modes passed again with a globally empty CORS allowlist; remote revalidation is pending. A-01R must be implemented and tested in its approved future location. The owner explicitly chose to start 05 in a new session; do not start it during this handoff update. The current Git/GitHub authorization covers this stage 04 publication only; external providers, deployment and future stage 05 Git scope remain separate.
 
 ## Next-session handoff
 
@@ -38,4 +38,10 @@ When the owner requests starting 05, follow [the existing 05 entry/build-plan/re
 
 ## Git/GitHub publication
 
-Local Git has been initialized with the existing identity and default main branch. The private GitHub repository was created and its privacy/owner verified. The initial snapshot commit and push are being prepared; [REPOSITORY.md](REPOSITORY.md) is the publication record. Stage 05 remains unstarted. Once publication is verified, stop for the requested new session.
+- Private repository: [https://github.com/MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva); owner/privacy verified through GitHub API.
+- Branch: `main`, tracking `origin/main`; existing author identity/default branch retained.
+- Initial stage 04 snapshot: [`c063b8e82a7fb53035c660fd95c1396200d944e9`](https://github.com/MohammedAMohsen/Rentiva/commit/c063b8e82a7fb53035c660fd95c1396200d944e9). Push and remote SHA verified; the tree was clean and synchronized at the recorded checkpoint.
+- Publication metadata is saved in a small following documentation commit. [REPOSITORY.md](REPOSITORY.md) distinguishes the initial snapshot from the current documentation HEAD and gives synchronization checks.
+- No stage 05 implementation/build-plan work, deployment or provider provisioning has started. Stop after finalizing this publication record; the owner will begin 05 in a new session. GitHub Actions status is live in the repository; the prior 169-test result remains the local audited baseline.
+
+Initial GitHub CI failed because the trusted-development CORS test omitted its own allowlist fixture. Only that fixture decorator changed; assertions/application settings are unchanged. Local reproduction and both corrected full runs are in [CI-PUBLICATION-RESULTS.json](CI-PUBLICATION-RESULTS.json). The initial commit remains in history; the corrective commit will be validated separately before closure.

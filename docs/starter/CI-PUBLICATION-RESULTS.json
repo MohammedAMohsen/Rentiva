@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-07",
+  "initial_remote_run": "https://github.com/MohammedAMohsen/Rentiva/actions/runs/42391325571",
+  "initial_remote_conclusion": "failure",
+  "cause": "Trusted-development-origin test omitted its CORS allowlist fixture and depended on local .env",
+  "results": [
+    {
+      "name": "cors-reproduction",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "apps.accounts.test_browser_sessions.BrowserSessionTests.test_trusted_development_origin_supports_credentials",
+        "--noinput"
+      ],
+      "overrides": {
+        "CORS_ALLOWED_ORIGINS": ""
+      },
+      "exit_code": 1,
+      "seconds": 2.87,
+      "log": "logs/publication-cors-reproduction.log"
+    },
+    {
+      "name": "cors-targeted",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "apps.accounts.test_browser_sessions.BrowserSessionTests.test_trusted_development_origin_supports_credentials",
+        "--noinput"
+      ],
+      "overrides": {
+        "CORS_ALLOWED_ORIGINS": ""
+      },
+      "exit_code": 0,
+      "seconds": 2.14,
+      "log": "logs/publication-cors-targeted.log"
+    },
+    {
+      "name": "clean-cors-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {
+        "CORS_ALLOWED_ORIGINS": ""
+      },
+      "exit_code": 0,
+      "seconds": 9.78,
+      "log": "logs/publication-clean-cors-default.log"
+    },
+    {
+      "name": "clean-cors-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {
+        "CORS_ALLOWED_ORIGINS": "",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 10.37,
+      "log": "logs/publication-clean-cors-axes.log"
+    }
+  ],
+  "test_bodies_and_assertions_unchanged": true,
+  "application_and_security_settings_unchanged": true,
+  "fix_path": "backend/apps/accounts/test_browser_sessions.py",
+  "fix": "Explicit trusted-origin CORS allowlist in only the affected test override",
+  "ruff_exit_code": 0
+}

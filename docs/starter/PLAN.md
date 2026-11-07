@@ -13,4 +13,4 @@ Dated 2026-11-07.
 
 Acceptance at the next checkpoint requires an unchanged DjangoStarter source, a complete explanation of Rentiva differences from the saved inventory, actual gate results, a reviewable adaptation plan, and explicit open choices. A successful gate is a prerequisite to adaptation.
 
-9. Authorized closing step: create local Git and private MohammedAMohsen/Rentiva, save and push the stage 04 snapshot, commit its publication record and verify synchronization. In progress; no stage 05 implementation/build-plan work is included. See REPOSITORY.md.
+9. Authorized closing step: create local Git and private MohammedAMohsen/Rentiva, save and push the stage 04 snapshot, commit its publication record and verify synchronization. The initial snapshot is committed and pushed; this following publication-record commit closes documentation. No stage 05 implementation/build-plan work is included. See REPOSITORY.md.

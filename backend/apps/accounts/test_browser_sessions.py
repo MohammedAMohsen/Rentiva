@@ -174,7 +174,10 @@ class BrowserSessionTests(TestCase):
         self.assertEqual(response.status_code, 403)
         self.assertNotIn("Access-Control-Allow-Origin", response)
 
-    @override_settings(CSRF_TRUSTED_ORIGINS=["http://localhost:5173"])
+    @override_settings(
+        CSRF_TRUSTED_ORIGINS=["http://localhost:5173"],
+        CORS_ALLOWED_ORIGINS=["http://localhost:5173"],
+    )
     def test_trusted_development_origin_supports_credentials(self):
         response = self.login(HTTP_ORIGIN="http://localhost:5173")
         self.assertEqual(response.status_code, 200)
