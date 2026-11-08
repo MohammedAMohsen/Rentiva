@@ -9,7 +9,10 @@ Updated 2026-11-08. The owner explicitly authorized publishing slice 01 and auto
 - Published slice/code checkpoint: [`2b9dc6ddcb19df47df5ac3a0f684e51afce34c94`](https://github.com/MohammedAMohsen/Rentiva/commit/2b9dc6ddcb19df47df5ac3a0f684e51afce34c94), ordinary push to `origin/main`; the live remote ref matched it after push. Repository remains private.
 - [GitHub CI run 42508931227](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42508931227) **passed** on Python 3.12/PostgreSQL 16, including both test modes and the real isolated broker/worker/proxy functional exercise. [Run/job/step evidence](reports/slice-01-evidence/github-code-ci.json) and [actual check/test summary](reports/slice-01-evidence/github-code-ci-summary.txt) are saved locally.
 - This following documentation commit records the already-pushed code checkpoint and completed CI; it changes no tested product source. Use `git log -1`, `git status` and the remote ref for the current closing metadata HEAD rather than treating the earlier code SHA as a self-referential documentation SHA.
+- Closing metadata checkpoint [`237f0b937e64a8f52b93126defbb92dd7a0c2229`](https://github.com/MohammedAMohsen/Rentiva/commit/237f0b937e64a8f52b93126defbb92dd7a0c2229) also passed [CI 42509451072](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42509451072). Its ordinary push/remote match and clean local worktree were verified. The following small documentation update records these facts and the non-blocking platform notices below.
 - Raw `.txt` runtime evidence retains Celery banner whitespace. The staged whitespace check reports those banner lines; source/document checks exclude only raw evidence `.txt` files, preserving their original bytes.
+
+GitHub reported inherited checkout/setup-python Node20 deprecation (runner forces Node24) and ubuntu-latest transition notices. CI passed all steps; no product defect or pending architecture proposal resulted. BUILD-PLAN.md schedules supported-action/runner review during slice02 preparation. This publication did not change workflow action versions or suppress checks.
 
 ## Next-session handoff
 

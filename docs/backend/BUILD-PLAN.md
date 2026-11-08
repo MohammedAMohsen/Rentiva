@@ -279,6 +279,8 @@ Compare query counts with page size and fixture growth; bounded batch relation/a
 
 These proposals do not close O-01–O-05. Accepted language/session/avatar/account-field decisions remain settled.
 
+Non-blocking CI maintenance for slice 02 preparation: successful publication runs reported GitHub's Node20 deprecation notice for the inherited `actions/checkout@v4` and `actions/setup-python@v5`, which the runner executes on Node24, plus the `ubuntu-latest` image transition notice. Review supported action versions and runner compatibility during 02's CI work; preserve all checks and validate any update. These are platform maintenance notices, not a product architecture decision or a blocker to starting 02. No action/runtime version was changed during slice-01 publication.
+
 | Choice | Recommendation for review | Blocks |
 |---|---|---|
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
