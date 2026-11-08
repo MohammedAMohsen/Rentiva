@@ -1,6 +1,6 @@
 # Rentiva
 
-Rental equipment software for one company and headquarters, covering multiple sectors. This copy contains the adapted stage 04 base and completed stage 05 slice 01, independently reviewed and awaiting owner review: explicit staff grants/invitations, closed operating configuration, private files and an optional account avatar. Catalog, booking, wallet, finance workflows, support, durable domain notifications and the frontend have not been built. Commercial operations have not opened.
+Rental equipment software for one company and headquarters, covering multiple sectors. This copy contains the adapted stage 04 base and completed/published stage 05 slice 01, with independent review and GitHub CI passing: explicit staff grants/invitations, closed operating configuration, private files and an optional account avatar. Catalog, booking, wallet, finance workflows, support, durable domain notifications and the frontend have not been built. Commercial operations have not opened.
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
@@ -8,7 +8,7 @@ The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [
 
 ## Local development
 
-Python, PostgreSQL, Redis and GNU gettext are needed for ordinary development. Tests use isolated PostgreSQL, local-memory cache, eager tasks, in-memory email and temporary files. Local verification uses Python 3.14.4/PostgreSQL 18.6; CI targets Python 3.12/PostgreSQL 16. Local checks are not an executed remote CI run.
+Python, PostgreSQL, Redis and GNU gettext are needed for ordinary development. Tests use isolated PostgreSQL, local-memory cache, eager tasks, in-memory email and temporary files. Local verification uses Python 3.14.4/PostgreSQL 18.6; CI uses Python 3.12/PostgreSQL 16. [Publication evidence](docs/backend/PUBLICATION.md) distinguishes actual GitHub CI results from local checks.
 
 This workspace already has a fresh `backend/.venv`, private `.env` (0600) and `rentiva_db`. Do not copy another project's secret or recreate this database when resuming. For another clean development environment, create a fresh environment, install [requirements](backend/requirements.txt), copy [.env.example](backend/.env.example) and configure a newly generated secret, database credentials and distinct storage roots. See [configuration](VARIABLES.md).
 

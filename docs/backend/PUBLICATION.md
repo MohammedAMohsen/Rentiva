@@ -6,7 +6,9 @@ Updated 2026-11-08. The owner explicitly authorized publishing slice 01 and auto
 
 - Starting/remote main checkpoint verified before publication: `66aca8d0332da2dd6417b6407fce5e7f58373350`; GitHub repository privacy/default branch confirmed.
 - Local complete gate: [10 commands passed](reports/slice-01-evidence/gate-accepted-final-results.json), 219 tests in both modes; default has the two inherited Axes skips. [Independent review 3 passed](reviews/slice-01-review-3.md); no open critical/error/quality finding. The tested/reviewed source hashes remain unchanged during publication preparation.
-- Current publication step: scoped packaging/secret and link checks, then commit/push and GitHub CI verification. A completed push/CI result will be recorded here after it actually occurs.
+- Published slice/code checkpoint: [`2b9dc6ddcb19df47df5ac3a0f684e51afce34c94`](https://github.com/MohammedAMohsen/Rentiva/commit/2b9dc6ddcb19df47df5ac3a0f684e51afce34c94), ordinary push to `origin/main`; the live remote ref matched it after push. Repository remains private.
+- [GitHub CI run 42508931227](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42508931227) **passed** on Python 3.12/PostgreSQL 16, including both test modes and the real isolated broker/worker/proxy functional exercise. [Run/job/step evidence](reports/slice-01-evidence/github-code-ci.json) and [actual check/test summary](reports/slice-01-evidence/github-code-ci-summary.txt) are saved locally.
+- This following documentation commit records the already-pushed code checkpoint and completed CI; it changes no tested product source. Use `git log -1`, `git status` and the remote ref for the current closing metadata HEAD rather than treating the earlier code SHA as a self-referential documentation SHA.
 - Raw `.txt` runtime evidence retains Celery banner whitespace. The staged whitespace check reports those banner lines; source/document checks exclude only raw evidence `.txt` files, preserving their original bytes.
 
 ## Next-session handoff

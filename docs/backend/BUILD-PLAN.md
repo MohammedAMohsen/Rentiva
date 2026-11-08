@@ -1,6 +1,6 @@
 # Stage 05 build plan
 
-Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete with an independent pass, awaiting owner review before 02. There are no time estimates.
+Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes; the owner will start 02 in a new session. There are no time estimates.
 
 ## Owner approval and persistent review authorization
 
@@ -256,7 +256,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 
 | Slice | Start reference | Status |
 |---|---|---|
-| 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete 2026-11-08; independent pass; owner-authorized publication in progress, then stop before 02 |
+| 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -316,4 +316,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint:** slice 01 passed implementation checks and independent review. Its [report](reports/slice-01.md) is delivered for owner review; stop before 02. Slices 02–14 require the owner's subsequent instruction. The preparation-only baseline remains historical evidence, and independent-review authorization continues throughout 05.
+**Current checkpoint:** slice 01 passed implementation checks, independent review and GitHub CI and was published to main. Its [report](reports/slice-01.md) and [publication evidence](PUBLICATION.md) are ready for the owner's next session; stop before 02. Slices 02–14 require the owner's subsequent instruction. The preparation-only baseline remains historical evidence; independent review and successful-slice publication authorizations continue throughout 05.

@@ -1,0 +1,11 @@
+Backend (Django)	Run pip-audit -r requirements.txt	2026-11-08T18:15:04.2720496Z No known vulnerabilities found
+Backend (Django)	Run pip install ruff && ruff check .	2026-11-08T18:15:05.3576418Z All checks passed!
+Backend (Django)	Run python -m pip check	2026-11-08T18:15:06.5861719Z No broken requirements found.
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:16.6558788Z Ran 219 tests in 7.340s
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:16.6565683Z OK (skipped=2)
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:16.7402149Z Found 219 test(s).
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:27.0282790Z Ran 219 tests in 7.720s
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:27.0283222Z OK
+Backend (Django)	Run python manage.py test	2026-11-08T18:15:27.0820659Z Found 219 test(s).
+Backend (Django)	Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json	2026-11-08T18:15:35.8286588Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json	2026-11-08T18:15:35.8287190Z   "checks": 25,
