@@ -27,7 +27,8 @@ class NoIndexApiMiddleware:
                 "application/json"
             ):
                 response = JsonResponse({"detail": "Not found.", "code": "not_found"}, status=404)
-            response["Cache-Control"] = "no-store"
+            if response.get("Cache-Control") != "private, no-store":
+                response["Cache-Control"] = "no-store"
         if request.path.startswith(NOINDEX_PREFIXES):
             response["X-Robots-Tag"] = "noindex, nofollow"
         return response

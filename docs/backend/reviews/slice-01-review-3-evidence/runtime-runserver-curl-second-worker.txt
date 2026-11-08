@@ -1,0 +1,18 @@
+ 
+ -------------- celery@Albasha v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Linux-7.0.0-43-generic-x86_64-with-glibc2.43 2026-11-08 17:39:16
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         config:0x73a76ff8f380
+- ** ---------- .> transport:   redis://:**@127.0.0.1:57753/2
+- ** ---------- .> results:     redis://127.0.0.1:57753/3
+- *** --- * --- .> concurrency: 8 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> rentiva_slice01_lab exchange=rentiva_slice01_lab(direct) key=rentiva_slice01_lab
+                
+
+
+worker: Warm shutdown (MainProcess)

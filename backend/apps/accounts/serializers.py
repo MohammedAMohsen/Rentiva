@@ -19,10 +19,13 @@ from djoser.serializers import (
     UserCreatePasswordRetypeSerializer,
     UserSerializer,
 )
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers, status
 from rest_framework.exceptions import APIException, AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
+
+from apps.files.serializers import AvatarSerializer
 
 from .models import Profile, User
 from .services import create_user_with_unique_username
@@ -267,9 +270,25 @@ class LogoutSerializer(serializers.Serializer):
 class PrivateProfileSerializer(serializers.ModelSerializer):
     """Only the authenticated owner's rental contact details and preferences."""
 
+    avatar = serializers.SerializerMethodField()
+    avatar_file = serializers.UUIDField(write_only=True, required=False, allow_null=True)
+
     class Meta:
         model = Profile
-        fields = ("phone", "organization_name", "preferred_language", "theme")
+        fields = (
+            "phone", "organization_name", "preferred_language", "theme", "avatar", "avatar_file",
+        )
+
+    @extend_schema_field(AvatarSerializer(allow_null=True))
+    def get_avatar(self, obj) -> dict | None:
+        from apps.files.services import avatar_descriptor
+
+        return avatar_descriptor(obj, version=self.context["request"].version)
+
+    def update(self, instance, validated_data):
+        from apps.files.services import update_profile
+
+        return update_profile(instance, validated_data)
 
     def to_internal_value(self, data):
         if not isinstance(data, Mapping):

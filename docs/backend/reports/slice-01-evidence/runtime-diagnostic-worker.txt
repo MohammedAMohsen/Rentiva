@@ -1,0 +1,41 @@
+ 
+ -------------- celery@Albasha v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Linux-7.0.0-38-generic-x86_64-with-glibc2.43 2026-11-08 07:46:15
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         config:0x708732dcb380
+- ** ---------- .> transport:   redis://:**@127.0.0.1:48925/2
+- ** ---------- .> results:     redis://127.0.0.1:48925/3
+- *** --- * --- .> concurrency: 8 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> rentiva_slice01_lab exchange=rentiva_slice01_lab(direct) key=rentiva_slice01_lab
+                
+
+[2026-11-08 07:46:16,881: ERROR/MainProcess] Task apps.files.tasks.process_private_file[c11e00f7-4dc4-4932-ae32-5892b9efa101] raised unexpected: TypeError('expected str, bytes or os.PathLike object, not NoneType')
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/app/trace.py", line 585, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/app/trace.py", line 858, in __protected_call__
+    return self.run(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/app/autoretry.py", line 38, in run
+    return task._orig_run(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/files/tasks.py", line 15, in process_private_file
+    process_file(file_id)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/files/services.py", line 104, in process_file
+    image = shrink(ContentFile(source), 512)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/validators/image.py", line 79, in shrink
+    stem = os.path.splitext(os.path.basename(file.name))[0][:60] or "image"
+                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<frozen posixpath>", line 168, in basename
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+worker: Warm shutdown (MainProcess)

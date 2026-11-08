@@ -62,3 +62,9 @@ msgstr "طلبت تغيير بريد حسابك على {site} إلى هذا ال
 
 msgid "Your password was changed"
 msgstr "تم تغيير كلمة مرورك"
+
+msgid "Rentiva staff invitation"
+msgstr "دعوة للانضمام إلى فريق Rentiva"
+
+msgid "Sign in with the invited email, then accept this invitation."
+msgstr "سجّل الدخول بالبريد المدعو، ثم اقبل هذه الدعوة."

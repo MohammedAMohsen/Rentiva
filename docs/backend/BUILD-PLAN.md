@@ -1,0 +1,319 @@
+# Stage 05 build plan
+
+Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete with an independent pass, awaiting owner review before 02. There are no time estimates.
+
+## Owner approval and persistent review authorization
+
+Source: the owner's 2026-11-08 message beginning “أعتمد CODE-STYLE.md وBUILD-PLAN.md والتقسيم المقترح إلى 14 شريحة”. Both first-slice tool cards and initial file/invitation/upload values are approved. They remain reviewable initial settings; O-01–O-05 are not closed wholesale.
+
+**Restart instruction:** the owner explicitly authorizes independent-review subagents for all stage 05 slices, continuing across new sessions and replacement agents. Retain this authorization without requesting it again. Choose reviewer numbers and responsibilities for the slice, with at least one independent complete-protocol review. Verify that their actual session has the required source-reading, command/testing and report-writing tools; tools are available generally for this work, but a sandbox/network failure is not a review pass. Record each agent's identity, scope, checks/findings and result in the slice report. Reviewers do not edit production code; reproducing review tests may remain. If independent review cannot run, notify the owner and arrange a separate review session; do not close the slice. Keep the full-system review checkpoints below. Git publication follows the continuing authorization below; deployment and live providers remain separate.
+
+## Continuing Git publication and architecture decisions — restart instructions
+
+On 2026-11-08, after slice 01 passed, the owner explicitly instructed “ارفع وجعل الأمر مكرر لاي شريحة قادمة”. This supersedes the earlier local-only stage 05 Git restriction and persists across sessions and replacement agents.
+
+- After each stage 05 slice passes the complete local gate, independent review and any due full-system review, commit its scoped code/tests/docs/evidence and push directly to `main` in the existing private `MohammedAMohsen/Rentiva` repository. Do not ask for the same commit/push authorization again. Preserve the existing Git identity and unrelated work; use ordinary pushes, never force/rewrite shared history.
+- Verify the remote ref and follow GitHub Actions to completion. Diagnose and fix failures within the authorized slice, rerun the appropriate gate/review for code changes, and publish corrective commits. Report the actual code checkpoint, CI result and worktree state; a pushed commit alone is not a CI pass.
+- Deliver the slice report, then stop for the owner's review before starting the next slice. Publication authorization does not authorize automatically starting it. The owner will begin 02 in a new session.
+- Raise material architecture concerns/proposals with a recommendation before dependent implementation. Record pending proposals and the responsible slice in this plan; after owner approval, record the decision in ARCHITECTURE-CHANGES.md and schedule it in its owning slice. No pending architecture proposal emerged from slice 01's completed review.
+
+Publication state and immutable checkpoints are recorded in [PUBLICATION.md](PUBLICATION.md). This authorizes repository publication, not deployment, live providers, commercial opening or unapproved tools/architecture changes.
+
+## Entry checkpoint
+
+| Item | Verified state |
+|---|---|
+| Project | `/home/mohammed/MyFiles/Projects/Django/Rentiva` |
+| Architecture | Approved on 2026-11-07 in the reference [index](/home/mohammed/MyFiles/Rentiva/03-architecture/output/README.md) |
+| Stage 04 | Completed; read [STATUS](../starter/STATUS.md), [FINAL](../starter/FINAL.md), [ACCOUNT-REVIEW](../starter/ACCOUNT-REVIEW.md), [REPOSITORY](../starter/REPOSITORY.md), root adaptation plan and change record |
+| Entry Git | Clean `main`, `HEAD = origin/main = 66aca8d0332da2dd6417b6407fce5e7f58373350`; ahead/behind `0/0` |
+| Live remote | `git ls-remote origin refs/heads/main` returned the same SHA; GitHub connector could not access this private repository, so verification used the existing Git remote |
+| Tested code | HEAD differs from validated `08752c0` only in stage 04 documentation/evidence |
+| New baseline | Full gate rerun locally: 169 tests, default OK with two original Axes skips; Axes mode all 169 OK; all nine commands exit 0 |
+| Environment | Python 3.14.4 / PostgreSQL 18.6; isolated `test_rentiva_db`. This preparation did not run remote CI |
+| Evidence | [BASELINE](BASELINE.md), [commands/results](BASELINE-RESULTS.json), raw text outputs in `baseline/` |
+| Current authorization | Slice 01 implementation/checks and publication; continuing independent subagent review and automatic successful-slice commit/push throughout 05. Deployment, providers and commercial opening remain separate. |
+
+Sources remain read-only under `/home/mohammed/MyFiles/Rentiva`. Priority: idea and accepted owner decisions, approved architecture, adapted base, then the [Backend protocol](/home/mohammed/MyFiles/Rentiva/05-backend/BACKEND-PROMPT.md). A-01R and the accepted account review supersede only the documented parts of the earlier account decision. A design conflict is raised before dependent implementation.
+
+## Slice boundaries and dependencies
+
+The nine architecture groups remain the scope reference. Groups 5–8 are divided into smaller review units so a handoff has one main outcome. Slice numbers below are execution numbers, not edits to the reference architecture.
+
+| Architecture group | Execution slices | Outcome |
+|---|---|---|
+| 1. Account, access, files | 01 | Private account, grants, avatar and closed commercial configuration |
+| 2. Catalog, units, search | 02 | Published multi-sector catalog and staff inventory |
+| 3. Cart, calendar, feasibility | 03 | Guest/account cart, quotes and tested capacity constraint |
+| 4. Ledger, topups | 04 | Source-backed wallet and reviewed manual topups |
+| 5. Confirmation, changes | 05–06 | Atomic confirmation, then revisions/cancellation |
+| 6. Handover, return, settlement, refund | 07–09 | Physical operations, disputed settlement, external refund |
+| 7. Support, operating notifications | 10–11 | Support, then channel/scheduler recovery |
+| 8. Assistant, languages, PWA contract | 12–13 | Validated suggestions, then remaining portal/language/cache contracts |
+| 9. Journey and contract handoff | 14 | Full Backend acceptance and frontend handoff |
+
+One scheduling detail was approved on 2026-11-08: create the small `Event`/`Notification`/`Delivery` persistence foundation in **04**, because a topup decision must record its result and pending notice atomically. The architecture's group 5 then reuses it for booking; full channel recovery remains in 11. This advances a prerequisite, without changing the event/delivery contract or deferring topup correctness.
+
+Core apps remain `accounts`, `catalog`, `rentals`, `wallet`, `files`, `support`, `notifications`; operating/team configuration stays with the account foundation and the assistant stays an API adapter. No new service, framework, Docker setup, tenant model or permanent personal/company account type is introduced. Units and physical operations belong to `rentals`; published model/specification/package data belong to `catalog`.
+
+### Common completion requirements
+
+Every slice must satisfy all of these in addition to its own tests:
+
+1. Start with anonymous/two-customer/unauthorized-staff isolation tests for every new route, count, detail, file and internal service. Filter before aggregation. Use the approved matrix, including grant revocation and role separation.
+2. Pass the full inherited gate in [BASELINE.md](BASELINE.md), retain at least 169 tests plus additions, and preserve all base security outcomes. New checks also enter CI. Existing warnings/skips are identified separately; no new suppression or test skip hides a failure.
+3. Test invalid inputs and field ownership, state transitions, rollback, retries and every applicable concurrency case. Use `TransactionTestCase`, independent PostgreSQL connections and barriers for races; inspect committed results from another connection.
+4. Register apps/routes/admin correctly, inspect new migrations, preserve accounts 0001–0007, and test constraints with the least-privilege environment where relevant. Run migrations only against authorized isolated development/test databases.
+5. Update OpenAPI, root usage/config docs and the two `postman/` files required by Backend §10. Include success, refusal and repeated-request examples with placeholders, plus exact local server/worker commands. Browser-session examples use the cookie jar and current CSRF header. Only the short, explained access-token capture script is pre-permitted.
+6. Measure important lists/details and transaction responses, with query-count checks and the performance method below. Heavy image work and delivery happen in workers; no provider calls inside domain locks.
+7. Run a local server and relevant worker tasks, exercise the documented Postman flow with `curl`, review the complete diff, and obtain an independent **pass**. Eager tests alone do not prove worker/recovery behavior.
+8. Update `CHANGES-FROM-STARTER.md`, [PROGRESS.md](PROGRESS.md), approved changes in [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md), `reports/slice-XX.md` and `reviews/slice-XX-review-N.md`. The reviewer reads the report draft, reruns checks and verifies the claims.
+9. Publish the successful slice under the continuing Git authorization above, verify remote/CI, deliver the report and stop. The owner reviews and explicitly requests the next slice. Tool cards precede first use.
+
+Each slice has one implementer and at least one independent reviewer. The owner authorizes reviewer subagents throughout stage 05, including across new sessions and replacement agents. Choose reviewer count/distribution according to the slice; the assignments below are starting points. The implementer owns all code, tests, repair and reporting; the reviewer checks the complete Backend §6.4 list and runs the system/checks independently. This avoids simultaneous edits across tightly coupled models. In 03–09 the reviewer pays particular attention to PostgreSQL races/ledger invariants; in 01/10–13 to access, file and external-data boundaries. No extra builders are proposed. A reviewer starts fresh with sources, scope, starting diff and the exact §6.4 instructions, not the implementer's reasoning. Use an authorized fresh subagent or a separate review session. Production code is read-only for the reviewer; reproducing `tests_review.py` tests may remain. No independent slice review has occurred during preparation.
+
+### Reading convention
+
+All slices read `01-idea/`, the accepted account review, this plan, code style, architecture-change log and architecture `02-access-and-security.md`, `03-data-model.md`, `13-frontend-contract.md`, `16-traceability.md`. Numbered files and ADRs below are under `/home/mohammed/MyFiles/Rentiva/03-architecture/output/`. At periodic reviews read that whole folder, the whole idea, code style and Backend prompt again.
+
+### 01 — Private account, grants, files and optional avatar
+
+**Goal:** the owner can manage a private avatar through the shared file pipeline while staff access and commercial status have explicit server-owned boundaries.
+
+- Build in `accounts` and new `files`: individual staff grants/invitations, audited initial-manager command, operating-version/current-reference and audit records, `FileObject` and explicit context links, plus nullable `Profile.avatar_file`. Model names beyond the approved identifiers are implementation proposals. Private file references do not reveal storage keys.
+- Routes: retain existing identity/session/profile APIs; add `/staff/team/`, `/staff/settings/`, public `/operating-status/`, and `POST /files/`, `GET /files/{id}/`, `GET /files/{id}/download/`. Separate administrative grants from finance/support/operations. An invited employee cannot assign their own grants. Status exposes only public operating flags; missing/incomplete settings mean closed.
+- Tasks: process quarantined images by ID after commit; retry idempotently; clean only eligible unreferenced files under the reviewed grace policy. Preserve both account-maintenance Beat jobs. No default public image seeding.
+- Dependencies: stage 04 and review of the first-slice policy/tool cards below. Rules: §8.5/7/8; A9/A13 and A15 configuration foundation. Full A15 waits for 04–05 commercial actions.
+- Finish: two-account/profile/file isolation; invitation replay/expiry/email binding; grant revocation during a session and sensitive-action race; no `is_staff`/Admin bypass; default-closed status, version switching and grant locks; complete A-01R tests below; existing account/session guards unchanged. Postman: signup/activation/login, invitation/grant/revocation, closed status, upload/poll/link/download/clear and cross-owner refusals.
+- Read: `04`, `05`, `07`, `14`, ADR-005, accepted account review. New concepts: private file references/lifecycle and shared PostgreSQL authorization/configuration locks; first-slice cards below. Implementer + independent reviewer, for the account/file/security boundary.
+
+#### Approved A-01R API and lifecycle
+
+Approved on 2026-11-08 and implemented in slice 01; [independent review passed](reviews/slice-01-review-3.md):
+
+| Step | Contract |
+|---|---|
+| Upload | `POST /files/` with purpose `avatar` and multipart bytes creates private quarantine work; pending work returns `202`. Poll owner-scoped metadata until ready or rejected. The worker decodes and normalizes the actual content before marking ready. |
+| Read profile | `GET /profile/me/` adds read-only `avatar`, either `null` or `{file_id, download_url, download_reference, expires_at}`. Send `download_reference` in `X-File-Reference` with current Bearer authentication; it stays outside the URL. `/auth/users/me/` keeps its current identity fields; there is one avatar contract. |
+| Link/replace | `PATCH /profile/me/` accepts write-only `avatar_file` with a ready owned avatar-purpose file ID. The account service checks those conditions under the file/link lock. Wrong ownership stays `404`; invalid purpose is `400`; not-ready is `409 file_not_ready`. A failed upload/link/replacement leaves the previous reference intact. |
+| Remove | `PATCH /profile/me/` with `{"avatar_file": null}` clears only the custom reference; the next read returns `avatar: null`. It does not erase a financial/inspection/support attachment. |
+| Download | Verify reference expiry, authenticated owner, purpose and current link/access, then deliver with `private, no-store` and `nosniff`. Expired/unauthorized references return `404`; authorized storage failure returns `503`. No DEBUG/public-media/SPA path serves private bytes. |
+| Cleanup | Re-read references/retention under the same file lock used for linking. Clean rejected/orphaned/replaced avatars only after the reviewed grace interval. Keep retained evidence and backup references protected; do not apply blanket `django-cleanup` to evidence. |
+
+Reuse JPEG/PNG/WebP decoding, outer **10 MiB / 50,000,000 pixels** and EXIF removal; store a WebP derivative with longest side **512 px**. Keep the 12 MiB request ceiling and do not raise it. No SVG/HTML user uploads, Google photo import, public directory, photo identity proof or agreement avatar snapshot. New account migration follows 0007; never edit its history. Admin has no unvalidated upload/cross-owner assignment path.
+
+Required A-01R cases: signup without image; null/clear semantics; each accepted format; EXIF/orientation; spoofed decoder/type, size and pixel ceilings; foreign/wrong-purpose/pending file; private download isolation, expiry and current-link checks; revoked authorization; storage/worker/link failure preserving the old reference; replace/remove versus cleanup race; no shared/public media bypass. Booking without an image is asserted again in 05, once booking exists. **06** owns the bundled neutral fallback, choose/preview/replace/remove UI, authenticated fetch to a temporary blob URL, revocation on change/logout and loading/error states. Fallback display never clears the saved reference; private images stay outside Service Worker/offline/shared cache.
+
+### 02 — Published catalog, units and direct search
+
+**Goal:** visitors can find and compare published equipment from several sectors without AI, while authorized staff manage the real inventory.
+
+- Build `catalog`: sectors, category tree, brands/tags, models/aliases/spec definitions/values, price and package versions/components/accessories. `rentals`: units, states and maintenance blocks. Add published policy/HQ pickup information through operating configuration, and translated public descriptions/guides needed by the catalog.
+- Routes: `/catalog/`, detail, comparison, sector/filter/package reads, `/policies/current/`, `/staff/catalog/`, `/staff/units/`. Published-only search/compare; archive instead of destroying referenced history. Background image work reuses `files`.
+- Dependencies: 01. Rules §8.1/4/5/6/8, IDEA-09. Finish: isolation first, field/spec/category-sector validation, concurrent cycle prevention, prices/ordering, archive visibility, public/private image separation, mixed ar/en exact-name/SKU/alias/prefix search and query counts. Unit/block changes use the model-before-unit lock protocol; full booking interaction follows 03/07. Postman: publish/search/compare/archive, invalid image and forbidden edit.
+- Read: `05`, `06`, `12`, `14`, ADR-001/008. New tools: none initially; `pg_trgm` requires measured need and a prior card/approval. Implementer + independent reviewer for publication and inventory boundaries.
+
+### 03 — Cart, calendar, quotes and allocation feasibility
+
+**Goal:** guest/account choices survive merging and yield a current priced quote without reserving inventory or money.
+
+- Build `rentals`: `Cart`, `CartLine`, `MergeIntent`, `Quote`; versioned HQ calendar/limits; capacity-demand/slot/allocation constraint foundation and feasibility query/service. Expand/modify packages while preserving essential/optional components. Keep snapshot-ready quote data and personal/organization/contact selection.
+- Routes: `/cart/`, `/cart/merge/`, `/cart/quote/`, owner `/quotes/{id}/`; add expiry cleanup without replacing base Beat entries. Guest cookie is random/HttpOnly/CSRF protected, with server-side digest; linking invalidates it once.
+- Dependencies: 01–02, reviewed O-01 test configuration and guest/quote expiry settings. Rules §8.1/4/5/6/8, IDEA-02/07/09. Finish: isolation; equal/different-period merges, duplicate tabs and shared-device switching, activation on another device, stale revisions, no silent loss, per-agreement organization/contact review, price/deposit/day-count/holiday tests, overlapping/alternating-maintenance feasibility and bounded-search failure. Establish A2's A/B fixture and an exclusion-constraint race using two PostgreSQL connections before money exists; repeat against actual preparation in 07.
+- Read: `04`, `06`, `07`, `11`, `14`, ADR-001/002/006. New tool/concept: `btree_gist`, range/exclusion constraints and the feasibility algorithm; card in report 02, exact migration/privilege/restore checks before use. Implementer + independent reviewer for merges and database concurrency.
+
+### 04 — Wallet ledger and manual topups
+
+**Goal:** finance can match a transfer and credit the correct wallet exactly once, with a private evidence trail.
+
+- Build `wallet`: `Wallet`, `FundingSource`, `TopUpRequest`, `VerifiedTransfer`, `LedgerEntry`, `FundAllocation`, hold primitives and documented correction remainder. Build the minimal `notifications` event/inbox/delivery rows required for topup results; channel dispatch/recovery is completed in 11. Pending notices are durable from the first financial decision.
+- Routes: `/wallet/`, ledger reads, `/topups/`, detail, `/staff/topups/` matching/approve/reject/correct. Writes enter money services only. A new topup checks the locked commercial gate; existing obligations remain serviceable after closing it. No live gateway.
+- Dependencies: 01/02 and reviewed O-01 currency, O-02 proof policy and transfer-reference uniqueness scope. Rules §8.2/3/5/7/8, IDEA-04. Finish: isolation and finance-only evidence; A5 from concurrent requests/accounts for the same actual transfer; mismatch paused until matching; correction capped by source availability with separately tracked remainder; ledger/source/hold reconciliation; integer-string API amounts; rollback and result-event uniqueness; A15 topup refusal with no effects; broker failure cannot turn a committed financial decision into a failed result. Postman: submit/match/approve/replay/reject/mismatch/correct.
+- Read: `05`, `07`, `09`, `11`, `14`, ADR-002/003/005/007. New concept: source allocations and durable event intent, explained in report 03; no new package required. Implementer + independent reviewer for ledger and topup correctness.
+
+### 05 — Atomic customer and phone-quote confirmation
+
+**Goal:** a reviewed quote becomes one booking, rent charge and deposit hold, or leaves no effect.
+
+- Build `rentals`: `Booking`, immutable `Revision`/`BookingLine`/`PriceSegment`, active demands/slots, `OperationIntent`, phone-quote preparation and owner operation-result lookup. Reuse wallet services and event/inbox/delivery persistence inside the same transaction.
+- Routes: `POST /staff/quotes/`, owner quote review, `GET/POST /bookings/`, detail, `GET /operations/{key}/?action=...`; inbox reads for committed results. The employee prepares; only the customer confirms.
+- Dependencies: 01–04. Rules §8.1–8, IDEA-07 and accepted account review. Finish: isolation; inactive/banned/unactivated account and missing-phone refusal; optional avatar absent succeeds; no institution-wide access; explicit personal/organization agreement and immutable reviewed contact snapshot; A1 last capacity, A3 injected mid-write failure, A4 last balance, A8 catalog/policy changes; quote consumed once even with two keys, changed payload conflict and recovery after lost response. A15 includes both cart and phone quotes and direct service callers, closing between preview and protected commit; A16's injected Redis failure leaves booking/ledger/inbox/delivery committed exactly once.
+- Read: `04`, `06`, `07`, `09`, `11`, `14`, ADR-001/002/003/006/007. New concepts: idempotency and immutable agreements, explained before use in report 04. Implementer + independent reviewer for all transaction invariants. Postman: both quote paths, replay/lost-result lookup, changed quote and insufficient funds.
+
+### 06 — Reviewed changes, cancellation and no-show
+
+**Goal:** the customer sees the complete financial/date difference before accepting a revision, and an unsuccessful change keeps the original agreement.
+
+- Extend rentals/wallet services for preview/commit, quantity/duration reductions, full date moves, cancellation, company inability and no-show. Preserve retained price segments; price additions currently. Add deterministic no-show task by ID/event key and notification intents.
+- Routes: `/bookings/{id}/preview/`, `/changes/`, scoped staff inability actions; return `available_actions` by state. Copying old choices creates a fresh cart/quote without reusing a historical price.
+- Dependencies: 05. Rules §8.1–7, IDEA-02/03/09. Finish: isolation; A4 failed change retains snapshot/capacity/ledger; A7 original-source partial cancellation and fee boundary at exactly 24 hours; A8 old/current price segments; stale revision and repeat requests; company inability/full essential-package loss; cancel/no-show/handover race on the booking lock. No cancellation after handover or automatic refund for early return. Postman: preview then commit, failed modification and source-level refund result.
+- Read: `06`, `07`, `09`, `11`, ADR-001/002/003/004. Tools: existing stack, with new transaction concepts already introduced. Implementer + independent reviewer for change/fee atomicity.
+
+### 07 — Preparation, handover and partial returns
+
+**Goal:** operations assign equipment without harming other confirmed bookings and record what physically left and returned.
+
+- Build `rentals`: allocation transitions, `Inspection`, `ReturnRecord`, `OperationalIssue`, emergency closure facts and customer-visible activity separate from team notes. Add hashed, expiring single-use pickup code, accessory/condition/authorized evidence and customer acknowledgment. Record visual ID inspection only when equipment requires it, never an ID image/number.
+- Routes: `/staff/today/`, `/staff/calendar/`, unit maintenance and `/staff/bookings/` prepare/assign/handover/return/inspect actions, plus owner read/acknowledgment. Extend existing change preview/commit for post-handover extension, including partial-return quantities and protected new capacity/payment.
+- Dependencies: 05–06 and files 01. Rules §8.1–7, IDEA-01/02/03/08/09. Finish: isolation; A2 actual A/B preparation case, swap/maintenance/confirmation races, uninspected unit refusal, pickup expiry/replay/throttle, no partial handover write, per-unit return replay, one-business-day inspection target, dangerous/late unit blocking and operational risk list. Extension preserves old due date on failure and produces new immutable price segments on success. Postman: prepare/collect/partial-return/inspect/extend and forbidden unit choice.
+- Read: `05`, `06`, `07`, `09`, `10`, `11`, ADR-001/002/004/005. New tools: none; explain the pickup-code policy before use. Implementer + independent reviewer for physical-state/financial interaction.
+
+### 08 — Versioned settlements and disputes
+
+**Goal:** the customer can inspect and dispute a precisely versioned late/damage/missing-item claim before a human financial decision.
+
+- Build wallet settlement case/revisions/lines, disputes/reviews and independent balance records; integrate rental return facts and evidence. Publish details/evidence/inbox notice atomically; preserve every prior version and financial allocation reference.
+- Routes: `/settlements/{id}/`, `/disputes/`, `/staff/settlements/` publish/revise/decide. A deadline task flags review only; it cannot decide a claim or silently debit the wallet.
+- Dependencies: 07 and durable notifications. Rules §8.2/3/4/5/7, IDEA-01/06 and Q-03. Finish: isolation; hour/24-hour late boundaries, emergency-closure interval union and partial returns; third business day's **end of local date**, including after hours; material change restarts the full window. A14 covers S1/S2/D1/D2, 100/30/70 with 30 held and independent 40, spent released funds, reduced claim, stale decision versus new revision, and repeated current decision. No recapture of released funds, negative balance or timer settlement. Postman: publish/inspect/dispute/revise/reject old decision/resolve.
+- Read: `07`, `09`, `10`, `11`, ADR-002/003/004/005/007. New tools: none; explain version/deadline semantics in report 07. Implementer + independent reviewer for settlement/source/deadline correctness.
+
+### 09 — External refunds, reconciliation and account closure
+
+**Goal:** eligible money returns to reviewed funding destinations without duplicate sending, and closing an account preserves outstanding obligations/history.
+
+- Build wallet refund request/parts, source eligibility/preview, processing/unknown/complete/rejected states, reconciliation and scoped aggregate/export reports. Finish the accounts closure workflow only after O-02 policy approval; it uses protected domain references and removes only permitted data after obligations are resolved.
+- Routes: `/refunds/preview/`, `/refunds/`, detail, `/staff/refunds/`, finance reporting and the reviewed password-protected account closure route. Manual transfer is the first supported channel; future gateway adapter stays disabled without approved integration/credentials.
+- Dependencies: 04–08 and approved retention/closure/destination policy. Rules §8.2/3/5/7/8, IDEA-04/05/06. Finish: isolation, export grants, A6 partial send then unknown-result matching, oldest eligible source, changed destination requiring fresh consent, no spending held refunds, reject releases only proven-unsent parts, idempotent correction/reconciliation and source totals. Closure tests cover pending bookings/refunds/disputes, current password, concurrent new obligation, historical references, permitted minimization and session revocation. Postman: preview/request/process/match/reject, pending obligations and eligible closure.
+- Read: `04`, `05`, `07`, `11`, `14`, ADR-002/003/005. New tools: none for local/manual path. Any gateway SDK/webhook integration needs a prior exact-version card and approval; live accounts belong to 07. Implementer + independent reviewer for refunds and closure privacy.
+
+### 10 — Assigned support and actual-view receipts
+
+**Goal:** customer/support exchanges resume after a disconnect, with visible replies, protected team notes and truthful read receipts.
+
+- Build `support`: conversations/assignments/messages/context attachments/receipts, reopen/close, ordered idempotent send and opaque visibility-bound pagination/cursors. Visible staff reply creates one inbox event; internal notes never do. Linked topup context exposes only the authorized summary, not its proof.
+- Routes: `/conversations/`, messages, receipts and scoped staff assignment/reply actions; polling uses `after`/`before`, not WebSockets. Add configured public support hours and the delayed-mail intent.
+- Dependencies: 01/05–09 and O-02/O-04 support policy. Rules §8.5/7. Finish: isolation, role reassignment between fetch and acknowledgment, hidden internal IDs/notes, A12 list/background fetch still unread, actual displayed-message acknowledgment and duplicate windows, one reply/notice under replay, reconnect fetching all missed batches and attachment failure without a partial message. Postman: create/link/send/assign/fetch/receipt/reply/reconnect.
+- Read: `05`, `08`, `09`, ADR-005/007. New concept: opaque polling cursor, explained in report 09; no new package. Implementer + independent reviewer for resource/visibility boundaries.
+
+### 11 — Channels, reminders and independent delivery recovery
+
+**Goal:** committed events remain visible in the account and external delivery resumes safely despite broker/worker/provider failures.
+
+- Complete `notifications`: `DeliveryAttempt`, leases/retry/reconciliation, account unread/read APIs, service/security versus optional channel preferences, translated text/HTML templates and revision-aware pickup/return/claim reminders. Provide a PostgreSQL scanning management command and unactivated timer/service templates independent of Redis. Keep base Beat jobs; never give the scanner financial action authority.
+- Routes: `/notifications/`, `/read/`, own channel preferences and narrowly authorized delivery-review actions. Use local mail/provider fakes first. Push remains opt-in/conditional; no VAPID package or subscription channel is enabled without its own card and approval.
+- Dependencies: 04–10, reviewed O-04 timing/O-05 channel choices. Rules §8.2/5/7/8, Q-04. Finish: isolation; A11 lost enqueue and lost queued task, duplicate deliveries, worker stopping after attempt/acceptance, known failure versus unknown acceptance and no blind resend; canceled old reminders after extension/S2; support mail suppression based on current preference/read state; security/service notices cannot be suppressed as marketing. **A16 also requires a real isolated Redis/broker/worker outage exercise with Nginx present**: healthy ready/degraded health, authorized booking/topup committed, pending delivery then recovery without repeated financial effect. Local eager tests are not this evidence; do not close A16 without the separate exercise. Never stop a shared/production Redis service for a test.
+- Read: `07`, `08`, `09`, `14`, ADR-002/007. New concept: independent PostgreSQL scanner and unknown-acceptance reconciliation, card in report 10. New packages/providers require exact versions/licenses/budgets before use. Implementer + independent reviewer for outage/recovery and report evidence. Postman plus local worker/scanner exercise; system service installation/deployment remains 07.
+
+### 12 — Read-only assistant and measured search quality
+
+**Goal:** a customer gets useful catalog-backed suggestions while direct search/cart/booking continue independently of AI.
+
+- Build the small assistant API adapter, published catalog/compatibility/price/availability tools, isolated guest/account session quotas, token/cost limits and redacted metrics. Apply suggestions only through the customer's explicit ordinary cart request.
+- Route: `/assistant/suggestions/`; retain regular catalog/cart routes. Start with a deterministic local fake; document fake versus tested/live integration separately.
+- Dependencies: 02–03/11 and O-05 provider/budget/retention choices. Rules §8.5/6/8, A10. Finish: isolation and no financial/support/evidence tool access, untrusted catalog/provider-text handling, invented/private product IDs and prices, missing compatibility data, mixed ar/en photography/construction fixtures, essential component loss, stale capacity, timeout/quota/cost failure and independent normal booking. Measure ranking/quality rather than asserting usefulness from a successful HTTP response. Postman: suggest/review/apply, reject bad provider output and provider outage.
+- Read: `06`, `12`, `14`, ADR-008. New provider SDK/LLM/evaluation tooling and optional `pg_trgm` require cards in report 11 with exact candidate versions, primary documentation, license, cost and failure behavior. No package/provider selected now. Implementer + independent reviewer for tool permissions, output validity and quality evidence.
+
+### 13 — Portal reads, language and frontend cache contract
+
+**Goal:** all customer/staff screens have minimal, translated, correctly scoped Backend data and a clear online/offline contract.
+
+- Complete necessary customer dashboard summaries/actions, operational/finance aggregate reports and permission-scoped exports, HQ directions/hours, public policy/privacy/FAQ/guide reads. Reuse existing models/revisions; add content models only where required by the approved contract. Audit ar/en errors, messages/templates, amount/timezone metadata and preference fallback across the whole system.
+- Routes: existing account/booking/wallet/catalog/settings reads and `/staff/today/`, `/staff/calendar/`, `/staff/reports/`. Document public asset/catalog caching separately from all private/no-store/live availability routes. The Service Worker, install UI, RTL layout and avatar fallback rendering are **06** work.
+- Dependencies: 01–12. Rules §8.4/5/6/7/8. Finish: isolation before aggregate/export, stable pagination/query counts, no private data in cacheable responses, logout/session-switch contract, server-derived actions by state, ar/en fallback and text/HTML parity, unambiguous money/local dates and contract tests for 06 cache exclusions including avatars. Postman: each dashboard/report/content route under the proper role, including empty/error/refusal cases.
+- Read: `04`, `09`, `12`, `13`, `14`, ADR-005/008. New tools: none; any optional Push work remains a separate approved card. Implementer + independent reviewer for complete read coverage and frontend contract.
+
+### 14 — Full journey and contract handoff
+
+**Goal:** deliver a proven Backend journey and an accurate, reviewable handoff to 06.
+
+- No unrelated feature work. Close traceability gaps in their owning slice, regenerate OpenAPI, finalize the Postman collection/environment, setup/config documentation, complete rule/test index and `reports/FINAL.md` under Backend §14.
+- Dependencies: all earlier slices, final full idea/system review, no unresolved defects/quality findings or policy blockers within completed Backend scope. Rules §8.1–8; A1–A16 demonstrated with named evidence. A17 remains an explicit 07 deployment responsibility, not a claimed 05 pass.
+- Finish: two customers and all staff grants through guest cart → activation/merge → topup → confirmation → failed/successful change → pickup/extension → partial return/inspection → release/dispute → refund → support/reconnect. Repeat with disabled commercial operations, unavailable AI and actual isolated Redis outage/recovery. Full gate, query/latency evidence, migration review and independent complete-system pass. Avatar-free booking and organization snapshot preservation remain part of the journey. Deliver the 06 blob/fallback/cache tests and 07 deployment/recovery obligations as unexecuted work where appropriate.
+- Read: whole idea and architecture/ADRs, Backend prompt, code style, all decisions and reports. New tools: none planned. Implementer + independent reviewer for the complete system and factual handoff. Stop before 06.
+
+## Acceptance trace
+
+The original [traceability matrices](/home/mohammed/MyFiles/Rentiva/03-architecture/output/16-traceability.md) remain authoritative. These entries allocate proof; none are marked passed yet.
+
+| Acceptance | Owning execution slice(s) |
+|---|---|
+| A1 last capacity | 05; repeat after 06–07 |
+| A2 A/B allocation and constraint | 03 fixture/constraint; 07 complete preparation |
+| A3 mid-transaction rollback | 05 and every new financial transition |
+| A4 last balance / failed modification | 05–06; 07 extension |
+| A5 same actual transfer | 04 |
+| A6 refund sent/unknown/matched | 09 |
+| A7 original-source partial cancellation | 06 |
+| A8 immutable agreement/current additions | 05–07 |
+| A9 private resources and revoked grants | 01, then all new resources |
+| A10 assistant output/provider failure | 12 |
+| A11 durable dispatch/recovery | 04–05 persistence; 11 complete recovery |
+| A12 real-view receipt and repeated reply | 10 |
+| A13 isolated data/commercial environment | 01 onward; full journey 14 |
+| A14 revised settlement/independent remainder | 08 |
+| A15 server commercial gate | 01 configuration; 02 public store; 04 topups; 05 both confirmation paths; 06–07 new obligations |
+| A16 real Redis failure with committed booking/topup | 04–05 failure injection; 11 full isolated proxy/broker/worker exercise; 14 regression evidence |
+| A17 deployment/readiness/rollback rehearsal | 07 launch stage; explicit handoff in 14 |
+| A-01R accepted avatar amendment | 01 Backend; 05/14 no-photo booking; 06 frontend stage rendering/cache/logout |
+
+The product-feature trace is split across 02 (browse/search/compare/public content), 03 (cart/packages/calendar), 01/03/05 (identity/contact/organization), 04/09 (topup/ledger/refund), 05–08 (rental lifecycle/policies), 07/13 (portals/reports), 10–11 (support/channels), 12–13 (assistant/languages/cache contract). No marketplace, multi-company tenancy, delivery service, automatic claim decision or user-to-user transfer enters this plan.
+
+## Review cadence and restart
+
+Full idea/system reviews occur after **03, 06, 09 and 12**, additionally after **13 before final 14**. Review the complete system after 10 as well, when architecture group 6 has fully closed. Read the full idea/accepted decisions, all architecture and ADRs, code style and Backend prompt. The independent reviewer verifies the whole system at those checkpoints. Update feature status, eight governing-rule test references, remaining work and every deviation in `PROGRESS.md`; the next report includes a five-line review summary.
+
+At a new session or context compaction, use Backend §11's light restart: progress → plan → current slice's reading set → architecture-change log → current Git/work state and last reports/review. Do not restart completed phases. Record each later slice's clean baseline SHA or explicit scoped snapshot/diff immediately before its authorized work, preserving unrelated owner work. The owner explicitly requested resuming unfinished slice 01 after the session limit; its local changes were preserved. `/root/slice01_review_resumed` continues independent review after the original review agent became unavailable; both identities and their actual results belong in the slice report.
+
+| Slice | Start reference | Status |
+|---|---|---|
+| 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete 2026-11-08; independent pass; owner-authorized publication in progress, then stop before 02 |
+| 02–14 | Record separately before each authorized slice | Not started |
+
+## Performance targets and method
+
+Local acceptance targets approved with this plan; these are not measured results, time estimates or production SLAs. Use one documented fixed fixture as its models become available: 3 sectors, 30 categories, 300 models, 1,500 units, 30 packages, 500 test customers, 5,000 bookings with intersecting dates, 20,000 ledger entries, 100 conversations/10,000 messages. Slice 01 uses 500 test accounts; future domain fixtures do not yet exist. Record hardware, versions, dataset generator/seed, query counts, p50/p95 and concurrency. No real customers or balances.
+
+Measure 20 warm-up plus 100 requests per route at concurrency 1 and 5 in an isolated local process with a real PostgreSQL; exclude live-provider time, but report it separately when an approved integration is tested. Latency checks are a recorded benchmark, not flaky unit-test wall-clock assertions.
+
+| Route/action class | Approved local p95 target |
+|---|---|
+| Private account/status/inbox/support message page/wallet page | ≤250 ms |
+| Catalog search/comparison and staff day/calendar summaries | ≤400 ms |
+| Quote/availability/preview, within reviewed duration/horizon limits | ≤800 ms |
+| Confirmation/change/topup approval/refund/settlement commit | ≤1,000 ms excluding separately reported lock wait |
+| File metadata/link/clear | ≤250 ms; report actual upload/worker/decode/download timings separately |
+
+Compare query counts with page size and fixture growth; bounded batch relation/availability queries are allowed, N+1 is not. Use fixed page limits (`PAGE_SIZE=10` initially), explicit ordering and `assertNumQueries` on critical routes. Measure before adding cache/indexes; inspect query plans for search/capacity. Fail safe and keep choices if the allocation search budget is exhausted; budgets and largest test horizon need O-01 review. Do not silently relax a missed target: diagnose and report it before slice approval.
+
+## Choices needed before their dependent work
+
+These proposals do not close O-01–O-05. Accepted language/session/avatar/account-field decisions remain settled.
+
+| Choice | Recommendation for review | Blocks |
+|---|---|---|
+| First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
+| First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
+| O-01 | Owner supplies HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Use explicitly labelled isolated test fixtures until reviewed; persist events in UTC. | Calendar/quotes in 03, money in 04, commercial opening |
+| O-02 | Owner reviews proof types/sizes, temporary/evidence/backup retention and final closure/minimization. Start with accepted images; PDF needs its own approved inspection. | Evidence policy in 04/07/10 and closure in 09 |
+| Financial channel scope | Confirm how the actual receiving channel identifies one transfer and verifies/masks refund sources. Manual matching remains required. | 04 matching and 09 refund destinations |
+| O-04 | Owner supplies support hours/reminder/delayed-support-mail timings. Arabic fallback with English/account preference stays approved. | 10–11 configured schedules |
+| O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
+| Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
+
+Later scope proposals from 04 remain proposals: confirmation `10/min`, topup `5/hour`, assistant `5/min`. Review each with its owning slice, preserving independent Nginx controls. A local fixture value is not a commercial policy. Missing/incomplete commercial configuration must fail closed throughout.
+
+## First-slice tool cards
+
+No new Python dependency is proposed or installed during preparation. These cards explain unfamiliar uses of tools already present. Versions/licenses are from installed metadata and the approved architecture; versions for any later addition must be checked again at its checkpoint.
+
+### Private storage and expiring application file references — Django 6.0.8 / Pillow 13.0.0
+
+- What: Django's storage/signing facilities plus the existing Pillow validator and Celery 5.6.3 worker form one purpose-scoped private file lifecycle.
+- Why: architecture `05`, ADR-005 and A-01R require verified bytes, ready/owner/purpose checks and revocable downloads.
+- Why the old pattern is insufficient: an ordinary public `ImageField.url` and default-image seeding do not apply current account authorization or evidence retention.
+- Rejected alternative: a separate avatar uploader or direct signed object-storage URL. They duplicate validation or bypass the application authorization check. Use the local private storage boundary first.
+- Where/review: `files` models/services/validators/tasks and download view; accounts link service/serializer/admin. Inspect status transitions, expiring reference validation and two-account/storage-failure tests.
+- License: Django BSD-3-Clause; Pillow MIT-CMU; Celery BSD-3-Clause. All are already pinned.
+- Small lesson: replacing a photo means upload → verify → link. An upload timeout leaves the old profile reference. A signed reference names a file until expiry; a fresh Bearer/ownership check still controls every download. The frontend fetches bytes with authentication and builds a temporary blob URL in 06.
+
+### Shared PostgreSQL authorization/configuration locks — PostgreSQL 16 CI / 18.6 local, Django 6.0.8
+
+- What: a shared row lock for a sensitive action and an exclusive lock for revocation/configuration changes establish a defined ordering between those actions.
+- Why: the approved access/commercial-gate contracts require grants/current operating state to be checked again under lock, including existing JWT sessions and internal callers.
+- Why an ordinary read is insufficient: permission may be revoked after a view reads it and before its service writes. JWT claims and cache are not the authority.
+- Rejected alternative: process/Redis locks or serializing the whole product. They do not replace the shared PostgreSQL boundary defined by the architecture.
+- Where/review: small explicitly named account/configuration service helpers, inside the domain transaction. Use parameterized SQL only where the ORM does not expose the required shared lock; keep the full lock order visible. Test revocation/version change racing with the sensitive action using two real connections.
+- License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
+- Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
+
+**Current checkpoint:** slice 01 passed implementation checks and independent review. Its [report](reports/slice-01.md) is delivered for owner review; stop before 02. Slices 02–14 require the owner's subsequent instruction. The preparation-only baseline remains historical evidence, and independent-review authorization continues throughout 05.

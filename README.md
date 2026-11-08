@@ -1,10 +1,10 @@
 # Rentiva
 
-Rental equipment software for one company and headquarters, covering multiple sectors. This copy currently contains the adapted DjangoStarter account/infrastructure base, **stage 04**. Catalog, booking, wallet, finance, support, durable notifications and the frontend have not been built. Commercial operations have not opened.
+Rental equipment software for one company and headquarters, covering multiple sectors. This copy contains the adapted stage 04 base and completed stage 05 slice 01, independently reviewed and awaiting owner review: explicit staff grants/invitations, closed operating configuration, private files and an optional account avatar. Catalog, booking, wallet, finance workflows, support, durable domain notifications and the frontend have not been built. Commercial operations have not opened.
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
-**Approved owner review amendment A-01R:** an optional customer avatar with a fallback will use the unified file system in 05 slice 1 and be displayed in 06. The owner also approved the [account/organization/location review](docs/starter/ACCOUNT-REVIEW.md). These are future implementation decisions; the current API below still has no avatar. The owner requested stopping after the handoff update and starting 05 in a new session.
+**A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next slice still requires the owner's instruction.
 
 ## Local development
 
@@ -20,7 +20,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`; there is no live mail, payment or AI provider configuration. No profile images/default assets need seeding. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
+Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`; there is no live mail, payment or AI provider configuration. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
 
 ## Current API contract
 
@@ -33,7 +33,7 @@ Versioned routes start at `/api/v1/`. API responses are `Cache-Control: no-store
 | `POST /google/` | Requires CSRF; disabled without client ID. Retains verified-email, ban and safe account-link guards if enabled later |
 | `POST /auth/jwt/refresh/` | Empty JSON body, refresh cookie and current CSRF header; returns access and rotates/blacklists refresh. JSON refresh-token input is rejected |
 | `POST /auth/users/logout/` | Bearer access, empty JSON, owned refresh cookie and CSRF; revokes that session and expires its cookie |
-| `GET/PUT/PATCH /profile/me/` | Owner only: `phone`, `organization_name`, `preferred_language`, `theme`. No people list or username lookup |
+| `GET/PUT/PATCH /profile/me/` | Owner only: `phone`, `organization_name`, `preferred_language`, `theme`, read-only `avatar` and write-only `avatar_file`. No people list or username lookup |
 | `GET /auth/users/me/` | Private identity without a photo; staff API access does not create a customer directory |
 | `DELETE /auth/users/me/` | Current-password proof, then `409 account_closure_unavailable`; no delete/deactivation. Admin deletion is blocked |
 
@@ -47,7 +47,7 @@ Account activation/recovery/email changes retain distinct token purposes, expiry
 
 Ready uses connection/SQL time limits and internal diagnostics. Migration records/tables do not prove arbitrary out-of-band DDL consistency or guarantee every future write. Stage 07 also bounds its HTTP probe. Technical ready is independent of commercial activation.
 
-`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the future stage 05 writer. No contextual file API exists yet; support staff status must never grant transfer-proof access.
+`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the file writer. The avatar-purpose file API is implemented; future transfer/support/inspection evidence stays disabled until its own policy and slice. Staff/Admin status grants no avatar or transfer-proof access.
 
 ## Verification and remaining checkpoints
 
@@ -62,6 +62,7 @@ AXES_ENABLED=True python manage.py test
 DEBUG=False ALLOWED_HOSTS=example.com python manage.py check --deploy --fail-level ERROR
 DEBUG=False ALLOWED_HOSTS=example.com AXES_ENABLED=True python manage.py check --deploy --fail-level ERROR
 python -m pip check
+python manage.py spectacular --validate --fail-on-warn --file /tmp/rentiva-openapi.yml
 pip-audit -r requirements.txt
 ```
 
@@ -69,10 +70,22 @@ Keep a valid separate private path in the environment for production-setting che
 
 [Deployment examples](DEPLOY.md) and `deploy/` use `rentiva.example.invalid`. They are preparation templates: `deploy.sh` still has inherited health/rollback behavior that can roll back code on Redis failure, exit early on a failed service check and leave migrations applied. It also expects the unbuilt frontend. Stage 07 must separate ready/dependency checks, preserve proxy headers, bound/validate responses, verify rollback/schema compatibility and rehearse A17. Nothing has been deployed.
 
-O-01–O-05 still cover HQ timezone/currency/calendar/limits, evidence types/retention and final closure, later Google/phone verification, reminder/support schedules and providers/budget. Narrow A-01–A-05 approvals do not close those groups wholesale. The durable domain scheduler, commercial gate and actual outage booking behavior A15/A16 belong to stage 05. Stop after the stage 04 audit; stage 05 needs an explicit request.
+O-01–O-05 still cover HQ timezone/currency/calendar/limits, evidence types/retention and final closure, later Google/phone verification, reminder/support schedules and providers/budget. Narrow A-01–A-05 approvals do not close those groups wholesale. The durable domain scheduler, commercial gate and actual outage booking behavior A15/A16 belong to stage 05. Stage 05 slice 01 was explicitly authorized on 2026-11-08; stop after its independently reviewed handoff, before slice 02.
 
 [BUILD-APPS.md](BUILD-APPS.md) and [START-NEW-PROJECT.md](START-NEW-PROJECT.md) are labelled inherited references; [SCALING.md](SCALING.md) retains operational explanations. The original preparation authorization excluded Git publication; the later stage 04 Git/GitHub authorization below supersedes that restriction only for this handoff. Provider provisioning and deployment remain unauthorized.
 
 ## GitHub stage 04 archive
 
 The owner authorized local Git initialization and publication of this stage 04 handoff to the private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository on `main`. [REPOSITORY.md](docs/starter/REPOSITORY.md) records the snapshot identifier and verified publication/work state. Stage 05, providers and deployment remain outside this publication task; the owner will start 05 in a new session.
+
+## Stage 05 slice 01 API
+
+- `GET /api/v1/operating-status/`: public flags, all closed until operating policy is approved. Missing/incomplete configuration is closed.
+- `GET /api/v1/staff/team/`, `PUT /staff/team/{user_id}/grants/`: explicit `team.manage`; actors cannot change their own grants. No implicit finance/support access.
+- `GET/POST /api/v1/staff/team/invitations/`, `POST /.../{id}/revoke/`, `POST /.../accept/`: 24-hour, email-bound single-use references delivered by worker mail. Acceptance requires the current activated email and inviter authority. Uncertain mail delivery is reviewed, never blindly retried.
+- `GET/POST /api/v1/staff/settings/`: explicit `settings.manage`, immutable published versions. Opening commercial operations is refused in this slice.
+- `POST /api/v1/files/`: owner avatar multipart upload, 202 pending; worker validates/normalizes. `GET /files/{id}/` is owner-only, with 422 for rejected content. Unsupported evidence purposes remain refused.
+- `PATCH /api/v1/profile/me/` with `avatar_file`: link a ready owned avatar-purpose file, or null to clear it. Failure preserves the previous image. `avatar` returns file ID, download URL, `download_reference` and expiry.
+- `GET /api/v1/files/{id}/download/`: Bearer plus `X-File-Reference`, current ownership/link and 5-minute expiry; WebP, private/no-store/nosniff. References stay out of URLs/logs. The development CORS allowlist admits this header without widening allowed origins.
+
+No avatar is required at signup. The no-avatar booking case remains a slice 05 test because booking is not built yet. The 24-hour cleanup grace applies to temporary/unlinked avatars, with preservation/reference checks; it is not an evidence-retention policy. `process_pending_files` and the worker scanner can recover pending work. Only local development migrations ran; no provider, deployment or commercial opening occurred.

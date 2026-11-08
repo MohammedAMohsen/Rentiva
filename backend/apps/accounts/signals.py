@@ -8,12 +8,13 @@ and all four must end up with a profile.
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from .models import Profile, User
+from .models import Profile, StaffAccess, User
 
 
 @receiver(post_save, sender=User)
 def create_profile(sender, instance, created, **kwargs):
     if created:
         Profile.objects.create(user=instance)
+        StaffAccess.objects.create(user=instance)
         # A good place for the project's own welcome work:
         # transaction.on_commit(lambda: send_welcome_email.delay(instance.pk))

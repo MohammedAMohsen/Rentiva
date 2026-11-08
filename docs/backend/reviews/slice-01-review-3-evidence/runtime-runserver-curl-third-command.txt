@@ -1,0 +1,6 @@
+{
+  "result": "passed",
+  "checks": 40,
+  "benchmarks": 4,
+  "evidence": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reviews/slice-01-review-3-evidence/runtime-runserver-curl.json"
+}

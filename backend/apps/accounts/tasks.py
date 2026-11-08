@@ -25,6 +25,7 @@ from .emails import (
     subject_for,
 )
 from .models import User
+from .staff_tasks import resume_staff_invitations, send_staff_invitation  # noqa: F401
 
 logger = logging.getLogger(__name__)
 

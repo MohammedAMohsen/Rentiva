@@ -59,6 +59,7 @@ class ProfileInline(admin.StackedInline):
     model = Profile
     extra = 0
     can_delete = False
+    exclude = ("avatar_file",)
 
 
 @admin.register(User)
@@ -122,6 +123,12 @@ class UserAdmin(BaseUserAdmin):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
+    exclude = ("avatar_file",)
+    readonly_fields = ("user",)
+
+    def has_add_permission(self, request):
+        return False
+
     list_display = ("user", "preferred_language", "created_at")
     list_filter = ("preferred_language",)
     search_fields = ("user__email", "user__username")

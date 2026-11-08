@@ -1,0 +1,1455 @@
+{
+  "info": {
+    "name": "Rentiva",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Stage05 collection. Slice01 only; no later domain endpoints are claimed. Local test values only."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Slice 01 — private account, team and files",
+      "item": [
+        {
+          "name": "01 Bootstrap CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/csrf/",
+            "description": "Public. Copy csrfToken into csrf_token. Use one host consistently. Bootstrap again after login rotates CSRF. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/auth/csrf/",
+                "description": "Public. Copy csrfToken into csrf_token. Use one host consistently. Bootstrap again after login rotates CSRF.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"csrfToken\": \"<copy-current-value>\"\n}"
+            },
+            {
+              "name": "Rate limit reached (wait varies)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/auth/csrf/",
+                "description": "Public. Copy csrfToken into csrf_token. Use one host consistently. Bootstrap again after login rotates CSRF.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Request was throttled. Expected available in 60 seconds.\",\n  \"code\": \"throttled\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Register without a photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/users/",
+            "description": "Public. Required identity fields, no photo needed. Read the local activation mail; no live SMTP is required. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Local\",\n  \"last_name\": \"Customer\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"re_password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/users/",
+                "description": "Public. Required identity fields, no photo needed. Read the local activation mail; no live SMTP is required.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"first_name\": \"Local\",\n  \"last_name\": \"Customer\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"re_password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"first_name\": \"Local\",\n  \"last_name\": \"Customer\",\n  \"email\": \"customer@example.test\"\n}"
+            },
+            {
+              "name": "Invalid email field",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/users/",
+                "description": "Public. Required identity fields, no photo needed. Read the local activation mail; no live SMTP is required. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\": \"Local\", \"last_name\": \"Customer\", \"email\": \"not-an-email\", \"password\": \"<local-test-password>\", \"re_password\": \"<local-test-password>\"}"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"email\": [\n    \"Enter a valid email address.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Activate email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/users/activation/",
+            "description": "Public. Copy uid and activation_token from the development activation mail; 204 on success. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uid\": \"{{uid}}\",\n  \"token\": \"{{activation_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/users/activation/",
+                "description": "Public. Copy uid and activation_token from the development activation mail; 204 on success.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uid\": \"{{uid}}\",\n  \"token\": \"{{activation_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "204",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            },
+            {
+              "name": "Missing uid",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/users/activation/",
+                "description": "Public. Copy uid and activation_token from the development activation mail; 204 on success. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"token\": \"<activation-token>\"}"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"uid\": [\n    \"This field is required.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Login and capture access",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/jwt/create/",
+            "description": "Public credentials + CSRF; cookie jar keeps HttpOnly refresh. Script line 1 reads response JSON; line 2 stores access locally. Do not export populated credentials/tokens. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/jwt/create/",
+                "description": "Public credentials + CSRF; cookie jar keeps HttpOnly refresh. Script line 1 reads response JSON; line 2 stores access locally. Do not export populated credentials/tokens.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"access\": \"<ephemeral-access-token>\"\n}"
+            },
+            {
+              "name": "Missing credentials after CSRF bootstrap",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/auth/jwt/create/",
+                "description": "Public credentials + CSRF; cookie jar keeps HttpOnly refresh. Script line 1 reads response JSON; line 2 stores access locally. Do not export populated credentials/tokens. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"email\": [\n    \"This field is required.\"\n  ],\n  \"password\": [\n    \"This field is required.\"\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.environment.set(\"access_token\", body.access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Own private profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/profile/me/",
+            "description": "Owner Bearer token. avatar is null until linked. After linking, copy file_id, download_reference and expires_at from avatar. No direct public media URL. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner Bearer token. avatar is null until linked. After linking, copy file_id, download_reference and expires_at from avatar. No direct public media URL."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"phone\": \"\",\n  \"organization_name\": \"\",\n  \"preferred_language\": \"\",\n  \"theme\": \"system\",\n  \"avatar\": null\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner Bearer token. avatar is null until linked. After linking, copy file_id, download_reference and expires_at from avatar. No direct public media URL."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Public operating status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/operating-status/",
+            "description": "Public. New commercial operations remain closed pending operating-policy review. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/operating-status/",
+                "description": "Public. New commercial operations remain closed pending operating-policy review.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"rentals_enabled\": false,\n  \"topups_enabled\": false,\n  \"gateway_enabled\": false\n}"
+            },
+            {
+              "name": "Rate limit reached (wait varies)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/operating-status/",
+                "description": "Public. New commercial operations remain closed pending operating-policy review.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Request was throttled. Expected available in 60 seconds.\",\n  \"code\": \"throttled\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Team list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/team/",
+            "description": "Requires team.manage, not is_staff. Log in as the locally bootstrapped manager. Paginated, with no customer wallet or avatar data. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative. An invited team manager receives200 before revocation and403 after revocation with the identical access token."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/team/",
+                "description": "Requires team.manage, not is_staff. Log in as the locally bootstrapped manager. Paginated, with no customer wallet or avatar data."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"user_id\": 1,\n      \"email\": \"manager@example.test\",\n      \"grants\": [\n        \"team.manage\"\n      ],\n      \"updated_at\": \"2026-11-08T00:00:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/team/",
+                "description": "Requires team.manage, not is_staff. Log in as the locally bootstrapped manager. Paginated, with no customer wallet or avatar data."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Invite employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/team/invitations/",
+            "description": "Requires team.manage. Single-use, email-bound 24-hour invitation is sent by ID through the worker; reference is only in mail. Copy invitation_id from this result. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{invitee_email}}\",\n  \"grants\": [\n    \"team.manage\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/",
+                "description": "Requires team.manage. Single-use, email-bound 24-hour invitation is sent by ID through the worker; reference is only in mail. Copy invitation_id from this result.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{invitee_email}}\",\n  \"grants\": [\n    \"team.manage\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"email\": \"employee@example.test\",\n  \"grants\": [\n    \"team.manage\"\n  ],\n  \"delivery_state\": \"pending\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/",
+                "description": "Requires team.manage. Single-use, email-bound 24-hour invitation is sent by ID through the worker; reference is only in mail. Copy invitation_id from this result.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{invitee_email}}\",\n  \"grants\": [\n    \"team.manage\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Accept own invitation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/team/invitations/accept/",
+            "description": "Log in with the activated invited email. Paste staff_reference from local mail. Another account gets 404, replay/expiry 400, revoked inviter 403. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{staff_reference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/accept/",
+                "description": "Log in with the activated invited email. Paste staff_reference from local mail. Another account gets 404, replay/expiry 400, revoked inviter 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reference\": \"{{staff_reference}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user_id\": 2,\n  \"email\": \"employee@example.test\",\n  \"grants\": [\n    \"team.manage\"\n  ]\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/accept/",
+                "description": "Log in with the activated invited email. Paste staff_reference from local mail. Another account gets 404, replay/expiry 400, revoked inviter 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reference\": \"{{staff_reference}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Replace employee grants",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/team/{{staff_user_id}}/grants/",
+            "description": "Requires another team.manage account. First verify invitee GET team succeeds. Then clear grants here; the unchanged invitee access token must receive 403 on GET team. Editing own grants is refused. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grants\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/{{staff_user_id}}/grants/",
+                "description": "Requires another team.manage account. First verify invitee GET team succeeds. Then clear grants here; the unchanged invitee access token must receive 403 on GET team. Editing own grants is refused.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"grants\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user_id\": 2,\n  \"email\": \"employee@example.test\",\n  \"grants\": []\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/team/{{staff_user_id}}/grants/",
+                "description": "Requires another team.manage account. First verify invitee GET team succeeds. Then clear grants here; the unchanged invitee access token must receive 403 on GET team. Editing own grants is refused.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"grants\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Revoke pending invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/team/invitations/{{invitation_id}}/revoke/",
+            "description": "Requires team.manage. Revoked references cannot be accepted. 204 has no body. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/{{invitation_id}}/revoke/",
+                "description": "Requires team.manage. Revoked references cannot be accepted. 204 has no body."
+              },
+              "status": "204",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/team/invitations/{{invitation_id}}/revoke/",
+                "description": "Requires team.manage. Revoked references cannot be accepted. 204 has no body."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Publish closed operating version",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/settings/",
+            "description": "Requires settings.manage. Creates a new version and preserves history. Current allowed configuration is pickup/contact presentation only; commercial_enabled=true returns 409. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": {\n    \"pickup_address\": \"Isolated test HQ\"\n  },\n  \"commercial_enabled\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "description": "Requires settings.manage. Creates a new version and preserves history. Current allowed configuration is pickup/contact presentation only; commercial_enabled=true returns 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {\n    \"pickup_address\": \"Isolated test HQ\"\n  },\n  \"commercial_enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"configuration\": {\n    \"pickup_address\": \"Isolated test HQ\"\n  },\n  \"commercial_enabled\": false,\n  \"gateway_state\": \"disabled\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "description": "Requires settings.manage. Creates a new version and preserves history. Current allowed configuration is pickup/contact presentation only; commercial_enabled=true returns 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {\n    \"pickup_address\": \"Isolated test HQ\"\n  },\n  \"commercial_enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13 Upload avatar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Owner. Select a local JPEG/PNG/WebP using form-data. 10 MiB / 50M pixels; 10 requests/min. Returns 202 pending; worker normalizes to WebP <=512 px. Copy id to file_id. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "value": "avatar",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Owner. Select a local JPEG/PNG/WebP using form-data. 10 MiB / 50M pixels; 10 requests/min. Returns 202 pending; worker normalizes to WebP <=512 px. Copy id to file_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "avatar",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "202",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000002\",\n  \"purpose\": \"avatar\",\n  \"state\": \"pending\",\n  \"error_code\": \"\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Owner. Select a local JPEG/PNG/WebP using form-data. 10 MiB / 50M pixels; 10 requests/min. Returns 202 pending; worker normalizes to WebP <=512 px. Copy id to file_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "avatar",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14 Poll own file",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+            "description": "Owner only. Wait for ready before linking. Rejected content returns 422 with state/error_code; storage keys and checksums are absent. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+                "description": "Owner only. Wait for ready before linking. Rejected content returns 422 with state/error_code; storage keys and checksums are absent."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000002\",\n  \"purpose\": \"avatar\",\n  \"state\": \"ready\",\n  \"error_code\": \"\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+                "description": "Owner only. Wait for ready before linking. Rejected content returns 422 with state/error_code; storage keys and checksums are absent."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "15 Link ready avatar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/profile/me/",
+            "description": "Owner only. Ready + owned + avatar purpose + valid temporary lifetime. Foreign file404, wrong purpose400, not-ready409. Failed replacement keeps the existing avatar. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"avatar_file\": \"{{file_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner only. Ready + owned + avatar purpose + valid temporary lifetime. Foreign file404, wrong purpose400, not-ready409. Failed replacement keeps the existing avatar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"avatar_file\": \"{{file_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"phone\": \"\",\n  \"organization_name\": \"\",\n  \"preferred_language\": \"\",\n  \"theme\": \"system\",\n  \"avatar\": {\n    \"file_id\": \"00000000-0000-4000-8000-000000000002\",\n    \"download_url\": \"/api/v1/files/00000000-0000-4000-8000-000000000002/download/\",\n    \"download_reference\": \"<copy-current-value>\",\n    \"expires_at\": \"2026-11-08T00:05:00Z\"\n  }\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner only. Ready + owned + avatar purpose + valid temporary lifetime. Foreign file404, wrong purpose400, not-ready409. Failed replacement keeps the existing avatar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"avatar_file\": \"{{file_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "16 Private image download",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{file_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/files/{{file_id}}/download/",
+            "description": "Owner Bearer token plus current X-File-Reference copied from avatar. Valid for 5 minutes; current ownership/link is checked again. Response is image/webp with private,no-store and nosniff. No query-string token. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{file_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/download/",
+                "description": "Owner Bearer token plus current X-File-Reference copied from avatar. Valid for 5 minutes; current ownership/link is checked again. Response is image/webp with private,no-store and nosniff. No query-string token."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/webp"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "private, no-store"
+                }
+              ],
+              "body": ""
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{file_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/download/",
+                "description": "Owner Bearer token plus current X-File-Reference copied from avatar. Valid for 5 minutes; current ownership/link is checked again. Response is image/webp with private,no-store and nosniff. No query-string token."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 Clear custom photo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/profile/me/",
+            "description": "Owner. Clears custom reference and returns avatar:null; frontend06 renders the bundled fallback. A previous download reference now returns404. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"avatar_file\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner. Clears custom reference and returns avatar:null; frontend06 renders the bundled fallback. A previous download reference now returns404.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"avatar_file\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"phone\": \"\",\n  \"organization_name\": \"\",\n  \"preferred_language\": \"\",\n  \"theme\": \"system\",\n  \"avatar\": null\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/profile/me/",
+                "description": "Owner. Clears custom reference and returns avatar:null; frontend06 renders the bundled fallback. A previous download reference now returns404.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"avatar_file\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "18 Refuse another owner file",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+            "description": "Switch access_token to a second customer or ordinary staff. Expected404; staff status does not grant image access. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+                "description": "Switch access_token to a second customer or ordinary staff. Expected404; staff status does not grant image access."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Not found.\",\n  \"code\": \"not_found\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{file_id}}/",
+                "description": "Switch access_token to a second customer or ordinary staff. Expected404; staff status does not grant image access."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "19 Refuse commercial opening",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/settings/",
+            "description": "As settings manager, direct opening still returns409 and creates no new version. Unknown policy/calendar/currency must not be assumed. Success examples show the relevant fields only unless the response has no body; dynamic IDs/timestamps are illustrative.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": {},\n  \"commercial_enabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "description": "As settings manager, direct opening still returns409 and creates no new version. Unknown policy/calendar/currency must not be assumed.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {},\n  \"commercial_enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Commercial operations have not opened.\",\n  \"code\": \"commercial_operations_disabled\"\n}"
+            },
+            {
+              "name": "Refusal example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "description": "As settings manager, direct opening still returns409 and creates no new version. Unknown policy/calendar/currency must not be assumed.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {},\n  \"commercial_enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

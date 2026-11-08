@@ -182,8 +182,11 @@ class PrivateProfileView(generics.RetrieveUpdateAPIView):
     serializer_class = PrivateProfileSerializer
 
     def get_object(self):
-        profile, _ = Profile.objects.get_or_create(user=self.request.user)
-        return profile
+        try:
+            return Profile.objects.select_related("user", "avatar_file").get(user=self.request.user)
+        except Profile.DoesNotExist:
+            profile, _ = Profile.objects.get_or_create(user=self.request.user)
+            return profile
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)

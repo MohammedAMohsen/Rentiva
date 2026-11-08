@@ -1,0 +1,25 @@
+{
+  "command": [
+    "env",
+    "PIP_INDEX_URL=https://pypi.org/simple",
+    "PIP_DEFAULT_TIMEOUT=60",
+    "PIP_RETRIES=5",
+    "PIP_CACHE_DIR=/tmp/rentiva-review3-pip-cache",
+    "backend/.venv/bin/pip-audit",
+    "-r",
+    "backend/requirements.txt",
+    "--strict",
+    "--timeout",
+    "60",
+    "--cache-dir",
+    "/tmp/rentiva-review3-audit-cache",
+    "--progress-spinner",
+    "off"
+  ],
+  "working_directory": "/home/mohammed/MyFiles/Projects/Django/Rentiva",
+  "exit_code": 0,
+  "output": "audit-retry.txt",
+  "result": "No known vulnerabilities found",
+  "original_attempt": "gate-results.json: audit exit1, pip bootstrap failed",
+  "dependency_resolution": "enabled; no exclusions"
+}

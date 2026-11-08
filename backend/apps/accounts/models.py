@@ -8,6 +8,9 @@ USERNAME_FIELD is the email; username remains an internal compatibility
 identifier. It is generated at signup rather than asked for — see services.py.
 """
 
+import uuid
+
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.validators import RegexValidator
 from django.db import models
@@ -113,6 +116,10 @@ class Profile(models.Model):
         max_length=6, choices=[("system", "System"), ("light", "Light"), ("dark", "Dark")],
         default="system",
     )
+    avatar_file = models.ForeignKey(
+        "files.FileObject", null=True, blank=True, on_delete=models.PROTECT,
+        related_name="avatar_profiles",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -123,3 +130,69 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.user.email
+
+
+class StaffAccess(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    grants = models.JSONField(default=list)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-id"]
+
+
+class StaffInvitation(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    email = models.EmailField()
+    grants = models.JSONField(default=list)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="staff_invitations_sent",
+    )
+    accepted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT,
+        related_name="staff_invitations_accepted",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(db_index=True)
+    accepted_at = models.DateTimeField(null=True)
+    revoked_at = models.DateTimeField(null=True)
+    sent_at = models.DateTimeField(null=True)
+    delivery_state = models.CharField(max_length=16, default="pending")
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+
+class OperatingVersion(models.Model):
+    configuration = models.JSONField(default=dict)
+    commercial_enabled = models.BooleanField(default=False)
+    policy_approved = models.BooleanField(default=False, editable=False)
+    gateway_state = models.CharField(max_length=16, default="disabled", editable=False)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+
+class OperatingState(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    active_version = models.ForeignKey(
+        OperatingVersion, null=True, on_delete=models.PROTECT, related_name="+",
+    )
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [models.CheckConstraint(condition=models.Q(id=1), name="one_operating_state")]
+
+
+class AuditEvent(models.Model):
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    action = models.CharField(max_length=80)
+    object_ref = models.CharField(max_length=80)
+    changes = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["object_ref", "created_at"])]

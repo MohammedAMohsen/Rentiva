@@ -1,0 +1,11 @@
+E501 Line too long (101 > 100)
+  --> apps/accounts/staff_emails.py:10:101
+   |
+ 9 | def invitation_message(invitation, reference):
+10 |     recipient = User.objects.filter(email__iexact=invitation.email).select_related("profile").first()
+   |                                                                                                     ^
+11 |     locale = language_for(recipient) if recipient else settings.LANGUAGE_CODE.split("-")[0]
+12 |     link = f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}/staff/invitation"
+   |
+
+Found 1 error.

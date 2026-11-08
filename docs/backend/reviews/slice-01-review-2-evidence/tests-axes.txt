@@ -1,0 +1,27 @@
+Creating test database for alias 'default'...
+.................................F................................................................................................................................ERROR 2026-11-08 07:57:58,444 django.request Service Unavailable: /api/v1/files/37ecc96d-0fc8-4541-8837-b7b4a169c25e/download/
+................ERROR 2026-11-08 07:57:59,459 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-08 07:57:59,462 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-08 07:57:59,468 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-08 07:57:59,485 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-08 07:57:59,503 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-08 07:57:59,569 django.request Service Unavailable: /api/ready/
+..........................ERROR 2026-11-08 07:58:05,821 django.request Service Unavailable: /api/v1/files/
+...ERROR 2026-11-08 07:58:06,195 django.request Service Unavailable: /api/ready/
+.
+======================================================================
+FAIL: test_invitation_requires_matching_active_email_and_is_single_use (apps.accounts.test_staff.StaffFoundationTests.test_invitation_requires_matching_active_email_and_is_single_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/test_staff.py", line 123, in test_invitation_requires_matching_active_email_and_is_single_use
+    self.assertEqual(response.status_code, 404)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 404
+
+----------------------------------------------------------------------
+Ran 216 tests in 13.116s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+Found 216 test(s).
+System check identified no issues (1 silenced).

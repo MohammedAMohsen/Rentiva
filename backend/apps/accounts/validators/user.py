@@ -26,7 +26,7 @@ RESERVED_USERNAMES = {
     "terms", "activate", "reset-password", "confirm-email",
     "catalog", "sectors", "categories", "equipment", "packages", "cart", "checkout",
     "bookings", "quotes", "wallet", "topups", "refunds", "settlements", "conversations",
-    "staff", "operations", "finance", "policies", "faq", "offline",
+    "staff", "operations", "finance", "policies", "faq", "offline", "files", "operating-status",
 }
 
 # Starts with a letter, ends with a letter or digit. Anchored at both ends —

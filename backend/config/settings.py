@@ -10,6 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from celery.schedules import crontab
+from corsheaders.defaults import default_headers
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -64,6 +65,7 @@ CORS_ALLOWED_ORIGINS = env_list(
     'http://localhost:5173,http://127.0.0.1:5173' if DEBUG else '',
 )
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = (*default_headers, 'x-file-reference')
 REFRESH_COOKIE_NAME = 'rentiva_refresh'
 
 # Needs the scheme, unlike ALLOWED_HOSTS.
@@ -113,6 +115,7 @@ INSTALLED_APPS = [
 
     # Local apps
     'apps.accounts',
+    'apps.files',
 ]
 
 MIDDLEWARE = [
@@ -190,9 +193,9 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD', ''),
         'HOST': os.getenv('DB_HOST', ''),  # empty = Unix socket
         'PORT': os.getenv('DB_PORT', '5432'),
-        # Django's default of 0 reconnects on every request. Zero under test:
-        # a held connection can stop the test database being dropped.
-        'CONN_MAX_AGE': 0 if TESTING else 60,
+        # Tests must release their DB, and runserver creates short-lived threads.
+        # Persistent connections are reserved for the bounded production workers.
+        'CONN_MAX_AGE': 0 if TESTING or DEBUG else 60,
         # A reused connection can be closed at the far end; without this the
         # first query on a stale one is the one that fails.
         'CONN_HEALTH_CHECKS': True,
@@ -309,6 +312,7 @@ REST_FRAMEWORK = {
         # People search: the two-character minimum stops it being a plain
         # directory, and this stops a patient crawl through every pair.
         'search': '20/min',
+        'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
     },
 }
 
@@ -487,6 +491,26 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 
+PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
+PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
+STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))
+for setting_name, setting_value in (
+    ('PRIVATE_DOWNLOAD_SECONDS', PRIVATE_DOWNLOAD_SECONDS),
+    ('PRIVATE_FILE_GRACE_SECONDS', PRIVATE_FILE_GRACE_SECONDS),
+    ('STAFF_INVITATION_SECONDS', STAFF_INVITATION_SECONDS),
+):
+    if setting_value <= 0:
+        raise ImproperlyConfigured(f'{setting_name} must be positive.')
+CELERY_BEAT_SCHEDULE.update({
+    'resume-private-files': {'task': 'apps.files.tasks.resume_pending_files', 'schedule': 60.0},
+    'cleanup-private-files': {'task': 'apps.files.tasks.cleanup_private_files', 'schedule': 3600.0},
+    'resume-staff-invitations': {'task': 'apps.accounts.staff_tasks.resume_staff_invitations', 'schedule': 60.0},
+})
+
+# Silk must never persist Bearer headers, invitation references or upload bytes.
+def SILKY_INTERCEPT_FUNC(request):
+    return not request.path.startswith('/api/')
+
 
 # Without this, a 500 behind gunicorn is a bare line in journalctl with no
 # traceback.
@@ -516,6 +540,7 @@ SENTRY_DSN = os.getenv('SENTRY_DSN', '')
 
 if SENTRY_DSN and not DEBUG and not TESTING:
     import sentry_sdk
+    from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 
     sentry_sdk.init(
         dsn=SENTRY_DSN,
@@ -524,6 +549,13 @@ if SENTRY_DSN and not DEBUG and not TESTING:
         # On, this attaches the user, cookies and request bodies to every
         # report — which is how tokens reach someone else's server.
         send_default_pii=False,
+        include_local_variables=False,
+        max_request_body_size='never',
+        event_scrubber=EventScrubber(
+            denylist=[*DEFAULT_DENYLIST, REFRESH_COOKIE_NAME, 'x-file-reference',
+                      'download_reference', 'reference', 'storage_key', 'source_key'],
+            recursive=True,
+        ),
         environment=os.getenv('SENTRY_ENVIRONMENT', 'production'),
     )
 

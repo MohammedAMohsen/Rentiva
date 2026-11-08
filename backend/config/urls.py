@@ -60,6 +60,7 @@ auth_patterns = [
 api_patterns = [
     path("auth/", include(auth_patterns)),
     path("", include("apps.accounts.urls")),
+    path("", include("apps.files.urls")),
     # path("", include("apps.<yourapp>.urls")),
 ]
 

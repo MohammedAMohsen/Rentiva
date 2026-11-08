@@ -175,3 +175,18 @@ automatic answer for that.
 `TIME_ZONE=UTC` is persistence/application time, not selection of the headquarters timezone. O-01 supplies an explicit IANA timezone/calendar in stage 05. `GOOGLE_CLIENT_ID` stays empty initially. Completing `phone` does not verify its ownership. No actual credentials belong in this document.
 
 Build Arabic catalogs with GNU gettext available: `python manage.py compilemessages --ignore=.venv`. The `.po` source and compiled catalog are included; CI recompiles before tests. No provider key is required for tests.
+
+## Stage 05 slice 01 initial settings
+
+Owner approved on 2026-11-08, reviewable initial values.
+
+| Setting | Initial value | Purpose |
+|---|---|---|
+| `PRIVATE_DOWNLOAD_SECONDS` | `300` | Expiring application reference; current Bearer and owner/link check still required |
+| `PRIVATE_FILE_GRACE_SECONDS` | `86400` | Quarantine/unlinked-avatar grace; referenced/held/retained files are protected |
+| `STAFF_INVITATION_SECONDS` | `86400` | Email-bound single-use staff invitation, without bypassing activation or current inviter grants |
+| `FILE_UPLOAD_RATE` | `10/min` | Adds an upload throttle; keeps all inherited scopes. Nginx has an independent 10r/m upload zone |
+
+Both TTLs and invitation lifetime must be positive. These do not select O-01 currency/timezone/calendar or O-02 evidence retention. Private files now use the 0600/0700 writer. DEBUG/test DB connections close after each request; production retains the existing 60-second connection age. API requests are excluded from Silk capture so tokens, private references and upload bodies do not enter its request store.
+
+When the existing optional Sentry configuration is enabled, request-body and local-variable capture are disabled. Recursive scrubbing adds private download/invitation references, storage keys and the refresh-cookie name to the SDK denylist. No monitoring provider was activated by this slice.

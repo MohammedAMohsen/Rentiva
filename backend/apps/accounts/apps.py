@@ -7,4 +7,5 @@ class AccountsConfig(AppConfig):
     def ready(self):
         # Importing the module connects its @receiver functions. It has to
         # happen here: in models.py it would be too early.
+        import apps.accounts.schema  # noqa: F401
         import apps.accounts.signals  # noqa: F401

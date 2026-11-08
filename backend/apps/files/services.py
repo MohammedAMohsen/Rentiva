@@ -1,0 +1,259 @@
+import hashlib
+import logging
+import uuid
+from datetime import timedelta
+
+from django.conf import settings
+from django.core import signing
+from django.core.files.base import ContentFile
+from django.db import transaction
+from django.http import FileResponse
+from django.urls import reverse
+from django.utils import timezone
+from rest_framework.exceptions import APIException, NotFound, ValidationError
+
+from apps.accounts.access import lock_access
+from apps.accounts.models import Profile
+from apps.accounts.validators.image import MAX_UPLOAD_SIZE, shrink
+
+from .models import FileObject
+from .storage import private_storage
+
+logger = logging.getLogger(__name__)
+DOWNLOAD_SALT = "rentiva.private-file"
+
+
+class FileNotReady(APIException):
+    status_code = 409
+    default_code = "file_not_ready"
+    default_detail = "The file is not ready."
+
+
+class StorageUnavailable(APIException):
+    status_code = 503
+    default_code = "storage_unavailable"
+    default_detail = "Private storage is temporarily unavailable."
+
+
+class UploadTooLarge(APIException):
+    status_code = 413
+    default_code = "file_too_large"
+    default_detail = "The file exceeds the upload limit."
+
+
+def grace_deadline():
+    return timezone.now() + timedelta(seconds=settings.PRIVATE_FILE_GRACE_SECONDS)
+
+
+def create_upload(owner, upload, purpose):
+    if purpose != "avatar":
+        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
+    if upload.size > MAX_UPLOAD_SIZE:
+        raise UploadTooLarge()
+    source_bytes = upload.read(MAX_UPLOAD_SIZE + 1)
+    if len(source_bytes) > MAX_UPLOAD_SIZE:
+        raise UploadTooLarge()
+    # The browser's filename and MIME type never become a private storage key.
+    identifier = uuid.uuid4()
+    with transaction.atomic():
+        lock_access(owner)
+        item = FileObject.objects.create(
+            owner=owner,
+            public_id=identifier,
+            purpose=purpose,
+            source_key=f"quarantine/{identifier}.upload",
+            storage_key=f"avatars/{identifier}.webp",
+            expires_at=grace_deadline(),
+        )
+
+        def store_source():
+            # A surrounding transaction may still roll back. Writing only
+            # after commit keeps every quarantine file attached to a durable row.
+            try:
+                private_storage().save(item.source_key, ContentFile(source_bytes))
+            except OSError:
+                FileObject.objects.filter(pk=item.pk).update(
+                    state=FileObject.State.REJECTED, error_code="storage_unavailable",
+                )
+                raise StorageUnavailable() from None
+            from .tasks import enqueue_file
+
+            enqueue_file(item.pk)
+
+        transaction.on_commit(store_source)
+    return item
+
+
+@transaction.atomic
+def process_file(file_id):
+    item = FileObject.objects.select_for_update().filter(pk=file_id).first()
+    if item is None or item.state != FileObject.State.PENDING or item.expires_at <= timezone.now():
+        return
+    storage = private_storage()
+    try:
+        with storage.open(item.source_key, "rb") as original:
+            # The original extension is untrusted and is deliberately discarded.
+            # shrink() restricts the actual decoder before loading any pixels.
+            if original.size > MAX_UPLOAD_SIZE:
+                raise ValidationError("The file exceeds the upload limit.")
+            source = original.read(MAX_UPLOAD_SIZE + 1)
+        if len(source) > MAX_UPLOAD_SIZE:
+            raise ValidationError("The file exceeds the upload limit.")
+        # Read storage before decoding: an I/O failure is retryable; invalid
+        # bytes decoded from memory are a content rejection.
+        image = shrink(ContentFile(source, name="source.upload"), 512)
+    except ValidationError:
+        item.state = FileObject.State.REJECTED
+        item.error_code = "file_invalid"
+        item.save(update_fields=["state", "error_code", "updated_at"])
+        return
+    except OSError:
+        raise OSError("Private source storage is unavailable.") from None
+    try:
+        storage.save(item.storage_key, image)
+    except OSError:
+        raise OSError("Private derivative storage is unavailable.") from None
+    image.seek(0)
+    item.bytes = image.size
+    item.checksum = hashlib.sha256(image.read()).hexdigest()
+    item.verified_type = "image/webp"
+    item.state = FileObject.State.READY
+    item.save(update_fields=["bytes", "checksum", "verified_type", "state", "updated_at"])
+    # Delete raw EXIF-bearing bytes only after the ready derivative commits.
+    transaction.on_commit(lambda: discard_source(item.pk, item.source_key))
+
+
+def discard_source(file_id, key):
+    try:
+        private_storage().delete(key)
+    except OSError:
+        logger.warning("Private file %s has quarantine cleanup pending.", file_id)
+
+
+def avatar_descriptor(profile, *, version="v1"):
+    item = profile.avatar_file
+    if item is None:
+        return None
+    expires_at = timezone.now() + timedelta(seconds=settings.PRIVATE_DOWNLOAD_SECONDS)
+    reference = signing.dumps(
+        {"file": str(item.public_id), "owner": profile.user_id},
+        salt=DOWNLOAD_SALT,
+    )
+    return {
+        "file_id": str(item.public_id),
+        "download_url": reverse(
+            "file-download",
+            kwargs={"version": version, "file_id": item.public_id},
+        ),
+        "download_reference": reference,
+        "expires_at": expires_at,
+    }
+
+
+@transaction.atomic
+def update_profile(profile, values):
+    values = values.copy()
+    lock_access(profile.user)
+    current = Profile.objects.select_for_update().get(pk=profile.pk, user=profile.user)
+    if "avatar_file" in values:
+        new_identifier = values.pop("avatar_file")
+        item = None
+        if new_identifier is not None:
+            item = FileObject.objects.filter(public_id=new_identifier, owner=current.user).first()
+            if item is None:
+                raise NotFound()
+        file_ids = sorted({pk for pk in (current.avatar_file_id, item.pk if item else None) if pk})
+        files = {
+            obj.pk: obj
+            for obj in FileObject.objects.select_for_update()
+            .filter(
+                pk__in=file_ids,
+            )
+            .order_by("pk")
+        }
+        if item:
+            item = files.get(item.pk)
+            if item is None:
+                raise NotFound()
+            if item.purpose != "avatar":
+                raise ValidationError({"avatar_file": ["Choose an avatar-purpose file."]})
+            if item.state != FileObject.State.READY:
+                raise FileNotReady()
+            if item.pk != current.avatar_file_id and item.expires_at <= timezone.now():
+                raise FileNotReady()
+        old = files.get(current.avatar_file_id)
+        if old and old != item:
+            old.expires_at = grace_deadline()
+            old.save(update_fields=["expires_at", "updated_at"])
+        current.avatar_file = item
+    for name, value in values.items():
+        setattr(current, name, value)
+    current.save()
+    return current
+
+
+@transaction.atomic
+def open_download(owner, identifier, reference):
+    lock_access(owner)
+    try:
+        payload = signing.loads(
+            reference,
+            salt=DOWNLOAD_SALT,
+            max_age=settings.PRIVATE_DOWNLOAD_SECONDS,
+        )
+    except signing.BadSignature:
+        raise NotFound() from None
+    if payload != {"file": str(identifier), "owner": owner.pk}:
+        raise NotFound()
+    profile = Profile.objects.select_for_update().filter(user=owner).first()
+    if profile is None or profile.avatar_file_id is None:
+        raise NotFound()
+    item = (
+        FileObject.objects.select_for_update()
+        .filter(
+            pk=profile.avatar_file_id,
+            public_id=identifier,
+            owner=owner,
+            purpose="avatar",
+            state=FileObject.State.READY,
+        )
+        .first()
+    )
+    if item is None:
+        raise NotFound()
+    try:
+        handle = private_storage().open(item.storage_key, "rb")
+        checksum = hashlib.file_digest(handle, "sha256").hexdigest()
+        if handle.size != item.bytes or checksum != item.checksum:
+            handle.close()
+            raise StorageUnavailable()
+        handle.seek(0)
+    except OSError:
+        raise StorageUnavailable() from None
+    response = FileResponse(handle, content_type="image/webp", filename="avatar.webp")
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@transaction.atomic
+def cleanup_file(file_id):
+    item = FileObject.objects.select_for_update().filter(pk=file_id).first()
+    if item is None or item.expires_at > timezone.now():
+        return False
+    if item.preservation_hold or (item.retained_until and item.retained_until > timezone.now()):
+        return False
+    # Linking takes this same file lock before committing its reference. Never
+    # delete on an earlier "unreferenced" check outside the lock.
+    if item.avatar_profiles.exists():
+        if item.purpose == "avatar" and item.state == FileObject.State.READY:
+            storage = private_storage()
+            storage.delete(item.source_key)
+        return False
+    if item.purpose != "avatar":
+        return False
+    storage = private_storage()
+    storage.delete(item.source_key)
+    storage.delete(item.storage_key)
+    item.delete()
+    return True

@@ -66,7 +66,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       # Account message catalogs are built before language/security tests.
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext redis-server nginx
       - run: python manage.py compilemessages --ignore=.venv
 
       # Known vulnerabilities in the pinned versions. This is the one class
@@ -86,6 +86,10 @@ jobs:
       # server instead of here. --check exits non-zero if the models and the
       # migrations disagree.
       - run: python manage.py makemigrations --check --dry-run
+
+      - run: python -m pip check
+
+      - run: python manage.py spectacular --validate --fail-on-warn --file /tmp/rentiva-openapi.yml
 
       - run: python manage.py test
 
@@ -108,6 +112,10 @@ jobs:
           DEBUG: "False"
           ALLOWED_HOSTS: example.com
           AXES_ENABLED: "True"
+
+      # Real broker/worker/proxy flow in a disposable DB; latency is measured
+      # locally, not asserted against a shared CI runner's wall clock.
+      - run: python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
 
   # Uncomment once the project has a frontend/ directory.
   #

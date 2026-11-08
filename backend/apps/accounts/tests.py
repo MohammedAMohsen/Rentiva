@@ -961,7 +961,7 @@ class PrivateRentalProfileTests(TestCase):
     def test_private_representation_is_explicit(self):
         response = self.client.get("/api/v1/profile/me/")
         self.assertEqual(set(response.data), {
-            "phone", "organization_name", "preferred_language", "theme",
+            "phone", "organization_name", "preferred_language", "theme", "avatar",
         })
         self.assertEqual(response["Cache-Control"], "no-store")
 
@@ -970,7 +970,7 @@ class PrivateRentalProfileTests(TestCase):
                   "preferred_language": "ar", "theme": "dark"}
         response = self.client.put("/api/v1/profile/me/", values, format="json")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data, values)
+        self.assertEqual(response.data, {**values, "avatar": None})
 
     def test_invalid_phone_formats_do_not_change_the_profile(self):
         for phone in ("0599000000", "+0123456789", "+123", "+1234567890123456", "+١٢٣٤٥٦٧٨٩"):

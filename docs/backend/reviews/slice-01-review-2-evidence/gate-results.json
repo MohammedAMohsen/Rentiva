@@ -1,0 +1,144 @@
+{
+  "reviewer": "/root/slice01_reviewer",
+  "started_at_utc": "2026-11-08T07:57:30.826330+00:00",
+  "results": [
+    {
+      "name": "compilemessages",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "compilemessages",
+        "--ignore=.venv"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 1.52,
+      "output": "compilemessages.txt"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.03,
+      "output": "ruff.txt"
+    },
+    {
+      "name": "migration-drift",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 2.03,
+      "output": "migration-drift.txt"
+    },
+    {
+      "name": "tests-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {},
+      "exit_code": 1,
+      "seconds": 15.45,
+      "output": "tests-default.txt"
+    },
+    {
+      "name": "tests-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "overrides": {
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 1,
+      "seconds": 17.63,
+      "output": "tests-axes.txt"
+    },
+    {
+      "name": "deploy-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com"
+      },
+      "exit_code": 0,
+      "seconds": 1.52,
+      "output": "deploy-check.txt"
+    },
+    {
+      "name": "deploy-check-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "overrides": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 1.27,
+      "output": "deploy-check-axes.txt"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "overrides": {},
+      "exit_code": 0,
+      "seconds": 0.72,
+      "output": "pip-check.txt"
+    },
+    {
+      "name": "audit",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/pip-audit",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/tmp/rentiva-audit-cache",
+        "--progress-spinner",
+        "off"
+      ],
+      "overrides": {
+        "PIP_INDEX_URL": "https://pypi.org/simple",
+        "PIP_CACHE_DIR": "/tmp/rentiva-pip-cache"
+      },
+      "exit_code": 0,
+      "seconds": 78.34,
+      "output": "audit.txt"
+    }
+  ],
+  "finished_at_utc": "2026-11-08T07:59:29.359166+00:00",
+  "gate_status": "not_passed"
+}
