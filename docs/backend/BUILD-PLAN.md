@@ -260,7 +260,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
-| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete locally 2026-11-09; local, independent and periodic reviews passed. Publication evidence follows in PUBLICATION.md. |
+| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete/published 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
 | 04–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -322,4 +322,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 passed its local and independent gates. Stop for owner review after publication and CI verification. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 is published with verified CI. Stop for owner review before slice 04. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.

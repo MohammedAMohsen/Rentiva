@@ -1,0 +1,33 @@
+https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177
+Backend (Django) success
+success Set up job
+success Initialize containers
+success Run actions/checkout@v7.0.1
+success Run actions/setup-python@v6
+success Run pip install -r requirements.txt
+success Run sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext redis-server nginx
+success Run python manage.py compilemessages --ignore=.venv
+success Run pip install pip-audit
+success Run pip-audit --strict -r requirements.txt
+success Run pip install ruff && ruff check .
+success Run python manage.py makemigrations --check --dry-run
+success Run python -m pip check
+success Run python manage.py spectacular --validate --fail-on-warn --file /tmp/rentiva-openapi.yml
+success Run python manage.py test
+success Run python manage.py check --deploy --fail-level ERROR
+success Run python manage.py test
+success Run python manage.py check --deploy --fail-level ERROR
+success Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
+success Run python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
+success Run python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json
+success Post Run actions/setup-python@v6
+success Post Run actions/checkout@v7.0.1
+success Stop containers
+success Complete job
+2026-11-09T16:33:10.5754561Z No known vulnerabilities found
+2026-11-09T16:33:25.5818056Z Ran 264 tests in 9.445s
+2026-11-09T16:33:25.5818370Z OK (skipped=2)
+2026-11-09T16:33:38.1070545Z Ran 264 tests in 9.629s
+2026-11-09T16:33:46.4581808Z   "checks": 25,
+2026-11-09T16:33:53.7992531Z   "checks": 68,
+2026-11-09T16:34:01.0466365Z   "checks": 39,

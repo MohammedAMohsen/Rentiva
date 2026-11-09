@@ -23,8 +23,16 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42582633617](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42582633617) passed on Ubuntu 24.04, Python 3.12 and PostgreSQL 16. The job ran both 241-test modes, the strict audit and schema check, and the real runtime exercises for slices 01 and 02. The [job and step results](reports/slice-02-evidence/github-code-ci.json) and [test and runtime summary](reports/slice-02-evidence/github-code-ci-summary.txt) record the result.
 - This following metadata commit records the code checkpoint and completed CI. It changes documentation and evidence only. Use `git log -1`, `git status` and the live remote ref for the current closing metadata SHA.
 
+## Slice 03
+
+- The owner accepted slice 02 and authorized 03. [Entry](slice-03-start.json) records the clean local and remote start. [Decisions](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) record the isolated O-01 and expiry settings and extension approval.
+- The [full gate](reports/slice-03-evidence/gate/results.json), [independent review](reviews/slice-03-review-2.md) and [periodic review](PROGRESS.md#first-periodic-system-review-after-slice-03) passed. Both local test modes found 264 tests. The default run had two inherited skips. Runtime passed 39 checks.
+- Code checkpoint [`6efd84d63e5520d5fd70a4d40cb2ca3cf5edd4c7`](https://github.com/MohammedAMohsen/Rentiva/commit/6efd84d63e5520d5fd70a4d40cb2ca3cf5edd4c7) was pushed normally to the existing private `main`. The live remote matched it after push.
+- [GitHub CI run 42655612177](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed on Ubuntu 24.04 with Python 3.12 and PostgreSQL 16. The run passed both 264-test modes, strict audit and OpenAPI, and the three isolated HTTP/worker exercises. See the [job results](reports/slice-03-evidence/github-code-ci.json) and [test summary](reports/slice-03-evidence/github-code-ci-summary.txt).
+- The following metadata commit records the code checkpoint and completed CI. It changes documentation and evidence only. Use `git log -1`, `git status` and the live remote ref for the current closing metadata SHA.
+
 ## Next-session handoff
 
-Slice 02 is published and GitHub CI passed. Use [progress](PROGRESS.md) and the [slice report](reports/slice-02.md) when the owner requests slice 03. Independent review and successful-slice publication authorizations persist; full-system review checkpoints remain after 03/06/09/12, after 10 and after 13 before 14.
+Slice 03 is published and its code checkpoint passed GitHub CI. Wait for the owner's review and instruction to begin slice 04. Use [progress](PROGRESS.md), [build plan](BUILD-PLAN.md) and [slice report](reports/slice-03.md) for the light restart. Independent review and successful-slice publication authorizations persist.
 
-O-01 HQ/calendar/currency choices remain needed before the dependent 03/04 work and commercial opening; O-02 evidence/retention and financial-channel decisions remain with 04 onward; later support/provider choices remain O-04/O-05. `pg_trgm` is not selected; a measured need and approved tool card would precede use. No production deployment, provider activation or commercial opening is authorized by Git publication.
+Slice 04 reads the configured headquarters currency and needs the owner decisions on O-02 evidence and transfer reference scope listed in the plan. Production O-01 values and the remaining channel/provider and retention choices remain open. Commercial opening, provider activation and deployment follow their own approval.
