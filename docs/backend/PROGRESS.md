@@ -4,6 +4,8 @@ Updated 2026-11-09.
 
 ## Checkpoint
 
+The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. [Slice 03 entry](slice-03-start.json) records the clean local and live remote `main` checkpoint.
+
 The owner accepted slice 01 and authorized slice 02 on 2026-11-09. The worktree was clean and the local and live remote `main` matched `593152f` at [slice 02 entry](slice-02-start.json). Slice 02 passed the complete local gate and independent review, then published to private `main` with successful GitHub CI. See its [report](reports/slice-02.md) for the 241-test modes, 34-request runtime and review results. [PUBLICATION.md](PUBLICATION.md) tracks the remote checkpoint.
 
 The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md), all 14 slices, the earlier topup event foundation and initial slice-01 policy values on 2026-11-08. **Slice 01 is complete and published, including A-01R, with a clean local gate, independent pass and successful GitHub CI.**
@@ -20,7 +22,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Optional avatar A-01R, private avatar files, staff grants/invitations | Complete in 01. Slice 02 adds catalog images through the same pipeline. Evidence purposes wait for their owning slices. |
 | Operating versions/current reference and default-closed flags | Implemented in 01; full commercial action guards wait for 04–07 |
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
-| Guest/account cart, merge, calendar and quotes | Not started; 03 |
+| Guest/account cart, merge, calendar and quotes | Complete in 03; full local and independent gates passed |
 | Wallet, topups, source ledger | Not started; 04 |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Not started; 05 |
 | Revisions/cancellation/no-show | Not started; 06 |
@@ -37,14 +39,14 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 
 | Rule | Current proof and remaining scope |
 |---|---|
-| §8.1 capacity | Unit and maintenance lock order is covered by `test_maintenance_waits_for_model_and_rechecks_retired_unit`. Feasibility and commitments follow in 03/05/07. |
-| §8.2 atomic decisions | Slice 01 tested file and grant/configuration races. Slice 02 adds `test_two_parent_edits_cannot_commit_a_cycle` and `test_two_price_publications_allocate_successive_versions`. Financial atomicity follows in 04–09. |
+| §8.1 capacity | Unit and maintenance lock order is covered by `test_maintenance_waits_for_model_and_rechecks_retired_unit`. Slice 03 adds `test_a2_fixing_a_prevents_the_connected_demand_b_preserves_it`, `test_existing_commitment_with_blocked_fixed_unit_closes_new_capacity` and `test_concurrent_overlap_is_rejected_but_history_and_adjacency_are_allowed`. Confirmation and preparation proof follow in 05/07. |
+| §8.2 atomic decisions | Slice 01 tested file and grant/configuration races. Slice 02 adds `test_two_parent_edits_cannot_commit_a_cycle` and `test_two_price_publications_allocate_successive_versions`. Slice 03 adds `test_two_accounts_cannot_both_bind_one_guest_cart` and `test_merge_overflow_keeps_both_sources_until_owner_selects_lines`. Financial atomicity follows in 04–09. |
 | §8.3 source-backed money | Not built; 04–09 |
-| §8.4 immutable agreements | Operating history passed in 01. Slice 02 adds `test_price_versions_immutable_ordered_and_repeated_request`, `test_identical_package_replacement_keeps_current_version` and `test_policy_and_pickup_versions_are_allowlisted_and_closed`. Agreements follow in 03/05–07. |
-| §8.5 privacy and access | Slice 01 tested private avatar/grant revocation. Slice 02 adds `test_staff_resource_matrix_and_revocation`, `test_catalog_images_require_owner_purpose_current_publication_and_verified_bytes`, and `test_detail_cannot_read_image_linked_after_suspension`. |
-| §8.6 server authority | Slice 01 tested file purpose, grants and account ownership. Slice 02 adds `test_specifications_require_category_type_and_preserve_on_failure` and `test_category_validates_parent_scope_cycle_and_archive`. Quotes, capacity and assistant decisions follow. |
+| §8.4 immutable agreements | Operating history passed in 01. Slice 02 adds `test_price_versions_immutable_ordered_and_repeated_request`, `test_identical_package_replacement_keeps_current_version` and `test_policy_and_pickup_versions_are_allowlisted_and_closed`. Slice 03 adds `test_quote_keeps_reviewed_pricing_contact_policy_and_package`. Booking revisions and retained price segments follow in 05–07. |
+| §8.5 privacy and access | Slice 01 tested private avatar/grant revocation. Slice 02 adds `test_staff_resource_matrix_and_revocation`, `test_catalog_images_require_owner_purpose_current_publication_and_verified_bytes`, and `test_detail_cannot_read_image_linked_after_suspension`. Slice 03 adds `test_guest_cookie_is_private_digest_only_sliding_expiry_and_csrf` and owner-only quote and merge tests. |
+| §8.6 server authority | Slice 01 tested file purpose, grants and account ownership. Slice 02 adds `test_specifications_require_category_type_and_preserve_on_failure` and `test_category_validates_parent_scope_cycle_and_archive`. Slice 03 adds `test_quantity_from_package_and_single_model_share_capacity` and `test_database_timeout_does_not_abort_the_callers_transaction`. Confirmation and assistant proof follow. |
 | §8.7 durable outcomes | Committed pending file/invitation rows and ID-only worker recovery tested; notification Event/Delivery starts in 04, complete channel recovery in 11 |
-| §8.8 isolated operation | Closed flags and readiness from 01. Slice 02 adds a disposable PostgreSQL/Redis/Celery/Nginx Postman exercise for catalog, including public browsing while closed. Full A13/A15/A16 proof follows. |
+| §8.8 isolated operation | Closed flags and readiness from 01. Slice 02 adds a disposable PostgreSQL/Redis/Celery/Nginx Postman exercise for catalog, including public browsing while closed. Slice 03 exercises dated catalog and owner quotes with commercial flags closed, a real expiry worker and an isolated extension restore. Full A13/A15/A16 proof follows. |
 
 Concrete foundation cases also include `ReviewFileFailureTests.test_rolled_back_upload_is_removed_after_grace`, `test_transient_source_read_error_remains_retryable`, `test_cleanup_waiting_for_link_preserves_the_committed_reference`, `test_link_waiting_for_cleanup_cannot_reuse_the_deleted_file`, `test_public_status_is_closed_when_configuration_missing_or_incomplete` and `test_commercial_close_winning_first_is_read_after_wait`. These establish the slice-01 parts of A9/A13/A15 and A-01R, not future booking/money acceptance. A17 belongs to launch stage 07.
 
@@ -54,9 +56,9 @@ After each slice record actual feature status and concrete test names/evidence f
 
 - A-01R/account review is settled; it is carried into slice 01 and 06 frontend work. See [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md).
 - The 14 slices and earlier topup event foundation were approved on 2026-11-08; no product rule was changed.
-- First-slice values/tool cards are approved: download references 5 minutes, orphan/quarantine grace 24 hours, staff invitations 24 hours and upload 10/min. O-01–O-05 remain open only in their unresolved parts; the plan lists the slices they block. No HQ timezone/currency/retention/provider was inferred.
+- First-slice values/tool cards are approved: download references 5 minutes, orphan/quarantine grace 24 hours, staff invitations 24 hours and upload 10/min. O-01–O-05 remain open in their unresolved parts; the plan lists the slices they block.
 - Prior checkpoint: [slice 01](reports/slice-01.md) is published and GitHub CI passed. `/root/slice01_reviewer` produced rounds 1–2 and four reproducing tests; after the interrupted session `/root/slice01_review_resumed` independently reran the 219-test modes, strict audit, real worker/proxy and all 19 Postman paths through curl. [Round 3 passed](reviews/slice-01-review-3.md), with all seven prior findings closed (four errors, three quality; none critical/open). Sources match its 94-file hash manifest. Start reference and preparation hashes are in `slice-01-start.json`.
-- Current checkpoint is the published slice 02 handoff. Stop before 03 until the owner requests it and reviews the dependent O-01 settings and tool card. Full-system reviews remain after 03/06/09/12, after 10 and after 13 before 14. O-01–O-05 and future A15/A16/A17 proof remain with their responsible slices/stage.
+- The owner approved the [slice 03 configuration and tool card](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved). The [slice report](reports/slice-03.md) records the cart/merge, calendar/currency, quote and capacity foundation, plus local and independent results. Follow publication and CI in [PUBLICATION.md](PUBLICATION.md), then stop for owner review. O-01 production values and O-02–O-05 remain with their responsible slices.
 - Slice 02 updates the backend CI runner and Node-based actions, keeps the inherited checks and adds the real catalog exercise. The slice report records the chosen versions.
 
 ## Persistent independent review authorization — restart instructions
@@ -67,4 +69,20 @@ The owner explicitly authorizes subagents for independent review of **every stag
 
 The owner's 2026-11-08 follow-up explicitly authorizes committing and pushing **each successful stage 05 slice** directly to the existing private `MohammedAMohsen/Rentiva` `main`, continuing across sessions/agents. This supersedes earlier local-only/no-publication instructions. After the full gate, independent pass and any due comprehensive review, publish only that slice's work, verify remote/CI and report the result without asking again. Preserve identity/history/unrelated work; no force push. Stop before the next slice until the owner requests it. See BUILD-PLAN.md for the complete procedure and PUBLICATION.md for actual publication evidence.
 
-Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The [slice 02 tool card](reports/slice-02.md#proposed-tool-for-slice-03) proposes the slice 03 exclusion constraint for the owner to review. O-01 is needed before 03/calendar/quotes, O-02 and financial-channel choices before 04/evidence, and the remaining O-04/O-05 choices before their later channels/providers. Do not infer these policies or open commercial operations.
+Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The [slice 02 tool card](reports/slice-02.md#proposed-tool-for-slice-03) documents the approved slice 03 exclusion constraint and its isolated checks. O-02 and financial-channel choices before 04/evidence, and the remaining O-04/O-05 choices before their later channels/providers. Do not infer these policies or open commercial operations.
+
+## First periodic system review after slice 03
+
+Compared the product and acceptance matrices with the implemented routes, tests and pending owning slices. The independent review checks this same boundary.
+
+| Product trace | Verified implementation boundary |
+|---|---|
+| Identity, language, private files, team and grant revocation | Account/session and staff foundations from 04 starter and slices 01–02. A-01R display in frontend stage 06 and booking without an avatar in slice 05 remain scheduled. |
+| Published equipment, packages, search and comparison | Slice 02 publishes and archives catalog data and manages unit state and maintenance. Slice 03 adds dated inventory checks. Guided compatibility and AI remain in 12. |
+| Cart, local time, agreements | Slice 03 implements guest and account choices, conflict review, organization/contact selection, inclusive local billing and non-binding quote snapshots. Booking review consumption, price segments and confirmation remain in 05–07. |
+| Capacity | A2 has a two-unit feasibility fixture and a real exclusion-constraint race. Actual preparation and inspection, A1 final-unit confirmation, changes and late returns remain in 05–07. |
+| Money and policy lifecycle | The quote copies policy terms and shows cancellation and late-rate rules. Source ledger, topup review, holds, policy transitions, settlements, refunds and closure remain in 04–09, including A3–A8 and A14. |
+| Portals, support and notices | Private account/settings/catalog reads exist. Assignment, receipts, reports and durable delivery remain in 04–05 and 10–13, including A11–A12. |
+| Isolation and operation | A9 coverage grows with each private resource. A13 has isolated local fixtures and an HTTP path. A15 commercial opening proof, A16 committed action under Redis outage and A17 deployment rehearsal remain with their owning slices/stage. PWA integration remains in 06 frontend. |
+
+Cart limits preserve both sources in pending review when an automatic merge would exceed 100 retained lines. Exact replay returns the same merged state while its revision remains current. Later edits return a conflict and a refreshed preview. These bounds and the staged capacity UUID references are implementation details within the approved design. The booking reference becomes a foreign key when slice 05 introduces `Booking`.

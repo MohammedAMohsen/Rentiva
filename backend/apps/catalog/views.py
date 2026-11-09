@@ -1,16 +1,19 @@
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, serializers
 from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from apps.accounts.models import OperatingState
+from apps.accounts.operating import current_operating_version
+from apps.rentals.quotes import date_availability
 
 from .images import open_model_image
 from .models import Brand, Category, EquipmentModel, Sector, SpecDefinition, Tag
 from .queries import model_cards, model_details, published_models, published_packages, search_models
 from .serializers import (
     BrandSerializer,
+    CatalogDatesSerializer,
     CatalogDetailSerializer,
     CatalogModelSerializer,
     CatalogPackageSerializer,
@@ -24,19 +27,40 @@ from .serializers import (
 )
 
 
+def check_catalog_dates(items, dates):
+    if "start_date" not in dates:
+        return
+    now = timezone.now()
+    version = current_operating_version()
+    _, _, _, results = date_availability(
+        version.configuration if version else {},
+        [(item, dates.get("quantity", 1)) for item in items],
+        dates["start_date"],
+        dates["end_date"],
+        now,
+    )
+    for item in items:
+        item.availability = results[item.pk].status
+        item.verified_quantity = results[item.pk].verified_quantity
+        item.availability_checked_at = now
+
+
 class CatalogListView(generics.ListAPIView):
     permission_classes = [AllowAny]
     throttle_scope = "search"
     serializer_class = CatalogModelSerializer
 
-    def get_queryset(self):
-        filters = CatalogQuerySerializer(data=self.request.query_params)
-        filters.is_valid(raise_exception=True)
-        return search_models(model_cards(), filters.validated_data)
+    queryset = EquipmentModel.objects.none()
 
     @extend_schema(parameters=[CatalogQuerySerializer])
     def get(self, request, *args, **kwargs):
-        return super().get(request, *args, **kwargs)
+        filters = CatalogQuerySerializer(data=request.query_params)
+        filters.is_valid(raise_exception=True)
+        values = filters.validated_data
+        queryset = search_models(model_cards(), values)
+        page = self.paginate_queryset(queryset)
+        check_catalog_dates(page, values)
+        return self.get_paginated_response(self.get_serializer(page, many=True).data)
 
 
 class CatalogDetailView(generics.RetrieveAPIView):
@@ -46,6 +70,14 @@ class CatalogDetailView(generics.RetrieveAPIView):
 
     def get_queryset(self):
         return model_details()
+
+    @extend_schema(parameters=[CatalogDatesSerializer])
+    def get(self, request, *args, **kwargs):
+        dates = CatalogDatesSerializer(data=request.query_params)
+        dates.is_valid(raise_exception=True)
+        item = self.get_object()
+        check_catalog_dates([item], dates.validated_data)
+        return Response(self.get_serializer(item).data)
 
 
 class ComparisonView(generics.GenericAPIView):
@@ -62,7 +94,9 @@ class ComparisonView(generics.GenericAPIView):
         items = {item.slug: item for item in model_details().filter(slug__in=slugs)}
         if len(items) != len(slugs):
             raise NotFound()
-        return Response(self.get_serializer([items[slug] for slug in slugs], many=True).data)
+        ordered = [items[slug] for slug in slugs]
+        check_catalog_dates(ordered, query.validated_data)
+        return Response(self.get_serializer(ordered, many=True).data)
 
 
 class CatalogSectorView(generics.ListAPIView):
@@ -149,8 +183,7 @@ class CurrentPolicyView(generics.GenericAPIView):
 
     @extend_schema(responses=CurrentPolicySerializer)
     def get(self, request, **kwargs):
-        state = OperatingState.objects.select_related("active_version__policy").filter(pk=1).first()
-        version = state.active_version if state else None
+        version = current_operating_version()
         configuration = version.configuration if version else {}
         return Response(
             self.get_serializer(

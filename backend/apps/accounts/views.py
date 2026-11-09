@@ -26,6 +26,9 @@ from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+from apps.rentals.cart import link_guest_cart
+from apps.rentals.cart_cookie import clear_cart_cookie, read_cart_cookie
+
 from .google_auth import get_or_create_user_from_google, verify_google_token
 from .models import Profile
 from .serializers import (
@@ -80,6 +83,15 @@ class CustomUserViewSet(UserViewSet):
     def get_queryset(self):
         # Staff maintenance belongs to Admin/scoped 05 endpoints, not a directory.
         return super().get_queryset().filter(pk=getattr(self.request.user, "pk", None))
+
+    def create(self, request, *args, **kwargs):
+        guest_token = read_cart_cookie(request)
+        if guest_token:
+            enforce_csrf(request)
+        response = super().create(request, *args, **kwargs)
+        if guest_token and response.status_code == status.HTTP_201_CREATED:
+            clear_cart_cookie(response)
+        return response
 
     def destroy(self, request, *args, **kwargs):
         # Retain password proof but never call the inherited cascading delete.
@@ -172,6 +184,7 @@ class CustomUserViewSet(UserViewSet):
             {"detail": "Successfully logged out."}, status=status.HTTP_205_RESET_CONTENT
         )
         clear_refresh_cookie(response)
+        clear_cart_cookie(response)
         return response
 
 
@@ -204,6 +217,12 @@ class ThrottledTokenObtainPairView(CsrfProtectedSessionMixin, TokenObtainPairVie
     throttle_scope = "auth"
     serializer_class = LoginSerializer
 
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        if response.status_code == status.HTTP_200_OK and read_cart_cookie(request):
+            clear_cart_cookie(response)
+        return response
+
 
 # A plain APIView has no serializer for spectacular to read, so without this
 # the endpoint is silently missing from the documentation.
@@ -234,8 +253,13 @@ class GoogleAuthAPIView(CsrfProtectedSessionMixin, APIView):
             # A banned account must not get in through a side door. The
             # wording is SimpleJWT's own, so this path gives away no more.
             raise AuthenticationFailed("No active account found with the given credentials")
+        guest_token = read_cart_cookie(request)
+        link_guest_cart(user, guest_token)
         refresh = RefreshToken.for_user(user)
-        return Response({"refresh": str(refresh), "access": str(refresh.access_token)})
+        response = Response({"refresh": str(refresh), "access": str(refresh.access_token)})
+        if guest_token:
+            clear_cart_cookie(response)
+        return response
 
 
 class CsrfBootstrapView(APIView):

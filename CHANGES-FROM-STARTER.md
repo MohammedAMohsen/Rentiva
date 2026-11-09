@@ -136,3 +136,7 @@ Published code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` to private 
 - Added `rentals` for unit records and bounded half-open maintenance/unavailability ranges. Operations owns unit writes. Inventory writers lock the equipment model before the unit and retain retired units and cancelled blocks.
 - Added public pickup information and versioned bilingual terms to the operating settings flow. Closed commercial flags stay enforced. Catalog image uploads use the existing worker and validation limits with separate storage keys and a publication-checked API route.
 - Added Django/DRF isolation, validation, version history, query count and PostgreSQL race coverage. Updated OpenAPI, the [Postman guide](docs/backend/SLICE-02-LOCAL.md) and CI with the real slice 02 HTTP/worker exercise. The [slice report](docs/backend/reports/slice-02.md) records completed checks and review.
+
+## Stage 05 slice 03
+
+Rentiva adds revisioned guest/account carts, atomic registration and login linking, conflict review, HQ calendar rules and private quote snapshots. Catalog availability and quote checks batch overlapping demands and verify whole-interval assignments. PostgreSQL protects active unit allocations with a partial GiST exclusion constraint. The migration retains the shared `btree_gist` extension on rollback. The existing Beat entries remain and an expiry job removes unlinked guest carts. See the [slice report](docs/backend/reports/slice-03.md) and [local guide](docs/backend/SLICE-03-LOCAL.md).

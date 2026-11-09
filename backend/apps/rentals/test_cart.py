@@ -1,0 +1,453 @@
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime, timedelta
+from threading import Barrier
+from unittest.mock import patch
+
+from django.conf import settings
+from django.core import mail
+from django.core.cache import cache
+from django.db import connections
+from django.test import SimpleTestCase, TestCase, TransactionTestCase
+from django.utils import timezone
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+from rest_framework.exceptions import ValidationError
+from rest_framework.test import APIClient
+
+from apps.accounts.models import Profile, StaffAccess, User
+from apps.accounts.operating import publish_operating_version
+from apps.accounts.tokens import activation_token
+from apps.catalog.models import Package
+
+from .calendar import RentalCalendar
+from .cart import MAX_CART_QUANTITY, digest, link_guest_cart
+from .management.commands.publish_demo_calendar import DEMO_CALENDAR, DEMO_CURRENCY
+from .models import Allocation, CapacityDemand, Cart, MergeIntent, Quote, Unit
+from .tasks import cleanup_guest_carts
+from .test_capacity import make_model
+
+CART = "/api/v1/cart/"
+QUOTE = CART + "quote/"
+PASSWORD = "DevelopmentCartPassword!123"
+NOW = datetime(2026, 11, 9, 6, tzinfo=UTC)
+MONDAY = "2026-11-09"
+THURSDAY = "2026-11-12"
+
+
+class CalendarTests(SimpleTestCase):
+    def setUp(self):
+        self.calendar = RentalCalendar.from_configuration({"calendar": DEMO_CALENDAR})
+
+    def test_local_today_same_day_holiday_and_closed_days_inside_period(self):
+        now = datetime(2026, 11, 8, 22, 30, tzinfo=UTC)
+        monday = date(2026, 11, 9)
+        self.assertEqual(self.calendar.validate_dates(monday, monday, now), 1)
+        self.assertEqual(self.calendar.instant(monday, self.calendar.pickup_start).hour, 7)
+        self.assertEqual(
+            self.calendar.validate_dates(date(2026, 11, 12), date(2026, 11, 15), now), 4
+        )
+        for closed in (date(2026, 11, 13), date(2026, 11, 18)):
+            with self.subTest(closed=closed), self.assertRaises(ValidationError):
+                self.calendar.validate_dates(closed, closed, now)
+        with self.assertRaises(ValidationError):
+            self.calendar.validate_dates(monday, monday, now.replace(day=9, hour=11))
+
+    def test_inclusive_horizon_and_fourteen_day_limit(self):
+        now = datetime(2026, 11, 11, 6, tzinfo=UTC)
+        last = now.date() + timedelta(days=60)
+        self.assertEqual(self.calendar.validate_dates(last, last, now), 1)
+        with self.assertRaises(ValidationError):
+            self.calendar.validate_dates(last + timedelta(days=1), last + timedelta(days=1), now)
+        self.assertEqual(
+            self.calendar.validate_dates(date(2026, 11, 12), date(2026, 11, 25), now), 14
+        )
+        with self.assertRaises(ValidationError):
+            self.calendar.validate_dates(date(2026, 11, 12), date(2026, 11, 26), now)
+
+    def test_turnaround_uses_next_eligible_open_window(self):
+        day = date(2026, 11, 17)
+        self.assertEqual(
+            self.calendar.occupancy_end(day, 120), datetime(2026, 11, 19, 7, tzinfo=UTC)
+        )
+        self.assertEqual(
+            self.calendar.occupancy_end(day, 121), datetime(2026, 11, 22, 7, tzinfo=UTC)
+        )
+
+
+class CartTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = User.objects.create_user(
+            username="owner",
+            email="owner@example.test",
+            password=PASSWORD,
+            first_name="Rental",
+            last_name="Customer",
+        )
+        cls.other = User.objects.create_user(
+            username="other",
+            email="other@example.test",
+            password=PASSWORD,
+            is_staff=True,
+        )
+        StaffAccess.objects.filter(user=cls.other).update(grants=["operations"])
+        cls.manager = User.objects.create_user(username="manager", email="manager@example.test")
+        StaffAccess.objects.filter(user=cls.manager).update(grants=["settings.manage"])
+        cls.version = publish_operating_version(
+            cls.manager,
+            {"calendar": DEMO_CALENDAR, "currency": DEMO_CURRENCY},
+            terms={"en": "Terms 1", "ar": "شروط"},
+        )
+        Profile.objects.filter(user=cls.owner).update(
+            organization_name="Studio One", phone="+970599000000", preferred_language="en"
+        )
+        cls.item = make_model()
+        cls.light = make_model("light")
+        Unit.objects.create(model=cls.item, asset_no="A1")
+        Unit.objects.create(model=cls.item, asset_no="A2")
+        Unit.objects.create(model=cls.light, asset_no="L1")
+        cls.package = Package.objects.create(slug="kit", status="published")
+        version = cls.package.versions.create(version=1, labels={"en": "Kit", "ar": "حزمة"})
+        version.components.create(model=cls.item, quantity=1, essential=True)
+        version.components.create(model=cls.light, quantity=1, essential=False)
+        cls.package.current_version = version
+        cls.package.save(update_fields=["current_version"])
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.owner_client = APIClient()
+        self.owner_client.force_authenticate(self.owner)
+        self.other_client = APIClient()
+        self.other_client.force_authenticate(self.other)
+        self.browser = APIClient(enforce_csrf_checks=True)
+        self.browser.get("/api/v1/auth/csrf/")
+
+    def csrf(self):
+        return {"HTTP_X_CSRFTOKEN": self.browser.cookies[settings.CSRF_COOKIE_NAME].value}
+
+    def edit(self, client, revision=0, start=MONDAY, end=MONDAY, lines=None, **headers):
+        return client.patch(
+            CART,
+            {
+                "revision": revision,
+                "start_date": start,
+                "end_date": end,
+                "lines": lines if lines is not None else [{"model": "camera", "quantity": 1}],
+            },
+            format="json",
+            **headers,
+        )
+
+    def sign_in(self, actor):
+        return self.browser.post(
+            "/api/v1/auth/jwt/create/",
+            {"email": actor.email, "password": PASSWORD},
+            format="json",
+            **self.csrf(),
+        )
+
+    def test_guest_cookie_is_private_digest_only_sliding_expiry_and_csrf(self):
+        self.assertEqual(self.edit(self.browser).status_code, 403)
+        self.assertEqual(self.browser.get(CART).data["revision"], 0)
+        initial = self.edit(self.browser, **self.csrf())
+        self.assertEqual(initial.status_code, 200, initial.data)
+        cookie = initial.cookies[settings.GUEST_CART_COOKIE_NAME]
+        self.assertTrue(cookie["httponly"])
+        self.assertTrue(cookie["secure"])
+        self.assertEqual(cookie["samesite"], "Lax")
+        self.assertEqual(int(cookie["max-age"]), 7 * 24 * 3600)
+        cart = Cart.objects.get()
+        self.assertEqual(cart.guest_digest, digest(cookie.value))
+        self.assertEqual(APIClient().get(CART).data["lines"], [])
+        self.assertEqual(self.other_client.get(CART).data["lines"], [])
+        self.assertEqual(self.browser.get(CART)["Cache-Control"], "no-store")
+        old_expiry = timezone.now() + timedelta(days=1)
+        Cart.objects.filter(pk=cart.pk).update(expires_at=old_expiry)
+        stale = self.edit(self.browser, **self.csrf())
+        self.assertEqual(stale.status_code, 409)
+        self.assertEqual(stale.data["code"], "cart_revision_conflict")
+        updated = self.edit(self.browser, revision=1, **self.csrf())
+        self.assertEqual(updated.status_code, 200, updated.data)
+        cart.refresh_from_db()
+        self.assertGreater(cart.expires_at, old_expiry)
+        Cart.objects.filter(pk=cart.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
+        self.assertEqual(self.browser.get(CART).data["lines"], [])
+        self.assertEqual(cleanup_guest_carts(), 1)
+        self.assertFalse(Cart.objects.filter(pk=cart.pk).exists())
+
+    def test_same_period_replay_and_shared_device_isolation(self):
+        self.assertEqual(self.edit(self.owner_client).status_code, 200)
+        self.assertEqual(self.edit(self.browser, **self.csrf()).status_code, 200)
+        guest = self.browser.cookies[settings.GUEST_CART_COOKIE_NAME].value
+        response = self.sign_in(self.owner)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.cookies[settings.GUEST_CART_COOKIE_NAME].value, "")
+        self.browser.cookies[settings.GUEST_CART_COOKIE_NAME] = guest
+        self.assertEqual(self.sign_in(self.owner).status_code, 200)
+        self.assertEqual(self.owner_client.get(CART).data["lines"][0]["quantity"], 2)
+        self.assertEqual(MergeIntent.objects.count(), 1)
+        self.browser.cookies[settings.GUEST_CART_COOKIE_NAME] = guest
+        self.assertEqual(self.sign_in(self.other).status_code, 200)
+        self.assertEqual(self.other_client.get(CART).data["lines"], [])
+        self.assertEqual(self.owner_client.get(CART).data["lines"][0]["quantity"], 2)
+
+    def test_different_period_merge_keeps_choices_and_requires_current_revision(self):
+        self.assertEqual(self.edit(self.owner_client).status_code, 200)
+        self.assertEqual(
+            self.edit(
+                self.browser,
+                start=THURSDAY,
+                end=THURSDAY,
+                lines=[{"package": "kit", "quantity": 1}],
+                **self.csrf(),
+            ).status_code,
+            200,
+        )
+        self.assertEqual(self.sign_in(self.owner).status_code, 200)
+        snapshot = self.owner_client.get(CART).data
+        merge = snapshot["merges"][0]
+        self.assertEqual(merge["guest"]["start_date"], THURSDAY)
+        request = {
+            "revision": snapshot["revision"] - 1,
+            "merge_id": merge["id"],
+            "period": "guest",
+            "keep_lines": [snapshot["lines"][0]["id"], merge["guest"]["lines"][0]["id"]],
+        }
+        self.assertEqual(
+            self.other_client.post(CART + "merge/", request, format="json").status_code, 404
+        )
+        stale = self.owner_client.post(CART + "merge/", request, format="json")
+        self.assertEqual(stale.status_code, 409, stale.data)
+        self.assertEqual(len(stale.data["cart"]["merges"]), 1)
+        self.assertIn("preview", stale.data["cart"])
+        request["revision"] = snapshot["revision"]
+        merged = self.owner_client.post(CART + "merge/", request, format="json")
+        self.assertEqual(merged.status_code, 200, merged.data)
+        self.assertEqual((merged.data["start_date"], len(merged.data["lines"])), (THURSDAY, 2))
+        self.assertEqual(merged.data["merges"], [])
+        repeat = self.owner_client.post(CART + "merge/", request, format="json")
+        self.assertEqual(repeat.data["revision"], merged.data["revision"])
+        self.assertEqual(
+            self.edit(self.owner_client, revision=merged.data["revision"]).status_code, 200
+        )
+        old_repeat = self.owner_client.post(CART + "merge/", request, format="json")
+        self.assertEqual(old_repeat.status_code, 409, old_repeat.data)
+        self.assertEqual(old_repeat.data["cart"]["revision"], merged.data["revision"] + 1)
+
+    def test_signup_binds_before_activation_on_a_second_device(self):
+        self.assertEqual(self.edit(self.browser, **self.csrf()).status_code, 200)
+        email = "new@example.test"
+        signup = {
+            "email": email,
+            "first_name": "New",
+            "last_name": "Customer",
+            "password": PASSWORD,
+            "re_password": PASSWORD,
+        }
+        self.assertEqual(
+            self.browser.post("/api/v1/auth/users/", signup, format="json").status_code, 403
+        )
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.browser.post(
+                "/api/v1/auth/users/", signup, format="json", **self.csrf()
+            )
+        self.assertEqual(response.status_code, 201, response.data)
+        user = User.objects.get(email=email)
+        self.assertFalse(user.is_active)
+        self.assertEqual(Cart.objects.get(owner=user).lines.count(), 1)
+        self.assertEqual(self.browser.get(CART).data["lines"], [])
+        second = APIClient()
+        activate = second.post(
+            "/api/v1/auth/users/activation/",
+            {
+                "uid": urlsafe_base64_encode(force_bytes(user.pk)),
+                "token": activation_token.make_token(user),
+            },
+            format="json",
+        )
+        self.assertEqual(activate.status_code, 204, activate.data)
+        second.force_authenticate(User.objects.get(pk=user.pk))
+        self.assertEqual(second.get(CART).data["lines"][0]["model"], "camera")
+        self.assertTrue(mail.outbox)
+
+    @patch("apps.rentals.quotes.timezone.now", return_value=NOW)
+    def test_quote_keeps_reviewed_pricing_contact_policy_and_package(self, now):
+        choice = [
+            {"model": "camera", "quantity": 1},
+            {"package": "kit", "quantity": 1, "excluded_optional": ["light"]},
+        ]
+        result = self.edit(self.owner_client, lines=choice)
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual(result.data["preview"]["rent_minor"], "400")
+        self.assertEqual(result.data["preview"]["deposit_minor"], "1800")
+        self.assertEqual(result.data["preview"]["currency"], "USD")
+        body = {"revision": result.data["revision"], "agreement": {"kind": "organization"}}
+        self.assertEqual(self.browser.post(QUOTE, body, format="json").status_code, 401)
+        issued = self.owner_client.post(QUOTE, body, format="json")
+        self.assertEqual(issued.status_code, 201, issued.data)
+        data = issued.data
+        path = f"/api/v1/quotes/{data['quote_id']}/"
+        self.assertEqual(self.other_client.get(path).status_code, 404)
+        self.assertEqual(self.browser.get(path).status_code, 401)
+        self.assertEqual(data["expires_at"], "2026-11-09T06:15:00Z")
+        self.assertEqual(data["agreement"]["organization_name"], "Studio One")
+        self.assertEqual(data["agreement"]["contact"]["phone"], "+970599000000")
+        self.assertEqual([row["essential"] for row in data["agreement"]["items"]], [None, True])
+        self.assertFalse(data["agreement"]["commercial_enabled"])
+        self.assertEqual(data["agreement"]["cancellation"]["full_refund_before_hours"], 24)
+        self.item.prices.create(version=2, daily_minor=400, deposit_minor=500)
+        Profile.objects.filter(user=self.owner).update(organization_name="Changed")
+        publish_operating_version(self.manager, {}, terms={"en": "Changed", "ar": "شروط"})
+        now.return_value = NOW + timedelta(minutes=15)
+        old = self.owner_client.get(path).data
+        self.assertTrue(old["expired"])
+        self.assertEqual(old["rent_minor"], "400")
+        self.assertEqual(old["agreement"]["organization_name"], "Studio One")
+        self.assertEqual(old["agreement"]["terms"]["en"], "Terms 1")
+        self.assertEqual(
+            self.owner_client.post(QUOTE, body, format="json").data["rent_minor"], "800"
+        )
+        self.assertFalse(CapacityDemand.objects.exists())
+        self.assertFalse(Allocation.objects.exists())
+
+    @patch("apps.rentals.quotes.timezone.now", return_value=NOW)
+    def test_quantity_from_package_and_single_model_share_capacity(self, _):
+        response = self.edit(
+            self.owner_client,
+            lines=[
+                {"model": "camera", "quantity": 2},
+                {"package": "kit", "quantity": 1},
+            ],
+        )
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["lines"]), 2)
+        payload = {"revision": response.data["revision"], "agreement": {"kind": "personal"}}
+        refused = self.owner_client.post(QUOTE, payload, format="json")
+        self.assertEqual(refused.status_code, 409, refused.data)
+        self.assertEqual(refused.data["code"], "capacity_unavailable")
+        self.assertEqual(refused.data["preview"]["items"][0]["verified_model_quantity"], 2)
+        self.assertEqual(self.owner_client.get(CART).data["lines"], response.data["lines"])
+        self.assertFalse(Quote.objects.exists())
+
+    @patch("apps.rentals.quotes.timezone.now", return_value=NOW)
+    def test_dated_catalog_reports_hq_currency_and_never_counts_hidden_inventory(self, _):
+        query = {"start_date": MONDAY, "end_date": MONDAY, "quantity": 2}
+        result = self.browser.get("/api/v1/catalog/camera/", query)
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual(result.data["availability"], "available")
+        self.assertEqual(result.data["price"]["currency"], "USD")
+        self.assertEqual(result.data["price"]["currency_exponent"], 2)
+        result = self.browser.get("/api/v1/catalog/", query)
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual(
+            [item["availability"] for item in result.data["results"]], ["available", "unavailable"]
+        )
+        self.assertEqual(
+            self.browser.get("/api/v1/catalog/camera/", {"start_date": MONDAY}).status_code, 400
+        )
+        self.item.status = "suspended"
+        self.item.save(update_fields=["status"])
+        self.assertEqual(self.browser.get("/api/v1/catalog/camera/", query).status_code, 404)
+
+    def test_merged_quantity_can_round_trip_through_edit(self):
+        full = {"model": "camera", "quantity": MAX_CART_QUANTITY}
+        self.assertEqual(self.edit(self.owner_client, lines=[full]).status_code, 200)
+        self.assertEqual(self.edit(self.browser, **self.csrf()).status_code, 200)
+        self.assertEqual(self.sign_in(self.owner).status_code, 200)
+        snapshot = self.owner_client.get(CART).data
+        self.assertEqual(sum(line["quantity"] for line in snapshot["lines"]), MAX_CART_QUANTITY + 1)
+        lines = [{"id": line["id"], "quantity": line["quantity"]} for line in snapshot["lines"]]
+        edited = self.edit(self.owner_client, revision=snapshot["revision"], lines=lines)
+        self.assertEqual(edited.status_code, 200, edited.data)
+        self.assertEqual(edited.data["lines"], snapshot["lines"])
+
+    @patch("apps.rentals.cart.MAX_CART_LINES", 2)
+    def test_merge_overflow_keeps_both_sources_until_owner_selects_lines(self):
+        self.assertEqual(
+            self.edit(
+                self.owner_client,
+                lines=[
+                    {"model": "camera", "quantity": 1},
+                    {"model": "light", "quantity": 1},
+                ],
+            ).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.edit(
+                self.browser,
+                lines=[
+                    {"package": "kit", "quantity": 1},
+                ],
+                **self.csrf(),
+            ).status_code,
+            200,
+        )
+        self.assertEqual(self.sign_in(self.owner).status_code, 200)
+        snapshot = self.owner_client.get(CART).data
+        self.assertEqual(snapshot["merge_count"], 1)
+        intent = snapshot["merges"][0]
+        source_ids = [item["id"] for item in snapshot["lines"]]
+        source_ids.append(intent["guest"]["lines"][0]["id"])
+        selection = {
+            "revision": snapshot["revision"],
+            "merge_id": intent["id"],
+            "period": "account",
+            "keep_lines": source_ids,
+        }
+        refused = self.owner_client.post(CART + "merge/", selection, format="json")
+        self.assertEqual(refused.status_code, 400, refused.data)
+        self.assertEqual(self.owner_client.get(CART).data["merges"], snapshot["merges"])
+        selection["keep_lines"] = source_ids[1:]
+        selected = self.owner_client.post(CART + "merge/", selection, format="json")
+        self.assertEqual(selected.status_code, 200, selected.data)
+        self.assertEqual(len(selected.data["lines"]), 2)
+
+    def test_pending_choices_are_paginated_for_owner_only(self):
+        Cart.objects.create(owner=self.owner)
+        for _ in range(11):
+            MergeIntent.objects.create(
+                account=self.owner,
+                guest_cart=Cart.objects.create(),
+                account_revision=1,
+                guest_revision=1,
+            )
+        page = self.owner_client.get(CART).data
+        self.assertEqual(
+            (len(page["merges"]), page["merge_count"], page["next_merge_page"]), (10, 11, 2)
+        )
+        next_page = self.owner_client.get(CART, {"merge_page": 2}).data
+        self.assertEqual((len(next_page["merges"]), next_page["next_merge_page"]), (1, None))
+        self.assertEqual(self.other_client.get(CART).data["merge_count"], 0)
+
+
+class CartConcurrencyTests(TransactionTestCase):
+    def test_two_accounts_cannot_both_bind_one_guest_cart(self):
+        first = User.objects.create_user(username="first", email="first@example.test")
+        second = User.objects.create_user(username="second", email="second@example.test")
+        token = "shared-guest-token"
+        cart = Cart.objects.create(
+            guest_digest=digest(token), expires_at=timezone.now() + timedelta(days=1)
+        )
+        cart.lines.create(model=make_model(), quantity=1)
+        ready = Barrier(2, timeout=5)
+
+        def link(actor):
+            try:
+                ready.wait()
+                link_guest_cart(actor, token)
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            workers = [pool.submit(link, actor) for actor in (first, second)]
+            for worker in workers:
+                worker.result(timeout=8)
+        connection = connections["default"]
+        connection.close()
+        cart.refresh_from_db()
+        self.assertIn(cart.owner_id, (first.pk, second.pk))
+        self.assertIsNone(cart.guest_digest)
+        self.assertEqual(Cart.objects.filter(owner__in=[first, second]).count(), 1)
+        self.assertEqual(MergeIntent.objects.get(guest_cart=cart).account_id, cart.owner_id)

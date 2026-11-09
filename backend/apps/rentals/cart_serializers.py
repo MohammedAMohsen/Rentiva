@@ -1,0 +1,221 @@
+from django.utils import timezone
+from drf_spectacular.utils import PolymorphicProxySerializer, extend_schema_field
+from rest_framework import serializers
+
+from apps.accounts.models import Profile
+
+from .cart import MAX_CART_LINES, MAX_CART_QUANTITY
+
+
+class CartLineWriteSerializer(serializers.Serializer):
+    id = serializers.UUIDField(required=False)
+    model = serializers.SlugField(max_length=80, required=False)
+    package = serializers.SlugField(max_length=80, required=False)
+    quantity = serializers.IntegerField(min_value=1, max_value=MAX_CART_QUANTITY)
+    excluded_optional = serializers.ListField(
+        child=serializers.SlugField(max_length=80), max_length=100, required=False
+    )
+
+    def validate(self, values):
+        if sum(key in values for key in ("id", "model", "package")) != 1:
+            raise serializers.ValidationError("Provide one line ID, model or package.")
+        if "excluded_optional" in values and "model" in values:
+            raise serializers.ValidationError("Only package components can be excluded.")
+        return values
+
+
+class CartWriteSerializer(serializers.Serializer):
+    revision = serializers.IntegerField(min_value=0, max_value=9223372036854775807)
+    start_date = serializers.DateField(allow_null=True, required=False)
+    end_date = serializers.DateField(allow_null=True, required=False)
+    lines = CartLineWriteSerializer(many=True, max_length=MAX_CART_LINES, required=False)
+
+    def validate(self, values):
+        has_start = "start_date" in values
+        start, end = values.get("start_date"), values.get("end_date")
+        if has_start != ("end_date" in values) or (start is None) != (end is None):
+            raise serializers.ValidationError({"dates": "Provide both dates or clear both."})
+        if start and end < start:
+            raise serializers.ValidationError({"end_date": "The end date cannot precede pickup."})
+        if not has_start and "lines" not in values:
+            raise serializers.ValidationError({"cart": "Provide dates or lines to edit."})
+        values["set_dates"] = has_start
+        return values
+
+
+class CartLineSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    model = serializers.CharField(allow_null=True)
+    package = serializers.CharField(allow_null=True)
+    package_version = serializers.IntegerField(allow_null=True)
+    quantity = serializers.IntegerField()
+    excluded_optional = serializers.ListField(child=serializers.CharField())
+
+
+class CartContentsSerializer(serializers.Serializer):
+    revision = serializers.IntegerField()
+    start_date = serializers.DateField(allow_null=True)
+    end_date = serializers.DateField(allow_null=True)
+    lines = CartLineSerializer(many=True)
+
+
+class MergeIntentSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    guest = CartContentsSerializer()
+
+
+class CartQuerySerializer(serializers.Serializer):
+    merge_page = serializers.IntegerField(min_value=1, default=1)
+
+
+class PricedItemSerializer(serializers.Serializer):
+    cart_line = serializers.UUIDField()
+    model = serializers.CharField()
+    quantity = serializers.IntegerField()
+    package = serializers.CharField(allow_null=True)
+    package_version = serializers.IntegerField(allow_null=True)
+    package_labels = serializers.JSONField(required=False)
+    essential = serializers.BooleanField(allow_null=True)
+    availability = serializers.ChoiceField(
+        choices=("available", "unavailable", "verification_unavailable")
+    )
+    requested_model_quantity = serializers.IntegerField()
+    verified_model_quantity = serializers.IntegerField(allow_null=True)
+    model_id = serializers.IntegerField(required=False)
+    sku = serializers.CharField(required=False)
+    names = serializers.JSONField(required=False)
+    specifications = serializers.ListField(child=serializers.JSONField(), required=False)
+    accessories = serializers.ListField(child=serializers.JSONField(), required=False)
+    price_version = serializers.IntegerField(required=False)
+    daily_minor = serializers.CharField(required=False)
+    unit_deposit_minor = serializers.CharField(required=False)
+    rent_minor = serializers.CharField(required=False)
+    deposit_minor = serializers.CharField(required=False)
+    model_policy_id = serializers.IntegerField(allow_null=True, required=False)
+    model_terms = serializers.JSONField(allow_null=True, required=False)
+    occupancy_ends_at = serializers.DateTimeField(required=False)
+
+
+class CancellationTermsSerializer(serializers.Serializer):
+    full_refund_before_hours = serializers.IntegerField()
+    later_fee = serializers.CharField()
+
+
+class CartPricingSerializer(serializers.Serializer):
+    checked_at = serializers.DateTimeField()
+    start_date = serializers.DateField()
+    end_date = serializers.DateField()
+    timezone = serializers.CharField()
+    days = serializers.IntegerField()
+    pickup_starts_at = serializers.DateTimeField()
+    pickup_ends_at = serializers.DateTimeField()
+    return_due_at = serializers.DateTimeField()
+    currency = serializers.CharField()
+    currency_exponent = serializers.IntegerField()
+    rent_minor = serializers.CharField()
+    deposit_minor = serializers.CharField()
+    commercial_enabled = serializers.BooleanField()
+    policy_id = serializers.IntegerField(allow_null=True)
+    terms = serializers.JSONField(allow_null=True)
+    cancellation = CancellationTermsSerializer()
+    late_rate_rule = serializers.CharField()
+    items = PricedItemSerializer(many=True)
+
+
+class CartPreviewProblemSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    detail = serializers.CharField(required=False)
+    fields = serializers.JSONField(required=False)
+
+
+class CartSerializer(CartContentsSerializer):
+    expires_at = serializers.DateTimeField(allow_null=True)
+    merges = MergeIntentSerializer(many=True)
+    merge_count = serializers.IntegerField()
+    next_merge_page = serializers.IntegerField(allow_null=True)
+    preview = serializers.SerializerMethodField()
+
+    @extend_schema_field(
+        PolymorphicProxySerializer(
+            component_name="CartPreview",
+            serializers=[CartPricingSerializer, CartPreviewProblemSerializer],
+            resource_type_field_name=None,
+            allow_null=True,
+        )
+    )
+    def get_preview(self, cart):
+        return cart.get("preview")
+
+
+class CartConflictSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    detail = serializers.CharField()
+    cart = CartSerializer()
+
+
+class QuoteConflictSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    detail = serializers.CharField()
+    preview = CartPricingSerializer()
+
+
+class MergeSerializer(serializers.Serializer):
+    revision = serializers.IntegerField(min_value=0, max_value=9223372036854775807)
+    merge_id = serializers.UUIDField()
+    period = serializers.ChoiceField(choices=("account", "guest"))
+    keep_lines = serializers.ListField(child=serializers.UUIDField(), max_length=2 * MAX_CART_LINES)
+
+    def validate_keep_lines(self, value):
+        if len(value) != len(set(value)):
+            raise serializers.ValidationError("Select each retained line once.")
+        return value
+
+
+class AgreementContactSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=300)
+    phone = serializers.CharField(
+        max_length=16, validators=Profile._meta.get_field("phone").validators
+    )
+    email = serializers.EmailField()
+
+
+class AgreementSerializer(serializers.Serializer):
+    kind = serializers.ChoiceField(choices=("personal", "organization"))
+    organization_name = serializers.CharField(max_length=200, required=False)
+    contact = AgreementContactSerializer(required=False)
+
+    def validate(self, values):
+        if values["kind"] == "personal" and "organization_name" in values:
+            raise serializers.ValidationError(
+                {"organization_name": "Choose an organization rental."}
+            )
+        return values
+
+
+class QuoteCreateSerializer(serializers.Serializer):
+    revision = serializers.IntegerField(min_value=0, max_value=9223372036854775807)
+    agreement = AgreementSerializer()
+
+
+class SavedAgreementSerializer(CartPricingSerializer):
+    schema = serializers.IntegerField()
+    kind = serializers.ChoiceField(choices=("personal", "organization"))
+    organization_name = serializers.CharField(allow_null=True)
+    contact = AgreementContactSerializer()
+    language = serializers.ChoiceField(choices=(("ar", "Arabic"), ("en", "English")))
+
+
+class QuoteSerializer(serializers.Serializer):
+    quote_id = serializers.UUIDField(source="public_id")
+    revision = serializers.IntegerField()
+    created_at = serializers.DateTimeField()
+    expires_at = serializers.DateTimeField()
+    expired = serializers.SerializerMethodField()
+    currency = serializers.CharField()
+    currency_exponent = serializers.IntegerField()
+    rent_minor = serializers.CharField()
+    deposit_minor = serializers.CharField()
+    agreement = SavedAgreementSerializer()
+
+    def get_expired(self, quote) -> bool:
+        return quote.expires_at <= timezone.now()

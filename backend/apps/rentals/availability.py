@@ -1,0 +1,261 @@
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from time import monotonic
+
+from django.db import OperationalError, connection, transaction
+
+from .models import Unit
+
+
+@dataclass(frozen=True)
+class Availability:
+    status: str
+    verified_quantity: int | None = None
+
+
+class SearchExhausted(Exception):
+    pass
+
+
+@dataclass
+class SearchBudget:
+    attempts: int
+    deadline: float
+
+    def remaining_ms(self):
+        milliseconds = int((self.deadline - monotonic()) * 1000)
+        if milliseconds < 1:
+            raise SearchExhausted
+        return milliseconds
+
+    def try_assignment(self):
+        self.remaining_ms()
+        if self.attempts == 0:
+            raise SearchExhausted
+        self.attempts -= 1
+
+
+def overlaps(first, second):
+    return first.lower < second.upper and second.lower < first.upper
+
+
+def peak_fits(periods, occupied, units, budget):
+    events = Counter()
+    for period, quantity in periods:
+        budget.remaining_ms()
+        events[period.lower] += quantity
+        events[period.upper] -= quantity
+
+    for unit in units:
+        end = None
+        for period in sorted(occupied[unit], key=lambda item: item.lower):
+            budget.remaining_ms()
+            if end is None or period.lower > end:
+                events[period.lower] += 1
+            else:
+                events[end] += 1
+            end = max(end, period.upper) if end else period.upper
+            events[end] -= 1
+
+    count = 0
+    for instant in sorted(events):
+        budget.remaining_ms()
+        count += events[instant]
+        if count > len(units):
+            return False
+    return True
+
+
+def assignments_fit(periods, occupied, units, budget):
+    if not peak_fits(periods, occupied, units, budget):
+        return False
+    choices = []
+    for period, quantity in periods:
+        candidates = []
+        for unit in units:
+            budget.remaining_ms()
+            if not any(overlaps(period, block) for block in occupied[unit]):
+                candidates.append(unit)
+        if len(candidates) < quantity:
+            return False
+        if len(choices) + quantity > budget.attempts:
+            raise SearchExhausted
+        choices.extend((period, candidates) for _ in range(quantity))
+
+    choices.sort(key=lambda item: len(item[1]))
+    assigned = defaultdict(list)
+    # Explicit stack keeps long chains within the same work budget.
+    positions = [0] * len(choices)
+    placed = []
+    while len(placed) < len(choices):
+        position = len(placed)
+        period, candidates = choices[position]
+        index = positions[position]
+        if index == len(candidates):
+            if not placed:
+                return False
+            positions[position] = 0
+            assigned[placed.pop()].pop()
+            continue
+        positions[position] += 1
+        budget.try_assignment()
+        unit = candidates[index]
+        if not any(overlaps(period, other) for other in assigned[unit]):
+            assigned[unit].append(period)
+            placed.append(unit)
+    return True
+
+
+def inventory_rows(requested, budget, cursor):
+    cursor.execute("SELECT set_config('statement_timeout', %s, true)", [str(budget.remaining_ms())])
+    # A single statement sees the demands, fixed assignments and blocks at
+    # the same PostgreSQL snapshot. UNION visits each connected demand once.
+    cursor.execute(
+        """
+        WITH RECURSIVE connected(id, model_id, period, quantity) AS (
+            SELECT 0::bigint, model_id, period, 0
+            FROM unnest(%s::bigint[], %s::tstzrange[]) AS root(model_id, period)
+            UNION
+            SELECT demand.id, demand.model_id, demand.period, demand.quantity
+            FROM rentals_capacitydemand demand
+            JOIN connected ON demand.model_id = connected.model_id
+                           AND demand.period && connected.period
+            WHERE demand.active
+        ), bounded AS (
+            SELECT * FROM connected LIMIT %s
+        ), envelope AS (
+            SELECT model_id, tstzrange(min(lower(period)), max(upper(period)), '[)') AS period
+            FROM bounded GROUP BY model_id
+        ), candidates AS (
+            SELECT unit.id, unit.model_id, envelope.period
+            FROM rentals_unit unit JOIN envelope ON envelope.model_id = unit.model_id
+            WHERE unit.physical_state = %s
+        )
+        SELECT 'demand', model_id, id, NULL::bigint, period, quantity
+        FROM bounded WHERE id <> 0
+        UNION ALL
+        SELECT 'unit', model_id, NULL, id, NULL, 0
+        FROM candidates
+        UNION ALL
+        SELECT 'block', unit.model_id, NULL, unit.id, block.period, 0
+        FROM candidates unit
+        JOIN rentals_unitblock block ON block.unit_id = unit.id AND block.period && unit.period
+        WHERE block.cancelled_at IS NULL
+        UNION ALL
+        SELECT 'allocation', unit.model_id, allocation.demand_id, unit.id, allocation.period, 0
+        FROM envelope JOIN rentals_unit unit ON unit.model_id = envelope.model_id
+        JOIN rentals_allocation allocation ON allocation.unit_id = unit.id
+                                            AND allocation.period && envelope.period
+        WHERE allocation.active
+        """,
+        [
+            list(requested),
+            [period for period, _ in requested.values()],
+            budget.attempts + len(requested) + 1,
+            Unit.State.READY,
+        ],
+    )
+    return cursor.fetchall()
+
+
+def check_availability(requested, *, attempts, milliseconds):
+    """Return status by model ID. Requested values contain a half-open period and quantity."""
+    if not requested:
+        return {}
+    budget = SearchBudget(attempts, monotonic() + milliseconds / 1000)
+    try:
+        with transaction.atomic(), connection.cursor() as cursor:
+            cursor.execute("SHOW statement_timeout")
+            original_timeout = cursor.fetchone()[0]
+            results = load_and_check(requested, budget, cursor)
+            cursor.execute("SELECT set_config('statement_timeout', %s, true)", [original_timeout])
+    except SearchExhausted:
+        return dict.fromkeys(requested, Availability("verification_unavailable"))
+    except OperationalError as error:
+        if getattr(error.__cause__, "sqlstate", None) != "57014":
+            raise
+        return dict.fromkeys(requested, Availability("verification_unavailable"))
+    return results
+
+
+def load_and_check(requested, budget, cursor):
+    demands = {}
+    units = defaultdict(list)
+    occupied = defaultdict(list)
+    allocations = []
+    for kind, model, demand, unit, period, quantity in inventory_rows(requested, budget, cursor):
+        budget.remaining_ms()
+        if kind == "demand":
+            demands[demand] = (model, period, quantity)
+        elif kind == "unit":
+            units[model].append(unit)
+        elif kind == "block":
+            occupied[unit].append(period)
+        else:
+            allocations.append((model, demand, unit, period))
+    if len(demands) > budget.attempts:
+        raise SearchExhausted
+
+    for model_units in units.values():
+        model_units.sort()
+    ready = {unit for model_units in units.values() for unit in model_units}
+    fixed = Counter()
+    at_risk = set()
+    for model, demand, unit, period in allocations:
+        budget.remaining_ms()
+        if demand in demands:
+            demand_model, required, _ = demands[demand]
+            if (
+                demand_model != model
+                or unit not in ready
+                or period.lower > required.lower
+                or period.upper < required.upper
+                or any(overlaps(period, block) for block in occupied[unit])
+            ):
+                at_risk.add(demand_model)
+            fixed[demand] += 1
+        occupied[unit].append(period)
+
+    periods = {model: [proposed] for model, proposed in requested.items()}
+    for demand, (model, period, quantity) in sorted(demands.items()):
+        budget.remaining_ms()
+        if quantity > fixed[demand]:
+            periods[model].append((period, quantity - fixed[demand]))
+
+    results = {}
+    for model, (period, quantity) in requested.items():
+        if model in at_risk:
+            results[model] = Availability("unavailable", 0)
+            continue
+        try:
+            fits = assignments_fit(periods[model], occupied, units[model], budget)
+            budget.remaining_ms()
+            if fits:
+                results[model] = Availability("available", quantity)
+            else:
+                results[model] = Availability(
+                    "unavailable",
+                    verify_smaller_quantity(
+                        period, quantity, periods[model][1:], occupied, units[model], budget
+                    ),
+                )
+        except SearchExhausted:
+            results[model] = Availability("verification_unavailable")
+    return results
+
+
+def verify_smaller_quantity(period, quantity, confirmed, occupied, units, budget):
+    low, high = 0, min(quantity - 1, len(units))
+    try:
+        while low < high:
+            middle = (low + high + 1) // 2
+            fits = assignments_fit([(period, middle), *confirmed], occupied, units, budget)
+            budget.remaining_ms()
+            if fits:
+                low = middle
+            else:
+                high = middle - 1
+    except SearchExhausted:
+        # Keep only the quantity we could prove before the shared deadline.
+        return low or None
+    return low

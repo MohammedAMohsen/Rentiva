@@ -906,6 +906,127 @@ paths:
               schema:
                 $ref: '#/components/schemas/SetPasswordRetype'
           description: ''
+  /api/v1/cart/:
+    get:
+      operationId: cart_retrieve
+      parameters:
+      - in: query
+        name: merge_page
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      tags:
+      - cart
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+    patch:
+      operationId: cart_partial_update
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCartWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCartWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCartWriteRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartConflict'
+          description: ''
+  /api/v1/cart/merge/:
+    post:
+      operationId: cart_merge_create
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MergeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MergeRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartConflict'
+          description: ''
+  /api/v1/cart/quote/:
+    post:
+      operationId: cart_quote_create
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteCreateConflict'
+          description: ''
   /api/v1/catalog/:
     get:
       operationId: catalog_list
@@ -924,6 +1045,11 @@ paths:
           minLength: 1
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
       - in: query
         name: ordering
         schema:
@@ -963,6 +1089,12 @@ paths:
           type: string
           maxLength: 150
       - in: query
+        name: quantity
+        schema:
+          type: integer
+          maximum: 10000
+          minimum: 1
+      - in: query
         name: sector
         schema:
           type: string
@@ -982,6 +1114,11 @@ paths:
           type: string
           minLength: 1
           maxLength: 150
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
       - in: query
         name: tag
         schema:
@@ -1006,11 +1143,27 @@ paths:
     get:
       operationId: catalog_retrieve
       parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: quantity
+        schema:
+          type: integer
+          maximum: 10000
+          minimum: 1
       - in: path
         name: slug
         schema:
           type: string
         required: true
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
       tags:
       - catalog
       security:
@@ -1075,6 +1228,11 @@ paths:
       operationId: catalog_compare_list
       parameters:
       - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+      - in: query
         name: models
         schema:
           type: string
@@ -1088,6 +1246,17 @@ paths:
         description: رقم الصفحة ضمن النتائج المقسمة.
         schema:
           type: integer
+      - in: query
+        name: quantity
+        schema:
+          type: integer
+          maximum: 10000
+          minimum: 1
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
       tags:
       - catalog
       security:
@@ -1474,6 +1643,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PrivateProfile'
+          description: ''
+  /api/v1/quotes/{quote_id}/:
+    get:
+      operationId: quotes_retrieve
+      parameters:
+      - in: path
+        name: quote_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
           description: ''
   /api/v1/staff/catalog/:
     get:
@@ -2827,6 +3018,64 @@ components:
       required:
       - token
       - uid
+    AgreementContact:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 300
+        phone:
+          type: string
+          pattern: ^\+[1-9][0-9]{6,14}$
+          maxLength: 16
+        email:
+          type: string
+          format: email
+      required:
+      - email
+      - name
+      - phone
+    AgreementContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        phone:
+          type: string
+          minLength: 1
+          pattern: ^\+[1-9][0-9]{6,14}$
+          maxLength: 16
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+      - name
+      - phone
+    AgreementKind:
+      enum:
+      - personal
+      - organization
+      type: string
+      description: |-
+        * `personal` - personal
+        * `organization` - organization
+    AgreementRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/AgreementKind'
+        organization_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        contact:
+          $ref: '#/components/schemas/AgreementContactRequest'
+      required:
+      - kind
     Alias:
       type: object
       properties:
@@ -2850,6 +3099,16 @@ components:
       required:
       - language
       - value
+    AvailabilityEnum:
+      enum:
+      - available
+      - unavailable
+      - verification_unavailable
+      type: string
+      description: |-
+        * `available` - available
+        * `unavailable` - unavailable
+        * `verification_unavailable` - verification_unavailable
     Avatar:
       type: object
       properties:
@@ -2975,6 +3234,235 @@ components:
           type: string
       required:
       - access
+    CancellationTerms:
+      type: object
+      properties:
+        full_refund_before_hours:
+          type: integer
+        later_fee:
+          type: string
+      required:
+      - full_refund_before_hours
+      - later_fee
+    Cart:
+      type: object
+      properties:
+        revision:
+          type: integer
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartLine'
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        merges:
+          type: array
+          items:
+            $ref: '#/components/schemas/MergeIntent'
+        merge_count:
+          type: integer
+        next_merge_page:
+          type: integer
+          nullable: true
+        preview:
+          allOf:
+          - $ref: '#/components/schemas/CartPreview'
+          nullable: true
+          readOnly: true
+      required:
+      - end_date
+      - expires_at
+      - lines
+      - merge_count
+      - merges
+      - next_merge_page
+      - preview
+      - revision
+      - start_date
+    CartConflict:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        cart:
+          $ref: '#/components/schemas/Cart'
+      required:
+      - cart
+      - code
+      - detail
+    CartContents:
+      type: object
+      properties:
+        revision:
+          type: integer
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartLine'
+      required:
+      - end_date
+      - lines
+      - revision
+      - start_date
+    CartLine:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        model:
+          type: string
+          nullable: true
+        package:
+          type: string
+          nullable: true
+        package_version:
+          type: integer
+          nullable: true
+        quantity:
+          type: integer
+        excluded_optional:
+          type: array
+          items:
+            type: string
+      required:
+      - excluded_optional
+      - id
+      - model
+      - package
+      - package_version
+      - quantity
+    CartLineWriteRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        model:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        package:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        excluded_optional:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          maxItems: 100
+      required:
+      - quantity
+    CartPreview:
+      oneOf:
+      - $ref: '#/components/schemas/CartPricing'
+      - $ref: '#/components/schemas/CartPreviewProblem'
+    CartPreviewProblem:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        fields: {}
+      required:
+      - code
+    CartPricing:
+      type: object
+      properties:
+        checked_at:
+          type: string
+          format: date-time
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        timezone:
+          type: string
+        days:
+          type: integer
+        pickup_starts_at:
+          type: string
+          format: date-time
+        pickup_ends_at:
+          type: string
+          format: date-time
+        return_due_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        commercial_enabled:
+          type: boolean
+        policy_id:
+          type: integer
+          nullable: true
+        terms:
+          nullable: true
+        cancellation:
+          $ref: '#/components/schemas/CancellationTerms'
+        late_rate_rule:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PricedItem'
+      required:
+      - cancellation
+      - checked_at
+      - commercial_enabled
+      - currency
+      - currency_exponent
+      - days
+      - deposit_minor
+      - end_date
+      - items
+      - late_rate_rule
+      - pickup_ends_at
+      - pickup_starts_at
+      - policy_id
+      - rent_minor
+      - return_due_at
+      - start_date
+      - terms
+      - timezone
     CatalogDetail:
       type: object
       properties:
@@ -3007,6 +3495,15 @@ components:
           type: string
           readOnly: true
           default: not_checked
+        availability_checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        verified_quantity:
+          type: integer
+          readOnly: true
+          nullable: true
         description:
           readOnly: true
         guide:
@@ -3039,6 +3536,7 @@ components:
       required:
       - accessories
       - availability
+      - availability_checked_at
       - brand
       - category
       - description
@@ -3052,6 +3550,7 @@ components:
       - slug
       - specifications
       - tags
+      - verified_quantity
     CatalogModel:
       type: object
       properties:
@@ -3084,8 +3583,18 @@ components:
           type: string
           readOnly: true
           default: not_checked
+        availability_checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        verified_quantity:
+          type: integer
+          readOnly: true
+          nullable: true
       required:
       - availability
+      - availability_checked_at
       - brand
       - category
       - names
@@ -3093,6 +3602,7 @@ components:
       - sector
       - sku
       - slug
+      - verified_quantity
     CatalogPackage:
       type: object
       properties:
@@ -3562,6 +4072,41 @@ components:
           minLength: 1
       required:
       - email
+    MergeIntent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        guest:
+          $ref: '#/components/schemas/CartContents'
+      required:
+      - guest
+      - id
+    MergeRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        merge_id:
+          type: string
+          format: uuid
+        period:
+          $ref: '#/components/schemas/PeriodEnum'
+        keep_lines:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 200
+      required:
+      - keep_lines
+      - merge_id
+      - period
+      - revision
     ModelImageWriteRequest:
       type: object
       properties:
@@ -3697,6 +4242,8 @@ components:
         configuration:
           type: object
           additionalProperties: {}
+          description: Allowlisted pickup details and optional versioned currency
+            and calendar. Omitted currency and calendar inherit from the active version.
         commercial_enabled:
           type: boolean
           default: false
@@ -4209,6 +4756,26 @@ components:
             type: string
             minLength: 1
             maxLength: 120
+    PatchedCartWriteRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartLineWriteRequest'
     PatchedCategoryRequest:
       type: object
       properties:
@@ -4367,6 +4934,14 @@ components:
           maxLength: 80
         physical_state:
           $ref: '#/components/schemas/PhysicalStateEnum'
+    PeriodEnum:
+      enum:
+      - account
+      - guest
+      type: string
+      description: |-
+        * `account` - account
+        * `guest` - guest
     PhysicalStateEnum:
       enum:
       - ready
@@ -4436,8 +5011,13 @@ components:
           type: string
           readOnly: true
           nullable: true
+        currency_exponent:
+          type: integer
+          readOnly: true
+          nullable: true
       required:
       - currency
+      - currency_exponent
       - daily_minor
       - deposit_minor
       - version
@@ -4478,6 +5058,72 @@ components:
       required:
       - daily_minor
       - deposit_minor
+    PricedItem:
+      type: object
+      properties:
+        cart_line:
+          type: string
+          format: uuid
+        model:
+          type: string
+        quantity:
+          type: integer
+        package:
+          type: string
+          nullable: true
+        package_version:
+          type: integer
+          nullable: true
+        package_labels: {}
+        essential:
+          type: boolean
+          nullable: true
+        availability:
+          $ref: '#/components/schemas/AvailabilityEnum'
+        requested_model_quantity:
+          type: integer
+        verified_model_quantity:
+          type: integer
+          nullable: true
+        model_id:
+          type: integer
+        sku:
+          type: string
+        names: {}
+        specifications:
+          type: array
+          items: {}
+        accessories:
+          type: array
+          items: {}
+        price_version:
+          type: integer
+        daily_minor:
+          type: string
+        unit_deposit_minor:
+          type: string
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        model_policy_id:
+          type: integer
+          nullable: true
+        model_terms:
+          nullable: true
+        occupancy_ends_at:
+          type: string
+          format: date-time
+      required:
+      - availability
+      - cart_line
+      - essential
+      - model
+      - package
+      - package_version
+      - quantity
+      - requested_model_quantity
+      - verified_model_quantity
     PrivateProfile:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -4663,6 +5309,74 @@ components:
       description: |-
         * `avatar` - Avatar
         * `catalog_image` - Catalog Image
+    Quote:
+      type: object
+      properties:
+        quote_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        expired:
+          type: boolean
+          readOnly: true
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        agreement:
+          $ref: '#/components/schemas/SavedAgreement'
+      required:
+      - agreement
+      - created_at
+      - currency
+      - currency_exponent
+      - deposit_minor
+      - expired
+      - expires_at
+      - quote_id
+      - rent_minor
+      - revision
+    QuoteConflict:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        preview:
+          $ref: '#/components/schemas/CartPricing'
+      required:
+      - code
+      - detail
+      - preview
+    QuoteCreateConflict:
+      oneOf:
+      - $ref: '#/components/schemas/CartConflict'
+      - $ref: '#/components/schemas/QuoteConflict'
+    QuoteCreateRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        agreement:
+          $ref: '#/components/schemas/AgreementRequest'
+      required:
+      - agreement
+      - revision
     RelationEnum:
       enum:
       - rentable
@@ -4678,6 +5392,89 @@ components:
           type: string
       required:
       - access
+    SavedAgreement:
+      type: object
+      properties:
+        checked_at:
+          type: string
+          format: date-time
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        timezone:
+          type: string
+        days:
+          type: integer
+        pickup_starts_at:
+          type: string
+          format: date-time
+        pickup_ends_at:
+          type: string
+          format: date-time
+        return_due_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        commercial_enabled:
+          type: boolean
+        policy_id:
+          type: integer
+          nullable: true
+        terms:
+          nullable: true
+        cancellation:
+          $ref: '#/components/schemas/CancellationTerms'
+        late_rate_rule:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PricedItem'
+        schema:
+          type: integer
+        kind:
+          $ref: '#/components/schemas/AgreementKind'
+        organization_name:
+          type: string
+          nullable: true
+        contact:
+          $ref: '#/components/schemas/AgreementContact'
+        language:
+          $ref: '#/components/schemas/PreferredLanguageEnum'
+      required:
+      - cancellation
+      - checked_at
+      - commercial_enabled
+      - contact
+      - currency
+      - currency_exponent
+      - days
+      - deposit_minor
+      - end_date
+      - items
+      - kind
+      - language
+      - late_rate_rule
+      - organization_name
+      - pickup_ends_at
+      - pickup_starts_at
+      - policy_id
+      - rent_minor
+      - return_due_at
+      - schema
+      - start_date
+      - terms
+      - timezone
     Sector:
       type: object
       properties:

@@ -1,9 +1,10 @@
 from django.db import connection, transaction
 from django.db.transaction import TransactionManagementError
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ValidationError
 
 from .access import lock_access
 from .models import AuditEvent, OperatingState, OperatingVersion, PolicyVersion
+from .operating_serializers import CalendarSerializer, CurrencySerializer
 
 
 class CommercialOperationsDisabled(APIException):
@@ -12,9 +13,13 @@ class CommercialOperationsDisabled(APIException):
     default_detail = "Commercial operations have not opened."
 
 
+def current_operating_version():
+    state = OperatingState.objects.select_related("active_version__policy").filter(pk=1).first()
+    return state.active_version if state else None
+
+
 def operating_status():
-    state = OperatingState.objects.select_related("active_version").filter(pk=1).first()
-    version = state.active_version if state else None
+    version = current_operating_version()
     enabled = bool(version and version.commercial_enabled and version.policy_approved)
     return {
         "rentals_enabled": enabled,
@@ -40,7 +45,27 @@ def publish_operating_version(actor, configuration, *, commercial_enabled=False,
     # A client cannot turn incomplete configuration into an approved operator.
     if commercial_enabled:
         raise CommercialOperationsDisabled()
-    policy = state.active_version.policy if state.active_version_id else None
+    previous = state.active_version
+    previous_configuration = previous.configuration if previous else {}
+    configuration = dict(configuration)
+    for key, serializer_class in (
+        ("calendar", CalendarSerializer),
+        ("currency", CurrencySerializer),
+    ):
+        if key in configuration:
+            serializer = serializer_class(data=configuration[key])
+            if not serializer.is_valid():
+                raise ValidationError({key: serializer.errors})
+            configuration[key] = dict(serializer.data)
+        elif key in previous_configuration:
+            configuration[key] = previous_configuration[key]
+    # Minor-unit amounts in published versions must retain their meaning.
+    if (
+        "currency" in previous_configuration
+        and configuration["currency"] != previous_configuration["currency"]
+    ):
+        raise ValidationError({"currency": "The configured price currency is already in use."})
+    policy = previous.policy if previous else None
     if terms is not None and (policy is None or policy.terms != terms):
         policy = PolicyVersion.objects.create(terms=terms)
     version = OperatingVersion.objects.create(

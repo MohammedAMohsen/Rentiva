@@ -67,6 +67,7 @@ CORS_ALLOWED_ORIGINS = env_list(
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = (*default_headers, 'x-file-reference')
 REFRESH_COOKIE_NAME = 'rentiva_refresh'
+GUEST_CART_COOKIE_NAME = 'rentiva_cart'
 
 # Needs the scheme, unlike ALLOWED_HOSTS.
 CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS')
@@ -314,6 +315,8 @@ REST_FRAMEWORK = {
         'auth': '10/min',
         # Search and comparison share a tighter scope than general API traffic.
         'search': '20/min',
+        'cart': '30/min',
+        'quote': '20/min',
         'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
     },
 }
@@ -343,6 +346,7 @@ SPECTACULAR_SETTINGS = {
             ('suspended', 'Suspended'), ('archived', 'Archived'),
         ],
         'CatalogStatusAction': ['published', 'suspended', 'archived'],
+        'AgreementKind': ['personal', 'organization'],
         'SpecificationKind': [
             ('text', 'Text'), ('integer', 'Integer'), ('decimal', 'Decimal'),
             ('boolean', 'Boolean'), ('enum', 'Enum'),
@@ -509,14 +513,19 @@ CELERY_BEAT_SCHEDULE = {
 PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
 PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
 STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))
+GUEST_CART_SECONDS = int(os.getenv('GUEST_CART_SECONDS', '604800'))
+QUOTE_SECONDS = int(os.getenv('QUOTE_SECONDS', '900'))
 for setting_name, setting_value in (
     ('PRIVATE_DOWNLOAD_SECONDS', PRIVATE_DOWNLOAD_SECONDS),
     ('PRIVATE_FILE_GRACE_SECONDS', PRIVATE_FILE_GRACE_SECONDS),
     ('STAFF_INVITATION_SECONDS', STAFF_INVITATION_SECONDS),
+    ('GUEST_CART_SECONDS', GUEST_CART_SECONDS),
+    ('QUOTE_SECONDS', QUOTE_SECONDS),
 ):
     if setting_value <= 0:
         raise ImproperlyConfigured(f'{setting_name} must be positive.')
 CELERY_BEAT_SCHEDULE.update({
+    'cleanup-guest-carts': {'task': 'apps.rentals.tasks.cleanup_guest_carts', 'schedule': 3600.0},
     'resume-private-files': {'task': 'apps.files.tasks.resume_pending_files', 'schedule': 60.0},
     'cleanup-private-files': {'task': 'apps.files.tasks.cleanup_private_files', 'schedule': 3600.0},
     'resume-staff-invitations': {'task': 'apps.accounts.staff_tasks.resume_staff_invitations', 'schedule': 60.0},
@@ -567,7 +576,8 @@ if SENTRY_DSN and not DEBUG and not TESTING:
         include_local_variables=False,
         max_request_body_size='never',
         event_scrubber=EventScrubber(
-            denylist=[*DEFAULT_DENYLIST, REFRESH_COOKIE_NAME, 'x-file-reference',
+            denylist=[*DEFAULT_DENYLIST, REFRESH_COOKIE_NAME, GUEST_CART_COOKIE_NAME,
+                      'x-file-reference',
                       'download_reference', 'reference', 'storage_key', 'source_key'],
             recursive=True,
         ),

@@ -1,6 +1,6 @@
 # Stage 05 build plan
 
-Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes. The owner authorized slice 02 on 2026-11-09. There are no time estimates.
+Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes. The owner accepted slice 02 and authorized slice 03 on 2026-11-09. There are no time estimates.
 
 ## Owner approval and persistent review authorization
 
@@ -114,6 +114,8 @@ Required A-01R cases: signup without image; null/clear semantics; each accepted 
 - Read: `05`, `06`, `12`, `14`, ADR-001/008. New tools: none initially; `pg_trgm` requires measured need and a prior card/approval. Implementer + independent reviewer for publication and inventory boundaries.
 
 ### 03 — Cart, calendar, quotes and allocation feasibility
+
+[Owner-approved development, test and presentation settings](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) cover O-01, guest/quote expiry and the approved `btree_gist` card. Production policy remains open.
 
 **Goal:** guest/account choices survive merging and yield a current priced quote without reserving inventory or money.
 
@@ -258,7 +260,8 @@ At a new session or context compaction, use Backend §11's light restart: progre
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
-| 03–14 | Record separately before each authorized slice | Not started |
+| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete locally 2026-11-09; local, independent and periodic reviews passed. Publication evidence follows in PUBLICATION.md. |
+| 04–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -286,7 +289,7 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 |---|---|---|
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
 | First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
-| O-01 | Owner supplies HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Use explicitly labelled isolated test fixtures until reviewed; persist events in UTC. | Calendar/quotes in 03, money in 04, commercial opening |
+| O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
 | O-02 | Owner reviews proof types/sizes, temporary/evidence/backup retention and final closure/minimization. Start with accepted images; PDF needs its own approved inspection. | Evidence policy in 04/07/10 and closure in 09 |
 | Financial channel scope | Confirm how the actual receiving channel identifies one transfer and verifies/masks refund sources. Manual matching remains required. | 04 matching and 09 refund destinations |
 | O-04 | Owner supplies support hours/reminder/delayed-support-mail timings. Arabic fallback with English/account preference stays approved. | 10–11 configured schedules |
@@ -319,4 +322,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 requires the owner's next instruction. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 passed its local and independent gates. Stop for owner review after publication and CI verification. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.

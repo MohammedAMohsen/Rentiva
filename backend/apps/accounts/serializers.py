@@ -26,6 +26,8 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.files.serializers import AvatarSerializer
+from apps.rentals.cart import link_guest_cart
+from apps.rentals.cart_cookie import read_cart_cookie
 
 from .models import Profile, User
 from .services import create_user_with_unique_username
@@ -75,6 +77,9 @@ class CustomUserCreateSerializer(UserCreatePasswordRetypeSerializer):
             if djoser_settings.SEND_ACTIVATION_EMAIL:
                 user.is_active = False
                 user.save(update_fields=["is_active"])
+            request = self.context.get("request")
+            if request:
+                link_guest_cart(user, read_cart_cookie(request), allow_inactive=True)
         return user
 
 
@@ -365,7 +370,7 @@ class LoginSerializer(TokenObtainPairSerializer):
         if self.username_field in attrs:
             attrs[self.username_field] = attrs[self.username_field].lower()
         try:
-            return super().validate(attrs)
+            tokens = super().validate(attrs)
         except AuthenticationFailed:
             user = getattr(self, "user", None)
             if user is not None and not user.is_active:
@@ -374,3 +379,8 @@ class LoginSerializer(TokenObtainPairSerializer):
                     raise AccountDisabled() from None
                 raise AccountInactive() from None
             raise
+
+        request = self.context.get("request")
+        if request:
+            link_guest_cart(self.user, read_cart_cookie(request))
+        return tokens

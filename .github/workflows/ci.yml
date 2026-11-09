@@ -119,6 +119,7 @@ jobs:
       # locally, not asserted against a shared CI runner's wall clock.
       - run: python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
       - run: python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
+      - run: python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json
 
   # Uncomment once the project has a frontend/ directory.
   #

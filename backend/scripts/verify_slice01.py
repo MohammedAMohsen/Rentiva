@@ -357,7 +357,7 @@ def benchmark_routes(web_port, content, report, *, functional_only=False):
                 raise AssertionError(f"Benchmark {route} missed its reviewed p95 target.")
 
 
-def run(output, *, functional_only=False, catalog_scenario=None):
+def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=None):
     values = {**dotenv_values(BACKEND / ".env"), **os.environ}
     expected_database = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_db"
     host = values.get("DB_HOST", "")
@@ -366,7 +366,7 @@ def run(output, *, functional_only=False, catalog_scenario=None):
         host not in ("", "127.0.0.1", "localhost") and not local_socket
     ):
         raise RuntimeError("This verifier requires the documented local development connection.")
-    slice_name = "slice02" if catalog_scenario else "slice01"
+    slice_name = scenario_name or ("slice02" if catalog_scenario else "slice01")
     database = f"rentiva_{slice_name}_{uuid.uuid4().hex[:12]}"
     db_options = {
         "user": values["DB_USER"],

@@ -5,6 +5,7 @@ from django.contrib.postgres.expressions import ArraySubquery
 from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import JSONObject
 
+from apps.accounts.models import OperatingState
 from apps.files.models import FileObject
 
 from .models import (
@@ -33,7 +34,9 @@ def published_models():
 
 def with_prices(queryset):
     price = ModelPriceVersion.objects.filter(model_id=OuterRef("pk")).order_by("-version")
+    state = OperatingState.objects.filter(pk=1)
     return queryset.annotate(
+        headquarters_currency=Subquery(state.values("active_version__configuration__currency")[:1]),
         price_version=Subquery(price.values("version")[:1]),
         daily_minor=Subquery(price.values("daily_minor")[:1]),
         deposit_minor=Subquery(price.values("deposit_minor")[:1]),

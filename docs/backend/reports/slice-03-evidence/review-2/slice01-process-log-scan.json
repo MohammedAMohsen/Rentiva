@@ -1,0 +1,16 @@
+[
+  {
+    "web": {
+      "lines": 38,
+      "error_markers": 0
+    },
+    "worker": {
+      "lines": 18,
+      "error_markers": 0
+    },
+    "nginx-error": {
+      "lines": 0,
+      "error_markers": 0
+    }
+  }
+]

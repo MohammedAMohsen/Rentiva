@@ -1,4 +1,8 @@
-from django.contrib.postgres.fields import DateTimeRangeField
+import uuid
+
+from django.conf import settings
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DateTimeRangeField, RangeOperators
 from django.contrib.postgres.indexes import GistIndex
 from django.db import models
 from django.db.models import Q
@@ -59,3 +63,169 @@ class UnitBlock(models.Model):
                 name="unit_block_bounded_half_open",
             ),
         ]
+
+
+class CapacityDemand(models.Model):
+    booking_id = models.UUIDField()
+    line_key = models.UUIDField()
+    model = models.ForeignKey("catalog.EquipmentModel", on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    period = DateTimeRangeField()
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        indexes = [
+            GistIndex(
+                fields=["model", "period"],
+                condition=Q(active=True),
+                name="active_capacity_period_gist",
+            )
+        ]
+        constraints = [
+            models.CheckConstraint(condition=Q(quantity__gt=0), name="capacity_positive_quantity"),
+            models.CheckConstraint(
+                condition=Q(
+                    period__isempty=False,
+                    period__lower_inf=False,
+                    period__upper_inf=False,
+                    period__lower_inc=True,
+                    period__upper_inc=False,
+                ),
+                name="capacity_bounded_half_open",
+            ),
+        ]
+
+
+class RentalSlot(models.Model):
+    booking_id = models.UUIDField()
+    line_key = models.UUIDField()
+    ordinal = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["booking_id", "line_key", "ordinal"],
+                name="rental_slot_unique",
+            ),
+        ]
+
+
+class Allocation(models.Model):
+    demand = models.ForeignKey(CapacityDemand, on_delete=models.PROTECT)
+    slot = models.ForeignKey(RentalSlot, on_delete=models.PROTECT)
+    unit = models.ForeignKey(Unit, on_delete=models.PROTECT)
+    period = DateTimeRangeField()
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(
+                    period__isempty=False,
+                    period__lower_inf=False,
+                    period__upper_inf=False,
+                    period__lower_inc=True,
+                    period__upper_inc=False,
+                ),
+                name="allocation_bounded_half_open",
+            ),
+            models.UniqueConstraint(
+                fields=["slot"],
+                condition=Q(active=True),
+                name="allocation_active_slot_unique",
+            ),
+            ExclusionConstraint(
+                name="allocation_active_unit_period_excl",
+                expressions=[("unit", RangeOperators.EQUAL), ("period", RangeOperators.OVERLAPS)],
+                condition=Q(active=True),
+            ),
+        ]
+
+
+class Cart(models.Model):
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+    guest_digest = models.CharField(max_length=64, null=True, unique=True, editable=False)
+    start_date = models.DateField(null=True)
+    end_date = models.DateField(null=True)
+    revision = models.PositiveBigIntegerField(default=0)
+    expires_at = models.DateTimeField(null=True, db_index=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(guest_digest__isnull=True, expires_at__isnull=True)
+                    | Q(owner__isnull=True, guest_digest__isnull=False, expires_at__isnull=False)
+                ),
+                name="cart_owner_or_guest",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(start_date__isnull=True, end_date__isnull=True)
+                    | Q(
+                        start_date__isnull=False,
+                        end_date__gte=models.F("start_date"),
+                        end_date__isnull=False,
+                    )
+                ),
+                name="cart_valid_dates",
+            ),
+        ]
+
+
+class CartLine(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="lines")
+    model = models.ForeignKey("catalog.EquipmentModel", null=True, on_delete=models.PROTECT)
+    package_version = models.ForeignKey(
+        "catalog.PackageVersion", null=True, on_delete=models.PROTECT
+    )
+    excluded_optional = models.JSONField(default=list)
+    quantity = models.PositiveBigIntegerField()
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(model__isnull=False, package_version__isnull=True)
+                    | Q(model__isnull=True, package_version__isnull=False)
+                ),
+                name="cart_line_model_or_package",
+            ),
+            models.CheckConstraint(condition=Q(quantity__gt=0), name="cart_line_positive_quantity"),
+        ]
+
+
+class MergeIntent(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    account = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    guest_cart = models.OneToOneField(Cart, on_delete=models.PROTECT)
+    account_revision = models.PositiveBigIntegerField()
+    guest_revision = models.PositiveBigIntegerField()
+    resolved_at = models.DateTimeField(null=True)
+    resolution_digest = models.CharField(max_length=64, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["account", "resolved_at"])]
+        ordering = ["id"]
+
+
+class Quote(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="authored_quotes"
+    )
+    channel = models.CharField(max_length=16, default="cart", editable=False)
+    cart = models.ForeignKey(Cart, null=True, on_delete=models.PROTECT)
+    revision = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField()
+    expires_at = models.DateTimeField()
+    operating_version = models.ForeignKey("accounts.OperatingVersion", on_delete=models.PROTECT)
+    policy = models.ForeignKey("accounts.PolicyVersion", null=True, on_delete=models.PROTECT)
+    currency = models.CharField(max_length=3)
+    currency_exponent = models.PositiveSmallIntegerField()
+    rent_minor = models.PositiveBigIntegerField()
+    deposit_minor = models.PositiveBigIntegerField()
+    agreement = models.JSONField()

@@ -52,10 +52,16 @@ class PolicySerializer(serializers.ModelSerializer):
 
 
 class OperatingWriteSerializer(serializers.Serializer):
-    configuration = serializers.DictField()
+    configuration = serializers.DictField(
+        help_text=(
+            "Allowlisted pickup details and optional versioned currency and calendar. "
+            "Omitted currency and calendar inherit from the active version."
+        )
+    )
     commercial_enabled = serializers.BooleanField(default=False)
     terms = serializers.DictField(
-        child=serializers.CharField(max_length=20000), required=False,
+        child=serializers.CharField(max_length=20000),
+        required=False,
     )
 
     def validate_terms(self, value):
@@ -64,12 +70,11 @@ class OperatingWriteSerializer(serializers.Serializer):
         return value
 
     def validate_configuration(self, value):
-        # Only public/contact presentation belongs in the first configuration
-        # slice. Calendar, currency and opening policy await their own review.
-        allowed = {"pickup_address", "pickup_directions", "contact_email"}
-        if set(value) - allowed:
+        public_fields = {"pickup_address", "pickup_directions", "contact_email"}
+        if set(value) - public_fields - {"calendar", "currency"}:
             raise serializers.ValidationError("Unsupported operating configuration field.")
-        for key, item in value.items():
+        for key in public_fields & value.keys():
+            item = value[key]
             if not isinstance(item, str) or len(item) > 1000:
                 raise serializers.ValidationError("Use text values of at most 1000 characters.")
             if key == "contact_email":
@@ -83,7 +88,12 @@ class OperatingSerializer(serializers.ModelSerializer):
     class Meta:
         model = OperatingVersion
         fields = (
-            "id", "configuration", "commercial_enabled", "gateway_state", "created_at", "policy",
+            "id",
+            "configuration",
+            "commercial_enabled",
+            "gateway_state",
+            "created_at",
+            "policy",
         )
         read_only_fields = fields
 

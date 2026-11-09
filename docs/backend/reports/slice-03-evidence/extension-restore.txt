@@ -1,0 +1,53 @@
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, files, rentals, sessions, silk, token_blacklist
+Running migrations:
+  Applying rentals.0003_carts_and_quotes... OK
+48 objects imported automatically (use -v 2 for details).
+
+  extname   | extversion
+------------+------------
+ btree_gist | 1.8
+(1 row)
+
+              conname               |                        pg_get_constraintdef
+------------------------------------+--------------------------------------------------------------------
+ allocation_active_unit_period_excl | EXCLUDE USING gist (unit_id WITH =, period WITH &&) WHERE (active)
+(1 row)
+
+GRANT
+GRANT
+GRANT
+   current_user    | db_create | schema_create
+-------------------+-----------+---------------
+ rentiva03_runtime | f         | f
+(1 row)
+
+NOTICE:  Restored exclusion rejected overlap with SQLSTATE 23P01
+DO
+ total | active
+-------+--------
+     2 |      1
+(1 row)
+
+Operations to perform:
+  Target specific migration: 0001_initial, from rentals
+Running migrations:
+  Rendering model states... DONE
+  Unapplying rentals.0003_carts_and_quotes... OK
+  Unapplying rentals.0002_capacity_foundation... OK
+  extname   | extversion
+------------+------------
+ btree_gist | 1.8
+(1 row)
+
+ allocation_removed
+--------------------
+ t
+(1 row)
+
+Operations to perform:
+  Apply all migrations: rentals
+Running migrations:
+  Applying rentals.0002_capacity_foundation... OK
+  Applying rentals.0003_carts_and_quotes... OK
+PostgreSQL 16 available extension version: 1.7

@@ -196,3 +196,9 @@ When the existing optional Sentry configuration is enabled, request-body and loc
 Catalog image uploads share the existing file limits and `FILE_UPLOAD_RATE`. The worker stores their normalized WebP under a separate prefix in `PRIVATE_MEDIA_ROOT`. Leave the private root outside any public web-server alias. The public image endpoint checks the current model publication and link before serving the verified image.
 
 Public pickup settings and bilingual terms are published through `/api/v1/staff/settings/`. O-01 supplies the headquarters currency and calendar in the dependent slices. Catalog prices store integer minor units and expose a null currency until that decision is implemented.
+
+## Slice 03 preview settings
+
+`GUEST_CART_SECONDS` and `QUOTE_SECONDS` accept positive integers. The isolated defaults are `604800` (seven days since the last edit) and `900` (15 minutes from quote creation). The first edit sets the host-only `rentiva_cart` cookie. Only its digest is stored. CSRF protects guest edits and account transitions that consume the cookie.
+
+The HQ calendar, timezone, single currency and feasibility limits belong to the active PostgreSQL operating version. The demo command installs the reviewed Asia/Gaza and USD values in isolated databases. Commercial opening and the actual operating configuration require their own approval.

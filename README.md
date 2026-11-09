@@ -93,10 +93,18 @@ No avatar is required at signup. The no-avatar booking case remains a slice 05 t
 ## Stage 05 slice 02 API
 
 - `GET /api/v1/catalog/` lists published equipment. It supports mixed-script search, sector/category/brand/tag/specification filters, minor-unit price ranges and deterministic ordering.
-- `GET /api/v1/catalog/{slug}/` and `/catalog/compare/?models=first,second` expose public specifications, related accessories, guides and verified images. Dated availability reports `not_checked` until slice 03. Public prices carry `currency: null` pending O-01.
+- `GET /api/v1/catalog/{slug}/` and `/catalog/compare/?models=first,second` expose public specifications, related accessories, guides and verified images. Undated availability reports `not_checked`. Public prices use the configured HQ currency when present.
 - `GET /api/v1/catalog/{sectors,categories,brands,tags,specifications,packages}/` supplies browsable taxonomy, filters and published packages. A package is public while all its current components are public.
 - `GET /api/v1/policies/current/` returns published bilingual terms and allowlisted headquarters pickup details. `settings.manage` controls changes through the versioned staff settings route.
 - `/api/v1/staff/catalog/` requires `catalog.manage` and handles catalog setup, price and package versions, image links and publication states. `/api/v1/staff/units/` requires `operations` and manages asset records and maintenance windows.
 - Upload `catalog_image` through `POST /api/v1/files/` as the catalog editor. After the worker marks it ready, use the signed private preview, then link it by ID to a model image slot. The public route serves the verified WebP only while the image link and model publication are current.
 
 The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and reproducible runtime checks. The [slice report](docs/backend/reports/slice-02.md) covers tests, measurements and review.
+
+## Stage 05 slice 03 API
+
+- `GET/PATCH /api/v1/cart/` reads or edits one owner cart. An anonymous edit needs CSRF and creates a guest cookie. A guest cart expires seven days from its last edit with the approved isolated defaults.
+- Registration binds the guest cart before activation. Login merges matching periods or keeps both periods and choices in an owner-only merge intent. `POST /api/v1/cart/merge/` resolves a conflict with the current revision, the selected period and the retained line IDs.
+- `POST /api/v1/cart/quote/` issues a 15-minute owner quote, and `GET /api/v1/quotes/{quote_id}/` reads its saved agreement. A quote has separate rental and deposit amounts in integer-string minor units. It does not reserve equipment or charge the customer.
+- Catalog list, detail and comparison accept `start_date`, `end_date` and optional `quantity`. Dated responses report verified availability, a check time and the quantity proved when the requested amount cannot fit.
+- Publish the approved preview calendar using `python manage.py publish_demo_calendar <manager-email> --isolated` on a disposable database. See the [local and Postman guide](docs/backend/SLICE-03-LOCAL.md).

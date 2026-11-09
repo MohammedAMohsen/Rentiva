@@ -73,7 +73,20 @@ class SpecificationSerializer(serializers.ModelSerializer):
         fields = ("id", "category", "key", "labels", "kind", "unit", "enum_values", "filterable")
 
 
-class CatalogQuerySerializer(serializers.Serializer):
+class CatalogDatesSerializer(serializers.Serializer):
+    start_date = serializers.DateField(required=False)
+    end_date = serializers.DateField(required=False)
+    quantity = serializers.IntegerField(min_value=1, max_value=10000, required=False)
+
+    def validate(self, values):
+        if ("start_date" in values) != ("end_date" in values):
+            raise serializers.ValidationError({"dates": "Provide both pickup and return dates."})
+        if "quantity" in values and "start_date" not in values:
+            raise serializers.ValidationError({"quantity": "Provide dates to check a quantity."})
+        return values
+
+
+class CatalogQuerySerializer(CatalogDatesSerializer):
     q = serializers.CharField(max_length=150, allow_blank=True, required=False)
     sector = serializers.SlugField(max_length=80, required=False)
     category = serializers.SlugField(max_length=80, required=False)
@@ -88,6 +101,7 @@ class CatalogQuerySerializer(serializers.Serializer):
     )
 
     def validate(self, values):
+        values = super().validate(values)
         key = search_key(values.get("q", ""))
         if len(key.split()) > 8:
             raise serializers.ValidationError({"q": "Use at most eight search terms."})
@@ -100,7 +114,7 @@ class CatalogQuerySerializer(serializers.Serializer):
         return values
 
 
-class ComparisonSerializer(serializers.Serializer):
+class ComparisonSerializer(CatalogDatesSerializer):
     models = serializers.CharField(
         max_length=809, help_text="Two to ten comma-separated model slugs."
     )
@@ -117,7 +131,12 @@ class PriceSerializer(serializers.Serializer):
     version = serializers.IntegerField(source="price_version")
     daily_minor = serializers.IntegerField()
     deposit_minor = serializers.IntegerField()
-    currency = serializers.CharField(read_only=True, default=None, allow_null=True)
+    currency = serializers.CharField(
+        source="headquarters_currency.code", read_only=True, default=None, allow_null=True
+    )
+    currency_exponent = serializers.IntegerField(
+        source="headquarters_currency.exponent", read_only=True, default=None, allow_null=True
+    )
 
 
 class CatalogModelSerializer(serializers.ModelSerializer):
@@ -126,10 +145,25 @@ class CatalogModelSerializer(serializers.ModelSerializer):
     brand = serializers.SlugField(source="brand.slug", read_only=True)
     price = PriceSerializer(source="*", read_only=True)
     availability = serializers.CharField(read_only=True, default="not_checked")
+    verified_quantity = serializers.IntegerField(read_only=True, default=None, allow_null=True)
+    availability_checked_at = serializers.DateTimeField(
+        read_only=True, default=None, allow_null=True
+    )
 
     class Meta:
         model = EquipmentModel
-        fields = ("slug", "sku", "names", "sector", "category", "brand", "price", "availability")
+        fields = (
+            "slug",
+            "sku",
+            "names",
+            "sector",
+            "category",
+            "brand",
+            "price",
+            "availability",
+            "availability_checked_at",
+            "verified_quantity",
+        )
         read_only_fields = fields
 
 
