@@ -17,10 +17,14 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 ## Slice 02
 
 - Owner authorization, clean starting ref and remote match are recorded in [slice-02-start.json](slice-02-start.json).
-- The [local ten-step gate](reports/slice-02-evidence/gate-accepted/results.json) and [independent review](reviews/slice-02-review-3.md) passed. Both test modes discovered 241 tests, with two inherited default skips. The [runtime](reports/slice-02-evidence/runtime.json) passed 68 assertions across 34 documented requests. Remote and CI evidence follows the code checkpoint.
+- The [local ten-step gate](reports/slice-02-evidence/gate-accepted/results.json) and [independent review](reviews/slice-02-review-3.md) passed. Both test modes discovered 241 tests, with two inherited default skips. The [runtime](reports/slice-02-evidence/runtime.json) passed 68 assertions across 34 documented requests.
+
+- Code checkpoint [`c34676115a75bf5054143daea8fd463f2cc6ac24`](https://github.com/MohammedAMohsen/Rentiva/commit/c34676115a75bf5054143daea8fd463f2cc6ac24) was pushed normally to the existing private `main`. The live remote ref matched the code checkpoint immediately after push.
+- [GitHub CI run 42582633617](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42582633617) passed on Ubuntu 24.04, Python 3.12 and PostgreSQL 16. The job ran both 241-test modes, the strict audit and schema check, and the real runtime exercises for slices 01 and 02. The [job and step results](reports/slice-02-evidence/github-code-ci.json) and [test and runtime summary](reports/slice-02-evidence/github-code-ci-summary.txt) record the result.
+- This following metadata commit records the code checkpoint and completed CI. It changes documentation and evidence only. Use `git log -1`, `git status` and the live remote ref for the current closing metadata SHA.
 
 ## Next-session handoff
 
-The owner authorized slice 02 on 2026-11-09. The [slice 02 starting ref](slice-02-start.json) matches the live remote main. See [progress](PROGRESS.md) and the [slice report](reports/slice-02.md) for its implementation and review state. Independent review and successful-slice publication authorizations persist; full-system review checkpoints remain after 03/06/09/12, after 10 and after 13 before 14.
+Slice 02 is published and GitHub CI passed. Use [progress](PROGRESS.md) and the [slice report](reports/slice-02.md) when the owner requests slice 03. Independent review and successful-slice publication authorizations persist; full-system review checkpoints remain after 03/06/09/12, after 10 and after 13 before 14.
 
 O-01 HQ/calendar/currency choices remain needed before the dependent 03/04 work and commercial opening; O-02 evidence/retention and financial-channel decisions remain with 04 onward; later support/provider choices remain O-04/O-05. `pg_trgm` is not selected; a measured need and approved tool card would precede use. No production deployment, provider activation or commercial opening is authorized by Git publication.

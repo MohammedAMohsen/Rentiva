@@ -39,6 +39,8 @@ The local p95 target is 400 ms. The evidence includes the PostgreSQL query plan 
 
 The backend CI job now uses Ubuntu 24.04, `actions/checkout@v7.0.1` and `actions/setup-python@v6`. The workflow retains the prior functional exercise, adds the slice 02 curl/worker exercise and runs the audit with `--strict`. [Runner image transition](https://github.com/actions/runner-images/issues/14748) · [Checkout releases](https://github.com/actions/checkout/releases) · [Setup Python releases](https://github.com/actions/setup-python/releases)
 
+The code checkpoint `c346761` passed all GitHub checks, including the two 241-test modes and both real-runtime exercises. [GitHub Actions](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42582633617) · [Publication evidence](../PUBLICATION.md)
+
 ## Interview questions
 
 - **How can two valid-looking parent edits create a cycle?** Each editor can see the old tree unless the writes serialize. The second edit takes the sector lock and checks the committed ancestry before changing the parent.

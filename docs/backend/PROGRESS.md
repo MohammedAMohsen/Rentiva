@@ -4,7 +4,7 @@ Updated 2026-11-09.
 
 ## Checkpoint
 
-The owner accepted slice 01 and authorized slice 02 on 2026-11-09. The worktree was clean and the local and live remote `main` matched `593152f` at [slice 02 entry](slice-02-start.json). Slice 02 passed the complete local gate and independent review. See its [report](reports/slice-02.md) for the 241-test modes, 34-request runtime and review results. [PUBLICATION.md](PUBLICATION.md) tracks the remote checkpoint.
+The owner accepted slice 01 and authorized slice 02 on 2026-11-09. The worktree was clean and the local and live remote `main` matched `593152f` at [slice 02 entry](slice-02-start.json). Slice 02 passed the complete local gate and independent review, then published to private `main` with successful GitHub CI. See its [report](reports/slice-02.md) for the 241-test modes, 34-request runtime and review results. [PUBLICATION.md](PUBLICATION.md) tracks the remote checkpoint.
 
 The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md), all 14 slices, the earlier topup event foundation and initial slice-01 policy values on 2026-11-08. **Slice 01 is complete and published, including A-01R, with a clean local gate, independent pass and successful GitHub CI.**
 
@@ -19,7 +19,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Account/session/private contact, language preference, generic storage boundary/ready | Implemented in 04; rechecked by the entry gate |
 | Optional avatar A-01R, private avatar files, staff grants/invitations | Complete in 01. Slice 02 adds catalog images through the same pipeline. Evidence purposes wait for their owning slices. |
 | Operating versions/current reference and default-closed flags | Implemented in 01; full commercial action guards wait for 04–07 |
-| Public catalog/search/compare, units, packages | Implemented and independently verified in 02 |
+| Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Not started; 03 |
 | Wallet, topups, source ledger | Not started; 04 |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Not started; 05 |
@@ -56,7 +56,7 @@ After each slice record actual feature status and concrete test names/evidence f
 - The 14 slices and earlier topup event foundation were approved on 2026-11-08; no product rule was changed.
 - First-slice values/tool cards are approved: download references 5 minutes, orphan/quarantine grace 24 hours, staff invitations 24 hours and upload 10/min. O-01–O-05 remain open only in their unresolved parts; the plan lists the slices they block. No HQ timezone/currency/retention/provider was inferred.
 - Prior checkpoint: [slice 01](reports/slice-01.md) is published and GitHub CI passed. `/root/slice01_reviewer` produced rounds 1–2 and four reproducing tests; after the interrupted session `/root/slice01_review_resumed` independently reran the 219-test modes, strict audit, real worker/proxy and all 19 Postman paths through curl. [Round 3 passed](reviews/slice-01-review-3.md), with all seven prior findings closed (four errors, three quality; none critical/open). Sources match its 94-file hash manifest. Start reference and preparation hashes are in `slice-01-start.json`.
-- Current action is publishing the independently reviewed slice 02 and verifying its CI. Full-system reviews remain after 03/06/09/12, after 10 and after 13 before 14. O-01–O-05 and future A15/A16/A17 proof remain with their responsible slices/stage.
+- Current checkpoint is the published slice 02 handoff. Stop before 03 until the owner requests it and reviews the dependent O-01 settings and tool card. Full-system reviews remain after 03/06/09/12, after 10 and after 13 before 14. O-01–O-05 and future A15/A16/A17 proof remain with their responsible slices/stage.
 - Slice 02 updates the backend CI runner and Node-based actions, keeps the inherited checks and adds the real catalog exercise. The slice report records the chosen versions.
 
 ## Persistent independent review authorization — restart instructions

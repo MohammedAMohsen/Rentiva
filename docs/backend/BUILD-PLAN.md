@@ -257,7 +257,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | Slice | Start reference | Status |
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
-| 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Owner authorized 2026-11-09; local and independent gates passed. See publication evidence. |
+| 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
 | 03–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
