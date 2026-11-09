@@ -42,7 +42,7 @@ def cleanup_private_files():
     for file_id in (
         FileObject.objects.filter(
             expires_at__lte=timezone.now(),
-            purpose="avatar",
+            purpose__in=FileObject.Purpose.values,
         )
         .values_list("pk", flat=True)
         .iterator()

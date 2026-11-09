@@ -1,0 +1,55 @@
+from django.urls import include, path
+from rest_framework.routers import SimpleRouter
+
+from .staff_views import (
+    BrandViewSet,
+    CategoryViewSet,
+    ModelViewSet,
+    PackageViewSet,
+    SectorViewSet,
+    SpecificationViewSet,
+    TagViewSet,
+)
+from .views import (
+    CatalogBrandView,
+    CatalogCategoryView,
+    CatalogDetailView,
+    CatalogImageView,
+    CatalogListView,
+    CatalogPackageDetailView,
+    CatalogPackageListView,
+    CatalogSectorView,
+    CatalogSpecificationView,
+    CatalogTagView,
+    ComparisonView,
+    CurrentPolicyView,
+)
+
+staff = SimpleRouter()
+staff.register("staff/catalog/sectors", SectorViewSet)
+staff.register("staff/catalog/categories", CategoryViewSet)
+staff.register("staff/catalog/brands", BrandViewSet)
+staff.register("staff/catalog/tags", TagViewSet)
+staff.register("staff/catalog/specifications", SpecificationViewSet)
+staff.register("staff/catalog/packages", PackageViewSet)
+staff.register("staff/catalog", ModelViewSet, basename="staff-model")
+
+urlpatterns = [
+    path("catalog/", CatalogListView.as_view(), name="catalog-list"),
+    path("catalog/compare/", ComparisonView.as_view(), name="catalog-compare"),
+    path("catalog/sectors/", CatalogSectorView.as_view(), name="catalog-sectors"),
+    path("catalog/categories/", CatalogCategoryView.as_view(), name="catalog-categories"),
+    path("catalog/brands/", CatalogBrandView.as_view(), name="catalog-brands"),
+    path("catalog/tags/", CatalogTagView.as_view(), name="catalog-tags"),
+    path(
+        "catalog/specifications/", CatalogSpecificationView.as_view(), name="catalog-specifications"
+    ),
+    path("catalog/packages/", CatalogPackageListView.as_view(), name="catalog-packages"),
+    path(
+        "catalog/packages/<slug:slug>/", CatalogPackageDetailView.as_view(), name="catalog-package"
+    ),
+    path("catalog/images/<uuid:file_id>/", CatalogImageView.as_view(), name="catalog-image"),
+    path("catalog/<slug:slug>/", CatalogDetailView.as_view(), name="catalog-detail"),
+    path("policies/current/", CurrentPolicyView.as_view(), name="current-policy"),
+    path("", include(staff.urls)),
+]

@@ -1,0 +1,233 @@
+from functools import reduce
+from operator import or_
+
+from django.contrib.postgres.expressions import ArraySubquery
+from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
+from django.db.models.functions import JSONObject
+
+from apps.files.models import FileObject
+
+from .models import (
+    CatalogStatus,
+    EquipmentModel,
+    ModelAccessory,
+    ModelAlias,
+    ModelImage,
+    ModelPriceVersion,
+    Package,
+    PackageComponent,
+    SpecDefinition,
+    SpecValue,
+    Tag,
+)
+from .validation import decimal_key, integer_key, search_key
+
+
+def published_models():
+    return EquipmentModel.objects.filter(
+        status=CatalogStatus.PUBLISHED,
+        category__archived=False,
+        category__sector__published=True,
+    )
+
+
+def with_prices(queryset):
+    price = ModelPriceVersion.objects.filter(model_id=OuterRef("pk")).order_by("-version")
+    return queryset.annotate(
+        price_version=Subquery(price.values("version")[:1]),
+        daily_minor=Subquery(price.values("daily_minor")[:1]),
+        deposit_minor=Subquery(price.values("deposit_minor")[:1]),
+    )
+
+
+def model_cards():
+    return with_prices(published_models().select_related("category__sector", "brand"))
+
+
+def model_details():
+    tags = Tag.objects.filter(equipment=OuterRef("pk"))
+    specifications = SpecValue.objects.filter(model_id=OuterRef("pk"))
+    accessories = ModelAccessory.objects.filter(
+        model_id=OuterRef("pk"),
+        accessory_model__in=published_models().order_by(),
+    )
+    images = ModelImage.objects.filter(
+        model_id=OuterRef("pk"),
+        file__purpose=FileObject.Purpose.CATALOG_IMAGE,
+        file__state=FileObject.State.READY,
+    )
+    # A later SELECT could pick up draft metadata after the parent is suspended.
+    return (
+        model_cards()
+        .select_related("policy")
+        .annotate(
+            public_tags=ArraySubquery(
+                tags.values(
+                    data=JSONObject(
+                        id=F("id"),
+                        slug=F("slug"),
+                        labels=F("labels"),
+                    )
+                )
+            ),
+            public_specifications=ArraySubquery(
+                specifications.values(
+                    data=JSONObject(
+                        definition=JSONObject(
+                            id=F("definition_id"),
+                            category=F("definition__category_id"),
+                            key=F("definition__key"),
+                            labels=F("definition__labels"),
+                            kind=F("definition__kind"),
+                            unit=F("definition__unit"),
+                            enum_values=F("definition__enum_values"),
+                            filterable=F("definition__filterable"),
+                        ),
+                        value=F("value"),
+                    )
+                )
+            ),
+            public_accessories=ArraySubquery(
+                accessories.values(
+                    data=JSONObject(
+                        model=F("accessory_model__slug"),
+                        names=F("accessory_model__names"),
+                        relation=F("relation"),
+                        quantity=F("quantity"),
+                    )
+                )
+            ),
+            public_images=ArraySubquery(
+                images.values(
+                    data=JSONObject(
+                        file_id=F("file__public_id"),
+                        position=F("position"),
+                        labels=F("labels"),
+                    )
+                )
+            ),
+        )
+    )
+
+
+def identity_match(key, lookup):
+    fields = ("sku_key", "name_ar_key", "name_en_key", "slug")
+    aliases = ModelAlias.objects.filter(
+        model_id=OuterRef("pk"), **{f"normalized_value__{lookup}": key}
+    )
+    matches = [Q(**{f"{field}__{lookup}": key}) for field in fields]
+    return reduce(or_, matches, Q(Exists(aliases)))
+
+
+def name_or_taxonomy_match(token):
+    return (
+        identity_match(token, "contains")
+        | Q(category__slug__contains=token)
+        | Q(category__label_key__contains=token)
+        | Q(brand__slug__contains=token)
+        | Q(brand__label_key__contains=token)
+    )
+
+
+def tag_or_specification_match(token):
+    tags = Tag.objects.filter(equipment=OuterRef("pk")).filter(
+        Q(slug__contains=token) | Q(label_key__contains=token),
+    )
+    specs = SpecValue.objects.filter(
+        model_id=OuterRef("pk"),
+        normalized_value__contains=token,
+    )
+    return Q(Exists(tags)) | Q(Exists(specs))
+
+
+def specification_match(key, value):
+    normalized = search_key(value)
+    matches = Q(
+        definition__kind__in=(
+            SpecDefinition.Kind.TEXT,
+            SpecDefinition.Kind.BOOLEAN,
+            SpecDefinition.Kind.ENUM,
+        ),
+        normalized_value=normalized,
+    )
+    for kind, canonical in (
+        (SpecDefinition.Kind.DECIMAL, decimal_key(normalized)),
+        (SpecDefinition.Kind.INTEGER, integer_key(normalized)),
+    ):
+        if canonical is not None:
+            matches |= Q(definition__kind=kind, normalized_value=canonical)
+    return SpecValue.objects.filter(
+        matches,
+        model_id=OuterRef("pk"),
+        definition__key=key,
+        definition__filterable=True,
+    )
+
+
+def search_models(queryset, filters):
+    for parameter, field in (
+        ("sector", "category__sector__slug"),
+        ("category", "category__slug"),
+        ("brand", "brand__slug"),
+        ("price_min", "daily_minor__gte"),
+        ("price_max", "daily_minor__lte"),
+    ):
+        if parameter in filters:
+            queryset = queryset.filter(**{field: filters[parameter]})
+    if "tag" in filters:
+        queryset = queryset.filter(
+            Exists(Tag.objects.filter(equipment=OuterRef("pk"), slug=filters["tag"]))
+        )
+    if "spec_key" in filters:
+        queryset = queryset.filter(
+            Exists(specification_match(filters["spec_key"], filters["spec_value"]))
+        )
+    ordering = filters.get("ordering", "relevance")
+    key = search_key(filters.get("q", ""))
+    if key:
+        name_or_taxonomy = Q()
+        for token in dict.fromkeys(key.split()):
+            primary = name_or_taxonomy_match(token)
+            name_or_taxonomy &= primary
+            queryset = queryset.filter(primary | tag_or_specification_match(token))
+        if ordering == "relevance":
+            return queryset.order_by(
+                Case(
+                    When(identity_match(key, "exact"), then=Value(0)),
+                    When(identity_match(key, "startswith"), then=Value(1)),
+                    When(identity_match(key, "contains"), then=Value(2)),
+                    When(name_or_taxonomy, then=Value(3)),
+                    default=Value(4),
+                ),
+                "slug",
+                "pk",
+            )
+    if ordering in ("price", "-price"):
+        price_order = F("daily_minor")
+        price_order = (
+            price_order.asc(nulls_last=True)
+            if ordering == "price"
+            else price_order.desc(nulls_last=True)
+        )
+        return queryset.order_by(price_order, "slug", "pk")
+    return queryset.order_by("slug", "pk")
+
+
+def published_packages():
+    components = PackageComponent.objects.filter(package_version_id=OuterRef("current_version_id"))
+    hidden = components.exclude(model__in=published_models().order_by())
+    # Visibility and contents must share a snapshot when a component is archived.
+    public_components = components.values(
+        data=JSONObject(
+            model=F("model__slug"),
+            names=F("model__names"),
+            quantity=F("quantity"),
+            essential=F("essential"),
+        ),
+    )
+    return (
+        Package.objects.filter(status=CatalogStatus.PUBLISHED, current_version__isnull=False)
+        .filter(~Exists(hidden))
+        .select_related("current_version")
+        .annotate(public_components=ArraySubquery(public_components))
+    )

@@ -5,6 +5,9 @@ from django.db import models
 
 
 class FileObject(models.Model):
+    class Purpose(models.TextChoices):
+        AVATAR = "avatar"
+        CATALOG_IMAGE = "catalog_image"
     class State(models.TextChoices):
         PENDING = "pending"
         READY = "ready"

@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import logging
 import uuid
 from datetime import timedelta
@@ -10,9 +11,9 @@ from django.db import transaction
 from django.http import FileResponse
 from django.urls import reverse
 from django.utils import timezone
-from rest_framework.exceptions import APIException, NotFound, ValidationError
+from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 
-from apps.accounts.access import lock_access
+from apps.accounts.access import has_grant, lock_access
 from apps.accounts.models import Profile
 from apps.accounts.validators.image import MAX_UPLOAD_SIZE, shrink
 
@@ -21,6 +22,7 @@ from .storage import private_storage
 
 logger = logging.getLogger(__name__)
 DOWNLOAD_SALT = "rentiva.private-file"
+CATALOG_PREVIEW_SALT = "rentiva.catalog-preview"
 
 
 class FileNotReady(APIException):
@@ -46,8 +48,12 @@ def grace_deadline():
 
 
 def create_upload(owner, upload, purpose):
-    if purpose != "avatar":
+    if purpose not in FileObject.Purpose.values:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
+    catalog_image = purpose == FileObject.Purpose.CATALOG_IMAGE
+    if catalog_image and not has_grant(owner, "catalog.manage"):
+        raise PermissionDenied("This action requires an explicit staff grant.")
+    directory = "catalog-derivatives" if catalog_image else "avatars"
     if upload.size > MAX_UPLOAD_SIZE:
         raise UploadTooLarge()
     source_bytes = upload.read(MAX_UPLOAD_SIZE + 1)
@@ -56,13 +62,13 @@ def create_upload(owner, upload, purpose):
     # The browser's filename and MIME type never become a private storage key.
     identifier = uuid.uuid4()
     with transaction.atomic():
-        lock_access(owner)
+        lock_access(owner, "catalog.manage" if catalog_image else None)
         item = FileObject.objects.create(
             owner=owner,
             public_id=identifier,
             purpose=purpose,
             source_key=f"quarantine/{identifier}.upload",
-            storage_key=f"avatars/{identifier}.webp",
+            storage_key=f"{directory}/{identifier}.webp",
             expires_at=grace_deadline(),
         )
 
@@ -192,6 +198,49 @@ def update_profile(profile, values):
     return current
 
 
+def can_preview_catalog_image(item):
+    return (
+        item.purpose == FileObject.Purpose.CATALOG_IMAGE
+        and item.state == FileObject.State.READY
+        and (item.expires_at > timezone.now() or hasattr(item, "modelimage"))
+    )
+
+
+def catalog_preview_descriptor(item, *, version="v1"):
+    reference = signing.dumps(
+        {"file": str(item.public_id), "owner": item.owner_id}, salt=CATALOG_PREVIEW_SALT,
+    )
+    return {
+        "url": reverse(
+            "file-catalog-preview", kwargs={"version": version, "file_id": item.public_id},
+        ),
+        "download_reference": reference,
+        "expires_at": timezone.now() + timedelta(seconds=settings.PRIVATE_DOWNLOAD_SECONDS),
+    }
+
+
+@transaction.atomic
+def open_catalog_preview(owner, identifier, reference):
+    lock_access(owner, "catalog.manage")
+    try:
+        payload = signing.loads(
+            reference, salt=CATALOG_PREVIEW_SALT, max_age=settings.PRIVATE_DOWNLOAD_SECONDS,
+        )
+    except signing.BadSignature:
+        raise NotFound() from None
+    if payload != {"file": str(identifier), "owner": owner.pk}:
+        raise NotFound()
+    item = FileObject.objects.select_for_update().filter(
+        owner=owner, public_id=identifier,
+        purpose=FileObject.Purpose.CATALOG_IMAGE, state=FileObject.State.READY,
+    ).first()
+    if item is None or not can_preview_catalog_image(item):
+        raise NotFound()
+    response = verified_image_response(item, filename="equipment-preview.webp")
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
 @transaction.atomic
 def open_download(owner, identifier, reference):
     lock_access(owner)
@@ -221,17 +270,30 @@ def open_download(owner, identifier, reference):
     )
     if item is None:
         raise NotFound()
+    response = verified_image_response(item, filename="avatar.webp")
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+def open_verified_image(item):
     try:
         handle = private_storage().open(item.storage_key, "rb")
+    except OSError:
+        raise StorageUnavailable() from None
+    try:
         checksum = hashlib.file_digest(handle, "sha256").hexdigest()
-        if handle.size != item.bytes or checksum != item.checksum:
+        if handle.size != item.bytes or not hmac.compare_digest(checksum, item.checksum):
             handle.close()
             raise StorageUnavailable()
         handle.seek(0)
     except OSError:
+        handle.close()
         raise StorageUnavailable() from None
-    response = FileResponse(handle, content_type="image/webp", filename="avatar.webp")
-    response["Cache-Control"] = "private, no-store"
+    return handle
+
+
+def verified_image_response(item, *, filename):
+    response = FileResponse(open_verified_image(item), content_type="image/webp", filename=filename)
     response["X-Content-Type-Options"] = "nosniff"
     return response
 
@@ -245,12 +307,14 @@ def cleanup_file(file_id):
         return False
     # Linking takes this same file lock before committing its reference. Never
     # delete on an earlier "unreferenced" check outside the lock.
-    if item.avatar_profiles.exists():
-        if item.purpose == "avatar" and item.state == FileObject.State.READY:
+    if item.avatar_profiles.exists() or (
+        item.purpose == FileObject.Purpose.CATALOG_IMAGE and hasattr(item, "modelimage")
+    ):
+        if item.purpose in FileObject.Purpose.values and item.state == FileObject.State.READY:
             storage = private_storage()
             storage.delete(item.source_key)
         return False
-    if item.purpose != "avatar":
+    if item.purpose not in FileObject.Purpose.values:
         return False
     storage = private_storage()
     storage.delete(item.source_key)

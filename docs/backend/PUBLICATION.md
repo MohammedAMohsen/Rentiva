@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-08. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-09. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -14,8 +14,13 @@ Updated 2026-11-08. The owner explicitly authorized publishing slice 01 and auto
 
 GitHub reported inherited checkout/setup-python Node20 deprecation (runner forces Node24) and ubuntu-latest transition notices. CI passed all steps; no product defect or pending architecture proposal resulted. BUILD-PLAN.md schedules supported-action/runner review during slice02 preparation. This publication did not change workflow action versions or suppress checks.
 
+## Slice 02
+
+- Owner authorization, clean starting ref and remote match are recorded in [slice-02-start.json](slice-02-start.json).
+- The [local ten-step gate](reports/slice-02-evidence/gate-accepted/results.json) and [independent review](reviews/slice-02-review-3.md) passed. Both test modes discovered 241 tests, with two inherited default skips. The [runtime](reports/slice-02-evidence/runtime.json) passed 68 assertions across 34 documented requests. Remote and CI evidence follows the code checkpoint.
+
 ## Next-session handoff
 
-Slice 02 has not started. No pending architecture or new-tool approval blocks its planned catalog/units/direct-search scope. Start from PROGRESS.md, BUILD-PLAN.md, the slice-02 reading set, ARCHITECTURE-CHANGES.md, latest slice/review and actual Git/CI state. Record its own starting ref before implementation. Independent review and successful-slice publication authorizations persist; full-system review checkpoints remain after 03/06/09/12, after 10 and after 13 before 14.
+The owner authorized slice 02 on 2026-11-09. The [slice 02 starting ref](slice-02-start.json) matches the live remote main. See [progress](PROGRESS.md) and the [slice report](reports/slice-02.md) for its implementation and review state. Independent review and successful-slice publication authorizations persist; full-system review checkpoints remain after 03/06/09/12, after 10 and after 13 before 14.
 
 O-01 HQ/calendar/currency choices remain needed before the dependent 03/04 work and commercial opening; O-02 evidence/retention and financial-channel decisions remain with 04 onward; later support/provider choices remain O-04/O-05. `pg_trgm` is not selected; a measured need and approved tool card would precede use. No production deployment, provider activation or commercial opening is authorized by Git publication.

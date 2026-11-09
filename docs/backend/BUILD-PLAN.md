@@ -1,6 +1,6 @@
 # Stage 05 build plan
 
-Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes; the owner will start 02 in a new session. There are no time estimates.
+Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes. The owner authorized slice 02 on 2026-11-09. There are no time estimates.
 
 ## Owner approval and persistent review authorization
 
@@ -14,7 +14,7 @@ On 2026-11-08, after slice 01 passed, the owner explicitly instructed “ارف�
 
 - After each stage 05 slice passes the complete local gate, independent review and any due full-system review, commit its scoped code/tests/docs/evidence and push directly to `main` in the existing private `MohammedAMohsen/Rentiva` repository. Do not ask for the same commit/push authorization again. Preserve the existing Git identity and unrelated work; use ordinary pushes, never force/rewrite shared history.
 - Verify the remote ref and follow GitHub Actions to completion. Diagnose and fix failures within the authorized slice, rerun the appropriate gate/review for code changes, and publish corrective commits. Report the actual code checkpoint, CI result and worktree state; a pushed commit alone is not a CI pass.
-- Deliver the slice report, then stop for the owner's review before starting the next slice. Publication authorization does not authorize automatically starting it. The owner will begin 02 in a new session.
+- Deliver the slice report, then stop for the owner's review before starting the next slice. Publication authorization does not authorize automatically starting it. The owner authorized 02 in the following session.
 - Raise material architecture concerns/proposals with a recommendation before dependent implementation. Record pending proposals and the responsible slice in this plan; after owner approval, record the decision in ARCHITECTURE-CHANGES.md and schedule it in its owning slice. No pending architecture proposal emerged from slice 01's completed review.
 
 Publication state and immutable checkpoints are recorded in [PUBLICATION.md](PUBLICATION.md). This authorizes repository publication, not deployment, live providers, commercial opening or unapproved tools/architecture changes.
@@ -257,7 +257,8 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | Slice | Start reference | Status |
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
-| 02–14 | Record separately before each authorized slice | Not started |
+| 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Owner authorized 2026-11-09; local and independent gates passed. See publication evidence. |
+| 03–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -318,4 +319,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint:** slice 01 passed implementation checks, independent review and GitHub CI and was published to main. Its [report](reports/slice-01.md) and [publication evidence](PUBLICATION.md) are ready for the owner's next session; stop before 02. Slices 02–14 require the owner's subsequent instruction. The preparation-only baseline remains historical evidence; independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 requires the owner's next instruction. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.

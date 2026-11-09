@@ -357,16 +357,17 @@ def benchmark_routes(web_port, content, report, *, functional_only=False):
                 raise AssertionError(f"Benchmark {route} missed its reviewed p95 target.")
 
 
-def run(output, *, functional_only=False):
+def run(output, *, functional_only=False, catalog_scenario=None):
     values = {**dotenv_values(BACKEND / ".env"), **os.environ}
     expected_database = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_db"
-    if values.get("DB_NAME") != expected_database or values.get("DB_HOST", "") not in (
-        "",
-        "127.0.0.1",
-        "localhost",
+    host = values.get("DB_HOST", "")
+    local_socket = host.startswith("/") and Path(host).is_dir()
+    if values.get("DB_NAME") != expected_database or (
+        host not in ("", "127.0.0.1", "localhost") and not local_socket
     ):
         raise RuntimeError("This verifier requires the documented local development connection.")
-    database = f"rentiva_slice01_{uuid.uuid4().hex[:12]}"
+    slice_name = "slice02" if catalog_scenario else "slice01"
+    database = f"rentiva_{slice_name}_{uuid.uuid4().hex[:12]}"
     db_options = {
         "user": values["DB_USER"],
         "password": values.get("DB_PASSWORD", ""),
@@ -381,7 +382,7 @@ def run(output, *, functional_only=False):
         "gate_status": "not_passed",
         "started_at_utc": datetime.now(UTC).isoformat(),
         "environment": "disposable PostgreSQL/Redis/Nginx/Gunicorn(3 workers)/Celery; fake mail",
-        "fixture": {"customers": 500, "future_domain_models": "not built in slice 01"},
+        "fixture": {"customers": 500},
         "checks": [],
         "benchmarks": [],
         "python": platform.python_version(),
@@ -522,6 +523,8 @@ def run(output, *, functional_only=False):
                 ],
                 "web",
             )
+            upstream = Client(f"http://127.0.0.1:{web_port}")
+            wait_until(lambda: upstream.request("GET", "/api/ready/")[0] == 200)
             (scratch / "nginx.conf").write_text(
                 f"pid {scratch}/nginx.pid; error_log {scratch}/nginx-error.txt;\n"
                 "events {}\nhttp { access_log off;\n"
@@ -548,10 +551,17 @@ def run(output, *, functional_only=False):
                 ],
                 "nginx",
             )
-            client, owner = verify_account_flow(proxy_port, check)
-            verify_staff_flow(client, owner, manager, check)
-            content = verify_avatar_flow(client, manager, check)
-            benchmark_routes(web_port, content, report, functional_only=functional_only)
+            if catalog_scenario:
+                wait_until(lambda: Client(f"http://127.0.0.1:{proxy_port}").request(
+                    "GET", "/api/ready/",
+                )[0] == 200)
+                catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+            else:
+                report["fixture"]["domain_data"] = "slice 01 account/staff/files only"
+                client, owner = verify_account_flow(proxy_port, check)
+                verify_staff_flow(client, owner, manager, check)
+                content = verify_avatar_flow(client, manager, check)
+                benchmark_routes(web_port, content, report, functional_only=functional_only)
             report["gate_status"] = "passed"
         finally:
             for process in reversed(processes):

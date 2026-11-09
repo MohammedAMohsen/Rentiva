@@ -190,3 +190,9 @@ Owner approved on 2026-11-08, reviewable initial values.
 Both TTLs and invitation lifetime must be positive. These do not select O-01 currency/timezone/calendar or O-02 evidence retention. Private files now use the 0600/0700 writer. DEBUG/test DB connections close after each request; production retains the existing 60-second connection age. API requests are excluded from Silk capture so tokens, private references and upload bodies do not enter its request store.
 
 When the existing optional Sentry configuration is enabled, request-body and local-variable capture are disabled. Recursive scrubbing adds private download/invitation references, storage keys and the refresh-cookie name to the SDK denylist. No monitoring provider was activated by this slice.
+
+## Stage 05 slice 02 catalog files and prices
+
+Catalog image uploads share the existing file limits and `FILE_UPLOAD_RATE`. The worker stores their normalized WebP under a separate prefix in `PRIVATE_MEDIA_ROOT`. Leave the private root outside any public web-server alias. The public image endpoint checks the current model publication and link before serving the verified image.
+
+Public pickup settings and bilingual terms are published through `/api/v1/staff/settings/`. O-01 supplies the headquarters currency and calendar in the dependent slices. Catalog prices store integer minor units and expose a null currency until that decision is implemented.

@@ -92,7 +92,7 @@ class OperatingSettingsView(generics.GenericAPIView):
     def get(self, request, **kwargs):
         with transaction.atomic():
             lock_access(request.user, "settings.manage")
-            state = OperatingState.objects.select_related("active_version").get(pk=1)
+            state = OperatingState.objects.select_related("active_version__policy").get(pk=1)
             data = OperatingSerializer(state.active_version).data if state.active_version else None
             return Response(data)
 

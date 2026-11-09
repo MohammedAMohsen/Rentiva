@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from .access import GRANTS
-from .models import OperatingVersion, StaffAccess, StaffInvitation
+from .models import OperatingVersion, PolicyVersion, StaffAccess, StaffInvitation
 
 
 class GrantsSerializer(serializers.Serializer):
@@ -44,9 +44,24 @@ class InvitationSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class PolicySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PolicyVersion
+        fields = ("id", "terms", "published_at")
+        read_only_fields = fields
+
+
 class OperatingWriteSerializer(serializers.Serializer):
     configuration = serializers.DictField()
     commercial_enabled = serializers.BooleanField(default=False)
+    terms = serializers.DictField(
+        child=serializers.CharField(max_length=20000), required=False,
+    )
+
+    def validate_terms(self, value):
+        if set(value) != {"ar", "en"}:
+            raise serializers.ValidationError("Provide both Arabic and English terms.")
+        return value
 
     def validate_configuration(self, value):
         # Only public/contact presentation belongs in the first configuration
@@ -63,9 +78,13 @@ class OperatingWriteSerializer(serializers.Serializer):
 
 
 class OperatingSerializer(serializers.ModelSerializer):
+    policy = PolicySerializer(read_only=True)
+
     class Meta:
         model = OperatingVersion
-        fields = ("id", "configuration", "commercial_enabled", "gateway_state", "created_at")
+        fields = (
+            "id", "configuration", "commercial_enabled", "gateway_state", "created_at", "policy",
+        )
         read_only_fields = fields
 
 

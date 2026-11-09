@@ -163,7 +163,13 @@ class StaffInvitation(models.Model):
         ordering = ["-created_at", "-id"]
 
 
+class PolicyVersion(models.Model):
+    terms = models.JSONField()
+    published_at = models.DateTimeField(auto_now_add=True)
+
+
 class OperatingVersion(models.Model):
+    policy = models.ForeignKey(PolicyVersion, null=True, on_delete=models.PROTECT)
     configuration = models.JSONField(default=dict)
     commercial_enabled = models.BooleanField(default=False)
     policy_approved = models.BooleanField(default=False, editable=False)

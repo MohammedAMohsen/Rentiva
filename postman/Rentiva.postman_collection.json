@@ -1450,6 +1450,1745 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 02 — published catalog, search and inventory",
+      "item": [
+        {
+          "name": "01 Publish sector",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/sectors/",
+            "description": "Save id as sector_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"photo\",\n  \"labels\": {\n    \"ar\": \"تصوير\",\n    \"en\": \"Photography\"\n  },\n  \"published\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/sectors/",
+                "description": "Save id as sector_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"slug\": \"photo\",\n  \"labels\": {\n    \"ar\": \"تصوير\",\n    \"en\": \"Photography\"\n  },\n  \"published\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Create category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/categories/",
+            "description": "Save id as category_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sector\": \"{{sector_id}}\",\n  \"slug\": \"cameras\",\n  \"labels\": {\n    \"ar\": \"كاميرات\",\n    \"en\": \"Cameras\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/categories/",
+                "description": "Save id as category_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sector\": \"{{sector_id}}\",\n  \"slug\": \"cameras\",\n  \"labels\": {\n    \"ar\": \"كاميرات\",\n    \"en\": \"Cameras\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Create brand",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/brands/",
+            "description": "Save id as brand_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"example\",\n  \"labels\": {\n    \"ar\": \"مثال\",\n    \"en\": \"Example\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/brands/",
+                "description": "Save id as brand_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"slug\": \"example\",\n  \"labels\": {\n    \"ar\": \"مثال\",\n    \"en\": \"Example\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Create tag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/tags/",
+            "description": "Save id as tag_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"field\",\n  \"labels\": {\n    \"ar\": \"عمل ميداني\",\n    \"en\": \"Field work\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/tags/",
+                "description": "Save id as tag_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"slug\": \"field\",\n  \"labels\": {\n    \"ar\": \"عمل ميداني\",\n    \"en\": \"Field work\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Define filterable specification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/specifications/",
+            "description": "Save id as specification_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"key\": \"mount\",\n  \"labels\": {\n    \"ar\": \"تركيب\",\n    \"en\": \"Mount\"\n  },\n  \"kind\": \"enum\",\n  \"enum_values\": [\n    \"E\",\n    \"RF\"\n  ],\n  \"filterable\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/specifications/",
+                "description": "Save id as specification_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"key\": \"mount\",\n  \"labels\": {\n    \"ar\": \"تركيب\",\n    \"en\": \"Mount\"\n  },\n  \"kind\": \"enum\",\n  \"enum_values\": [\n    \"E\",\n    \"RF\"\n  ],\n  \"filterable\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Draft first model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/",
+            "description": "Save id as model_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"brand\": \"{{brand_id}}\",\n  \"slug\": \"alpha-7\",\n  \"sku\": \"AX-7\",\n  \"names\": {\n    \"ar\": \"كاميرا ٧\",\n    \"en\": \"Alpha 7\"\n  },\n  \"tags\": [\n    \"{{tag_id}}\"\n  ],\n  \"aliases\": [\n    {\n      \"language\": \"en\",\n      \"value\": \"A7 Field\"\n    }\n  ],\n  \"specifications\": [\n    {\n      \"definition\": \"{{specification_id}}\",\n      \"value\": \"E\"\n    }\n  ],\n  \"guide\": {\n    \"ar\": \"اقرأ دليل المعدة.\",\n    \"en\": \"Read the equipment guide.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/",
+                "description": "Save id as model_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"brand\": \"{{brand_id}}\",\n  \"slug\": \"alpha-7\",\n  \"sku\": \"AX-7\",\n  \"names\": {\n    \"ar\": \"كاميرا ٧\",\n    \"en\": \"Alpha 7\"\n  },\n  \"tags\": [\n    \"{{tag_id}}\"\n  ],\n  \"aliases\": [\n    {\n      \"language\": \"en\",\n      \"value\": \"A7 Field\"\n    }\n  ],\n  \"specifications\": [\n    {\n      \"definition\": \"{{specification_id}}\",\n      \"value\": \"E\"\n    }\n  ],\n  \"guide\": {\n    \"ar\": \"اقرأ دليل المعدة.\",\n    \"en\": \"Read the equipment guide.\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"status\": \"draft\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Draft second model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/",
+            "description": "Save id as second_model_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"brand\": \"{{brand_id}}\",\n  \"slug\": \"alpha-70\",\n  \"sku\": \"AX-70\",\n  \"names\": {\n    \"ar\": \"كاميرا ٧٠\",\n    \"en\": \"Alpha 70\"\n  },\n  \"tags\": [\n    \"{{tag_id}}\"\n  ],\n  \"aliases\": [],\n  \"specifications\": [\n    {\n      \"definition\": \"{{specification_id}}\",\n      \"value\": \"E\"\n    }\n  ],\n  \"guide\": {\n    \"ar\": \"اقرأ دليل المعدة.\",\n    \"en\": \"Read the equipment guide.\"\n  },\n  \"accessories\": [\n    {\n      \"accessory_model\": \"{{model_id}}\",\n      \"relation\": \"rentable\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/",
+                "description": "Save id as second_model_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": \"{{category_id}}\",\n  \"brand\": \"{{brand_id}}\",\n  \"slug\": \"alpha-70\",\n  \"sku\": \"AX-70\",\n  \"names\": {\n    \"ar\": \"كاميرا ٧٠\",\n    \"en\": \"Alpha 70\"\n  },\n  \"tags\": [\n    \"{{tag_id}}\"\n  ],\n  \"aliases\": [],\n  \"specifications\": [\n    {\n      \"definition\": \"{{specification_id}}\",\n      \"value\": \"E\"\n    }\n  ],\n  \"guide\": {\n    \"ar\": \"اقرأ دليل المعدة.\",\n    \"en\": \"Read the equipment guide.\"\n  },\n  \"accessories\": [\n    {\n      \"accessory_model\": \"{{model_id}}\",\n      \"relation\": \"rentable\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 2,\n  \"status\": \"draft\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Draft is absent publicly",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/alpha-7/",
+            "description": "Anonymous lookup while still a draft.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/alpha-7/",
+                "description": "Anonymous lookup while still a draft.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Publish price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/prices/",
+            "description": "Set the first immutable price.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/prices/",
+                "description": "Set the first immutable price.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": 1,\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Repeat identical price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/prices/",
+            "description": "The current version is reused.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/prices/",
+                "description": "The current version is reused.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": 1,\n  \"daily_minor\": 100,\n  \"deposit_minor\": 500\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Publish second price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{second_model_id}}/prices/",
+            "description": "Set the second model's price.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"daily_minor\": 200,\n  \"deposit_minor\": 900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{second_model_id}}/prices/",
+                "description": "Set the second model's price.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"daily_minor\": 200,\n  \"deposit_minor\": 900\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Publish first model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/status/",
+            "description": "Makes the model public.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/status/",
+                "description": "Makes the model public.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"published\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"published\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13 Publish second model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{second_model_id}}/status/",
+            "description": "Makes the model public.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{second_model_id}}/status/",
+                "description": "Makes the model public.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"published\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"published\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14 Search mixed script and specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+            "description": "Exact normalized SKU precedes the prefix. Amounts use minor units.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+                "description": "Exact normalized SKU precedes the prefix. Amounts use minor units.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\"\n    },\n    {\n      \"slug\": \"alpha-70\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "15 Compare in requested order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/compare/?models=alpha-70,alpha-7",
+            "description": "Comparison includes public specifications and marks availability not_checked.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/compare/?models=alpha-70,alpha-7",
+                "description": "Comparison includes public specifications and marks availability not_checked.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"slug\": \"alpha-70\",\n    \"availability\": \"not_checked\"\n  },\n  {\n    \"slug\": \"alpha-7\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "16 Create package",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/packages/",
+            "description": "Save id as package_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"photo-kit\",\n  \"labels\": {\n    \"ar\": \"حزمة تصوير\",\n    \"en\": \"Photo kit\"\n  },\n  \"components\": [\n    {\n      \"model\": \"{{model_id}}\",\n      \"quantity\": 1,\n      \"essential\": true\n    },\n    {\n      \"model\": \"{{second_model_id}}\",\n      \"quantity\": 2,\n      \"essential\": false\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/packages/",
+                "description": "Save id as package_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"slug\": \"photo-kit\",\n  \"labels\": {\n    \"ar\": \"حزمة تصوير\",\n    \"en\": \"Photo kit\"\n  },\n  \"components\": [\n    {\n      \"model\": \"{{model_id}}\",\n      \"quantity\": 1,\n      \"essential\": true\n    },\n    {\n      \"model\": \"{{second_model_id}}\",\n      \"quantity\": 2,\n      \"essential\": false\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 Publish package",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/packages/{{package_id}}/status/",
+            "description": "Both components must be public.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/packages/{{package_id}}/status/",
+                "description": "Both components must be public.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"published\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"published\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "18 Read public package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/packages/photo-kit/",
+            "description": "The version preserves essential and optional quantities.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/packages/photo-kit/",
+                "description": "The version preserves essential and optional quantities.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"slug\": \"photo-kit\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "19 Publish terms and pickup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/settings/",
+            "description": "Use isolated display-only terms.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": {\n    \"pickup_address\": \"Example pickup desk\"\n  },\n  \"terms\": {\n    \"ar\": \"شروط تأجير تجريبية\",\n    \"en\": \"Illustrative rental terms\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "description": "Use isolated display-only terms.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {\n    \"pickup_address\": \"Example pickup desk\"\n  },\n  \"terms\": {\n    \"ar\": \"شروط تأجير تجريبية\",\n    \"en\": \"Illustrative rental terms\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commercial_enabled\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "20 Read public policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/policies/current/",
+            "description": "Reads allowlisted pickup and published terms.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/policies/current/",
+                "description": "Reads allowlisted pickup and published terms.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"pickup\": {\n    \"pickup_address\": \"Example pickup desk\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "21 Register unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/units/",
+            "description": "Operations account. Save id as unit_id.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{model_id}}\",\n  \"asset_no\": \"TEST-ALPHA-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/units/",
+                "description": "Operations account. Save id as unit_id.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"model\": \"{{model_id}}\",\n  \"asset_no\": \"TEST-ALPHA-1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "22 Schedule unit maintenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/blocks/",
+            "description": "Operations account. Save id as block_id.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"starts_at\": \"2030-11-12T09:00:00Z\",\n  \"ends_at\": \"2030-11-12T10:00:00Z\",\n  \"kind\": \"maintenance\",\n  \"reason\": \"Isolated test inspection\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/blocks/",
+                "description": "Operations account. Save id as block_id.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"starts_at\": \"2030-11-12T09:00:00Z\",\n  \"ends_at\": \"2030-11-12T10:00:00Z\",\n  \"kind\": \"maintenance\",\n  \"reason\": \"Isolated test inspection\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"kind\": \"maintenance\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "23 Cancel maintenance block",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/blocks/{{block_id}}/cancel/",
+            "description": "Retains the block history with cancelled_at.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/blocks/{{block_id}}/cancel/",
+                "description": "Retains the block history with cancelled_at.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "24 Reject customer catalog edit",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/",
+            "description": "The separate customer token has no catalog grant.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"names\": {\n    \"ar\": \"غير مسموح\",\n    \"en\": \"Forbidden\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/",
+                "description": "The separate customer token has no catalog grant.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"names\": {\n    \"ar\": \"غير مسموح\",\n    \"en\": \"Forbidden\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "25 Upload invalid image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Attach an isolated file containing non-image bytes. Save id as invalid_image_id.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "value": "catalog_image",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Attach an isolated file containing non-image bytes. Save id as invalid_image_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "catalog_image",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "26 Poll rejected image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{invalid_image_id}}/",
+            "description": "Poll until the worker reports file_invalid. Pending is temporarily 200."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{invalid_image_id}}/",
+                "description": "Poll until the worker reports file_invalid. Pending is temporarily 200."
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"rejected\",\n  \"error_code\": \"file_invalid\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "27 Upload valid catalog image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Attach a valid local JPEG, PNG or WebP. Save id as catalog_image_id.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "value": "catalog_image",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Attach a valid local JPEG, PNG or WebP. Save id as catalog_image_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "catalog_image",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "28 Poll ready catalog image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{catalog_image_id}}/",
+            "description": "Wait for ready before attempting to link."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{catalog_image_id}}/",
+                "description": "Wait for ready before attempting to link."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"ready\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "29 Preview verified image privately",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{catalog_preview_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/files/{{catalog_image_id}}/preview/",
+            "description": "Copy preview.download_reference from the ready metadata into catalog_preview_reference. The uploader previews the WebP before linking it."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{catalog_preview_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/files/{{catalog_image_id}}/preview/",
+                "description": "Copy preview.download_reference from the ready metadata into catalog_preview_reference. The uploader previews the WebP before linking it."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "30 Link verified image",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/images/1/",
+            "description": "Owner/editor only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_id\": \"{{catalog_image_id}}\",\n  \"labels\": {\n    \"ar\": \"منظر أمامي\",\n    \"en\": \"Front view\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/images/1/",
+                "description": "Owner/editor only.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"file_id\": \"{{catalog_image_id}}\",\n  \"labels\": {\n    \"ar\": \"منظر أمامي\",\n    \"en\": \"Front view\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"position\": 1,\n  \"state\": \"ready\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "31 Download published WebP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/",
+            "description": "Anonymous. Expect image/webp and Cache-Control requiring revalidation.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/",
+                "description": "Anonymous. Expect image/webp and Cache-Control requiring revalidation.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "32 Archive first model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/status/",
+            "description": "Preserves staff history.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"archived\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/{{model_id}}/status/",
+                "description": "Preserves staff history.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"archived\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"archived\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "33 Archived image is unavailable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/",
+            "description": "Anonymous. Same URL is now unavailable.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/",
+                "description": "Anonymous. Same URL is now unavailable.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "34 Package with archived component is unavailable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/packages/photo-kit/",
+            "description": "Anonymous. The package is no longer discoverable.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/packages/photo-kit/",
+                "description": "Anonymous. The package is no longer discoverable.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

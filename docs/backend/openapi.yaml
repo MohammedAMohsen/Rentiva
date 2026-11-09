@@ -906,6 +906,341 @@ paths:
               schema:
                 $ref: '#/components/schemas/SetPasswordRetype'
           description: ''
+  /api/v1/catalog/:
+    get:
+      operationId: catalog_list
+      parameters:
+      - in: query
+        name: brand
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+      - in: query
+        name: category
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - relevance
+          - slug
+          - price
+          - -price
+          type: string
+          minLength: 1
+        description: |-
+          * `relevance` - relevance
+          * `slug` - slug
+          * `price` - price
+          * `-price` - -price
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      - in: query
+        name: price_max
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      - in: query
+        name: price_min
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 150
+      - in: query
+        name: sector
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+      - in: query
+        name: spec_key
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+      - in: query
+        name: spec_value
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 150
+      - in: query
+        name: tag
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCatalogModelList'
+          description: ''
+  /api/v1/catalog/{slug}/:
+    get:
+      operationId: catalog_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogDetail'
+          description: ''
+  /api/v1/catalog/brands/:
+    get:
+      operationId: catalog_brands_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBrandList'
+          description: ''
+  /api/v1/catalog/categories/:
+    get:
+      operationId: catalog_categories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+  /api/v1/catalog/compare/:
+    get:
+      operationId: catalog_compare_list
+      parameters:
+      - in: query
+        name: models
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 809
+        description: Two to ten comma-separated model slugs.
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCatalogDetailList'
+          description: ''
+  /api/v1/catalog/images/{file_id}/:
+    get:
+      operationId: catalog_images_retrieve
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '304':
+          description: No response body
+  /api/v1/catalog/packages/:
+    get:
+      operationId: catalog_packages_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCatalogPackageList'
+          description: ''
+  /api/v1/catalog/packages/{slug}/:
+    get:
+      operationId: catalog_packages_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogPackage'
+          description: ''
+  /api/v1/catalog/sectors/:
+    get:
+      operationId: catalog_sectors_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSectorList'
+          description: ''
+  /api/v1/catalog/specifications/:
+    get:
+      operationId: catalog_specifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSpecificationList'
+          description: ''
+  /api/v1/catalog/tags/:
+    get:
+      operationId: catalog_tags_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTagList'
+          description: ''
   /api/v1/files/:
     post:
       operationId: files_create
@@ -980,6 +1315,34 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/files/{file_id}/preview/:
+    get:
+      operationId: files_preview_retrieve
+      parameters:
+      - in: header
+        name: X-File-Reference
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - files
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/google/:
     post:
       operationId: google_create
@@ -1024,6 +1387,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OperatingStatus'
+          description: ''
+  /api/v1/policies/current/:
+    get:
+      operationId: policies_current_retrieve
+      tags:
+      - policies
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentPolicy'
           description: ''
   /api/v1/profile/me/:
     get:
@@ -1095,6 +1474,901 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PrivateProfile'
+          description: ''
+  /api/v1/staff/catalog/:
+    get:
+      operationId: staff_catalog_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffModelList'
+          description: ''
+    post:
+      operationId: staff_catalog_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ModelWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ModelWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffModel'
+          description: ''
+  /api/v1/staff/catalog/{id}/:
+    get:
+      operationId: staff_catalog_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffModel'
+          description: ''
+    patch:
+      operationId: staff_catalog_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedModelWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedModelWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedModelWriteRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffModel'
+          description: ''
+  /api/v1/staff/catalog/{id}/images/{position}/:
+    put:
+      operationId: staff_catalog_images_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      - in: path
+        name: position
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelImageWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ModelImageWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ModelImageWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffImage'
+          description: ''
+    delete:
+      operationId: staff_catalog_images_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      - in: path
+        name: position
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/staff/catalog/{id}/prices/:
+    get:
+      operationId: staff_catalog_prices_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPriceVersionList'
+          description: ''
+    post:
+      operationId: staff_catalog_prices_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceVersionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PriceVersionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PriceVersionRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceVersion'
+          description: ''
+  /api/v1/staff/catalog/{id}/status/:
+    post:
+      operationId: staff_catalog_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffModel'
+          description: ''
+  /api/v1/staff/catalog/brands/:
+    get:
+      operationId: staff_catalog_brands_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBrandList'
+          description: ''
+    post:
+      operationId: staff_catalog_brands_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrandRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BrandRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+          description: ''
+  /api/v1/staff/catalog/brands/{id}/:
+    get:
+      operationId: staff_catalog_brands_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا brand.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+          description: ''
+    patch:
+      operationId: staff_catalog_brands_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا brand.
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBrandRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBrandRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBrandRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+          description: ''
+  /api/v1/staff/catalog/categories/:
+    get:
+      operationId: staff_catalog_categories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+    post:
+      operationId: staff_catalog_categories_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/staff/catalog/categories/{id}/:
+    get:
+      operationId: staff_catalog_categories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا category.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    patch:
+      operationId: staff_catalog_categories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا category.
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/staff/catalog/categories/{id}/archive/:
+    post:
+      operationId: staff_catalog_categories_archive_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا category.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/staff/catalog/packages/:
+    get:
+      operationId: staff_catalog_packages_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffPackageList'
+          description: ''
+    post:
+      operationId: staff_catalog_packages_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffPackage'
+          description: ''
+  /api/v1/staff/catalog/packages/{id}/:
+    get:
+      operationId: staff_catalog_packages_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffPackage'
+          description: ''
+    put:
+      operationId: staff_catalog_packages_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackageWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffPackage'
+          description: ''
+  /api/v1/staff/catalog/packages/{id}/status/:
+    post:
+      operationId: staff_catalog_packages_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ModelStatusRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffPackage'
+          description: ''
+  /api/v1/staff/catalog/sectors/:
+    get:
+      operationId: staff_catalog_sectors_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSectorList'
+          description: ''
+    post:
+      operationId: staff_catalog_sectors_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SectorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SectorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SectorRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sector'
+          description: ''
+  /api/v1/staff/catalog/sectors/{id}/:
+    get:
+      operationId: staff_catalog_sectors_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا sector.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sector'
+          description: ''
+    patch:
+      operationId: staff_catalog_sectors_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا sector.
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSectorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSectorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSectorRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sector'
+          description: ''
+  /api/v1/staff/catalog/specifications/:
+    get:
+      operationId: staff_catalog_specifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSpecificationList'
+          description: ''
+    post:
+      operationId: staff_catalog_specifications_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpecificationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SpecificationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SpecificationRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Specification'
+          description: ''
+  /api/v1/staff/catalog/specifications/{id}/:
+    get:
+      operationId: staff_catalog_specifications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا spec definition.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Specification'
+          description: ''
+  /api/v1/staff/catalog/tags/:
+    get:
+      operationId: staff_catalog_tags_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTagList'
+          description: ''
+    post:
+      operationId: staff_catalog_tags_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TagRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TagRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+          description: ''
+  /api/v1/staff/catalog/tags/{id}/:
+    get:
+      operationId: staff_catalog_tags_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا tag.
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+          description: ''
+    patch:
+      operationId: staff_catalog_tags_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: نوع رقم صحيح فريد يحدد هذا tag.
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTagRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTagRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTagRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
           description: ''
   /api/v1/staff/settings/:
     get:
@@ -1285,6 +2559,196 @@ paths:
               schema:
                 $ref: '#/components/schemas/Staff'
           description: ''
+  /api/v1/staff/units/:
+    get:
+      operationId: staff_units_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUnitList'
+          description: ''
+    post:
+      operationId: staff_units_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnitCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UnitCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UnitCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+          description: ''
+  /api/v1/staff/units/{id}/:
+    get:
+      operationId: staff_units_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+          description: ''
+    patch:
+      operationId: staff_units_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUnitUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUnitUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUnitUpdateRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+          description: ''
+  /api/v1/staff/units/{id}/blocks/:
+    get:
+      operationId: staff_units_blocks_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBlockList'
+          description: ''
+    post:
+      operationId: staff_units_blocks_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BlockWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BlockWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Block'
+          description: ''
+  /api/v1/staff/units/{id}/blocks/{block_id}/cancel/:
+    post:
+      operationId: staff_units_blocks_cancel_create
+      parameters:
+      - in: path
+        name: block_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Block'
+          description: ''
   /api/health/:
     get:
       operationId: api_health_retrieve
@@ -1299,6 +2763,36 @@ paths:
           description: 200 with status "ok", or 503 with "degraded".
 components:
   schemas:
+    Accessory:
+      type: object
+      properties:
+        accessory_model:
+          type: integer
+        relation:
+          $ref: '#/components/schemas/RelationEnum'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+      required:
+      - accessory_model
+      - quantity
+      - relation
+    AccessoryRequest:
+      type: object
+      properties:
+        accessory_model:
+          type: integer
+        relation:
+          $ref: '#/components/schemas/RelationEnum'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+      required:
+      - accessory_model
+      - quantity
+      - relation
     Activation:
       type: object
       description: |-
@@ -1333,6 +2827,29 @@ components:
       required:
       - token
       - uid
+    Alias:
+      type: object
+      properties:
+        language:
+          $ref: '#/components/schemas/PreferredLanguageEnum'
+        value:
+          type: string
+          maxLength: 150
+      required:
+      - language
+      - value
+    AliasRequest:
+      type: object
+      properties:
+        language:
+          $ref: '#/components/schemas/PreferredLanguageEnum'
+        value:
+          type: string
+          minLength: 1
+          maxLength: 150
+      required:
+      - language
+      - value
     Avatar:
       type: object
       properties:
@@ -1358,6 +2875,99 @@ components:
     BlankEnum:
       enum:
       - ''
+    Block:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        unit:
+          type: integer
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/UnitBlockKind'
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - cancelled_at
+      - ends_at
+      - id
+      - kind
+      - reason
+      - starts_at
+      - unit
+    BlockWriteRequest:
+      type: object
+      properties:
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        kind:
+          $ref: '#/components/schemas/UnitBlockKind'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - ends_at
+      - kind
+      - reason
+      - starts_at
+    Brand:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+      required:
+      - id
+      - labels
+      - slug
+    BrandRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+      required:
+      - labels
+      - slug
     BrowserAccessToken:
       type: object
       properties:
@@ -1365,6 +2975,229 @@ components:
           type: string
       required:
       - access
+    CatalogDetail:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        sku:
+          type: string
+          readOnly: true
+        names:
+          readOnly: true
+        sector:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        category:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        brand:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        price:
+          allOf:
+          - $ref: '#/components/schemas/Price'
+          readOnly: true
+        availability:
+          type: string
+          readOnly: true
+          default: not_checked
+        description:
+          readOnly: true
+        guide:
+          readOnly: true
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+          readOnly: true
+        specifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicSpecValue'
+          readOnly: true
+        accessories:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicAccessory'
+          readOnly: true
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicImage'
+          readOnly: true
+        policy:
+          allOf:
+          - $ref: '#/components/schemas/Policy'
+          readOnly: true
+          nullable: true
+      required:
+      - accessories
+      - availability
+      - brand
+      - category
+      - description
+      - guide
+      - images
+      - names
+      - policy
+      - price
+      - sector
+      - sku
+      - slug
+      - specifications
+      - tags
+    CatalogModel:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        sku:
+          type: string
+          readOnly: true
+        names:
+          readOnly: true
+        sector:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        category:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        brand:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        price:
+          allOf:
+          - $ref: '#/components/schemas/Price'
+          readOnly: true
+        availability:
+          type: string
+          readOnly: true
+          default: not_checked
+      required:
+      - availability
+      - brand
+      - category
+      - names
+      - price
+      - sector
+      - sku
+      - slug
+    CatalogPackage:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        current_version:
+          allOf:
+          - $ref: '#/components/schemas/PublicPackageVersion'
+          readOnly: true
+      required:
+      - current_version
+      - slug
+    CatalogPreview:
+      type: object
+      properties:
+        url:
+          type: string
+          readOnly: true
+        download_reference:
+          type: string
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - download_reference
+      - expires_at
+      - url
+    CatalogStatus:
+      enum:
+      - draft
+      - published
+      - suspended
+      - archived
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `published` - Published
+        * `suspended` - Suspended
+        * `archived` - Archived
+    CatalogStatusAction:
+      enum:
+      - published
+      - suspended
+      - archived
+      type: string
+      description: |-
+        * `published` - published
+        * `suspended` - suspended
+        * `archived` - archived
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        sector:
+          type: integer
+        parent:
+          type: integer
+          nullable: true
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+        archived:
+          type: boolean
+          readOnly: true
+      required:
+      - archived
+      - id
+      - labels
+      - sector
+      - slug
+    CategoryRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        sector:
+          type: integer
+        parent:
+          type: integer
+          nullable: true
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+      required:
+      - labels
+      - sector
+      - slug
     CsrfBootstrap:
       type: object
       properties:
@@ -1372,6 +3205,21 @@ components:
           type: string
       required:
       - csrfToken
+    CurrentPolicy:
+      type: object
+      properties:
+        policy:
+          allOf:
+          - $ref: '#/components/schemas/Policy'
+          readOnly: true
+          nullable: true
+        pickup:
+          allOf:
+          - $ref: '#/components/schemas/Pickup'
+          readOnly: true
+      required:
+      - pickup
+      - policy
     CustomUser:
       type: object
       description: What /api/v1/auth/users/me/ returns — the account, not the profile.
@@ -1522,11 +3370,17 @@ components:
           type: string
           format: date-time
           readOnly: true
+        preview:
+          allOf:
+          - $ref: '#/components/schemas/CatalogPreview'
+          nullable: true
+          readOnly: true
       required:
       - created_at
       - error_code
       - expires_at
       - id
+      - preview
       - purpose
       - state
     GoogleAuthRequest:
@@ -1708,6 +3562,90 @@ components:
           minLength: 1
       required:
       - email
+    ModelImageWriteRequest:
+      type: object
+      properties:
+        file_id:
+          type: string
+          format: uuid
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 240
+      required:
+      - file_id
+    ModelStatusRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/CatalogStatusAction'
+      required:
+      - status
+    ModelWriteRequest:
+      type: object
+      properties:
+        category:
+          type: integer
+        brand:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: integer
+        sku:
+          type: string
+          minLength: 1
+          maxLength: 80
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 150
+        description:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 10000
+        guide:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 10000
+        handling_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        policy:
+          type: integer
+          nullable: true
+        aliases:
+          type: array
+          items:
+            $ref: '#/components/schemas/AliasRequest'
+        specifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecValueRequest'
+        accessories:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccessoryRequest'
+      required:
+      - brand
+      - category
+      - names
+      - sku
+      - slug
     Operating:
       type: object
       properties:
@@ -1726,12 +3664,17 @@ components:
           type: string
           format: date-time
           readOnly: true
+        policy:
+          allOf:
+          - $ref: '#/components/schemas/Policy'
+          readOnly: true
       required:
       - commercial_enabled
       - configuration
       - created_at
       - gateway_state
       - id
+      - policy
     OperatingStatus:
       type: object
       properties:
@@ -1757,8 +3700,235 @@ components:
         commercial_enabled:
           type: boolean
           default: false
+        terms:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 20000
       required:
       - configuration
+    PackageComponent:
+      type: object
+      properties:
+        model:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          readOnly: true
+        quantity:
+          type: integer
+          readOnly: true
+        essential:
+          type: boolean
+          readOnly: true
+      required:
+      - essential
+      - model
+      - names
+      - quantity
+    PackageComponentWriteRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        essential:
+          type: boolean
+      required:
+      - essential
+      - model
+      - quantity
+    PackageVersion:
+      type: object
+      properties:
+        version:
+          type: integer
+          readOnly: true
+        labels:
+          readOnly: true
+        description:
+          readOnly: true
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageComponent'
+          readOnly: true
+      required:
+      - components
+      - description
+      - labels
+      - version
+    PackageWriteRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+        description:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 10000
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageComponentWriteRequest'
+      required:
+      - components
+      - labels
+      - slug
+    PaginatedBlockList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Block'
+    PaginatedBrandList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Brand'
+    PaginatedCatalogDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogDetail'
+    PaginatedCatalogModelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogModel'
+    PaginatedCatalogPackageList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogPackage'
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
     PaginatedCustomUserList:
       type: object
       required:
@@ -1805,6 +3975,75 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Invitation'
+    PaginatedPriceVersionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceVersion'
+    PaginatedSectorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sector'
+    PaginatedSpecificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Specification'
     PaginatedStaffList:
       type: object
       required:
@@ -1828,6 +4067,98 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Staff'
+    PaginatedStaffModelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffModel'
+    PaginatedStaffPackageList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffPackage'
+    PaginatedTagList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+    PaginatedUnitList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Unit'
     PasswordResetConfirmRetype:
       type: object
       properties:
@@ -1864,6 +4195,39 @@ components:
       - re_new_password
       - token
       - uid
+    PatchedBrandRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+    PatchedCategoryRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        sector:
+          type: integer
+        parent:
+          type: integer
+          nullable: true
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
     PatchedCustomUserRequest:
       type: object
       description: What /api/v1/auth/users/me/ returns — the account, not the profile.
@@ -1883,6 +4247,63 @@ components:
           description: مطلوب. 150 رمزاً أو أقل، مكونة من حروف وأرقام و @/./+/-/_ فقط
           pattern: ^[\w.@+-]+$
           maxLength: 150
+    PatchedModelWriteRequest:
+      type: object
+      properties:
+        category:
+          type: integer
+        brand:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: integer
+        sku:
+          type: string
+          minLength: 1
+          maxLength: 80
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 150
+        description:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 10000
+        guide:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 10000
+        handling_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        policy:
+          type: integer
+          nullable: true
+        aliases:
+          type: array
+          items:
+            $ref: '#/components/schemas/AliasRequest'
+        specifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecValueRequest'
+        accessories:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccessoryRequest'
     PatchedPrivateProfileRequest:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -1908,6 +4329,92 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
+    PatchedSectorRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+        published:
+          type: boolean
+    PatchedTagRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+    PatchedUnitUpdateRequest:
+      type: object
+      properties:
+        serial_no:
+          type: string
+          maxLength: 80
+        physical_state:
+          $ref: '#/components/schemas/PhysicalStateEnum'
+    PhysicalStateEnum:
+      enum:
+      - ready
+      - inspection
+      - maintenance
+      - retired
+      type: string
+      description: |-
+        * `ready` - Ready
+        * `inspection` - Inspection
+        * `maintenance` - Maintenance
+        * `retired` - Retired
+    Pickup:
+      type: object
+      properties:
+        pickup_address:
+          type: string
+          readOnly: true
+          nullable: true
+        pickup_directions:
+          type: string
+          readOnly: true
+          nullable: true
+        contact_email:
+          type: string
+          format: email
+          readOnly: true
+          nullable: true
+      required:
+      - contact_email
+      - pickup_address
+      - pickup_directions
+    Policy:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        terms:
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - id
+      - published_at
+      - terms
     PreferredLanguageEnum:
       enum:
       - ar
@@ -1916,6 +4423,61 @@ components:
       description: |-
         * `ar` - Arabic
         * `en` - English
+    Price:
+      type: object
+      properties:
+        version:
+          type: integer
+        daily_minor:
+          type: integer
+        deposit_minor:
+          type: integer
+        currency:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - currency
+      - daily_minor
+      - deposit_minor
+      - version
+    PriceVersion:
+      type: object
+      properties:
+        version:
+          type: integer
+          readOnly: true
+        daily_minor:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        deposit_minor:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        effective_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - daily_minor
+      - deposit_minor
+      - effective_at
+      - version
+    PriceVersionRequest:
+      type: object
+      properties:
+        daily_minor:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        deposit_minor:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - daily_minor
+      - deposit_minor
     PrivateProfile:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -1968,11 +4530,147 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
+    PublicAccessory:
+      type: object
+      properties:
+        model:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          readOnly: true
+        relation:
+          type: string
+          readOnly: true
+        quantity:
+          type: integer
+          readOnly: true
+      required:
+      - model
+      - names
+      - quantity
+      - relation
+    PublicImage:
+      type: object
+      properties:
+        position:
+          type: integer
+          readOnly: true
+        labels:
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+      required:
+      - labels
+      - position
+      - url
+    PublicPackageComponent:
+      type: object
+      properties:
+        model:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          readOnly: true
+        quantity:
+          type: integer
+          readOnly: true
+        essential:
+          type: boolean
+          readOnly: true
+      required:
+      - essential
+      - model
+      - names
+      - quantity
+    PublicPackageVersion:
+      type: object
+      properties:
+        version:
+          type: integer
+          readOnly: true
+        labels:
+          readOnly: true
+        description:
+          readOnly: true
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicPackageComponent'
+          readOnly: true
+      required:
+      - components
+      - description
+      - labels
+      - version
+    PublicSpecValue:
+      type: object
+      properties:
+        definition:
+          allOf:
+          - $ref: '#/components/schemas/PublicSpecification'
+          readOnly: true
+        value:
+          readOnly: true
+      required:
+      - definition
+      - value
+    PublicSpecification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          readOnly: true
+        key:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+        kind:
+          $ref: '#/components/schemas/SpecificationKind'
+        unit:
+          type: string
+          maxLength: 40
+        enum_values:
+          type: array
+          items:
+            type: string
+            maxLength: 100
+          maxItems: 30
+        filterable:
+          type: boolean
+      required:
+      - category
+      - id
+      - key
+      - kind
+      - labels
     PurposeEnum:
       enum:
       - avatar
+      - catalog_image
       type: string
-      description: '* `avatar` - avatar'
+      description: |-
+        * `avatar` - Avatar
+        * `catalog_image` - Catalog Image
+    RelationEnum:
+      enum:
+      - rentable
+      - included
+      type: string
+      description: |-
+        * `rentable` - Rentable
+        * `included` - Included
     RenewedAccessToken:
       type: object
       properties:
@@ -1980,6 +4678,46 @@ components:
           type: string
       required:
       - access
+    Sector:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+        published:
+          type: boolean
+      required:
+      - id
+      - labels
+      - slug
+    SectorRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+        published:
+          type: boolean
+      required:
+      - labels
+      - slug
     SetPasswordRetype:
       type: object
       properties:
@@ -2009,6 +4747,109 @@ components:
       - current_password
       - new_password
       - re_new_password
+    SpecValue:
+      type: object
+      properties:
+        definition:
+          type: integer
+        value: {}
+      required:
+      - definition
+      - value
+    SpecValueRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        value: {}
+      required:
+      - definition
+      - value
+    Specification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+        key:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+        kind:
+          $ref: '#/components/schemas/SpecificationKind'
+        unit:
+          type: string
+          maxLength: 40
+        enum_values:
+          type: array
+          items:
+            type: string
+            maxLength: 100
+          maxItems: 30
+        filterable:
+          type: boolean
+      required:
+      - category
+      - id
+      - key
+      - kind
+      - labels
+    SpecificationKind:
+      enum:
+      - text
+      - integer
+      - decimal
+      - boolean
+      - enum
+      type: string
+      description: |-
+        * `text` - Text
+        * `integer` - Integer
+        * `decimal` - Decimal
+        * `boolean` - Boolean
+        * `enum` - Enum
+    SpecificationRequest:
+      type: object
+      properties:
+        category:
+          type: integer
+        key:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+        kind:
+          $ref: '#/components/schemas/SpecificationKind'
+        unit:
+          type: string
+          maxLength: 40
+        enum_values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+          maxItems: 30
+        filterable:
+          type: boolean
+      required:
+      - category
+      - key
+      - kind
+      - labels
     Staff:
       type: object
       properties:
@@ -2030,6 +4871,128 @@ components:
       - grants
       - updated_at
       - user_id
+    StaffImage:
+      type: object
+      properties:
+        file_id:
+          type: string
+          format: uuid
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        labels:
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/StateEnum'
+          readOnly: true
+      required:
+      - file_id
+      - labels
+      - position
+      - state
+    StaffModel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CatalogStatus'
+          readOnly: true
+        category:
+          type: integer
+          readOnly: true
+        brand:
+          type: integer
+          readOnly: true
+        tags:
+          type: array
+          items:
+            type: integer
+        sku:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        names:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 150
+        description:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 10000
+        guide:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 10000
+        handling_minutes:
+          type: integer
+          readOnly: true
+        policy:
+          type: integer
+          readOnly: true
+          nullable: true
+        aliases:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alias'
+        specifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecValue'
+        accessories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Accessory'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffImage'
+          readOnly: true
+      required:
+      - brand
+      - category
+      - handling_minutes
+      - id
+      - images
+      - names
+      - policy
+      - sku
+      - slug
+      - status
+    StaffPackage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CatalogStatus'
+          readOnly: true
+        current_version:
+          allOf:
+          - $ref: '#/components/schemas/PackageVersion'
+          readOnly: true
+          nullable: true
+      required:
+      - current_version
+      - id
+      - slug
+      - status
     StateEnum:
       enum:
       - pending
@@ -2040,6 +5003,42 @@ components:
         * `pending` - Pending
         * `ready` - Ready
         * `rejected` - Rejected
+    Tag:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 120
+      required:
+      - id
+      - labels
+      - slug
+    TagRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 120
+      required:
+      - labels
+      - slug
     ThemeEnum:
       enum:
       - system
@@ -2059,6 +5058,60 @@ components:
           minLength: 1
       required:
       - token
+    Unit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        model:
+          type: integer
+          readOnly: true
+        asset_no:
+          type: string
+          readOnly: true
+        serial_no:
+          type: string
+          readOnly: true
+        physical_state:
+          allOf:
+          - $ref: '#/components/schemas/PhysicalStateEnum'
+          readOnly: true
+        retired_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - asset_no
+      - id
+      - model
+      - physical_state
+      - retired_at
+      - serial_no
+    UnitBlockKind:
+      enum:
+      - maintenance
+      - unavailable
+      type: string
+      description: |-
+        * `maintenance` - Maintenance
+        * `unavailable` - Unavailable
+    UnitCreateRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        asset_no:
+          type: string
+          minLength: 1
+          maxLength: 80
+        serial_no:
+          type: string
+          maxLength: 80
+      required:
+      - asset_no
+      - model
     UploadRequest:
       type: object
       properties:

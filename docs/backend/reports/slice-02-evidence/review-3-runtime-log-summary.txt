@@ -1,0 +1,3 @@
+web.txt: 530 lines, 0 unexpected errors or HTTP 5xx
+worker.txt: 18 lines, 0 unexpected errors or HTTP 5xx
+nginx-error.txt: 0 lines, 0 unexpected errors or HTTP 5xx

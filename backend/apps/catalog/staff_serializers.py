@@ -1,0 +1,135 @@
+from rest_framework import serializers
+
+from apps.files.models import FileObject
+
+from .models import (
+    CatalogStatus,
+    EquipmentModel,
+    ModelAccessory,
+    ModelAlias,
+    ModelImage,
+    ModelPriceVersion,
+    Package,
+    PackageComponent,
+    SpecValue,
+    Tag,
+)
+from .serializers import PackageVersionSerializer, TranslatedText
+
+
+class ModelStatusSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(
+        choices=[
+            CatalogStatus.PUBLISHED,
+            CatalogStatus.SUSPENDED,
+            CatalogStatus.ARCHIVED,
+        ]
+    )
+
+
+class AliasSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ModelAlias
+        fields = ("language", "value")
+
+
+class SpecValueSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SpecValue
+        fields = ("definition", "value")
+
+
+class AccessorySerializer(serializers.ModelSerializer):
+    quantity = serializers.IntegerField(min_value=1, max_value=2147483647)
+
+    class Meta:
+        model = ModelAccessory
+        fields = ("accessory_model", "relation", "quantity")
+
+
+class PriceVersionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ModelPriceVersion
+        fields = ("version", "daily_minor", "deposit_minor", "effective_at")
+        read_only_fields = ("version", "effective_at")
+
+
+class ModelImageWriteSerializer(serializers.Serializer):
+    file_id = serializers.UUIDField()
+    labels = TranslatedText(max_length=240, required=False, default=dict)
+
+
+class StaffImageSerializer(serializers.ModelSerializer):
+    file_id = serializers.UUIDField(source="file.public_id", read_only=True)
+    state = serializers.ChoiceField(
+        source="file.state", choices=FileObject.State.choices, read_only=True
+    )
+
+    class Meta:
+        model = ModelImage
+        fields = ("file_id", "position", "labels", "state")
+        read_only_fields = fields
+
+
+class ModelWriteSerializer(serializers.ModelSerializer):
+    names = TranslatedText(max_length=150)
+    description = TranslatedText(max_length=10000, required=False)
+    guide = TranslatedText(max_length=10000, required=False)
+    tags = serializers.PrimaryKeyRelatedField(
+        many=True,
+        queryset=Tag.objects.all(),
+        required=False,
+    )
+    aliases = AliasSerializer(many=True, required=False, max_length=30)
+    specifications = SpecValueSerializer(many=True, required=False, max_length=50)
+    accessories = AccessorySerializer(many=True, required=False, max_length=30)
+
+    class Meta:
+        model = EquipmentModel
+        fields = (
+            "category",
+            "brand",
+            "tags",
+            "sku",
+            "slug",
+            "names",
+            "description",
+            "guide",
+            "handling_minutes",
+            "policy",
+            "aliases",
+            "specifications",
+            "accessories",
+        )
+
+
+class StaffModelSerializer(ModelWriteSerializer):
+    images = StaffImageSerializer(many=True, read_only=True)
+
+    class Meta(ModelWriteSerializer.Meta):
+        fields = ("id", "status") + ModelWriteSerializer.Meta.fields + ("images",)
+        read_only_fields = fields
+
+
+class PackageComponentWriteSerializer(serializers.ModelSerializer):
+    quantity = serializers.IntegerField(min_value=1, max_value=2147483647)
+
+    class Meta:
+        model = PackageComponent
+        fields = ("model", "quantity", "essential")
+
+
+class PackageWriteSerializer(serializers.Serializer):
+    slug = serializers.SlugField(max_length=80)
+    labels = TranslatedText(max_length=120)
+    description = TranslatedText(max_length=10000, required=False)
+    components = PackageComponentWriteSerializer(many=True, allow_empty=False, max_length=50)
+
+
+class StaffPackageSerializer(serializers.ModelSerializer):
+    current_version = PackageVersionSerializer(read_only=True, allow_null=True)
+
+    class Meta:
+        model = Package
+        fields = ("id", "slug", "status", "current_version")
+        read_only_fields = fields

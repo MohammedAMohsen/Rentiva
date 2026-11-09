@@ -99,6 +99,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
     'django.contrib.sitemaps',
 
     # Third-party
@@ -116,6 +117,8 @@ INSTALLED_APPS = [
     # Local apps
     'apps.accounts',
     'apps.files',
+    'apps.catalog',
+    'apps.rentals',
 ]
 
 MIDDLEWARE = [
@@ -309,8 +312,7 @@ REST_FRAMEWORK = {
         'user': '300/min',
         # Endpoints that trade a secret for a session, or send mail.
         'auth': '10/min',
-        # People search: the two-character minimum stops it being a plain
-        # directory, and this stops a patient crawl through every pair.
+        # Search and comparison share a tighter scope than general API traffic.
         'search': '20/min',
         'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
     },
@@ -334,6 +336,19 @@ SPECTACULAR_SETTINGS = {
     'SERVE_INCLUDE_SCHEMA': False,
     'SCHEMA_PATH_PREFIX': '/api/v[0-9]/',
     'COMPONENT_SPLIT_REQUEST': True,
+    'ENUM_NAME_OVERRIDES': {
+        'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],
+        'CatalogStatus': [
+            ('draft', 'Draft'), ('published', 'Published'),
+            ('suspended', 'Suspended'), ('archived', 'Archived'),
+        ],
+        'CatalogStatusAction': ['published', 'suspended', 'archived'],
+        'SpecificationKind': [
+            ('text', 'Text'), ('integer', 'Integer'), ('decimal', 'Decimal'),
+            ('boolean', 'Boolean'), ('enum', 'Enum'),
+        ],
+        'UnitBlockKind': [('maintenance', 'Maintenance'), ('unavailable', 'Unavailable')],
+    },
     # spectacular serves its own views with AllowAny and ignores
     # DEFAULT_PERMISSION_CLASSES, so the schema was a public map of every
     # endpoint and field. Staff-only on a server, open on a laptop.

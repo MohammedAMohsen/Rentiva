@@ -1,0 +1,157 @@
+[
+  {
+    "check": "compilemessages",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "compilemessages",
+      "--ignore=.venv"
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 0.9,
+    "output": "compilemessages.txt"
+  },
+  {
+    "check": "ruff",
+    "command": [
+      ".venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 0.01,
+    "output": "ruff.txt"
+  },
+  {
+    "check": "migration-drift",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "makemigrations",
+      "--check",
+      "--dry-run"
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 1.11,
+    "output": "migration-drift.txt"
+  },
+  {
+    "check": "tests-default",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "test",
+      "--noinput"
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 13.4,
+    "output": "tests-default.txt"
+  },
+  {
+    "check": "tests-axes",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "test",
+      "--noinput"
+    ],
+    "overrides": {
+      "AXES_ENABLED": "True"
+    },
+    "exit": 0,
+    "seconds": 14.05,
+    "output": "tests-axes.txt"
+  },
+  {
+    "check": "deploy-check",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "check",
+      "--deploy",
+      "--fail-level",
+      "ERROR"
+    ],
+    "overrides": {
+      "DEBUG": "False",
+      "ALLOWED_HOSTS": "example.com"
+    },
+    "exit": 0,
+    "seconds": 1.22,
+    "output": "deploy-check.txt"
+  },
+  {
+    "check": "deploy-check-axes",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "check",
+      "--deploy",
+      "--fail-level",
+      "ERROR"
+    ],
+    "overrides": {
+      "DEBUG": "False",
+      "ALLOWED_HOSTS": "example.com",
+      "AXES_ENABLED": "True"
+    },
+    "exit": 0,
+    "seconds": 1.15,
+    "output": "deploy-check-axes.txt"
+  },
+  {
+    "check": "openapi",
+    "command": [
+      ".venv/bin/python",
+      "manage.py",
+      "spectacular",
+      "--validate",
+      "--fail-on-warn",
+      "--file",
+      "/tmp/rentiva-slice02-gate-openapi.yaml"
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 1.49,
+    "output": "openapi.txt"
+  },
+  {
+    "check": "pip-check",
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "overrides": {},
+    "exit": 0,
+    "seconds": 0.48,
+    "output": "pip-check.txt"
+  },
+  {
+    "check": "audit",
+    "command": [
+      ".venv/bin/pip-audit",
+      "--strict",
+      "-r",
+      "requirements.txt",
+      "--cache-dir",
+      "/tmp/rentiva-audit-cache",
+      "--progress-spinner",
+      "off",
+      "--timeout",
+      "40"
+    ],
+    "overrides": {
+      "PIP_DEFAULT_TIMEOUT": "40",
+      "PIP_CACHE_DIR": "/tmp/rentiva-pip-cache"
+    },
+    "exit": 0,
+    "seconds": 8.67,
+    "output": "audit.txt"
+  }
+]

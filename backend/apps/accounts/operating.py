@@ -3,7 +3,7 @@ from django.db.transaction import TransactionManagementError
 from rest_framework.exceptions import APIException
 
 from .access import lock_access
-from .models import AuditEvent, OperatingState, OperatingVersion
+from .models import AuditEvent, OperatingState, OperatingVersion, PolicyVersion
 
 
 class CommercialOperationsDisabled(APIException):
@@ -33,14 +33,18 @@ def lock_operating_state():
 
 
 @transaction.atomic
-def publish_operating_version(actor, configuration, *, commercial_enabled=False):
+def publish_operating_version(actor, configuration, *, commercial_enabled=False, terms=None):
     lock_access(actor, "settings.manage")
     state, _ = OperatingState.objects.select_for_update().get_or_create(pk=1)
     # Opening real commitments needs the later reviewed calendar/currency/policy.
     # A client cannot turn incomplete configuration into an approved operator.
     if commercial_enabled:
         raise CommercialOperationsDisabled()
+    policy = state.active_version.policy if state.active_version_id else None
+    if terms is not None and (policy is None or policy.terms != terms):
+        policy = PolicyVersion.objects.create(terms=terms)
     version = OperatingVersion.objects.create(
+        policy=policy,
         configuration=configuration,
         commercial_enabled=False,
         created_by=actor,

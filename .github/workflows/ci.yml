@@ -13,7 +13,7 @@ on:
 jobs:
   backend:
     name: Backend (Django)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     # A real PostgreSQL, thrown away when the job ends. TESTING (detected by
     # settings.py) switches the cache to locmem, Celery to eager and mail to
@@ -55,9 +55,11 @@ jobs:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -77,7 +79,7 @@ jobs:
       # requirements.txt. Its old five-CVE exception is no longer needed.
       # Audit the complete dependency tree without vulnerability exclusions.
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.txt
+      - run: pip-audit --strict -r requirements.txt
 
       # Unused imports, undefined names, the things a reader skims past.
       - run: pip install ruff && ruff check .
@@ -116,6 +118,7 @@ jobs:
       # Real broker/worker/proxy flow in a disposable DB; latency is measured
       # locally, not asserted against a shared CI runner's wall clock.
       - run: python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
+      - run: python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
 
   # Uncomment once the project has a frontend/ directory.
   #

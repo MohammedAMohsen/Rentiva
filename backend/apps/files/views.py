@@ -4,9 +4,12 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from apps.accounts.access import has_grant
+from apps.accounts.permissions import CanManageCatalog
+
 from .models import FileObject
 from .serializers import FileSerializer, UploadSerializer
-from .services import create_upload, open_download
+from .services import create_upload, open_catalog_preview, open_download
 
 
 class FileUploadView(generics.GenericAPIView):
@@ -34,7 +37,10 @@ class FileDetailView(generics.RetrieveAPIView):
     lookup_url_kwarg = "file_id"
 
     def get_queryset(self):
-        return FileObject.objects.filter(owner=self.request.user)
+        queryset = FileObject.objects.filter(owner=self.request.user)
+        if not has_grant(self.request.user, "catalog.manage"):
+            queryset = queryset.exclude(purpose=FileObject.Purpose.CATALOG_IMAGE)
+        return queryset
 
     def retrieve(self, request, *args, **kwargs):
         response = super().retrieve(request, *args, **kwargs)
@@ -60,3 +66,19 @@ class FileDownloadView(generics.GenericAPIView):
     )
     def get(self, request, file_id, **kwargs):
         return open_download(request.user, file_id, request.headers.get("X-File-Reference", ""))
+
+
+class CatalogPreviewView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated, CanManageCatalog]
+    serializer_class = FileSerializer
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter("X-File-Reference", str, OpenApiParameter.HEADER, required=True),
+        ],
+        responses={(200, "image/webp"): bytes},
+    )
+    def get(self, request, file_id, **kwargs):
+        return open_catalog_preview(
+            request.user, file_id, request.headers.get("X-File-Reference", ""),
+        )

@@ -27,7 +27,13 @@ class NoIndexApiMiddleware:
                 "application/json"
             ):
                 response = JsonResponse({"detail": "Not found.", "code": "not_found"}, status=404)
-            if response.get("Cache-Control") != "private, no-store":
+            published_image = (
+                request.resolver_match is not None
+                and request.resolver_match.url_name == "catalog-image"
+                and response.status_code in (200, 304)
+                and response.get("Cache-Control") == "public, max-age=0, must-revalidate"
+            )
+            if not published_image and response.get("Cache-Control") != "private, no-store":
                 response["Cache-Control"] = "no-store"
         if request.path.startswith(NOINDEX_PREFIXES):
             response["X-Robots-Tag"] = "noindex, nofollow"

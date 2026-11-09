@@ -1,6 +1,6 @@
 # Rentiva
 
-Rental equipment software for one company and headquarters, covering multiple sectors. This copy contains the adapted stage 04 base and completed/published stage 05 slice 01, with independent review and GitHub CI passing: explicit staff grants/invitations, closed operating configuration, private files and an optional account avatar. Catalog, booking, wallet, finance workflows, support, durable domain notifications and the frontend have not been built. Commercial operations have not opened.
+Rental equipment software for one company and headquarters, covering multiple sectors. The backend has private accounts, staff grants and invitations, closed operating configuration, private files and an optional avatar. Stage 05 slice 02 adds the public catalog, direct search, comparison and staff inventory. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
@@ -70,7 +70,7 @@ Keep a valid separate private path in the environment for production-setting che
 
 [Deployment examples](DEPLOY.md) and `deploy/` use `rentiva.example.invalid`. They are preparation templates: `deploy.sh` still has inherited health/rollback behavior that can roll back code on Redis failure, exit early on a failed service check and leave migrations applied. It also expects the unbuilt frontend. Stage 07 must separate ready/dependency checks, preserve proxy headers, bound/validate responses, verify rollback/schema compatibility and rehearse A17. Nothing has been deployed.
 
-O-01–O-05 still cover HQ timezone/currency/calendar/limits, evidence types/retention and final closure, later Google/phone verification, reminder/support schedules and providers/budget. Narrow A-01–A-05 approvals do not close those groups wholesale. The durable domain scheduler, commercial gate and actual outage booking behavior A15/A16 belong to stage 05. Stage 05 slice 01 was explicitly authorized on 2026-11-08; stop after its independently reviewed handoff, before slice 02.
+O-01–O-05 still cover HQ timezone/currency/calendar/limits, evidence types/retention and final closure, later Google/phone verification, reminder/support schedules and providers/budget. Narrow A-01–A-05 approvals do not close those groups wholesale. The durable domain scheduler, commercial gate and actual outage booking behavior A15/A16 belong to stage 05. The stage 05 [build plan](docs/backend/BUILD-PLAN.md) records their dependencies.
 
 [BUILD-APPS.md](BUILD-APPS.md) and [START-NEW-PROJECT.md](START-NEW-PROJECT.md) are labelled inherited references; [SCALING.md](SCALING.md) retains operational explanations. The original preparation authorization excluded Git publication; the later stage 04 Git/GitHub authorization below supersedes that restriction only for this handoff. Provider provisioning and deployment remain unauthorized.
 
@@ -89,3 +89,14 @@ The owner authorized local Git initialization and publication of this stage 04 h
 - `GET /api/v1/files/{id}/download/`: Bearer plus `X-File-Reference`, current ownership/link and 5-minute expiry; WebP, private/no-store/nosniff. References stay out of URLs/logs. The development CORS allowlist admits this header without widening allowed origins.
 
 No avatar is required at signup. The no-avatar booking case remains a slice 05 test because booking is not built yet. The 24-hour cleanup grace applies to temporary/unlinked avatars, with preservation/reference checks; it is not an evidence-retention policy. `process_pending_files` and the worker scanner can recover pending work. Only local development migrations ran; no provider, deployment or commercial opening occurred.
+
+## Stage 05 slice 02 API
+
+- `GET /api/v1/catalog/` lists published equipment. It supports mixed-script search, sector/category/brand/tag/specification filters, minor-unit price ranges and deterministic ordering.
+- `GET /api/v1/catalog/{slug}/` and `/catalog/compare/?models=first,second` expose public specifications, related accessories, guides and verified images. Dated availability reports `not_checked` until slice 03. Public prices carry `currency: null` pending O-01.
+- `GET /api/v1/catalog/{sectors,categories,brands,tags,specifications,packages}/` supplies browsable taxonomy, filters and published packages. A package is public while all its current components are public.
+- `GET /api/v1/policies/current/` returns published bilingual terms and allowlisted headquarters pickup details. `settings.manage` controls changes through the versioned staff settings route.
+- `/api/v1/staff/catalog/` requires `catalog.manage` and handles catalog setup, price and package versions, image links and publication states. `/api/v1/staff/units/` requires `operations` and manages asset records and maintenance windows.
+- Upload `catalog_image` through `POST /api/v1/files/` as the catalog editor. After the worker marks it ready, use the signed private preview, then link it by ID to a model image slot. The public route serves the verified WebP only while the image link and model publication are current.
+
+The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and reproducible runtime checks. The [slice report](docs/backend/reports/slice-02.md) covers tests, measurements and review.
