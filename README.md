@@ -47,7 +47,7 @@ Account activation/recovery/email changes retain distinct token purposes, expiry
 
 Ready uses connection/SQL time limits and internal diagnostics. Migration records/tables do not prove arbitrary out-of-band DDL consistency or guarantee every future write. Stage 07 also bounds its HTTP probe. Technical ready is independent of commercial activation.
 
-`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the file writer. The avatar-purpose file API is implemented; future transfer/support/inspection evidence stays disabled until its own policy and slice. Staff/Admin status grants no avatar or transfer-proof access.
+`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the file writer. Avatar and catalog images share the private-file pipeline with isolated transfer proof. Support and inspection evidence await their owning slices. Staff/Admin status grants no avatar or transfer-proof access.
 
 ## Verification and remaining checkpoints
 
@@ -108,3 +108,13 @@ The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and re
 - `POST /api/v1/cart/quote/` issues a 15-minute owner quote, and `GET /api/v1/quotes/{quote_id}/` reads its saved agreement. A quote has separate rental and deposit amounts in integer-string minor units. It does not reserve equipment or charge the customer.
 - Catalog list, detail and comparison accept `start_date`, `end_date` and optional `quantity`. Dated responses report verified availability, a check time and the quantity proved when the requested amount cannot fit.
 - Publish the approved preview calendar using `python manage.py publish_demo_calendar <manager-email> --isolated` on a disposable database. See the [local and Postman guide](docs/backend/SLICE-03-LOCAL.md).
+
+## Stage 05 slice 04 API
+
+- `GET /api/v1/wallet/` returns the owner's available and held balance. `GET /wallet/ledger/` paginates that owner's movements. API amounts are integer strings in minor units, with the HQ currency and exponent on wallet and top-up responses.
+- `POST /files/` with `purpose=transfer_proof` accepts an isolated synthetic proof. Poll `GET /files/{id}/` for readiness before linking it to `POST /topups/`. Top-up lists and details are owner-scoped. A new request requires the locked commercial gate. The same proof and request values recover the existing submission.
+- `/api/v1/staff/topups/` and the `match`, `approve`, `reject` and `correct` actions require the current `finance` grant. Approval requires the current matched review. PostgreSQL enforces one verified identity and credit across wallets. Correction reverses available funds from the original source and records a separate remainder when needed.
+- Owners and authorized finance staff download the verified private PNG using Bearer and the current `X-File-Reference` from the contextual detail. The file worker removes raw bytes after verification. Linked-proof retention follows the approved isolated policy.
+- The committed result records an inbox notification and pending email delivery. The channel dispatcher and recovery follow in slice 11.
+
+Follow the [isolated local and Postman guide](docs/backend/SLICE-04-LOCAL.md) and [slice report](docs/backend/reports/slice-04.md).

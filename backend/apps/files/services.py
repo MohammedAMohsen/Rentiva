@@ -19,6 +19,7 @@ from apps.accounts.validators.image import MAX_UPLOAD_SIZE, shrink
 
 from .models import FileObject
 from .storage import private_storage
+from .transfer_images import MAX_PROOF_BYTES, normalize_transfer_image
 
 logger = logging.getLogger(__name__)
 DOWNLOAD_SALT = "rentiva.private-file"
@@ -51,13 +52,19 @@ def create_upload(owner, upload, purpose):
     if purpose not in FileObject.Purpose.values:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     catalog_image = purpose == FileObject.Purpose.CATALOG_IMAGE
+    transfer_proof = purpose == FileObject.Purpose.TRANSFER_PROOF
     if catalog_image and not has_grant(owner, "catalog.manage"):
         raise PermissionDenied("This action requires an explicit staff grant.")
+    if transfer_proof and not settings.ISOLATED_TOPUPS:
+        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     directory = "catalog-derivatives" if catalog_image else "avatars"
-    if upload.size > MAX_UPLOAD_SIZE:
+    if transfer_proof:
+        directory = "transfer-proofs"
+    limit = MAX_PROOF_BYTES if transfer_proof else MAX_UPLOAD_SIZE
+    if upload.size > limit:
         raise UploadTooLarge()
-    source_bytes = upload.read(MAX_UPLOAD_SIZE + 1)
-    if len(source_bytes) > MAX_UPLOAD_SIZE:
+    source_bytes = upload.read(limit + 1)
+    if len(source_bytes) > limit:
         raise UploadTooLarge()
     # The browser's filename and MIME type never become a private storage key.
     identifier = uuid.uuid4()
@@ -68,8 +75,8 @@ def create_upload(owner, upload, purpose):
             public_id=identifier,
             purpose=purpose,
             source_key=f"quarantine/{identifier}.upload",
-            storage_key=f"{directory}/{identifier}.webp",
-            expires_at=grace_deadline(),
+            storage_key=f"{directory}/{identifier}." + ("png" if transfer_proof else "webp"),
+            expires_at=timezone.now() + timedelta(hours=24) if transfer_proof else grace_deadline(),
         )
 
         def store_source():
@@ -96,18 +103,21 @@ def process_file(file_id):
     if item is None or item.state != FileObject.State.PENDING or item.expires_at <= timezone.now():
         return
     storage = private_storage()
+    transfer_proof = item.purpose == FileObject.Purpose.TRANSFER_PROOF
+    limit = MAX_PROOF_BYTES if transfer_proof else MAX_UPLOAD_SIZE
     try:
         with storage.open(item.source_key, "rb") as original:
             # The original extension is untrusted and is deliberately discarded.
             # shrink() restricts the actual decoder before loading any pixels.
-            if original.size > MAX_UPLOAD_SIZE:
+            if original.size > limit:
                 raise ValidationError("The file exceeds the upload limit.")
-            source = original.read(MAX_UPLOAD_SIZE + 1)
-        if len(source) > MAX_UPLOAD_SIZE:
+            source = original.read(limit + 1)
+        if len(source) > limit:
             raise ValidationError("The file exceeds the upload limit.")
         # Read storage before decoding: an I/O failure is retryable; invalid
         # bytes decoded from memory are a content rejection.
-        image = shrink(ContentFile(source, name="source.upload"), 512)
+        contents = ContentFile(source, name="source.upload")
+        image = normalize_transfer_image(contents) if transfer_proof else shrink(contents, 512)
     except ValidationError:
         item.state = FileObject.State.REJECTED
         item.error_code = "file_invalid"
@@ -122,7 +132,14 @@ def process_file(file_id):
     image.seek(0)
     item.bytes = image.size
     item.checksum = hashlib.sha256(image.read()).hexdigest()
-    item.verified_type = "image/webp"
+    item.verified_type = "image/png" if transfer_proof else "image/webp"
+    if transfer_proof:
+        # Keep quarantine available if the saved copy cannot be read back intact.
+        try:
+            with open_verified_image(item):
+                pass
+        except StorageUnavailable:
+            raise OSError("Private proof verification failed.") from None
     item.state = FileObject.State.READY
     item.save(update_fields=["bytes", "checksum", "verified_type", "state", "updated_at"])
     # Delete raw EXIF-bearing bytes only after the ready derivative commits.
@@ -279,11 +296,15 @@ def open_verified_image(item):
     try:
         handle = private_storage().open(item.storage_key, "rb")
     except OSError:
+        if item.purpose == FileObject.Purpose.TRANSFER_PROOF:
+            logger.warning("Transfer proof %s could not be opened.", item.public_id)
         raise StorageUnavailable() from None
     try:
         checksum = hashlib.file_digest(handle, "sha256").hexdigest()
         if handle.size != item.bytes or not hmac.compare_digest(checksum, item.checksum):
             handle.close()
+            if item.purpose == FileObject.Purpose.TRANSFER_PROOF:
+                logger.warning("Transfer proof %s failed integrity verification.", item.public_id)
             raise StorageUnavailable()
         handle.seek(0)
     except OSError:
@@ -293,7 +314,9 @@ def open_verified_image(item):
 
 
 def verified_image_response(item, *, filename):
-    response = FileResponse(open_verified_image(item), content_type="image/webp", filename=filename)
+    response = FileResponse(
+        open_verified_image(item), content_type=item.verified_type, filename=filename,
+    )
     response["X-Content-Type-Options"] = "nosniff"
     return response
 
@@ -303,6 +326,8 @@ def cleanup_file(file_id):
     item = FileObject.objects.select_for_update().filter(pk=file_id).first()
     if item is None or item.expires_at > timezone.now():
         return False
+    if item.purpose == FileObject.Purpose.TRANSFER_PROOF and hasattr(item, "topup"):
+        return purge_linked_proof(item)
     if item.preservation_hold or (item.retained_until and item.retained_until > timezone.now()):
         return False
     # Linking takes this same file lock before committing its reference. Never
@@ -320,4 +345,18 @@ def cleanup_file(file_id):
     storage.delete(item.source_key)
     storage.delete(item.storage_key)
     item.delete()
+    return True
+
+
+def purge_linked_proof(item):
+    if item.state == FileObject.State.PURGED:
+        return False
+    storage = private_storage()
+    storage.delete(item.source_key)
+    if item.preservation_hold or not item.retained_until or item.retained_until > timezone.now():
+        return False
+    storage.delete(item.storage_key)
+    # Keep the protected relation and checksum for financial history.
+    item.state = FileObject.State.PURGED
+    item.save(update_fields=["state", "updated_at"])
     return True

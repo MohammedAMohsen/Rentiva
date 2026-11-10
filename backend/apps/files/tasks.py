@@ -44,6 +44,7 @@ def cleanup_private_files():
             expires_at__lte=timezone.now(),
             purpose__in=FileObject.Purpose.values,
         )
+        .exclude(state=FileObject.State.PURGED)
         .values_list("pk", flat=True)
         .iterator()
     ):

@@ -140,3 +140,7 @@ Published code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` to private 
 ## Stage 05 slice 03
 
 Rentiva adds revisioned guest/account carts, atomic registration and login linking, conflict review, HQ calendar rules and private quote snapshots. Catalog availability and quote checks batch overlapping demands and verify whole-interval assignments. PostgreSQL protects active unit allocations with a partial GiST exclusion constraint. The migration retains the shared `btree_gist` extension on rollback. The existing Beat entries remain and an expiry job removes unlinked guest carts. See the [slice report](docs/backend/reports/slice-03.md) and [local guide](docs/backend/SLICE-03-LOCAL.md).
+
+## Stage 05 slice 04
+
+Rentiva adds a source-backed wallet, private proof-linked manual top-ups, immutable ledger movements, hold and release primitives, and durable notification intent for finance outcomes. PostgreSQL enforces the verified transfer identity across customer accounts. Decisions and corrections enter the wallet services and preserve source allocations and the history of matching. The private file worker applies the approved isolated proof size, decoder, normalization and retention policy. New requests require the locked commercial gate and the isolated configuration. See the [local guide](docs/backend/SLICE-04-LOCAL.md) and [slice report](docs/backend/reports/slice-04.md).

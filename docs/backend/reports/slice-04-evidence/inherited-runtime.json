@@ -1,0 +1,23 @@
+[
+  {
+    "slice": "01",
+    "command": ".venv/bin/python scripts/verify_slice01.py --functional-only",
+    "result": "passed",
+    "checks": 25,
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "02",
+    "command": ".venv/bin/python scripts/verify_slice02.py --functional-only",
+    "result": "passed",
+    "checks": 68,
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "03",
+    "command": ".venv/bin/python scripts/verify_slice03.py --functional-only",
+    "result": "passed",
+    "checks": 39,
+    "disposable_database_removed": true
+  }
+]

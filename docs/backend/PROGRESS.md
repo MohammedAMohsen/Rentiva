@@ -1,10 +1,10 @@
 # Stage 05 progress
 
-Updated 2026-11-09.
+Updated 2026-11-10.
 
 ## Checkpoint
 
-Slice 03 is complete and published. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). Stop for the owner before starting slice 04.
+The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
 The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. [Slice 03 entry](slice-03-start.json) records the clean local and live remote `main` checkpoint.
 
@@ -16,6 +16,12 @@ Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`,
 
 The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The [final slice gate](reports/slice-01-evidence/gate-accepted-final-results.json) passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. [Resumed runtime](reports/slice-01-evidence/runtime-resumed.json) passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the [slice report](reports/slice-01.md) for complete evidence and current review status.
 
+## Slice 04 handoff
+
+- The owner approved the [isolated O-02 transfer proof and synthetic matching rules](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved). Use the approved HQ USD configuration. Live-channel selection and retention await the collection institution and its requirements.
+- The [slice 04 start snapshot](slice-04-start.json) records the live remote and the five approved O-02 handoff edits. This slice follows Backend §11's light restart and the [slice 04 reading set and acceptance checks](BUILD-PLAN.md#04--wallet-ledger-and-manual-topups).
+- Before this documentation update, the local worktree was clean at `89f400f` and matched `origin/main`. The [publication record](PUBLICATION.md#slice-03) preserves the verified code and metadata checkpoints. This handoff changes documentation locally.
+
 ## Implemented versus planned
 
 | Product area | State |
@@ -25,14 +31,14 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Operating versions/current reference and default-closed flags | Implemented in 01; full commercial action guards wait for 04–07 |
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
-| Wallet, topups, source ledger | Not started; 04 |
+| Wallet, topups, source ledger | Implemented in 04. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Not started; 05 |
 | Revisions/cancellation/no-show | Not started; 06 |
 | Preparation/handover/return/extension | Not started; 07 |
 | Settlements, disputes and independent remainder | Not started; 08 |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
 | Support/receipts/internal notes | Not started; 10 |
-| Durable notifications/channels/recovery | Not started; foundation 04–05, complete 11 |
+| Durable notifications/channels/recovery | 04 commits top-up result, inbox and pending email intent together. Booking reuses them in 05. Dispatch and recovery follow in 11. |
 | Assistant | Not started; 12 |
 | Portal/report/language/cache-contract completion | Not started; distributed reads then 13 |
 | Whole journey/final Backend handoff | Not started; 14 |
@@ -42,13 +48,13 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Rule | Current proof and remaining scope |
 |---|---|
 | §8.1 capacity | Unit and maintenance lock order is covered by `test_maintenance_waits_for_model_and_rechecks_retired_unit`. Slice 03 adds `test_a2_fixing_a_prevents_the_connected_demand_b_preserves_it`, `test_existing_commitment_with_blocked_fixed_unit_closes_new_capacity` and `test_concurrent_overlap_is_rejected_but_history_and_adjacency_are_allowed`. Confirmation and preparation proof follow in 05/07. |
-| §8.2 atomic decisions | Slice 01 tested file and grant/configuration races. Slice 02 adds `test_two_parent_edits_cannot_commit_a_cycle` and `test_two_price_publications_allocate_successive_versions`. Slice 03 adds `test_two_accounts_cannot_both_bind_one_guest_cart` and `test_merge_overflow_keeps_both_sources_until_owner_selects_lines`. Financial atomicity follows in 04–09. |
-| §8.3 source-backed money | Not built; 04–09 |
+| §8.2 atomic decisions | Slice 01 tested file and grant/configuration races. Slice 02 adds `test_two_parent_edits_cannot_commit_a_cycle` and `test_two_price_publications_allocate_successive_versions`. Slice 03 adds `test_two_accounts_cannot_both_bind_one_guest_cart` and `test_merge_overflow_keeps_both_sources_until_owner_selects_lines`. Slice 04 adds `test_a5_two_wallets_cannot_credit_one_verified_transfer` and `test_failure_after_ledger_rolls_back_verified_identity_and_notice`. Booking and settlement atomicity continue in 05–09. |
+| §8.3 source-backed money | 04 proves FIFO holds, same-source release, one verified top-up and source-capped correction. `test_reconciliation_detects_a_shift_between_sources_with_the_same_wallet_total` checks source-level agreement. Rent charges and external refunds follow in their owning slices. |
 | §8.4 immutable agreements | Operating history passed in 01. Slice 02 adds `test_price_versions_immutable_ordered_and_repeated_request`, `test_identical_package_replacement_keeps_current_version` and `test_policy_and_pickup_versions_are_allowlisted_and_closed`. Slice 03 adds `test_quote_keeps_reviewed_pricing_contact_policy_and_package`. Booking revisions and retained price segments follow in 05–07. |
-| §8.5 privacy and access | Slice 01 tested private avatar/grant revocation. Slice 02 adds `test_staff_resource_matrix_and_revocation`, `test_catalog_images_require_owner_purpose_current_publication_and_verified_bytes`, and `test_detail_cannot_read_image_linked_after_suspension`. Slice 03 adds `test_guest_cookie_is_private_digest_only_sliding_expiry_and_csrf` and owner-only quote and merge tests. |
+| §8.5 privacy and access | Slice 01 tested private avatar/grant revocation. Slice 02 adds `test_staff_resource_matrix_and_revocation`, `test_catalog_images_require_owner_purpose_current_publication_and_verified_bytes`, and `test_detail_cannot_read_image_linked_after_suspension`. Slice 03 adds `test_guest_cookie_is_private_digest_only_sliding_expiry_and_csrf` and owner-only quote and merge tests. Slice 04 adds `test_finance_roles_and_download_reference_are_rechecked` and owner wallet and case isolation. |
 | §8.6 server authority | Slice 01 tested file purpose, grants and account ownership. Slice 02 adds `test_specifications_require_category_type_and_preserve_on_failure` and `test_category_validates_parent_scope_cycle_and_archive`. Slice 03 adds `test_quantity_from_package_and_single_model_share_capacity` and `test_database_timeout_does_not_abort_the_callers_transaction`. Confirmation and assistant proof follow. |
-| §8.7 durable outcomes | Committed pending file/invitation rows and ID-only worker recovery tested; notification Event/Delivery starts in 04, complete channel recovery in 11 |
-| §8.8 isolated operation | Closed flags and readiness from 01. Slice 02 adds a disposable PostgreSQL/Redis/Celery/Nginx Postman exercise for catalog, including public browsing while closed. Slice 03 exercises dated catalog and owner quotes with commercial flags closed, a real expiry worker and an isolated extension restore. Full A13/A15/A16 proof follows. |
+| §8.7 durable outcomes | Committed pending file/invitation rows and ID-only worker recovery tested; 04 writes Event, Notification and Delivery with each top-up result. The isolated HTTP verifier shuts down Redis and verifies one committed credit and one pending delivery. Channel recovery follows in 11. |
+| §8.8 isolated operation | Closed flags and readiness from 01. Slice 02 adds a disposable PostgreSQL/Redis/Celery/Nginx Postman exercise for catalog, including public browsing while closed. Slice 03 exercises dated catalog and owner quotes with commercial flags closed, a real expiry worker and an isolated extension restore. Slice 04 proves A15 for top-ups, including rechecking a concurrent close and returning a committed replay after closing. A13 and the booking parts of A15/A16 continue later. |
 
 Concrete foundation cases also include `ReviewFileFailureTests.test_rolled_back_upload_is_removed_after_grace`, `test_transient_source_read_error_remains_retryable`, `test_cleanup_waiting_for_link_preserves_the_committed_reference`, `test_link_waiting_for_cleanup_cannot_reuse_the_deleted_file`, `test_public_status_is_closed_when_configuration_missing_or_incomplete` and `test_commercial_close_winning_first_is_read_after_wait`. These establish the slice-01 parts of A9/A13/A15 and A-01R, not future booking/money acceptance. A17 belongs to launch stage 07.
 
@@ -60,7 +66,7 @@ After each slice record actual feature status and concrete test names/evidence f
 - The 14 slices and earlier topup event foundation were approved on 2026-11-08; no product rule was changed.
 - First-slice values/tool cards are approved: download references 5 minutes, orphan/quarantine grace 24 hours, staff invitations 24 hours and upload 10/min. O-01–O-05 remain open in their unresolved parts; the plan lists the slices they block.
 - Prior checkpoint: [slice 01](reports/slice-01.md) is published and GitHub CI passed. `/root/slice01_reviewer` produced rounds 1–2 and four reproducing tests; after the interrupted session `/root/slice01_review_resumed` independently reran the 219-test modes, strict audit, real worker/proxy and all 19 Postman paths through curl. [Round 3 passed](reviews/slice-01-review-3.md), with all seven prior findings closed (four errors, three quality; none critical/open). Sources match its 94-file hash manifest. Start reference and preparation hashes are in `slice-01-start.json`.
-- The owner approved the [slice 03 configuration and tool card](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved). The [slice report](reports/slice-03.md) records the cart/merge, calendar/currency, quote and capacity foundation, plus local and independent results. [PUBLICATION.md](PUBLICATION.md#slice-03) records the verified remote checkpoint and CI. Stop for owner review. O-01 production values and O-02–O-05 remain with their responsible slices.
+- The owner approved the [slice 03 configuration and tool card](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) and accepted the published slice. The [slice 04 handoff](#slice-04-handoff) records the next approved scope. Open production and later-slice choices remain in the [build plan](BUILD-PLAN.md#choices-needed-before-their-dependent-work).
 - Slice 02 updates the backend CI runner and Node-based actions, keeps the inherited checks and adds the real catalog exercise. The slice report records the chosen versions.
 
 ## Persistent independent review authorization — restart instructions
@@ -71,7 +77,7 @@ The owner explicitly authorizes subagents for independent review of **every stag
 
 The owner's 2026-11-08 follow-up explicitly authorizes committing and pushing **each successful stage 05 slice** directly to the existing private `MohammedAMohsen/Rentiva` `main`, continuing across sessions/agents. This supersedes earlier local-only/no-publication instructions. After the full gate, independent pass and any due comprehensive review, publish only that slice's work, verify remote/CI and report the result without asking again. Preserve identity/history/unrelated work; no force push. Stop before the next slice until the owner requests it. See BUILD-PLAN.md for the complete procedure and PUBLICATION.md for actual publication evidence.
 
-Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The [slice 02 tool card](reports/slice-02.md#proposed-tool-for-slice-03) documents the approved slice 03 exclusion constraint and its isolated checks. O-02 and financial-channel choices before 04/evidence, and the remaining O-04/O-05 choices before their later channels/providers. Do not infer these policies or open commercial operations.
+Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The [slice 02 tool card](reports/slice-02.md#proposed-tool-for-slice-03) documents the approved slice 03 exclusion constraint and its isolated checks. The approval for isolated 04 evidence and matching is recorded in the decision log. Remaining O-02, O-04 and O-05 choices belong to their owning slices and live operation requires separate approval.
 
 ## First periodic system review after slice 03
 

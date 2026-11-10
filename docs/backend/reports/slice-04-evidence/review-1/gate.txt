@@ -1,0 +1,27 @@
+compilemessages	.venv/bin/python manage.py compilemessages --ignore=.venv	exit=0
+ruff	.venv/bin/ruff check .	exit=0
+migration-drift	.venv/bin/python manage.py makemigrations --check --dry-run	exit=0
+tests-default	.venv/bin/python manage.py test --noinput	exit=0
+tests-axes	.venv/bin/python manage.py test --noinput	exit=0
+deploy-check	.venv/bin/python manage.py check --deploy --fail-level ERROR	exit=0
+deploy-check-axes	.venv/bin/python manage.py check --deploy --fail-level ERROR	exit=0
+openapi	.venv/bin/python manage.py spectacular --validate --fail-on-warn --file /tmp/rentiva04-review-openapi.yaml	exit=0
+pip-check	.venv/bin/python -m pip check	exit=0
+audit	.venv/bin/pip-audit --strict -r requirements.txt --cache-dir /tmp/rentiva-audit-cache --progress-spinner off --timeout 40	exit=0
+
+[tests-default]
+Ran 288 tests in 19.527s
+OK (skipped=2)
+
+[tests-axes]
+Ran 288 tests in 16.346s
+OK
+
+[pip-audit]
+No known vulnerabilities found
+
+[production settings repeated with a long synthetic test key]
+DEBUG=False AXES_ENABLED=False: exit=0
+System check identified no issues (0 silenced).
+DEBUG=False AXES_ENABLED=True: exit=0
+System check identified no issues (1 silenced).

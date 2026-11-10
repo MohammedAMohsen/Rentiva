@@ -120,6 +120,8 @@ INSTALLED_APPS = [
     'apps.files',
     'apps.catalog',
     'apps.rentals',
+    'apps.wallet',
+    'apps.notifications',
 ]
 
 MIDDLEWARE = [
@@ -318,6 +320,8 @@ REST_FRAMEWORK = {
         'cart': '30/min',
         'quote': '20/min',
         'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
+        'topup_submit': '5/hour',
+        'topup_review': '30/min',
     },
 }
 
@@ -340,6 +344,8 @@ SPECTACULAR_SETTINGS = {
     'SCHEMA_PATH_PREFIX': '/api/v[0-9]/',
     'COMPONENT_SPLIT_REQUEST': True,
     'ENUM_NAME_OVERRIDES': {
+        'TopUpState': 'apps.wallet.models.TopUpRequest.State',
+        'PrivateFileState': 'apps.files.models.FileObject.State',
         'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],
         'CatalogStatus': [
             ('draft', 'Draft'), ('published', 'Published'),
@@ -511,6 +517,7 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
+ISOLATED_TOPUPS = os.getenv('ISOLATED_TOPUPS', 'false').lower() == 'true'
 PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
 STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))
 GUEST_CART_SECONDS = int(os.getenv('GUEST_CART_SECONDS', '604800'))

@@ -48,16 +48,19 @@ def _check(file, label):
     # The extension is only what the client typed; `shrink` is the real gate.
 
 
-def shrink(file, max_side):
-    """Return `file` straightened, no larger than `max_side`, as WebP."""
+def decode_image(file, *, max_pixels=None, static_only=False):
+    if max_pixels is None:
+        max_pixels = MAX_IMAGE_PIXELS
     try:
         # open() reads the header only, so the dimensions are known before a
         # single pixel is decoded — the ceiling must be checked while cheap.
         image = Image.open(file, formats=ALLOWED_FORMATS)
-        if image.width * image.height > MAX_IMAGE_PIXELS:
+        if image.width * image.height > max_pixels:
             raise serializers.ValidationError(
-                "The image dimensions are too large. Maximum 50 megapixels."
+                f"The image dimensions are too large. Maximum {max_pixels // 1_000_000} megapixels."
             )
+        if static_only and getattr(image, "is_animated", False):
+            raise serializers.ValidationError("Animated images are not accepted.")
         image.load()
     except DecompressionBombError:
         # Pillow's own ceiling, hit before ours on some formats. It is not an
@@ -65,6 +68,12 @@ def shrink(file, max_side):
         raise serializers.ValidationError("The image dimensions are too large.") from None
     except (UnidentifiedImageError, OSError):
         raise serializers.ValidationError("The file is not a readable image.") from None
+    return image
+
+
+def shrink(file, max_side):
+    """Return `file` straightened, no larger than `max_side`, as WebP."""
+    image = decode_image(file)
 
     # Apply the orientation the phone recorded, then forget the EXIF.
     image = ImageOps.exif_transpose(image)

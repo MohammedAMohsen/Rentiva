@@ -128,10 +128,13 @@ Required A-01R cases: signup without image; null/clear semantics; each accepted 
 
 **Goal:** finance can match a transfer and credit the correct wallet exactly once, with a private evidence trail.
 
+- Start in the new session at the owner's instruction. The [approved isolated policy](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) supplies the USD configuration, proof format and limits, owner/finance access, retention and the synthetic transfer identity. Live-channel and production retention decisions remain open.
 - Build `wallet`: `Wallet`, `FundingSource`, `TopUpRequest`, `VerifiedTransfer`, `LedgerEntry`, `FundAllocation`, hold primitives and documented correction remainder. Build the minimal `notifications` event/inbox/delivery rows required for topup results; channel dispatch/recovery is completed in 11. Pending notices are durable from the first financial decision.
 - Routes: `/wallet/`, ledger reads, `/topups/`, detail, `/staff/topups/` matching/approve/reject/correct. Writes enter money services only. A new topup checks the locked commercial gate; existing obligations remain serviceable after closing it. No live gateway.
 - Dependencies: 01/02 and reviewed O-01 currency, O-02 proof policy and transfer-reference uniqueness scope. Rules §8.2/3/5/7/8, IDEA-04. Finish: isolation and finance-only evidence; A5 from concurrent requests/accounts for the same actual transfer; mismatch paused until matching; correction capped by source availability with separately tracked remainder; ledger/source/hold reconciliation; integer-string API amounts; rollback and result-event uniqueness; A15 topup refusal with no effects; broker failure cannot turn a committed financial decision into a failed result. Postman: submit/match/approve/replay/reject/mismatch/correct.
 - Read: `05`, `07`, `09`, `11`, `14`, ADR-002/003/005/007. New concept: source allocations and durable event intent, explained in report 03; no new package required. Implementer + independent reviewer for ledger and topup correctness.
+
+**Build sequence.** First establish wallet, source, ledger, holds and durable result tables. Then connect verified private evidence to the gated submission and finance transitions. Prove isolation, source reconciliation, cross-customer duplicate approval and rollback before measuring the documented Postman flow. One implementer owns the coupled writes. One fresh independent reviewer runs the full slice protocol, including a second PostgreSQL connection and the worker/proxy flow.
 
 ### 05 — Atomic customer and phone-quote confirmation
 
@@ -260,8 +263,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
-| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete/published 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
-| 04–14 | Record separately before each authorized slice | Not started |
+| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
+| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Local gate and independent review passed 2026-11-10 |
+| 05–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -290,8 +294,8 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
 | First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
 | O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
-| O-02 | Owner reviews proof types/sizes, temporary/evidence/backup retention and final closure/minimization. Start with accepted images; PDF needs its own approved inspection. | Evidence policy in 04/07/10 and closure in 09 |
-| Financial channel scope | Confirm how the actual receiving channel identifies one transfer and verifies/masks refund sources. Manual matching remains required. | 04 matching and 09 refund destinations |
+| O-02 | [Transfer proof values and access](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) are approved for isolated slice 04 work. Live transfer proof, retention and any PDF inspection await separate review. | Live transfer proof; evidence policy in 07/10 and closure in 09 |
+| Financial channel scope | The synthetic uniqueness key and manual matching are approved for slice 04. Confirm how the live collection institution identifies one transfer and verifies and masks refund sources. | Live transfer matching and 09 refund destinations |
 | O-04 | Owner supplies support hours/reminder/delayed-support-mail timings. Arabic fallback with English/account preference stays approved. | 10–11 configured schedules |
 | O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
@@ -322,4 +326,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint:** use [PROGRESS.md](PROGRESS.md) and [PUBLICATION.md](PUBLICATION.md) for the latest implementation, review and remote state. Slice 03 is published with verified CI. Stop for owner review before slice 04. The entry baseline remains historical evidence. Independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint.** Slice 03 is published with verified CI and accepted by the owner. Slice 04 passed the local and independent gates. See the [wallet report](reports/slice-04.md) and the [handoff baseline](PROGRESS.md#slice-04-handoff). Independent review and successful-slice publication authorizations continue throughout 05.

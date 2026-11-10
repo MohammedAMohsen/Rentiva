@@ -8,10 +8,13 @@ class FileObject(models.Model):
     class Purpose(models.TextChoices):
         AVATAR = "avatar"
         CATALOG_IMAGE = "catalog_image"
+        TRANSFER_PROOF = "transfer_proof"
+
     class State(models.TextChoices):
         PENDING = "pending"
         READY = "ready"
         REJECTED = "rejected"
+        PURGED = "purged"
 
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)

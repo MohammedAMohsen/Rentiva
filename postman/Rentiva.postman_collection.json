@@ -2,7 +2,7 @@
   "info": {
     "name": "Rentiva",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Stage05 collection. Slice01 only; no later domain endpoints are claimed. Local test values only."
+    "description": "Stage 05 API examples for slices 01–04. Local test values only."
   },
   "auth": {
     "type": "bearer",
@@ -4631,6 +4631,2465 @@
               ],
               "cookie": [],
               "body": "{\n  \"code\": \"capacity_unavailable\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Slice 04 — isolated wallet and manual top-ups",
+      "item": [
+        {
+          "name": "01 Read empty wallet",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/wallet/",
+            "description": "Owner only. Minor units are strings."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "Owner only. Minor units are strings."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"currency\": \"USD\",\n  \"exponent\": 2,\n  \"available_minor\": \"0\",\n  \"held_minor\": \"0\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Upload a synthetic transfer image",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Choose a synthetic receipt in the file part. Copy id to transfer_proof_id.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "value": "transfer_proof",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Choose a synthetic receipt in the file part. Copy id to transfer_proof_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "transfer_proof",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "202",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"pending\",\n  \"purpose\": \"transfer_proof\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "transfer_proof",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Read ready proof",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{transfer_proof_id}}/",
+            "description": "Poll until ready. The worker verifies the normalized PNG and removes the raw upload."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{transfer_proof_id}}/",
+                "description": "Poll until ready. The worker verifies the normalized PNG and removes the raw upload."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"ready\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{transfer_proof_id}}/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Closed commercial gate refuses a new top-up",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/",
+            "description": "Run with the disposable fixture closed. Open the disposable fixture after this request, as described in the local guide.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "Run with the disposable fixture closed. Open the disposable fixture after this request, as described in the local guide.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"commercial_operations_disabled\"\n}"
+            },
+            {
+              "name": "Authorized success example",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "The disposable fixture is open.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\",\n  \"requested_minor\": \"12500\",\n  \"currency\": \"USD\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Submit owner top-up",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/",
+            "description": "Copy id to topup_id. Submitted proof remains private.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "Copy id to topup_id. Submitted proof remains private.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\",\n  \"requested_minor\": \"12500\",\n  \"currency\": \"USD\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Replay the same submission",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/",
+            "description": "Close the isolated fixture before replaying. The same proof and payload recover the committed request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "Close the isolated fixture before replaying. The same proof and payload recover the committed request.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{transfer_proof_id}}\",\n  \"requested_minor\": \"12500\",\n  \"submitted_reference\": \"000071\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Second customer cannot read the case",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+            "description": "Use the second customer's token."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+                "description": "Use the second customer's token."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            },
+            {
+              "name": "Authorized success example",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+                "description": "The authenticated customer owns this request."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 List own top-ups",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/topups/",
+            "description": "Pagination and counts are scoped to the customer."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "Pagination and counts are scoped to the customer."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Read the finance queue",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/topups/?state=submitted",
+            "description": "Requires the finance grant."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/topups/?state=submitted",
+                "description": "Requires the finance grant."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/topups/?state=submitted",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Read the owner's proof descriptor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+            "description": "Copy proof.download_reference to owner_proof_reference."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+                "description": "Copy proof.download_reference to owner_proof_reference."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Download owner proof",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{owner_proof_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+            "description": "A verified private PNG with no-store."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{owner_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "A verified private PNG with no-store."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                }
+              ],
+              "body": null
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{owner_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Read the finance proof descriptor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/",
+            "description": "Copy proof.download_reference to finance_proof_reference."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/",
+                "description": "Copy proof.download_reference to finance_proof_reference."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13 Download as finance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{finance_proof_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+            "description": "Current finance permission and the matching signed reference are required."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{finance_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "Current finance permission and the matching signed reference are required."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                }
+              ],
+              "body": null
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{finance_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14 Support cannot reuse a finance reference",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{finance_proof_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+            "description": "Use a support token with the finance header."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{finance_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "Use a support token with the finance header."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            },
+            {
+              "name": "Authorized success example",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{finance_proof_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/{{topup_id}}/proof/",
+                "description": "Finance still holds its grant and provides its current reference."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                }
+              ],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "15 Record amount mismatch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+            "description": "Use the receiving record. Copy review.id to mismatched_review_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+                "description": "Use the receiving record. Copy review.id to mismatched_review_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"needs_matching\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "16 Mismatch blocks approval",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+            "description": "The mismatch has no wallet effect.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review_id\": \"{{mismatched_review_id}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "The mismatch has no wallet effect.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{mismatched_review_id}}\"\n}"
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"topup_conflict\"\n}"
+            },
+            {
+              "name": "Authorized success example",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "A current matched review is available after clarification.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"approved\",\n  \"verified_minor\": \"12300\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 Record the customer's clarification",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+            "description": "Only after clarification. Copy review.id to verified_review_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\",\n  \"previous_review_id\": \"{{mismatched_review_id}}\",\n  \"customer_confirmed\": true,\n  \"note\": \"Synthetic customer confirmed the received amount.\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+                "description": "Only after clarification. Copy review.id to verified_review_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\",\n  \"previous_review_id\": \"{{mismatched_review_id}}\",\n  \"customer_confirmed\": true,\n  \"note\": \"Synthetic customer confirmed the received amount.\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"matched\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/match/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"institution\": \"rentiva-test\",\n  \"receiving_account\": \"usd-test-account\",\n  \"currency\": \"USD\",\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12300\",\n  \"transferred_on\": \"2026-11-10\",\n  \"previous_review_id\": \"{{mismatched_review_id}}\",\n  \"customer_confirmed\": true,\n  \"note\": \"Synthetic customer confirmed the received amount.\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "18 Approve the current review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+            "description": "Credit the verified amount and record pending notification delivery.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "Credit the verified amount and record pending notification delivery.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"approved\",\n  \"verified_minor\": \"12300\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "19 Replay the approval",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+            "description": "Same review recovers the result and creates no second credit.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "Same review recovers the result and creates no second credit.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"approved\",\n  \"verified_minor\": \"12300\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "20 Read the owner's ledger",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/wallet/ledger/",
+            "description": "Returns paginated movements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/ledger/",
+                "description": "Returns paginated movements."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"results\": [\n    {\n      \"kind\": \"topup\",\n      \"delta_available\": \"12300\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/ledger/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "21 Correct an erroneous credit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/correct/",
+            "description": "Only the original source can fund the reversal.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Synthetic correction exercise\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/correct/",
+                "description": "Only the original source can fund the reversal.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Synthetic correction exercise\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"corrected\",\n  \"reversed_minor\": \"12300\",\n  \"correction_remainder_minor\": \"0\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/correct/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Synthetic correction exercise\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "22 Read the corrected wallet",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/wallet/",
+            "description": "The reversal restores the zero available balance in this fixture."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "The reversal restores the zero available balance in this fixture."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"currency\": \"USD\",\n  \"exponent\": 2,\n  \"available_minor\": \"0\",\n  \"held_minor\": \"0\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "23 Upload a second test proof",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Select a different synthetic receipt. Copy id to reject_proof_id.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "value": "transfer_proof",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Select a different synthetic receipt. Copy id to reject_proof_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "transfer_proof",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "202",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"pending\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "value": "transfer_proof",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "24 Read the second ready proof",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{reject_proof_id}}/",
+            "description": "Poll until ready before submitting."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{reject_proof_id}}/",
+                "description": "Poll until ready before submitting."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"ready\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{reject_proof_id}}/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "25 Submit a second case",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/topups/",
+            "description": "Copy id to reject_topup_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evidence_id\": \"{{reject_proof_id}}\",\n  \"requested_minor\": \"200\",\n  \"submitted_reference\": \"000099\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "Copy id to reject_topup_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{reject_proof_id}}\",\n  \"requested_minor\": \"200\",\n  \"submitted_reference\": \"000099\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"submitted\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/topups/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"evidence_id\": \"{{reject_proof_id}}\",\n  \"requested_minor\": \"200\",\n  \"submitted_reference\": \"000099\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "26 Reject the second case",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{reject_topup_id}}/reject/",
+            "description": "Reject with a reason the customer can read.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"No matching synthetic transfer.\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{reject_topup_id}}/reject/",
+                "description": "Reject with a reason the customer can read.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"No matching synthetic transfer.\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"rejected\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{reject_topup_id}}/reject/",
+                "description": "The same private operation without an Authorization header.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"No matching synthetic transfer.\"\n}"
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "27 Read the rejection as owner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/topups/{{reject_topup_id}}/",
+            "description": "The request has no credit."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{reject_topup_id}}/",
+                "description": "The request has no credit."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"rejected\",\n  \"rejection_reason\": \"No matching synthetic transfer.\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/{{reject_topup_id}}/",
+                "description": "The same private operation without an Authorization header."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "28 Support cannot approve the top-up",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+            "description": "Support attempts the approval using a current finance review ID. The finance grant is required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "Support attempts the approval using a current finance review ID. The finance grant is required.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            },
+            {
+              "name": "Authorized finance replay",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/approve/",
+                "description": "The finance operator replays the verified review after correction.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"review_id\": \"{{verified_review_id}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"corrected\",\n  \"verified_minor\": \"12300\"\n}"
             }
           ]
         }

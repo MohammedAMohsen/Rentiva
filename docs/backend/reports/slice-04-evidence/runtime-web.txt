@@ -1,0 +1,46 @@
+[2026-11-10 09:37:19 +0200] [195857] [INFO] Starting gunicorn 26.2.0
+[2026-11-10 09:37:19 +0200] [195857] [INFO] Listening at: http://127.0.0.1:48663 (195857)
+[2026-11-10 09:37:19 +0200] [195857] [INFO] Using worker: sync
+[2026-11-10 09:37:19 +0200] [195873] [INFO] Booting worker with pid: 195873
+[2026-11-10 09:37:19 +0200] [195876] [INFO] Booting worker with pid: 195876
+[2026-11-10 09:37:19 +0200] [195880] [INFO] Booting worker with pid: 195880
+[2026-11-10 09:37:19 +0200] [195857] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [10/Nov/2026:07:37:21 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [10/Nov/2026:07:37:21 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [10/Nov/2026:07:37:21 +0000] "GET /api/v1/wallet/ HTTP/1.0" 200 70 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:21 +0000] "POST /api/v1/files/ HTTP/1.0" 202 207 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:21 +0000] "GET /api/v1/files/20bdd362-7ac9-4587-905f-efb4926eb052/ HTTP/1.0" 200 207 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/files/20bdd362-7ac9-4587-905f-efb4926eb052/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/files/20bdd362-7ac9-4587-905f-efb4926eb052/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/topups/ HTTP/1.0" 409 91 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/topups/ HTTP/1.0" 201 256 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/topups/ HTTP/1.0" 200 256 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/ HTTP/1.0" 200 308 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/staff/topups/?state=submitted HTTP/1.0" 200 308 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/ HTTP/1.0" 200 598 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/proof/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/ HTTP/1.0" 200 679 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/proof/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "GET /api/v1/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/proof/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/match/ HTTP/1.0" 200 981 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/approve/ HTTP/1.0" 409 97 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:22 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/match/ HTTP/1.0" 200 1021 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/approve/ HTTP/1.0" 200 1050 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/approve/ HTTP/1.0" 200 1050 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/wallet/ledger/ HTTP/1.0" 200 223 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/correct/ HTTP/1.0" 200 1080 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/wallet/ HTTP/1.0" 200 70 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/files/ HTTP/1.0" 202 207 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/files/0590a715-d6af-4ce7-8a72-efa113b22239/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/files/0590a715-d6af-4ce7-8a72-efa113b22239/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/files/0590a715-d6af-4ce7-8a72-efa113b22239/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/topups/ HTTP/1.0" 201 254 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/staff/topups/d1d4f2d0-28b3-44ab-b681-cb4ff10ba35e/reject/ HTTP/1.0" 200 732 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "GET /api/v1/topups/d1d4f2d0-28b3-44ab-b681-cb4ff10ba35e/ HTTP/1.0" 200 651 "-" "curl/8.18.0"
+127.0.0.1 - - [10/Nov/2026:07:37:23 +0000] "POST /api/v1/staff/topups/beca0d4e-d3fa-4aef-bda0-0317815238f7/approve/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+[2026-11-10 09:37:23 +0200] [195857] [INFO] Handling signal: term
+[2026-11-10 07:37:23 +0000] [195873] [INFO] Worker exiting (pid: 195873)
+[2026-11-10 07:37:23 +0000] [195876] [INFO] Worker exiting (pid: 195876)
+[2026-11-10 07:37:23 +0000] [195880] [INFO] Worker exiting (pid: 195880)
+[2026-11-10 09:37:24 +0200] [195857] [INFO] Shutting down: Master

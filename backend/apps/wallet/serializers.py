@@ -1,0 +1,179 @@
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema_field
+from rest_framework import serializers
+
+from .ledger import validate_positive_minor
+from .models import LedgerEntry, TopUpRequest, TransferReview
+from .services import REFERENCE_PATTERN, proof_descriptor
+
+
+@extend_schema_field(OpenApiTypes.STR)
+class MinorUnitsField(serializers.BigIntegerField):
+    def __init__(self, **kwargs):
+        super().__init__(coerce_to_string=True, **kwargs)
+
+
+class PositiveMinorUnitsField(MinorUnitsField):
+    def to_internal_value(self, data):
+        if not isinstance(data, str) or not (
+            1 <= len(data) <= 19 and data.isascii() and data.isdecimal()
+        ):
+            raise serializers.ValidationError("Use a string of decimal digits in minor units.")
+        amount = int(data)
+        validate_positive_minor(amount)
+        return amount
+
+
+class TransferReferenceField(serializers.RegexField):
+    def __init__(self, **kwargs):
+        super().__init__(REFERENCE_PATTERN, trim_whitespace=False, max_length=120, **kwargs)
+
+    def to_internal_value(self, data):
+        if not isinstance(data, str):
+            raise serializers.ValidationError("Use a string for the transfer reference.")
+        return super().to_internal_value(data)
+
+
+class WalletSerializer(serializers.Serializer):
+    currency = serializers.CharField(allow_null=True, read_only=True)
+    exponent = serializers.IntegerField(allow_null=True, read_only=True)
+    available_minor = MinorUnitsField(read_only=True)
+    held_minor = MinorUnitsField(read_only=True)
+
+
+class LedgerEntrySerializer(serializers.ModelSerializer):
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    delta_available = MinorUnitsField(read_only=True)
+    delta_held = MinorUnitsField(read_only=True)
+    original_entry_id = serializers.UUIDField(
+        source="original_entry.public_id", read_only=True, allow_null=True
+    )
+
+    class Meta:
+        model = LedgerEntry
+        fields = ("id", "kind", "delta_available", "delta_held", "original_entry_id", "created_at")
+        read_only_fields = fields
+
+
+class TopUpSubmitSerializer(serializers.Serializer):
+    evidence_id = serializers.UUIDField()
+    requested_minor = PositiveMinorUnitsField()
+    submitted_reference = TransferReferenceField()
+
+
+class MatchTransferSerializer(serializers.Serializer):
+    previous_review_id = serializers.UUIDField(allow_null=True, default=None)
+    institution = serializers.CharField(max_length=40)
+    receiving_account = serializers.CharField(max_length=40, trim_whitespace=False)
+    currency = serializers.RegexField(r"\A[A-Z]{3}\Z", trim_whitespace=False)
+    reference = TransferReferenceField(allow_blank=True, default="")
+    amount_minor = PositiveMinorUnitsField(allow_null=True, default=None)
+    transferred_on = serializers.DateField(allow_null=True, default=None)
+    customer_confirmed = serializers.BooleanField(default=False)
+    note = serializers.CharField(max_length=500, allow_blank=True, default="")
+
+
+class ApproveTopUpSerializer(serializers.Serializer):
+    review_id = serializers.UUIDField()
+
+
+class TopUpReasonSerializer(serializers.Serializer):
+    reason = serializers.CharField(max_length=500)
+
+
+class ProofDescriptorSerializer(serializers.Serializer):
+    download_url = serializers.CharField(read_only=True)
+    download_reference = serializers.CharField(read_only=True)
+    expires_at = serializers.DateTimeField(read_only=True)
+
+
+class TopUpSerializer(serializers.ModelSerializer):
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    requested_minor = MinorUnitsField(read_only=True)
+    verified_minor = MinorUnitsField(
+        source="verified_transfer.amount_minor", read_only=True, allow_null=True
+    )
+    currency = serializers.CharField(source="wallet.currency", read_only=True)
+    exponent = serializers.IntegerField(source="wallet.exponent", read_only=True)
+
+    class Meta:
+        model = TopUpRequest
+        fields = (
+            "id",
+            "state",
+            "requested_minor",
+            "verified_minor",
+            "currency",
+            "exponent",
+            "submitted_reference",
+            "rejection_reason",
+            "created_at",
+            "closed_at",
+        )
+        read_only_fields = fields
+
+
+class TopUpDetailSerializer(TopUpSerializer):
+    proof = serializers.SerializerMethodField()
+    reversed_minor = MinorUnitsField(
+        source="correction.reversed_minor", read_only=True, allow_null=True
+    )
+    correction_remainder_minor = MinorUnitsField(
+        source="correction.remainder_minor", read_only=True, allow_null=True
+    )
+
+    class Meta(TopUpSerializer.Meta):
+        fields = TopUpSerializer.Meta.fields + (
+            "proof",
+            "reversed_minor",
+            "correction_remainder_minor",
+        )
+        read_only_fields = fields
+
+    @extend_schema_field(ProofDescriptorSerializer(allow_null=True))
+    def get_proof(self, instance):
+        request = self.context["request"]
+        return proof_descriptor(instance, request.user, version=request.version)
+
+
+class TransferReviewSerializer(serializers.ModelSerializer):
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    amount_minor = MinorUnitsField(read_only=True, allow_null=True)
+
+    class Meta:
+        model = TransferReview
+        fields = (
+            "id",
+            "institution",
+            "receiving_account",
+            "reference",
+            "currency",
+            "amount_minor",
+            "transferred_on",
+            "customer_confirmed",
+            "note",
+            "matched",
+            "reviewed_at",
+        )
+        read_only_fields = fields
+
+
+class StaffTopUpDetailSerializer(TopUpDetailSerializer):
+    customer_email = serializers.EmailField(source="wallet.owner.email", read_only=True)
+    review = serializers.SerializerMethodField()
+    correction_reason = serializers.CharField(
+        source="correction.reason", read_only=True, allow_null=True
+    )
+
+    class Meta(TopUpDetailSerializer.Meta):
+        fields = TopUpDetailSerializer.Meta.fields + (
+            "customer_email",
+            "review",
+            "correction_reason",
+        )
+        read_only_fields = fields
+
+    @extend_schema_field(TransferReviewSerializer(allow_null=True))
+    def get_review(self, instance):
+        review = instance.reviews.first()
+        return TransferReviewSerializer(review).data if review else None

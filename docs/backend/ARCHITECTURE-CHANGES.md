@@ -40,3 +40,19 @@ The owner accepted the slice 02 handoff and authorized slice 03. The following v
 | Quote expiry | 15 minutes from creation |
 
 The owner approved PostgreSQL `btree_gist` under the [slice 02 tool card](reports/slice-02.md#postgresql-btree_gist-and-exclusion-constraints), subject to its isolated version, privilege, constraint, restore and rollback checks. This implements the existing ADR-001 decision. The demo configuration does not grant authority for commercial commitments.
+
+## 2026-11-09 — Slice 03 accepted and slice 04 proof policy approved
+
+The owner accepted closure of slice 03 and approved the following O-02 values and matching rules for slice 04 in isolated development, tests and project presentation. Read USD with minor-unit exponent 2 from the approved headquarters configuration. Use synthetic transfers and evidence.
+
+| Setting | Approved value |
+|---|---|
+| Transfer proof | One static JPEG, PNG or WebP image per top-up request. Limit uploads to 5 MiB and 20 megapixels. Verify the actual format by decoding the image, strip EXIF and keep the reference and amount readable in the normalized copy. PDF awaits an approved inspection path. |
+| Access | The proof owner and finance staff authorized for the resource may download it. Recheck the current permission on each download. |
+| Temporary proof | Use a 24-hour expiry for rejected or unlinked uploads. Remove raw bytes after the normalized copy is durably stored and verified. |
+| Linked proof | Retain for 30 days from final closure of the request or its latest related review. Suspend deletion during open matching, dispute or correction. Use a 7-day retention window for isolated backups if used. |
+| Synthetic transfer identity | Enforce database uniqueness on the receiving institution, receiving account identifier and verified transfer reference across all customers. Preserve leading zeros and apply only documented channel normalization. Keep the verified identity for the lifetime of the isolated database, including after proof removal or credit reversal. |
+
+Finance obtains the trusted reference from the receiving institution's record and matches the receiving account, currency and amount. Use amount, date and file checksum as corroborating details. An ambiguous transfer identity or an amount mismatch leaves the request in `needs_matching` until resolved. Confirm one verified identity and one wallet credit in the same transaction. Prove this in A5 with concurrent submissions from two accounts using different proof images for the same synthetic transfer.
+
+The live channel and retention policy await the collection institution and its requirements. Before commercial use, confirm the operating jurisdiction, the channel's authoritative reference and uniqueness scope, the supported proof formats and sizes, original-file requirements, and retention for proof, verified-transfer records and backups. Other O-02 evidence categories and account closure remain with their owning slices. The owner will initiate slice 04 in a new session.

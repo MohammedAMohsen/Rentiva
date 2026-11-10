@@ -202,3 +202,13 @@ Public pickup settings and bilingual terms are published through `/api/v1/staff/
 `GUEST_CART_SECONDS` and `QUOTE_SECONDS` accept positive integers. The isolated defaults are `604800` (seven days since the last edit) and `900` (15 minutes from quote creation). The first edit sets the host-only `rentiva_cart` cookie. Only its digest is stored. CSRF protects guest edits and account transitions that consume the cookie.
 
 The HQ calendar, timezone, single currency and feasibility limits belong to the active PostgreSQL operating version. The demo command installs the reviewed Asia/Gaza and USD values in isolated databases. Commercial opening and the actual operating configuration require their own approval.
+
+## Stage 05 slice 04 isolated top-ups
+
+| Setting | Default | Use |
+|---|---|---|
+| `ISOLATED_TOPUPS` | `False` | Enables synthetic transfer-proof uploads only in the disposable environment. New requests also require a locked, enabled and approved operating version with the approved USD currency. |
+| Transfer proof policy | 5 MiB, 20 megapixels | Static JPEG/PNG/WebP. Normalized to private PNG. Unlinked and rejected uploads have a 24-hour grace. Linked files follow the approved 30-day retention and preservation holds. |
+| Isolated action throttles | 5/hour submission, 30/min finance writes | Scoped DRF throttles, plus the Nginx per-address top-up limit. |
+
+[Local guide and fixture](docs/backend/SLICE-04-LOCAL.md).

@@ -1,0 +1,258 @@
+from django.db import transaction
+from django.db.models import Q, Sum
+from rest_framework.exceptions import APIException, NotFound, ValidationError
+
+from apps.accounts.access import lock_access
+
+from .models import FundAllocation, FundingSource, Hold, LedgerEntry, Wallet
+
+MAX_MINOR = 2**63 - 1
+
+
+class MoneyConflict(APIException):
+    status_code = 409
+    default_code = "wallet_conflict"
+    default_detail = "The wallet no longer allows this operation."
+
+
+class LedgerBalanceError(RuntimeError):
+    """The wallet projections no longer agree with the financial records."""
+
+
+def validate_positive_minor(amount):
+    if type(amount) is not int or not 0 < amount <= MAX_MINOR:
+        raise ValidationError({"amount_minor": "Enter a positive minor-unit amount."})
+
+
+def _write_entry(
+    wallet, actor, kind, operation_ref, available, held, allocations, *, original=None
+):
+    """Post one effect while the caller holds the wallet and relevant source locks."""
+    if sum(row.amount_minor for row in allocations) != max(abs(available), abs(held)):
+        raise LedgerBalanceError("Allocations do not match the movement.")
+    new_available = wallet.available_minor + available
+    new_held = wallet.held_minor + held
+    if min(new_available, new_held) < 0 or new_available + new_held > MAX_MINOR:
+        raise MoneyConflict()
+    entry = LedgerEntry.objects.create(
+        wallet=wallet,
+        actor=actor,
+        kind=kind,
+        operation_ref=operation_ref,
+        delta_available=available,
+        delta_held=held,
+        original_entry=original,
+    )
+    for row in allocations:
+        row.entry = entry
+    FundAllocation.objects.bulk_create(allocations)
+    wallet.available_minor = new_available
+    wallet.held_minor = new_held
+    wallet.save(update_fields=["available_minor", "held_minor"])
+    return entry
+
+
+def credit_transfer(wallet, actor, transfer):
+    source = FundingSource.objects.create(
+        wallet=wallet,
+        transfer=transfer,
+        available_minor=transfer.amount_minor,
+    )
+    _write_entry(
+        wallet,
+        actor,
+        LedgerEntry.Kind.TOPUP,
+        transfer.topup.public_id,
+        transfer.amount_minor,
+        0,
+        [FundAllocation(source=source, amount_minor=transfer.amount_minor)],
+    )
+
+
+def reverse_transfer(wallet, actor, transfer, operation_ref):
+    source = FundingSource.objects.select_for_update().get(wallet=wallet, transfer=transfer)
+    amount = min(source.available_minor, transfer.amount_minor)
+    if amount == 0:
+        return None, 0
+    original = FundAllocation.objects.select_related("entry").get(
+        source=source,
+        entry__kind=LedgerEntry.Kind.TOPUP,
+    )
+    source.available_minor -= amount
+    source.save(update_fields=["available_minor"])
+    entry = _write_entry(
+        wallet,
+        actor,
+        LedgerEntry.Kind.TOPUP_CORRECTION,
+        operation_ref,
+        -amount,
+        0,
+        [FundAllocation(source=source, amount_minor=amount, original_allocation=original)],
+        original=original.entry,
+    )
+    return entry, amount
+
+
+def _lock_owner_wallet(wallet_id, actor):
+    lock_access(actor)
+    wallet = Wallet.objects.select_for_update().filter(pk=wallet_id, owner=actor).first()
+    if wallet is None:
+        raise NotFound()
+    return wallet
+
+
+@transaction.atomic
+def create_hold(wallet_id, actor, kind, subject_ref, amount):
+    """Reserve available funds for a subject authorized by the calling workflow."""
+    validate_positive_minor(amount)
+    if kind not in Hold.Kind.values:
+        raise ValidationError({"kind": "Choose a valid hold kind."})
+    wallet = _lock_owner_wallet(wallet_id, actor)
+    existing = Hold.objects.filter(wallet=wallet, kind=kind, subject_ref=subject_ref).first()
+    if existing:
+        initial = existing.allocations.filter(entry__kind=LedgerEntry.Kind.HOLD).aggregate(
+            total=Sum("amount_minor")
+        )["total"]
+        if initial != amount:
+            raise MoneyConflict()
+        return existing
+    if wallet.available_minor < amount:
+        raise MoneyConflict()
+    hold = Hold.objects.create(
+        wallet=wallet,
+        kind=kind,
+        subject_ref=subject_ref,
+        remaining_minor=amount,
+    )
+    # Acquire source locks by ID, then allocate in funding order.
+    sources = list(wallet.sources.select_for_update().filter(available_minor__gt=0).order_by("id"))
+    sources.sort(key=lambda source: (source.available_since, source.id))
+    remaining = amount
+    allocations = []
+    for source in sources:
+        portion = min(remaining, source.available_minor)
+        source.available_minor -= portion
+        source.held_minor += portion
+        source.save(update_fields=["available_minor", "held_minor"])
+        allocations.append(FundAllocation(source=source, hold=hold, amount_minor=portion))
+        remaining -= portion
+        if not remaining:
+            break
+    _write_entry(wallet, actor, LedgerEntry.Kind.HOLD, hold.public_id, -amount, amount, allocations)
+    return hold
+
+
+@transaction.atomic
+def release_hold(wallet_id, actor, hold_id, operation_ref, amount):
+    """Return an authorized release to the original sources exactly once."""
+    validate_positive_minor(amount)
+    wallet = _lock_owner_wallet(wallet_id, actor)
+    hold = wallet.holds.select_for_update().filter(pk=hold_id).first()
+    if hold is None:
+        raise NotFound()
+    existing = wallet.entries.filter(
+        kind=LedgerEntry.Kind.RELEASE, operation_ref=operation_ref
+    ).first()
+    if existing:
+        if existing.delta_available != amount or existing.allocations.exclude(hold=hold).exists():
+            raise MoneyConflict()
+        return existing
+    if amount > hold.remaining_minor:
+        raise MoneyConflict()
+    originals = list(
+        hold.allocations.filter(entry__kind=LedgerEntry.Kind.HOLD)
+        .annotate(released=Sum("reversals__amount_minor", default=0))
+        .order_by("id")
+    )
+    sources = {
+        source.pk: source
+        for source in wallet.sources.select_for_update()
+        .filter(pk__in=[row.source_id for row in originals])
+        .order_by("id")
+    }
+    allocations = []
+    remaining = amount
+    for row in originals:
+        if row.released > row.amount_minor:
+            raise LedgerBalanceError("A release exceeded its original allocation.")
+        portion = min(remaining, row.amount_minor - row.released)
+        if not portion:
+            continue
+        source = sources[row.source_id]
+        source.available_minor += portion
+        source.held_minor -= portion
+        source.save(update_fields=["available_minor", "held_minor"])
+        allocations.append(
+            FundAllocation(
+                source=source,
+                hold=hold,
+                amount_minor=portion,
+                original_allocation=row,
+            )
+        )
+        remaining -= portion
+        if not remaining:
+            break
+    if remaining:
+        raise LedgerBalanceError("Open allocations do not cover the hold.")
+    hold.remaining_minor -= amount
+    hold.save(update_fields=["remaining_minor"])
+    return _write_entry(
+        wallet,
+        actor,
+        LedgerEntry.Kind.RELEASE,
+        operation_ref,
+        amount,
+        -amount,
+        allocations,
+        original=originals[0].entry,
+    )
+
+
+@transaction.atomic
+def reconcile_wallet(wallet_id):
+    wallet = Wallet.objects.select_for_update().get(pk=wallet_id)
+    entries = wallet.entries.aggregate(
+        available=Sum("delta_available", default=0),
+        held=Sum("delta_held", default=0),
+    )
+    if entries != {"available": wallet.available_minor, "held": wallet.held_minor}:
+        raise LedgerBalanceError("Ledger and wallet disagree.")
+    allocations = FundAllocation.objects.filter(entry__wallet=wallet)
+    source_effects = {
+        source_id: (available, held)
+        for source_id, available, held in allocations.values("source_id")
+        .annotate(
+            available=_allocation_effect("delta_available"), held=_allocation_effect("delta_held")
+        )
+        .values_list("source_id", "available", "held")
+    }
+    sources = {
+        source_id: (available, held)
+        for source_id, available, held in wallet.sources.values_list(
+            "id", "available_minor", "held_minor"
+        )
+    }
+    if source_effects != sources:
+        raise LedgerBalanceError("Funding sources and ledger allocations disagree.")
+    if sum(amount[0] for amount in sources.values()) != wallet.available_minor:
+        raise LedgerBalanceError("The wallet available total does not match funding sources.")
+    if sum(amount[1] for amount in sources.values()) != wallet.held_minor:
+        raise LedgerBalanceError("The wallet held total does not match funding sources.")
+    hold_effects = dict(
+        allocations.filter(hold__isnull=False)
+        .values("hold_id")
+        .annotate(held=_allocation_effect("delta_held"))
+        .values_list("hold_id", "held")
+    )
+    holds = dict(wallet.holds.values_list("id", "remaining_minor"))
+    if hold_effects != holds or sum(holds.values()) != wallet.held_minor:
+        raise LedgerBalanceError("The wallet held total does not match open holds.")
+
+
+def _allocation_effect(delta):
+    return Sum("amount_minor", filter=Q(**{f"entry__{delta}__gt": 0}), default=0) - Sum(
+        "amount_minor",
+        filter=Q(**{f"entry__{delta}__lt": 0}),
+        default=0,
+    )

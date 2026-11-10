@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import connection, transaction
 from django.db.transaction import TransactionManagementError
 from rest_framework.exceptions import APIException, ValidationError
@@ -23,7 +24,7 @@ def operating_status():
     enabled = bool(version and version.commercial_enabled and version.policy_approved)
     return {
         "rentals_enabled": enabled,
-        "topups_enabled": enabled,
+        "topups_enabled": bool(enabled and isolated_topup_currency(version)),
         "gateway_enabled": bool(enabled and version.gateway_state == "enabled"),
     }
 
@@ -33,8 +34,16 @@ def lock_operating_state():
         raise TransactionManagementError("Lock operating state inside transaction.atomic().")
     with connection.cursor() as cursor:
         cursor.execute("SELECT id FROM accounts_operatingstate WHERE id=1 FOR SHARE")
-    if not operating_status()["rentals_enabled"]:
+    version = current_operating_version()
+    if not (version and version.commercial_enabled and version.policy_approved):
         raise CommercialOperationsDisabled()
+    return version
+
+
+def isolated_topup_currency(version):
+    currency = version.configuration.get("currency")
+    if settings.ISOLATED_TOPUPS and currency == {"code": "USD", "exponent": 2}:
+        return currency
 
 
 @transaction.atomic

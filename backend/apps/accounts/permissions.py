@@ -21,3 +21,8 @@ class CanManageCatalog(BasePermission):
 class CanManageUnits(BasePermission):
     def has_permission(self, request, view):
         return has_grant(request.user, "operations")
+
+
+class CanManageFinance(BasePermission):
+    def has_permission(self, request, view):
+        return has_grant(request.user, "finance")
