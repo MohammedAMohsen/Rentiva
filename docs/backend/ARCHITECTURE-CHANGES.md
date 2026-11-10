@@ -60,3 +60,7 @@ The live channel and retention policy await the collection institution and its r
 ## 2026-11-10 — Slice 04 accepted and booking confirmation throttle approved
 
 The owner accepted the published slice 04, authorized slice 05 and approved 10 booking confirmation requests per minute per authenticated account. Use a DRF scope for `POST /bookings/` across cart and phone quotes. Retain independent Nginx controls and the existing database-backed result lookup. This approval does not open commercial operations.
+
+## 2026-11-10 — Slice 05 accepted and saved cancellation day clarified
+
+The owner accepted closure of slice 05 and authorized slice 06. For late cancellation or no-show, use the saved price of the **first cancelled local day for each affected unit**, capped at the rent paid for that unit's cancelled days. For two cancelled days priced 40 and 60 in that order, the fee is 40. Attribute the fee to the oldest original allocations of the cancelled rent and restore the rest to its original sources. The exact 24-hour boundary, company inability without a fee and the separate late-return rule remain as approved.

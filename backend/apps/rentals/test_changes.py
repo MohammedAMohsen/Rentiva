@@ -1,0 +1,462 @@
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta
+from threading import Event as ThreadEvent
+from unittest.mock import patch
+
+from django.core.cache import cache
+from django.db import connection, connections, transaction
+from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
+from django.test import TransactionTestCase
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.test import APITestCase
+
+from apps.accounts.models import StaffAccess
+from apps.catalog.models import CatalogStatus, EquipmentModel
+from apps.catalog.services import publish_price, save_package, set_package_status
+from apps.notifications.models import Event
+from apps.wallet.ledger import MAX_MINOR, MoneyConflict, reconcile_wallet
+from apps.wallet.ledger import _write_entry as write_entry
+from apps.wallet.models import LedgerEntry
+from apps.wallet.test_fixtures import account
+
+from .booking import confirm_booking
+from .booking_fixtures import customer_fixture, fund_wallet, next_rental_day, set_booking_gate
+from .changes import commit_change, company_inability, mark_no_show, preview_change
+from .models import Booking, BookingChange, CapacityDemand, OperationIntent, Unit
+from .quotes import create_phone_quote
+from .test_capacity import make_model
+
+
+class ReviewedChangesTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = customer_fixture("change-owner")
+        cls.other = customer_fixture("change-other")
+        cls.ops = account("change-operations", "operations")
+        cls.finance = account("change-finance", "finance")
+        cls.manager = account("change-settings", "settings.manage", "catalog.manage")
+        set_booking_gate(cls.manager, True)
+        cls.item = make_model()
+        for ordinal in (1, 2):
+            Unit.objects.create(model=cls.item, asset_no=f"change-camera-{ordinal}")
+
+    def setUp(self):
+        cache.clear()
+        self.client.force_authenticate(self.owner)
+
+    def book(self, quantity=1):
+        start = next_rental_day()
+        quote = create_phone_quote(
+            self.ops,
+            self.owner.pk,
+            start,
+            start,
+            [{"model": self.item.slug, "quantity": quantity}],
+            {"kind": "personal"},
+        )
+        result, created = confirm_booking(self.owner, quote.public_id, quote.revision, "original")
+        self.assertTrue(created)
+        self.base = f"/api/v1/bookings/{result.booking_id}/"
+        self.key = str(result.lines.get().line_key)
+        return result
+
+    def preview(self, action="amend", revision=1, **changes):
+        return self.client.post(
+            self.base + "preview/",
+            {"revision": revision, "action": action, **changes},
+            format="json",
+        )
+
+    def commit(self, preview, key="change"):
+        self.assertEqual(preview.status_code, 200, preview.data)
+        return self.client.post(
+            self.base + "changes/",
+            {"preview_id": preview.data["preview_id"]},
+            format="json",
+            HTTP_IDEMPOTENCY_KEY=key,
+        )
+
+    def test_two_sources_are_restored_to_the_original_allocations_while_closed(self):
+        wallet = fund_wallet(self.owner, self.finance, 320)
+        fund_wallet(self.owner, self.finance, 2500)
+        prior = self.book(2)
+        preview = self.preview(quantities=[{"line_key": self.key, "quantity": 1}])
+        self.assertEqual(preview.status_code, 200, preview.data)
+        difference = preview.data["difference"]
+        self.assertEqual(
+            (difference["rent_refund_minor"], difference["deposit_release_minor"]), ("200", "900")
+        )
+        self.assertEqual(
+            sorted(int(source["rent_refund_minor"]) for source in difference["sources"]), [80, 120]
+        )
+        set_booking_gate(self.manager, False)
+        result = self.commit(preview)
+        self.assertEqual(result.status_code, 201, result.data)
+        self.assertEqual(self.commit(preview).data, result.data)
+        self.assertEqual(self.commit(preview, "new-key").data["code"], "booking_revision_conflict")
+        self.assertEqual(CapacityDemand.objects.get(active=True).quantity, 1)
+        self.assertEqual(
+            list(wallet.sources.order_by("pk").values_list("available_minor", "held_minor")),
+            [(120, 0), (1600, 900)],
+        )
+        self.assertEqual(prior.lines.get().quantity, 2)
+        self.assertEqual(Event.objects.filter(kind="booking.changed").count(), 1)
+        reconcile_wallet(wallet.pk)
+
+    def test_fee_boundary_crossed_requires_review(self):
+        wallet = fund_wallet(self.owner, self.finance, 1200)
+        prior = self.book()
+        boundary = prior.pickup_at - timedelta(hours=24)
+        with patch("apps.rentals.changes.timezone.now", return_value=boundary):
+            preview = self.preview("cancel")
+        self.assertEqual(preview.data["difference"]["fee_minor"], "0")
+        with patch(
+            "apps.rentals.changes.timezone.now", return_value=boundary + timedelta(microseconds=1)
+        ):
+            conflict = self.commit(preview)
+            self.assertEqual(conflict.data["code"], "change_preview_changed")
+            self.assertEqual(conflict.data["difference"]["fee_minor"], "200")
+            self.assertEqual(Booking.objects.get().current_revision_id, prior.pk)
+            accepted = self.commit(self.preview("cancel", fee_minor="0"))
+        self.assertEqual(accepted.status_code, 201, accepted.data)
+        self.assertEqual(accepted.data["state"], "cancelled")
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (1000, 0))
+        reconcile_wallet(wallet.pk)
+
+    def test_failed_change_preserves_booking_capacity_ledger_and_operation_key(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        original = self.book()
+        preview = self.preview(quantities=[{"line_key": self.key, "quantity": 2}])
+        effects = LedgerEntry.objects.count()
+        self.assertEqual(self.commit(preview).data["code"], "insufficient_funds")
+        self.assertEqual(Booking.objects.get().current_revision_id, original.pk)
+        self.assertEqual(CapacityDemand.objects.get().quantity, 1)
+        self.assertEqual(LedgerEntry.objects.count(), effects)
+        self.assertFalse(OperationIntent.objects.filter(key="change").exists())
+        fund_wallet(self.owner, self.finance, 1100)
+        result = self.commit(preview)
+        self.assertEqual(result.status_code, 201, result.data)
+        reconcile_wallet(wallet.pk)
+
+    def test_added_days_use_current_price_and_late_cancel_uses_first_saved_day(self):
+        wallet = fund_wallet(self.owner, self.finance, 7000)
+        original = self.book()
+        publish_price(self.manager, self.item.pk, 450, 1800)
+        new_end = next_rental_day(7)
+        old_end = date.fromisoformat(original.agreement["end_date"])
+        result = self.commit(self.preview(end_date=str(new_end)))
+        self.assertEqual(result.status_code, 201, result.data)
+        rates = result.data["agreement"]["items"][0]["segments"]
+        self.assertEqual([row["daily_minor"] for row in rates], ["200", "450"])
+        self.assertEqual(result.data["deposit_minor"], "900")
+        wallet.refresh_from_db()
+        self.assertEqual(wallet.refundable_rent_minor, 200 + 450 * (new_end - old_end).days)
+        with patch("apps.rentals.changes.timezone.now", return_value=original.pickup_at):
+            cancellation = self.commit(self.preview("cancel", revision=2), "cancel-after-change")
+        self.assertEqual(cancellation.status_code, 201, cancellation.data)
+        self.assertEqual(cancellation.data["difference"]["fee_minor"], "200")
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (6800, 0))
+        self.assertEqual(wallet.refundable_rent_minor, 0)
+        reconcile_wallet(wallet.pk)
+
+    def test_date_move_reprices_and_requires_commercial_gate(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        original = self.book()
+        new_date = str(next_rental_day(8))
+        preview = self.preview(start_date=new_date, end_date=new_date)
+        self.assertEqual(preview.data["difference"]["rent_refund_minor"], "200")
+        set_booking_gate(self.manager, False)
+        self.assertEqual(self.commit(preview).data["code"], "commercial_operations_disabled")
+        self.assertEqual(Booking.objects.get().current_revision_id, original.pk)
+        set_booking_gate(self.manager, True)
+        result = self.commit(preview)
+        self.assertEqual(result.status_code, 201, result.data)
+        self.assertEqual(result.data["agreement"]["start_date"], new_date)
+        reconcile_wallet(wallet.pk)
+
+    def test_company_inability_checks_current_grant_and_returns_full_amount(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        prior = self.book()
+        values = {"quantities": {self.key: 0}, "reason": "No replacement"}
+        with self.assertRaises(PermissionDenied):
+            company_inability(self.finance, prior.booking_id, 1, values, "company")
+        set_booking_gate(self.manager, False)
+        with patch("apps.rentals.changes.timezone.now", return_value=prior.pickup_at):
+            result, created = company_inability(self.ops, prior.booking_id, 1, values, "company")
+        self.assertTrue(created)
+        self.assertEqual(result.change.difference["fee_minor"], "0")
+        self.assertEqual(result.booking.state, Booking.State.CANCELLED)
+        self.client.force_authenticate(self.ops)
+        endpoint = "/api/v1/operations/company/?action=company_inability"
+        response = self.client.get(endpoint)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("sources", response.data["difference"])
+        StaffAccess.objects.filter(user=self.ops).update(grants=[])
+        self.assertEqual(self.client.get(endpoint).status_code, 404)
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (1100, 0))
+        reconcile_wallet(wallet.pk)
+
+    def test_no_show_uses_local_close_and_is_idempotent_without_an_actor(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        prior = self.book()
+        cutoff = prior.booking.no_show_at
+        with patch("apps.rentals.changes.timezone.now", return_value=cutoff - timedelta(seconds=1)):
+            self.assertFalse(mark_no_show(prior.booking_id, 1))
+        with patch("apps.rentals.changes.timezone.now", return_value=cutoff):
+            self.assertTrue(mark_no_show(prior.booking_id, 1))
+            self.assertFalse(mark_no_show(prior.booking_id, 1))
+        self.assertEqual(Booking.objects.get().state, Booking.State.NO_SHOW)
+        self.assertFalse(CapacityDemand.objects.filter(active=True).exists())
+        release = LedgerEntry.objects.get(kind=LedgerEntry.Kind.RELEASE)
+        self.assertIsNone(release.actor_id)
+        event = Event.objects.get(kind="booking.no_show")
+        self.assertEqual(event.occurrence_ref, release.operation_ref)
+        wallet.refresh_from_db()
+        self.assertEqual(wallet.refundable_rent_minor, 0)
+        reconcile_wallet(wallet.pk)
+
+    def test_preview_and_commit_are_owner_scoped(self):
+        fund_wallet(self.owner, self.finance, 1100)
+        self.book()
+        preview = self.preview("cancel")
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.preview("cancel").status_code, 404)
+        self.assertEqual(self.commit(preview).status_code, 404)
+
+    def test_old_choices_copy_into_an_empty_cart_with_the_current_price(self):
+        fund_wallet(self.owner, self.finance, 1100)
+        self.book()
+        publish_price(self.manager, self.item.pk, 450, 1800)
+        day = str(next_rental_day(8))
+        values = {"cart_revision": 0, "start_date": day, "end_date": day}
+        response = self.client.post(self.base + "copy/", values, format="json")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["cart"]["preview"]["rent_minor"], "450")
+        values["cart_revision"] = response.data["cart"]["revision"]
+        response = self.client.post(self.base + "copy/", values, format="json")
+        self.assertEqual(response.status_code, 409)
+
+    def test_copy_uses_saved_model_identity_even_if_slug_is_reused(self):
+        fund_wallet(self.owner, self.finance, 1100)
+        self.book()
+        EquipmentModel.objects.filter(pk=self.item.pk).update(slug="original-renamed")
+        replacement = make_model("replacement")
+        EquipmentModel.objects.filter(pk=replacement.pk).update(slug=self.item.slug)
+        response = self.client.post(self.base + "copy/", {"cart_revision": 0}, format="json")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["cart"]["lines"][0]["model"], "original-renamed")
+
+    def test_same_day_new_commitment_is_refused_after_saved_pickup_window(self):
+        fund_wallet(self.owner, self.finance, 2200)
+        prior = self.book()
+        cutoff = datetime.fromisoformat(prior.agreement["pickup_ends_at"])
+        with patch("apps.rentals.changes.timezone.now", return_value=cutoff):
+            extra = self.preview(quantities=[{"line_key": self.key, "quantity": 2}])
+            self.assertEqual(extra.data["code"], "pickup_window_ended")
+            self.assertEqual(self.preview("cancel").status_code, 200)
+
+    def test_same_model_can_keep_short_occupancy_and_add_a_longer_occupancy(self):
+        fund_wallet(self.owner, self.finance, 2200)
+        self.book()
+        short = CapacityDemand.objects.get().period
+        EquipmentModel.objects.filter(pk=self.item.pk).update(handling_minutes=600)
+        Unit.objects.order_by("pk").first().blocks.create(
+            period=DateTimeTZRange(short.upper, short.upper + timedelta(days=14), "[)"),
+            kind="maintenance",
+            reason="Synthetic maintenance",
+        )
+        preview = self.preview(additions=[{"model": self.item.slug, "quantity": 1}])
+        result = self.commit(preview)
+        self.assertEqual(result.status_code, 201, result.data)
+        periods = list(CapacityDemand.objects.filter(active=True).values_list("period", flat=True))
+        self.assertIn(short, periods)
+        self.assertGreater(max(period.upper for period in periods), short.upper)
+
+    def test_cumulative_choices_are_checked_before_expanding_new_commitments(self):
+        fund_wallet(self.owner, self.finance, 2200)
+        self.book()
+        with patch("apps.rentals.change_plan.MAX_CART_LINES", 1):
+            response = self.preview(additions=[{"model": self.item.slug, "quantity": 1}])
+        self.assertEqual(response.status_code, 400, response.data)
+        self.assertIn("additions", response.data)
+
+    def test_topup_keeps_headroom_for_cancelling_an_open_booking(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        self.book()
+        wallet.refresh_from_db()
+        self.assertEqual(wallet.refundable_rent_minor, 200)
+        with self.assertRaises(MoneyConflict):
+            fund_wallet(self.owner, self.finance, MAX_MINOR - 900)
+        fund_wallet(self.owner, self.finance, MAX_MINOR - 1100)
+        result = self.commit(self.preview("cancel"))
+        self.assertEqual(result.status_code, 201, result.data)
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (MAX_MINOR, 0))
+        self.assertEqual(wallet.refundable_rent_minor, 0)
+        reconcile_wallet(wallet.pk)
+
+    def test_capacity_change_after_preview_leaves_original_active(self):
+        fund_wallet(self.owner, self.finance, 5000)
+        prior = self.book()
+        preview = self.preview(quantities=[{"line_key": self.key, "quantity": 2}])
+        Unit.objects.order_by("pk").last().blocks.create(
+            period=CapacityDemand.objects.get().period,
+            kind="maintenance",
+            reason="Synthetic maintenance",
+        )
+        self.assertEqual(self.commit(preview).data["code"], "capacity_unavailable")
+        self.assertEqual(Booking.objects.get().current_revision_id, prior.pk)
+        self.assertEqual(CapacityDemand.objects.get(active=True).quantity, 1)
+
+    def test_refund_and_revision_roll_back_if_deposit_release_fails(self):
+        wallet = fund_wallet(self.owner, self.finance, 1100)
+        original = self.book()
+        preview = preview_change(self.owner, original.booking_id, 1, "cancel", {})
+
+        def fail_release(wallet, actor, kind, *args, **kwargs):
+            if kind == LedgerEntry.Kind.RELEASE:
+                raise RuntimeError("Synthetic failure after posting the rent return")
+            return write_entry(wallet, actor, kind, *args, **kwargs)
+
+        with (
+            patch("apps.wallet.booking_adjustments._write_entry", side_effect=fail_release),
+            self.assertRaisesRegex(RuntimeError, "after posting the rent return"),
+        ):
+            commit_change(self.owner, original.booking_id, preview.pk, "refund-failure")
+        self.assertEqual(Booking.objects.get().current_revision_id, original.pk)
+        self.assertTrue(CapacityDemand.objects.get().active)
+        self.assertFalse(LedgerEntry.objects.filter(kind=LedgerEntry.Kind.RENT_REFUND).exists())
+        self.assertFalse(Event.objects.filter(kind="booking.cancelled").exists())
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (0, 900))
+        self.assertEqual(wallet.refundable_rent_minor, 200)
+        reconcile_wallet(wallet.pk)
+        _, created = commit_change(self.owner, original.booking_id, preview.pk, "refund-failure")
+        self.assertTrue(created)
+
+    def test_loss_of_the_essential_package_component_returns_the_whole_booking(self):
+        package = save_package(
+            self.manager,
+            {
+                "slug": "essential-kit",
+                "labels": {"en": "Kit", "ar": "حزمة"},
+                "components": [{"model": self.item, "quantity": 1, "essential": True}],
+            },
+        )
+        set_package_status(self.manager, package.pk, CatalogStatus.PUBLISHED)
+        day = next_rental_day()
+        quote = create_phone_quote(
+            self.ops,
+            self.owner.pk,
+            day,
+            day,
+            [{"model": self.item.slug, "quantity": 1}, {"package": package.slug, "quantity": 1}],
+            {"kind": "personal"},
+        )
+        wallet = fund_wallet(self.owner, self.finance, 2200)
+        original, _ = confirm_booking(self.owner, quote.public_id, quote.revision, "essential")
+        copied = self.client.post(
+            f"/api/v1/bookings/{original.booking_id}/copy/", {"cart_revision": 0}, format="json"
+        )
+        self.assertEqual(copied.status_code, 200, copied.data)
+        self.assertFalse(copied.data["copied_as_models"])
+        self.assertEqual(
+            [line["package"] for line in copied.data["cart"]["lines"] if line["package"]],
+            [package.slug],
+        )
+        line = original.lines.get(essential=True)
+        result, created = company_inability(
+            self.ops,
+            original.booking_id,
+            1,
+            {
+                "quantities": {str(line.line_key): 0},
+                "reason": "Essential item unavailable",
+            },
+            "inability",
+        )
+        self.assertTrue(created)
+        self.assertEqual(result.booking.state, "cancelled")
+        self.assertFalse(CapacityDemand.objects.filter(active=True).exists())
+        wallet.refresh_from_db()
+        self.assertEqual((wallet.available_minor, wallet.held_minor), (2200, 0))
+        reconcile_wallet(wallet.pk)
+
+
+class BookingTransitionRaceTests(TransactionTestCase):
+    def setUp(self):
+        self.owner = customer_fixture("race-change-owner")
+        ops = account("race-change-operations", "operations")
+        finance = account("race-change-finance", "finance")
+        manager = account("race-change-manager", "settings.manage")
+        set_booking_gate(manager, True)
+        item = make_model()
+        Unit.objects.create(model=item, asset_no="race-change-unit")
+        day = next_rental_day()
+        quote = create_phone_quote(
+            ops,
+            self.owner.pk,
+            day,
+            day,
+            [{"model": item.slug, "quantity": 1}],
+            {"kind": "personal"},
+        )
+        fund_wallet(self.owner, finance, 1100)
+        self.prior, _ = confirm_booking(self.owner, quote.public_id, quote.revision, "booking")
+
+    def _worker(self, connected, pid):
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT pg_backend_pid()")
+                pid.append(cursor.fetchone()[0])
+            connected.set()
+            return mark_no_show(self.prior.booking_id, 1)
+        finally:
+            connections.close_all()
+
+    def _race(self, winner):
+        from time import monotonic, sleep
+
+        connected = ThreadEvent()
+        pid = []
+        with (
+            patch("apps.rentals.changes.timezone.now", return_value=self.prior.booking.no_show_at),
+            ThreadPoolExecutor(max_workers=1) as pool,
+        ):
+            with transaction.atomic():
+                booking = Booking.objects.select_for_update().get(pk=self.prior.booking_id)
+                pending = pool.submit(self._worker, connected, pid)
+                self.assertTrue(connected.wait(timeout=5))
+                deadline = monotonic() + 5
+                with connection.cursor() as cursor:
+                    while monotonic() < deadline:
+                        cursor.execute("SELECT pg_backend_pid() = ANY(pg_blocking_pids(%s))", pid)
+                        if cursor.fetchone()[0]:
+                            break
+                        sleep(0.01)
+                    else:
+                        self.fail("The no-show worker never waited for the booking lock.")
+                winner(booking)
+            self.assertFalse(pending.result(timeout=5))
+
+    def test_cancellation_winning_the_lock_produces_one_financial_effect(self):
+        def cancel(booking):
+            preview = preview_change(self.owner, booking.pk, 1, BookingChange.Kind.CANCEL, {})
+            commit_change(self.owner, booking.pk, preview.pk, "cancel-race")
+
+        self._race(cancel)
+        self.assertEqual(Booking.objects.get().state, Booking.State.CANCELLED)
+        self.assertEqual(LedgerEntry.objects.filter(kind=LedgerEntry.Kind.RELEASE).count(), 1)
+        self.assertEqual(Event.objects.filter(kind="booking.no_show").count(), 0)
+
+    def test_simulated_handover_winning_the_lock_prevents_no_show(self):
+        def handover(booking):
+            booking.state = Booking.State.HANDED_OVER
+            booking.save(update_fields=["state"])
+
+        self._race(handover)
+        self.assertTrue(CapacityDemand.objects.get().active)
+        self.assertFalse(LedgerEntry.objects.filter(kind=LedgerEntry.Kind.RELEASE).exists())

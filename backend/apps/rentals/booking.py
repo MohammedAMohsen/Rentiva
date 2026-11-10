@@ -3,13 +3,16 @@ from datetime import date, datetime
 from hashlib import sha256
 from uuid import UUID
 
+from django.contrib.postgres.expressions import ArraySubquery
 from django.db import connection, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
+from django.db.models import OuterRef
+from django.db.models.functions import JSONObject
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, NotAuthenticated, NotFound, ValidationError
 
-from apps.accounts.access import lock_access
+from apps.accounts.access import has_grant, lock_access
 from apps.accounts.operating import (
     CommercialOperationsDisabled,
     current_operating_version,
@@ -20,6 +23,7 @@ from apps.catalog.models import EquipmentModel, PackageVersion
 from apps.notifications.services import record_result
 from apps.wallet.ledger import lock_booking_wallet, post_booking_charge
 
+from .calendar import RentalCalendar
 from .cart import cart_lines
 from .models import (
     Booking,
@@ -80,6 +84,10 @@ def quote_choices(quote):
 def lock_inventory(lines):
     refresh_package_versions(lines, lock=True)
     model_ids = {model_id for _, model_id, _, _, _ in expand_lines(lines)}
+    lock_models(model_ids)
+
+
+def lock_models(model_ids):
     models = EquipmentModel.objects.filter(pk__in=model_ids)
     sectors = set(models.values_list("category__sector_id", flat=True))
     if sectors:
@@ -149,7 +157,11 @@ def verify_quote(quote, selection, lines, version, expected_revision):
 
 def record_booking(quote, version):
     snapshot = quote.agreement
-    booking = Booking.objects.create(customer_id=quote.customer_id)
+    start, end = (date.fromisoformat(snapshot[key]) for key in ("start_date", "end_date"))
+    calendar = RentalCalendar.from_configuration(version.configuration)
+    booking = Booking.objects.create(
+        customer_id=quote.customer_id, no_show_at=calendar.instant(start, calendar.closes)
+    )
     revision = Revision.objects.create(
         booking=booking,
         sequence=1,
@@ -190,14 +202,16 @@ def record_booking(quote, version):
         for line, item in zip(lines, snapshot["items"], strict=True)
     )
     slots = RentalSlot.objects.bulk_create(
-        RentalSlot(booking=booking, line_key=line.line_key, ordinal=ordinal)
+        RentalSlot(
+            booking=booking, line_key=line.line_key, ordinal=ordinal,
+            deposit_minor=line.deposit_minor // line.quantity,
+        )
         for line in lines
         for ordinal in range(1, line.quantity + 1)
     )
     details = {
         line.line_key: (line, item) for line, item in zip(lines, snapshot["items"], strict=True)
     }
-    start, end = (date.fromisoformat(snapshot[key]) for key in ("start_date", "end_date"))
     segments = PriceSegment.objects.bulk_create(
         PriceSegment(
             line=details[slot.line_key][0],
@@ -205,6 +219,7 @@ def record_booking(quote, version):
             start_date=start,
             end_date=end,
             daily_minor=int(details[slot.line_key][1]["daily_minor"]),
+            price_version=details[slot.line_key][1]["price_version"],
         )
         for slot in slots
     )
@@ -267,11 +282,26 @@ def confirm_booking(actor, quote_id, revision, key):
     return result, True
 
 
-def booking_result(actor, key):
+def with_booking_details(revisions):
+    lines = BookingLine.objects.filter(revision=OuterRef("pk")).order_by("pk")
+    refs = JSONObject(
+        line_key="line_key", model_id="model_id", quantity="quantity", essential="essential"
+    )
+    return (
+        revisions.select_related("booking", "quote", "change")
+        .defer("quote__agreement", "quote__phone_lines", "change__requested")
+        .annotate(line_refs=ArraySubquery(lines.values(refs=refs)))
+    )
+
+
+def booking_result(actor, key, action=OperationIntent.Action.BOOKING_CONFIRM):
+    results = with_booking_details(Revision.objects.all())
+    if action == OperationIntent.Action.COMPANY_INABILITY:
+        if not has_grant(actor, "operations"):
+            raise NotFound()
+    else:
+        results = results.filter(booking__customer=actor)
     return get_object_or_404(
-        Revision.objects.select_related("booking", "quote"),
-        booking__customer=actor,
-        operationintent__actor=actor,
-        operationintent__action=OperationIntent.Action.BOOKING_CONFIRM,
-        operationintent__key=key,
+        results, operationintent__actor=actor,
+        operationintent__action=action, operationintent__key=key,
     )

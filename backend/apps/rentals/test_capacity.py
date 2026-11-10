@@ -111,7 +111,7 @@ class CapacityTests(TestCase):
         self.assertEqual(self.status(period(0, 24)), "available")
 
     def test_database_timeout_does_not_abort_the_callers_transaction(self):
-        def blocked_read(requested, budget, cursor):
+        def blocked_read(requested, budget, cursor, exclude_booking):
             cursor.execute("SELECT set_config('statement_timeout', '1', true)")
             cursor.execute("SELECT pg_sleep(0.1)")
 

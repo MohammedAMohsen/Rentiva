@@ -1,23 +1,27 @@
 from django.db.models import F
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiParameter, PolymorphicProxySerializer, extend_schema
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from apps.accounts.permissions import CanOperate
 
-from .booking import booking_result, confirm_booking
+from .booking import booking_result, confirm_booking, with_booking_details
 from .booking_serializers import (
     BookingConfirmSerializer,
     BookingConflictSerializer,
     BookingOperationQuerySerializer,
+    BookingResultSerializer,
     BookingSerializer,
     BookingSummarySerializer,
+    BookingTimelineSerializer,
     PhoneQuoteCreateSerializer,
     PhoneQuoteReceiptSerializer,
 )
 from .cart_serializers import QuoteConflictSerializer, QuoteSummarySerializer
-from .models import Quote, Revision
+from .change_serializers import CompanyInabilityResultSerializer
+from .models import Booking, OperationIntent, Quote, Revision
 from .quotes import create_phone_quote
 
 
@@ -83,7 +87,7 @@ class BookingListView(generics.ListCreateAPIView):
         result, created = confirm_booking(
             request.user, **serializer.validated_data, key=request.headers.get("Idempotency-Key")
         )
-        return Response(BookingSerializer(result).data, status=201 if created else 200)
+        return Response(BookingResultSerializer(result).data, status=201 if created else 200)
 
 
 class BookingDetailView(generics.RetrieveAPIView):
@@ -93,15 +97,38 @@ class BookingDetailView(generics.RetrieveAPIView):
     lookup_field = "booking_id"
 
     def get_queryset(self):
-        return current_bookings(self.request.user).select_related("quote")
+        return with_booking_details(current_bookings(self.request.user))
 
 
 class BookingOperationView(generics.GenericAPIView):
     permission_classes = [IsAuthenticated]
-    serializer_class = BookingSerializer
+    serializer_class = BookingResultSerializer
 
-    @extend_schema(parameters=[BookingOperationQuerySerializer], responses=BookingSerializer)
+    @extend_schema(
+        parameters=[BookingOperationQuerySerializer],
+        responses=PolymorphicProxySerializer(
+            component_name="BookingOperationResult",
+            serializers=[BookingResultSerializer, CompanyInabilityResultSerializer],
+            resource_type_field_name=None,
+        ),
+    )
     def get(self, request, key, **kwargs):
         query = BookingOperationQuerySerializer(data=request.query_params)
         query.is_valid(raise_exception=True)
-        return Response(self.get_serializer(booking_result(request.user, key)).data)
+        action = query.validated_data["action"]
+        result = booking_result(request.user, key, action)
+        if action == OperationIntent.Action.COMPANY_INABILITY:
+            return Response(CompanyInabilityResultSerializer(result).data)
+        return Response(self.get_serializer(result).data)
+
+
+class BookingTimelineView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = BookingTimelineSerializer
+    queryset = Revision.objects.none()
+
+    def get_queryset(self):
+        booking = get_object_or_404(
+            Booking, customer=self.request.user, pk=self.kwargs["booking_id"]
+        )
+        return booking.revisions.select_related("change", "booking").order_by("-sequence")

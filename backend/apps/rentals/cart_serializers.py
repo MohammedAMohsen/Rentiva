@@ -68,6 +68,14 @@ class CartQuerySerializer(serializers.Serializer):
     merge_page = serializers.IntegerField(min_value=1, default=1)
 
 
+class SavedPriceSegmentSerializer(serializers.Serializer):
+    start_date = serializers.DateField()
+    end_date = serializers.DateField()
+    daily_minor = serializers.CharField()
+    price_version = serializers.IntegerField(allow_null=True)
+    quantity = serializers.IntegerField()
+
+
 class PricedItemSerializer(serializers.Serializer):
     cart_line = serializers.UUIDField()
     model = serializers.CharField()
@@ -94,6 +102,8 @@ class PricedItemSerializer(serializers.Serializer):
     model_policy_id = serializers.IntegerField(allow_null=True, required=False)
     model_terms = serializers.JSONField(allow_null=True, required=False)
     occupancy_ends_at = serializers.DateTimeField(required=False)
+    line_key = serializers.UUIDField(required=False)
+    segments = SavedPriceSegmentSerializer(many=True, required=False)
 
 
 class CancellationTermsSerializer(serializers.Serializer):

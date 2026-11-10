@@ -6,7 +6,9 @@ Updated 2026-11-10.
 
 The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
 
-Slice 05 is complete and published at `a5aef78`. Local, independent and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) checks passed. The owner approved 10 confirmation requests per minute per account. The [start snapshot](slice-05-start.json), [slice report](reports/slice-05.md), [independent review](reviews/slice-05-review-1.md) and [publication record](PUBLICATION.md#slice-05) preserve the evidence. Wait for owner acceptance and instruction before slice 06.
+The owner accepted closure of slice 05 and authorized slice 06 on 2026-11-10. Slice 05 is published at `a5aef78`. Local, independent and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) checks passed. The owner approved 10 confirmation requests per minute per account. The [start snapshot](slice-05-start.json), [slice report](reports/slice-05.md), [independent review](reviews/slice-05-review-1.md) and [publication record](PUBLICATION.md#slice-05) preserve the evidence.
+
+Slice 06 began from [clean local and live main](slice-06-start.json) at `14b75bc` after the §11 light restart. The owner clarified [the saved day used for the cancellation fee](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified). Reviewed changes, cancellation and no-show passed the [local gate](reports/slice-06-evidence/gate.json), [independent review](reviews/slice-06-review-2.md) and [second periodic system review](#second-periodic-system-review-after-slice-06). The [slice report](reports/slice-06.md) gives the checks and the handoff to 07.
 
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
@@ -37,7 +39,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
 | Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
-| Revisions/cancellation/no-show | Not started; 06 |
+| Revisions/cancellation/no-show | Implemented in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
 | Preparation/handover/return/extension | Not started; 07 |
 | Settlements, disputes and independent remainder | Not started; 08 |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
@@ -102,3 +104,33 @@ Cart limits preserve both sources in pending review when an automatic merge woul
 ## Slice 05 verification
 
 The booking slice covers the capacity and balance races in `test_last_unit_is_committed_once` and `test_last_balance_is_committed_once_for_distinct_models`. `test_a3_failing_after_rent_and_before_deposit_restores_sources` and `test_failure_after_wallet_rolls_back_every_write_and_key_can_retry` verify atomicity at two failure points. The reviewed snapshot and source links are covered by `test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement`. `test_retry_lookup_conflict_and_private_reads` and `test_phone_quote_is_owner_only_and_staff_never_confirms_it` verify recovery and resource isolation. `test_changed_price_policy_or_expired_quote_requires_review` covers server authority over revised terms. The real [Postman and outage exercise](reports/slice-05-evidence/functional-final.json) checks both confirmation sources while closed, then the committed booking and durable notice during Redis downtime.
+
+## Second periodic system review after slice 06
+
+The [product and acceptance matrices](/home/mohammed/MyFiles/Rentiva/03-architecture/output/16-traceability.md) were traced against the six delivered slices and the remaining plan. These entries describe the Backend checkpoint, including which parts still need proof with their real workflows.
+
+| Product area | State and remaining owner |
+|---|---|
+| Identity, language preference, private avatar/files, staff access | Account/contact/preferences, optional organization name and private avatar are implemented. Staff grants and resource scoping apply to booking, topup and file actions. Inspection/support evidence enters with 07/10; avatar/cache interaction remains in frontend stage 06. |
+| Catalog, sector navigation, specifications, price history, packages and comparison | Published/archived catalog, direct search and compare, model history and packages are implemented. Task suggestions and guided compatibility remain in 12. |
+| Cart, dates, HQ calendar and quote | Guest/account cart, explicit merge conflict review, immutable customer/phone quote and separate billing and occupancy periods are implemented. Production calendar values remain O-01. |
+| Wallet and agreement lifecycle | Manual synthetic USD topup, original-source ledger, confirmation, reviewed revision, cancellation, company inability and no-show are implemented. External refund and final reconciliation remain 09. Live collection and production evidence retention remain O-02. |
+| Capacity, preparation, handover and return | Confirmation and amendments check concurrent availability and preserve active commitments. Physical assignment/replacement, pickup code and acknowledgment, extension after pickup, partial return and inspections remain 07. |
+| Late/damage settlement and dispute | No automated early-return refund exists. Per-unit late charges, versioned disputes, finance decisions and independent remainder remain 08, after 07 supplies the physical records. |
+| Customer/staff portals, reports and saved choice copy | Owner booking list/detail/revisions, wallet and inbox exist. Copy reuses saved equipment identities and uses current prices in a fresh cart. Operations day/calendar and reports remain 07/13. |
+| Support, notices and delivery | Durable event, inbox and channel intent are committed with monetary outcomes. Support, read receipts and assignment remain 10. Reminders, dispatch and channel recovery remain 11. |
+| Assistant, public pages, languages and offline/cache behavior | Direct catalog/booking paths have no AI dependency. Assistant evaluation remains 12; API/report and language contract remains 13. Frontend pages, RTL, logout/cache and PWA behavior remain in frontend stage 06. |
+| Isolation, readiness and release | Disposable HTTP/worker and database checks exercise 01–06. Commercial flags remain closed by default. The full isolated journey belongs to 14 and the deployment/recovery rehearsal (A17) to launch stage 07. |
+
+| Backend rule | Representative evidence through 06 |
+|---|---|
+| §8.1 capacity | `test_last_unit_is_committed_once`, `test_same_model_can_keep_short_occupancy_and_add_a_longer_occupancy`, `test_capacity_change_after_preview_leaves_original_active`; actual A/B preparation remains 07. |
+| §8.2 atomic decisions | `test_a3_failing_after_rent_and_before_deposit_restores_sources`, `test_failed_change_preserves_booking_capacity_ledger_and_operation_key`, `test_refund_and_revision_roll_back_if_deposit_release_fails`, `test_cancellation_winning_the_lock_produces_one_financial_effect`. The handover-side contender is simulated until 07. |
+| §8.3 source-backed money | `test_a5_two_wallets_cannot_credit_one_verified_transfer`, `test_two_sources_are_restored_to_the_original_allocations_while_closed`, `test_topup_keeps_headroom_for_cancelling_an_open_booking`; A6/A14 remain 09/08. |
+| §8.4 immutable agreements | `test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement`, `test_added_days_use_current_price_and_late_cancel_uses_first_saved_day`. Post-handover extension remains 07. |
+| §8.5 privacy and access | `test_finance_roles_and_download_reference_are_rechecked`, `test_preview_and_commit_are_owner_scoped`, `test_company_inability_checks_current_grant_and_returns_full_amount`. Support note and receipt isolation remain 10. |
+| §8.6 server authority | `test_changed_price_policy_or_expired_quote_requires_review`, `test_fee_boundary_crossed_requires_review`, `test_same_day_new_commitment_is_refused_after_saved_pickup_window`. AI output verification remains 12. |
+| §8.7 durable outcomes | The 05 isolated funded confirmation with Redis stopped, plus `test_no_show_uses_local_close_and_is_idempotent_without_an_actor` and the 06 real worker requeue, verify persistent outcome/intent and no duplicate financial effect. Full dispatch recovery remains 11. |
+| §8.8 isolated operation | 02 public browsing while closed, 04 top-up refusal, 05 both confirmation refusals and `test_date_move_reprices_and_requires_commercial_gate`; 06 also allows funded reductions while closed. Full isolated journey remains 14. |
+
+The next order remains 07 physical operations, 08 settlements/disputes, 09 external refunds and closure, 10 support, 11 delivery recovery, 12 assistant, 13 portal/contract, and 14 full journey. The first cancelled saved day is the only new policy clarification in 06. Refund headroom is a wallet-owned projection under the existing wallet lock; 07 must release it at actual handover. The revised agreements and durable notice remain in the original transaction boundary. O-01–O-05 remain open only where listed in the [plan](BUILD-PLAN.md#choices-needed-before-their-dependent-work).

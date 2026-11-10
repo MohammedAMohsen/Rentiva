@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .cart import MAX_CART_LINES
@@ -7,6 +8,7 @@ from .cart_serializers import (
     CartPricingSerializer,
     SavedAgreementSerializer,
 )
+from .change_serializers import ChangeDifferenceSerializer
 from .models import Booking, OperationIntent
 
 
@@ -40,11 +42,61 @@ class BookingSummarySerializer(serializers.Serializer):
     currency_exponent = serializers.IntegerField()
     rent_minor = serializers.CharField()
     deposit_minor = serializers.CharField()
+    available_actions = serializers.SerializerMethodField()
+
+    def get_available_actions(self, revision) -> list[str]:
+        return actions_for(revision.booking.state)
+
+
+def actions_for(state):
+    if state in (Booking.State.CONFIRMED, Booking.State.PREPARING):
+        return ["copy", "amend", "cancel"]
+    return ["copy"]
+
+
+class BookingLineReferenceSerializer(serializers.Serializer):
+    line_key = serializers.UUIDField()
+    model_id = serializers.IntegerField()
+    quantity = serializers.IntegerField()
+    essential = serializers.BooleanField(allow_null=True)
 
 
 class BookingSerializer(BookingSummarySerializer):
-    quote_id = serializers.UUIDField(source="quote.public_id")
+    quote_id = serializers.UUIDField(source="quote.public_id", allow_null=True)
     agreement = SavedAgreementSerializer()
+    lines = serializers.SerializerMethodField()
+    difference = ChangeDifferenceSerializer(source="change.difference", allow_null=True)
+
+    @extend_schema_field(BookingLineReferenceSerializer(many=True))
+    def get_lines(self, revision):
+        refs = (
+            revision.line_refs if hasattr(revision, "line_refs") else revision.lines.order_by("pk")
+        )
+        return BookingLineReferenceSerializer(refs, many=True).data
+
+
+class BookingResultSerializer(BookingSerializer):
+    state = serializers.ChoiceField(choices=Booking.State.choices, source="result_state")
+
+    def get_available_actions(self, revision) -> list[str]:
+        return actions_for(revision.result_state)
+
+
+class BookingTimelineSerializer(serializers.Serializer):
+    revision = serializers.IntegerField(source="sequence")
+    state = serializers.ChoiceField(choices=Booking.State.choices, source="result_state")
+    action = serializers.SerializerMethodField()
+    happened_at = serializers.SerializerMethodField()
+
+    def get_action(self, revision) -> str:
+        return revision.change.kind if revision.change_id else "confirm"
+
+    @extend_schema_field(serializers.DateTimeField())
+    def get_happened_at(self, revision):
+        timestamp = (
+            revision.change.created_at if revision.change_id else revision.booking.created_at
+        )
+        return serializers.DateTimeField().to_representation(timestamp)
 
 
 class BookingConflictSerializer(serializers.Serializer):

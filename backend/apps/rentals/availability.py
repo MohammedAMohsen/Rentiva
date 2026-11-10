@@ -106,7 +106,8 @@ def assignments_fit(periods, occupied, units, budget):
     return True
 
 
-def inventory_rows(requested, budget, cursor):
+def inventory_rows(requested, budget, cursor, exclude_booking):
+    roots = [(model, period) for model, periods in requested.items() for period, _ in periods]
     cursor.execute("SELECT set_config('statement_timeout', %s, true)", [str(budget.remaining_ms())])
     # A single statement sees the demands, fixed assignments and blocks at
     # the same PostgreSQL snapshot. UNION visits each connected demand once.
@@ -120,7 +121,7 @@ def inventory_rows(requested, budget, cursor):
             FROM rentals_capacitydemand demand
             JOIN connected ON demand.model_id = connected.model_id
                            AND demand.period && connected.period
-            WHERE demand.active
+            WHERE demand.active AND demand.booking_id IS DISTINCT FROM %s
         ), bounded AS (
             SELECT * FROM connected LIMIT %s
         ), envelope AS (
@@ -146,20 +147,34 @@ def inventory_rows(requested, budget, cursor):
         FROM envelope JOIN rentals_unit unit ON unit.model_id = envelope.model_id
         JOIN rentals_allocation allocation ON allocation.unit_id = unit.id
                                             AND allocation.period && envelope.period
+        JOIN rentals_capacitydemand demand ON demand.id = allocation.demand_id
         WHERE allocation.active
+          AND demand.booking_id IS DISTINCT FROM %s
         """,
         [
-            list(requested),
-            [period for period, _ in requested.values()],
-            budget.attempts + len(requested) + 1,
+            [model for model, _ in roots],
+            [period for _, period in roots],
+            exclude_booking,
+            budget.attempts + len(roots) + 1,
             Unit.State.READY,
+            exclude_booking,
         ],
     )
     return cursor.fetchall()
 
 
-def check_availability(requested, *, attempts, milliseconds):
+def check_availability(requested, *, attempts, milliseconds, exclude_booking=None):
     """Return status by model ID. Requested values contain a half-open period and quantity."""
+    return check_availability_groups(
+        {model: [proposal] for model, proposal in requested.items()},
+        attempts=attempts,
+        milliseconds=milliseconds,
+        exclude_booking=exclude_booking,
+    )
+
+
+def check_availability_groups(requested, *, attempts, milliseconds, exclude_booking=None):
+    """Test all proposed periods for each model, alongside its existing commitments."""
     if not requested:
         return {}
     budget = SearchBudget(attempts, monotonic() + milliseconds / 1000)
@@ -167,7 +182,7 @@ def check_availability(requested, *, attempts, milliseconds):
         with transaction.atomic(), connection.cursor() as cursor:
             cursor.execute("SHOW statement_timeout")
             original_timeout = cursor.fetchone()[0]
-            results = load_and_check(requested, budget, cursor)
+            results = load_and_check(requested, budget, cursor, exclude_booking)
             cursor.execute("SELECT set_config('statement_timeout', %s, true)", [original_timeout])
     except SearchExhausted:
         return dict.fromkeys(requested, Availability("verification_unavailable"))
@@ -178,12 +193,14 @@ def check_availability(requested, *, attempts, milliseconds):
     return results
 
 
-def load_and_check(requested, budget, cursor):
+def load_and_check(requested, budget, cursor, exclude_booking):
     demands = {}
     units = defaultdict(list)
     occupied = defaultdict(list)
     allocations = []
-    for kind, model, demand, unit, period, quantity in inventory_rows(requested, budget, cursor):
+    for kind, model, demand, unit, period, quantity in inventory_rows(
+        requested, budget, cursor, exclude_booking
+    ):
         budget.remaining_ms()
         if kind == "demand":
             demands[demand] = (model, period, quantity)
@@ -216,14 +233,15 @@ def load_and_check(requested, budget, cursor):
             fixed[demand] += 1
         occupied[unit].append(period)
 
-    periods = {model: [proposed] for model, proposed in requested.items()}
+    periods = {model: list(proposed) for model, proposed in requested.items()}
     for demand, (model, period, quantity) in sorted(demands.items()):
         budget.remaining_ms()
         if quantity > fixed[demand]:
             periods[model].append((period, quantity - fixed[demand]))
 
     results = {}
-    for model, (period, quantity) in requested.items():
+    for model, proposed in requested.items():
+        quantity = sum(count for _, count in proposed)
         if model in at_risk:
             results[model] = Availability("unavailable", 0)
             continue
@@ -232,13 +250,15 @@ def load_and_check(requested, budget, cursor):
             budget.remaining_ms()
             if fits:
                 results[model] = Availability("available", quantity)
-            else:
+            elif len(proposed) == 1:
                 results[model] = Availability(
                     "unavailable",
                     verify_smaller_quantity(
-                        period, quantity, periods[model][1:], occupied, units[model], budget
+                        proposed[0][0], quantity, periods[model][1:], occupied, units[model], budget
                     ),
                 )
+            else:
+                results[model] = Availability("unavailable")
         except SearchExhausted:
             results[model] = Availability("verification_unavailable")
     return results

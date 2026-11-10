@@ -150,3 +150,9 @@ Rentiva adds a source-backed wallet, private proof-linked manual top-ups, immuta
 - Rentiva adds private booking confirmation for reviewed cart and phone quotes, plus owner booking, operation result and inbox reads. Existing authentication and Nginx controls apply. The dedicated confirmation scope is `10/min` per account.
 - Confirmation reuses PostgreSQL operating, authorization and inventory locks. The saved agreement, capacity, source-backed rent and deposit effects, and durable notice share one transaction. The new migrations link capacity rows to bookings and link money allocations to the priced slot segment. Earlier migrations stay intact.
 - [OpenAPI](docs/backend/openapi.yaml), [Postman instructions](docs/backend/SLICE-05-LOCAL.md) and [CI](.github/workflows/ci.yml) cover the new contract. CI runs the isolated booking flow with a real worker and a Redis outage.
+
+## 2026-11-10 — Stage 05 slice 06: reviewed booking changes and cancellation
+
+- Rentals now records reviewed changes against a base revision and saves retained price segments with their original references. Confirmation checks the reviewed difference under the booking, inventory and wallet locks before saving the next revision.
+- Wallet returns are linked to the original allocation. A late cancellation or no-show keeps the first cancelled saved day for each affected slot, capped by the rent paid for that slot's cancelled days. Reductions and company inability still settle while the commercial gate is closed.
+- A no-show worker acts on a booking ID and current revision after the saved pickup-day closing time. Financial effects refer to the same recorded event. Result recovery stays scoped to the customer or the currently authorized Operations actor who submitted the action.

@@ -11,6 +11,7 @@ class Wallet(models.Model):
     exponent = models.PositiveSmallIntegerField()
     available_minor = models.PositiveBigIntegerField(default=0)
     held_minor = models.PositiveBigIntegerField(default=0)
+    refundable_rent_minor = models.PositiveBigIntegerField(default=0)
 
 
 class TopUpRequest(models.Model):
@@ -117,6 +118,7 @@ class LedgerEntry(models.Model):
         TOPUP = "topup"
         TOPUP_CORRECTION = "topup_correction"
         RENT = "rent"
+        RENT_REFUND = "rent_refund"
         HOLD = "hold"
         RELEASE = "release"
 
@@ -127,7 +129,7 @@ class LedgerEntry(models.Model):
     delta_available = models.BigIntegerField()
     delta_held = models.BigIntegerField()
     original_entry = models.ForeignKey("self", null=True, on_delete=models.PROTECT)
-    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

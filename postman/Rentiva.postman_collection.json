@@ -9627,6 +9627,1132 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 06 — reviewed changes, cancellation and no-show",
+      "item": [
+        {
+          "name": "01 Find the current revision and line keys",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/",
+            "description": "Read the owner booking; copy lines[0].line_key into change_line_key."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/",
+                "description": "Read the owner booking; copy lines[0].line_key into change_line_key."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1,\n  \"state\": \"confirmed\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Preview the original-source return",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+            "description": "Preview a reduction from two units to one before the 24-hour boundary. Copy preview_id into change_preview_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"action\": \"amend\",\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_line_key}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+                "description": "Preview a reduction from two units to one before the 24-hour boundary. Copy preview_id into change_preview_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"action\": \"amend\",\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_line_key}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"difference\": {\n    \"fee_minor\": \"0\",\n    \"rent_refund_minor\": \"200\",\n    \"deposit_release_minor\": \"900\"\n  }\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Confirm the reviewed reduction",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_commit_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+            "description": "Confirm the exact preview with a new key.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_commit_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+                "description": "Confirm the exact preview with a new key.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 2,\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Replay the confirmed change",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_commit_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+            "description": "Repeat the same payload and key. The result is recovered without another return.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_commit_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+                "description": "Repeat the same payload and key. The result is recovered without another return.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 2\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Recover a lost change result",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/operations/{{change_commit_key}}/?action=booking_change",
+            "description": "Recover the committed change by owner and action."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/operations/{{change_commit_key}}/?action=booking_change",
+                "description": "Recover the committed change by owner and action."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 2\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Refuse the consumed preview under a second key",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_other_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+            "description": "A new key cannot reuse a preview tied to the old revision.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_other_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+                "description": "A new key cannot reuse a preview tied to the old revision.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{change_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"booking_revision_conflict\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": [\n    \"A valid integer is required.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Preview an increase",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+            "description": "With the isolated gate open, preview adding two units. Copy preview_id into change_increase_preview.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 2,\n  \"action\": \"amend\",\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_line_key}}\",\n      \"quantity\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+                "description": "With the isolated gate open, preview adding two units. Copy preview_id into change_increase_preview.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 2,\n  \"action\": \"amend\",\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_line_key}}\",\n      \"quantity\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"difference\": {\n    \"amount_due_minor\": \"2200\"\n  }\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Refuse a change without enough funds",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_increase_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+            "description": "The fixture wallet cannot fund this increase. The reduction remains the current agreement.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{change_increase_preview}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_increase_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/changes/",
+                "description": "The fixture wallet cannot fund this increase. The reduction remains the current agreement.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{change_increase_preview}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"insufficient_funds\",\n  \"shortfall_minor\": \"780\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": [\n    \"A valid integer is required.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Read the booking timeline",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/revisions/",
+            "description": "The booking timeline contains the confirmation and one accepted amendment."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/revisions/",
+                "description": "The booking timeline contains the confirmation and one accepted amendment."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 2\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Hide the preview from another customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+            "description": "A different customer cannot preview another customer’s cancellation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 2,\n  \"action\": \"cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/preview/",
+                "description": "A different customer cannot preview another customer’s cancellation.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 2,\n  \"action\": \"cancel\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": [\n    \"A valid integer is required.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Refuse company inability without Operations",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_inability_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{change_company_booking_id}}/inability/",
+            "description": "Customer or finance access does not grant Operations authority.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_company_line_key}}\",\n      \"quantity\": 0\n    }\n  ],\n  \"reason\": \"No replacement is available in this fixture.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_inability_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{change_company_booking_id}}/inability/",
+                "description": "Customer or finance access does not grant Operations authority.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_company_line_key}}\",\n      \"quantity\": 0\n    }\n  ],\n  \"reason\": \"No replacement is available in this fixture.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": [\n    \"A valid integer is required.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Apply company inability without a fee",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{change_inability_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{change_company_booking_id}}/inability/",
+            "description": "Operations records the complete inability; the wallet returns rent and deposit to their sources.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_company_line_key}}\",\n      \"quantity\": 0\n    }\n  ],\n  \"reason\": \"No replacement is available in this fixture.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{change_inability_key}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{change_company_booking_id}}/inability/",
+                "description": "Operations records the complete inability; the wallet returns rent and deposit to their sources.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"quantities\": [\n    {\n      \"line_key\": \"{{change_company_line_key}}\",\n      \"quantity\": 0\n    }\n  ],\n  \"reason\": \"No replacement is available in this fixture.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 2,\n  \"difference\": {\n    \"fee_minor\": \"0\",\n    \"rent_refund_minor\": \"200\",\n    \"deposit_release_minor\": \"900\"\n  }\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13 Copy choices into an empty cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/copy/",
+            "description": "The cart starts a fresh review. The previous agreement and its price remain historical.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart_revision\": 0,\n  \"start_date\": \"{{change_copy_day}}\",\n  \"end_date\": \"{{change_copy_day}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{change_booking_id}}/copy/",
+                "description": "The cart starts a fresh review. The previous agreement and its price remain historical.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cart_revision\": 0,\n  \"start_date\": \"{{change_copy_day}}\",\n  \"end_date\": \"{{change_copy_day}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"cart\": {\n    \"revision\": 1\n  }\n}"
+            },
+            {
+              "name": "Rejected request",
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

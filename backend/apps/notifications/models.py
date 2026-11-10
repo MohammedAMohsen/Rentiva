@@ -5,11 +5,16 @@ from django.db import models
 class Event(models.Model):
     kind = models.CharField(max_length=40)
     resource_ref = models.UUIDField()
+    occurrence_ref = models.UUIDField(null=True, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["kind", "resource_ref"], name="unique_resource_event"),
+            models.UniqueConstraint(
+                fields=["kind", "resource_ref"],
+                condition=models.Q(occurrence_ref__isnull=True),
+                name="unique_resource_event",
+            ),
         ]
 
 

@@ -62,6 +62,10 @@ def _write_entry(
 
 
 def credit_transfer(wallet, actor, transfer):
+    # Leave room for paid rent that can return before handover.
+    balance = wallet.available_minor + wallet.held_minor + wallet.refundable_rent_minor
+    if balance + transfer.amount_minor > MAX_MINOR:
+        raise MoneyConflict()
     source = FundingSource.objects.create(
         wallet=wallet,
         transfer=transfer,
@@ -146,6 +150,17 @@ def lock_booking_wallet(actor):
     return Wallet.objects.select_for_update().filter(owner=actor).first()
 
 
+def adjust_refundable_rent(wallet, delta):
+    """Update refund headroom under the wallet lock, in the posting transaction."""
+    if not delta:
+        return
+    refundable = wallet.refundable_rent_minor + delta
+    if refundable < 0 or wallet.available_minor + wallet.held_minor + refundable > MAX_MINOR:
+        raise LedgerBalanceError("Refundable rent does not agree with the wallet balance.")
+    wallet.refundable_rent_minor = refundable
+    wallet.save(update_fields=["refundable_rent_minor"])
+
+
 def post_booking_charge(wallet, actor, revision, segments):
     """Post both effects inside the confirmation transaction with the wallet locked."""
     rent, deposit = revision.rent_minor, revision.deposit_minor
@@ -183,6 +198,7 @@ def post_booking_charge(wallet, actor, revision, segments):
         _write_entry(
             wallet, actor, LedgerEntry.Kind.HOLD, hold.public_id, -deposit, deposit, allocations
         )
+    adjust_refundable_rent(wallet, rent)
 
 
 @transaction.atomic

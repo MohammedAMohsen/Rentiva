@@ -1,0 +1,32 @@
+[
+  {
+    "slice": "01",
+    "functional_checks": 25,
+    "result": "passed",
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "02",
+    "functional_checks": 68,
+    "result": "passed",
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "03",
+    "functional_checks": 39,
+    "result": "passed",
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "04",
+    "functional_checks": 65,
+    "result": "passed",
+    "disposable_database_removed": true
+  },
+  {
+    "slice": "05",
+    "functional_checks": 76,
+    "result": "passed",
+    "disposable_database_removed": true
+  }
+]

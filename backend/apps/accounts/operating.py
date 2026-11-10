@@ -40,13 +40,13 @@ def rentals_open(version):
     )
 
 
-def lock_operating_state():
+def lock_operating_state(*, require_open=True):
     if not connection.in_atomic_block:
         raise TransactionManagementError("Lock operating state inside transaction.atomic().")
     with connection.cursor() as cursor:
         cursor.execute("SELECT id FROM accounts_operatingstate WHERE id=1 FOR SHARE")
     version = current_operating_version()
-    if not (version and version.commercial_enabled and version.policy_approved):
+    if require_open and not (version and version.commercial_enabled and version.policy_approved):
         raise CommercialOperationsDisabled()
     return version
 

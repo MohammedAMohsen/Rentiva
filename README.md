@@ -127,3 +127,13 @@ Follow the [isolated local and Postman guide](docs/backend/SLICE-04-LOCAL.md) an
 - The service checks the commercial gate, current quote terms, allocatable capacity and funds before committing the booking, rent charge, deposit hold and notification together. A price or policy change requires a new review. Actual unit assignment follows during preparation.
 
 Follow the [isolated local and Postman guide](docs/backend/SLICE-05-LOCAL.md) for both quote paths and the Redis outage exercise.
+
+## Stage 05 slice 06 API
+
+- `POST /api/v1/bookings/{id}/preview/` reviews an amendment or cancellation for the current revision. The response shows retained terms, cancelled days, charges, wallet returns and deposit releases. The preview does not reserve more equipment or move funds.
+- `POST /api/v1/bookings/{id}/changes/` commits the reviewed preview with an `Idempotency-Key`. A different current revision, price, fee or capacity can require a new review. `GET /operations/{key}/?action=booking_change` recovers the committed result. `GET /bookings/{id}/revisions/` lists the owner's booking timeline.
+- `POST /api/v1/staff/bookings/{id}/inability/` requires the current `operations` grant and records an inability without a cancellation fee. The response omits funding-source details and the internal reason.
+- `POST /api/v1/bookings/{id}/copy/` copies the owner's saved equipment choices into an empty cart. A new quote uses current prices and availability.
+- The Celery scanner uses the saved local pickup-day closing time. The no-show task rechecks the booking and revision under the booking lock. It records the wallet effects and the pending notice together.
+
+See the [isolated Postman and worker guide](docs/backend/SLICE-06-LOCAL.md).

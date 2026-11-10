@@ -154,6 +154,8 @@ Required A-01R cases: signup without image; null/clear semantics; each accepted 
 - Dependencies: 05. Rules §8.1–7, IDEA-02/03/09. Finish: isolation; A4 failed change retains snapshot/capacity/ledger; A7 original-source partial cancellation and fee boundary at exactly 24 hours; A8 old/current price segments; stale revision and repeat requests; company inability/full essential-package loss; cancel/no-show/handover race on the booking lock. No cancellation after handover or automatic refund for early return. Postman: preview then commit, failed modification and source-level refund result.
 - Read: `06`, `07`, `09`, `11`, ADR-001/002/003/004. Tools: existing stack, with new transaction concepts already introduced. Implementer + independent reviewer for change/fee atomicity.
 
+Start with the reviewed difference and preserved source references; then commit changes and cancellations under the existing lock order. Exercise company inability and the no-show worker against the same state and money rules. Cover stale previews, exact replay, failed capacity and funds checks, two-source refunds, and the transition race on PostgreSQL. Finish with Postman, the full gate, one independent reviewer and the scheduled system review. The owner approved the first cancelled saved day rule in the [decision log](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified).
+
 ### 07 — Preparation, handover and partial returns
 
 **Goal:** operations assign equipment without harming other confirmed bookings and record what physically left and returned.
@@ -162,6 +164,8 @@ Required A-01R cases: signup without image; null/clear semantics; each accepted 
 - Routes: `/staff/today/`, `/staff/calendar/`, unit maintenance and `/staff/bookings/` prepare/assign/handover/return/inspect actions, plus owner read/acknowledgment. Extend existing change preview/commit for post-handover extension, including partial-return quantities and protected new capacity/payment.
 - Dependencies: 05–06 and files 01. Rules §8.1–7, IDEA-01/02/03/08/09. Finish: isolation; A2 actual A/B preparation case, swap/maintenance/confirmation races, uninspected unit refusal, pickup expiry/replay/throttle, no partial handover write, per-unit return replay, one-business-day inspection target, dangerous/late unit blocking and operational risk list. Extension preserves old due date on failure and produces new immutable price segments on success. Postman: prepare/collect/partial-return/inspect/extend and forbidden unit choice.
 - Read: `05`, `06`, `07`, `09`, `10`, `11`, ADR-001/002/004/005. New tools: none; explain the pickup-code policy before use. Implementer + independent reviewer for physical-state/financial interaction.
+
+At successful handover, release the booking's refundable-rent headroom using `adjust_refundable_rent` under the wallet lock in the same transaction; before handover, slice 06 maintains it from the active agreement. Test the handover/cancellation race with the actual pickup action and wallet projection.
 
 ### 08 — Versioned settlements and disputes
 
@@ -266,7 +270,8 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
 | 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
 | 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
-| 06–14 | Record separately before each authorized slice | Not started |
+| 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Local, independent and periodic review passed; see the [report](reports/slice-06.md). |
+| 07–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -327,4 +332,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 05 is complete and published at `a5aef78`. Local, independent and GitHub CI checks passed. See the [booking report](reports/slice-05.md) and [publication](PUBLICATION.md#slice-05). Wait for owner acceptance and authorization before slice 06. Independent review and successful-slice publication authorizations continue throughout Stage 05.
+**Current checkpoint.** Slice 06 passed the local gate, independent review and scheduled full-system review. See the [report](reports/slice-06.md). Stop before slice 07 pending owner acceptance and request. Independent review and successful-slice publication authorizations continue throughout Stage 05.

@@ -100,6 +100,7 @@ class RentalSlot(models.Model):
     booking = models.ForeignKey("Booking", on_delete=models.PROTECT)
     line_key = models.UUIDField()
     ordinal = models.PositiveIntegerField()
+    deposit_minor = models.PositiveBigIntegerField(default=0)
 
     class Meta:
         constraints = [
@@ -235,6 +236,10 @@ class Quote(models.Model):
 class Booking(models.Model):
     class State(models.TextChoices):
         CONFIRMED = "confirmed"
+        PREPARING = "preparing"
+        HANDED_OVER = "handed_over"
+        CANCELLED = "cancelled"
+        NO_SHOW = "no_show"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
@@ -243,16 +248,28 @@ class Booking(models.Model):
     )
     state = models.CharField(max_length=16, choices=State, default=State.CONFIRMED)
     created_at = models.DateTimeField(auto_now_add=True)
+    no_show_at = models.DateTimeField(null=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]
-        indexes = [models.Index(fields=["customer", "-created_at", "-id"])]
+        indexes = [
+            models.Index(fields=["customer", "-created_at", "-id"]),
+            models.Index(
+                fields=["no_show_at", "id"], name="booking_no_show_due_idx",
+                condition=Q(state__in=["confirmed", "preparing"]),
+            ),
+        ]
 
 
 class Revision(models.Model):
     booking = models.ForeignKey(Booking, related_name="revisions", on_delete=models.PROTECT)
     sequence = models.PositiveIntegerField()
-    quote = models.OneToOneField(Quote, related_name="confirmed_revision", on_delete=models.PROTECT)
+    quote = models.OneToOneField(
+        Quote, null=True, related_name="confirmed_revision", on_delete=models.PROTECT
+    )
+    change = models.OneToOneField(
+        "BookingChange", null=True, related_name="result", on_delete=models.PROTECT
+    )
     pickup_at = models.DateTimeField()
     due_at = models.DateTimeField()
     operating_version = models.ForeignKey("accounts.OperatingVersion", on_delete=models.PROTECT)
@@ -263,11 +280,48 @@ class Revision(models.Model):
     deposit_minor = models.PositiveBigIntegerField()
     agreement = models.JSONField()
 
+    @property
+    def result_state(self):
+        if self.change_id and self.change.kind == BookingChange.Kind.NO_SHOW:
+            return Booking.State.NO_SHOW
+        if self.change_id and not self.agreement["items"]:
+            return Booking.State.CANCELLED
+        return Booking.State.CONFIRMED
+
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["booking", "sequence"], name="booking_revision_unique"),
             models.CheckConstraint(
                 condition=Q(due_at__gt=models.F("pickup_at")), name="revision_period_valid"
+            ),
+            models.CheckConstraint(
+                condition=(Q(quote__isnull=False, change__isnull=True)
+                           | Q(quote__isnull=True, change__isnull=False)),
+                name="revision_one_origin",
+            ),
+        ]
+
+
+class BookingChange(models.Model):
+    class Kind(models.TextChoices):
+        AMEND = "amend"
+        CANCEL = "cancel"
+        COMPANY_INABILITY = "company_inability"
+        NO_SHOW = "no_show"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    base = models.ForeignKey(Revision, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+    kind = models.CharField(max_length=24, choices=Kind)
+    requested = models.JSONField(default=dict)
+    difference = models.JSONField()
+    expires_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["base"], condition=Q(kind="no_show"), name="one_no_show_per_revision"
             ),
         ]
 
@@ -300,6 +354,8 @@ class PriceSegment(models.Model):
     start_date = models.DateField()
     end_date = models.DateField()
     daily_minor = models.PositiveBigIntegerField()
+    price_version = models.PositiveIntegerField(null=True)
+    original = models.ForeignKey("self", null=True, related_name="copies", on_delete=models.PROTECT)
 
     class Meta:
         constraints = [
@@ -312,6 +368,8 @@ class PriceSegment(models.Model):
 class OperationIntent(models.Model):
     class Action(models.TextChoices):
         BOOKING_CONFIRM = "booking_confirm"
+        BOOKING_CHANGE = "booking_change"
+        COMPANY_INABILITY = "company_inability"
 
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     action = models.CharField(max_length=32, choices=Action)

@@ -162,7 +162,7 @@ def price_cart(cart, lines, version, now):
         "terms": version.policy.terms if version.policy else None,
         "cancellation": {
             "full_refund_before_hours": 24,
-            "later_fee": "one_saved_day_capped_at_cancelled_rent",
+            "later_fee": "first_cancelled_saved_day_per_unit",
         },
         "late_rate_rule": "last_saved_daily_price",
         "items": items,

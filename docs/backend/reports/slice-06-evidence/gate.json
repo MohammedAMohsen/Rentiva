@@ -1,0 +1,104 @@
+{
+  "baseline": "14b75bc5631bda23f734c58d2b7fb7ee58fab617",
+  "python": "3.14.4",
+  "postgresql": "18.6 (Ubuntu 18.6-1.pgdg26.04+2)",
+  "test_role": "non-superuser with CREATEDB",
+  "product_paths_matching_independent_snapshot": 32,
+  "checks": [
+    {
+      "name": "compilemessages",
+      "command": "python manage.py compilemessages --ignore=.venv",
+      "exit_code": 0,
+      "output": [
+        "File \u201c/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/locale/ar/LC_MESSAGES/django.po\u201d is already compiled and up to date."
+      ]
+    },
+    {
+      "name": "ruff",
+      "command": "ruff check .",
+      "exit_code": 0,
+      "output": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "migration-drift",
+      "command": "python manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "output": [
+        "No changes detected"
+      ]
+    },
+    {
+      "name": "openapi",
+      "command": "python manage.py spectacular --validate --fail-on-warn",
+      "exit_code": 0,
+      "output": [
+        "Schema validated; no warnings."
+      ]
+    },
+    {
+      "name": "pip-check",
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "output": [
+        "No broken requirements found."
+      ]
+    },
+    {
+      "name": "tests-default",
+      "command": "python manage.py test --noinput",
+      "exit_code": 0,
+      "output": [
+        "Ran 328 tests in 52.796s",
+        "OK (skipped=2)",
+        "Found 328 test(s).",
+        "System check identified no issues (0 silenced)."
+      ]
+    },
+    {
+      "name": "deploy-check",
+      "command": "python manage.py check --deploy --fail-level ERROR",
+      "exit_code": 0,
+      "output": [
+        "System check identified no issues (0 silenced)."
+      ]
+    },
+    {
+      "name": "tests-axes",
+      "command": "AXES_ENABLED=True python manage.py test --noinput",
+      "exit_code": 0,
+      "output": [
+        "Ran 328 tests in 54.284s",
+        "OK",
+        "Found 328 test(s).",
+        "System check identified no issues (1 silenced)."
+      ]
+    },
+    {
+      "name": "deploy-check-axes",
+      "command": "AXES_ENABLED=True python manage.py check --deploy --fail-level ERROR",
+      "exit_code": 0,
+      "output": [
+        "INFO 2026-11-10 18:03:04,128 axes.apps AXES: BEGIN version 8.3.1, blocking by username",
+        "System check identified no issues (1 silenced)."
+      ]
+    },
+    {
+      "name": "audit",
+      "command": "pip-audit --strict -r requirements.txt",
+      "exit_code": 0,
+      "output": [
+        "No known vulnerabilities found"
+      ]
+    },
+    {
+      "name": "runtime",
+      "command": "python scripts/verify_slice06.py --output /tmp/rentiva-slice06-runtime.json",
+      "exit_code": 0,
+      "output": [
+        "45 checks and four benchmarks passed; see runtime.json."
+      ]
+    }
+  ]
+}

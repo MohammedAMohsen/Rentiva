@@ -535,6 +535,8 @@ for setting_name, setting_value in (
         raise ImproperlyConfigured(f'{setting_name} must be positive.')
 CELERY_BEAT_SCHEDULE.update({
     'cleanup-guest-carts': {'task': 'apps.rentals.tasks.cleanup_guest_carts', 'schedule': 3600.0},
+    'scan-booking-no-shows': {'task': 'apps.rentals.tasks.scan_booking_no_shows', 'schedule': 60.0},
+    'cleanup-change-previews': {'task': 'apps.rentals.tasks.cleanup_change_previews', 'schedule': 3600.0},
     'resume-private-files': {'task': 'apps.files.tasks.resume_pending_files', 'schedule': 60.0},
     'cleanup-private-files': {'task': 'apps.files.tasks.cleanup_private_files', 'schedule': 3600.0},
     'resume-staff-invitations': {'task': 'apps.accounts.staff_tasks.resume_staff_invitations', 'schedule': 60.0},
