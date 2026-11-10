@@ -265,7 +265,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
 | 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
 | 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
-| 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Implementation, local gate and independent review passed. [Slice report](reports/slice-05.md). |
+| 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
 | 06–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -327,4 +327,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** The owner accepted the published slice 04 on 2026-11-10 and authorized slice 05. See the [wallet report](reports/slice-04.md), [publication](PUBLICATION.md#slice-04) and [slice 05 start snapshot](slice-05-start.json). Independent review and successful-slice publication authorizations continue throughout Stage 05.
+**Current checkpoint.** Slice 05 is complete and published at `a5aef78`. Local, independent and GitHub CI checks passed. See the [booking report](reports/slice-05.md) and [publication](PUBLICATION.md#slice-05). Wait for owner acceptance and authorization before slice 06. Independent review and successful-slice publication authorizations continue throughout Stage 05.

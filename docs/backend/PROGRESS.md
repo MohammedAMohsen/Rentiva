@@ -6,7 +6,7 @@ Updated 2026-11-10.
 
 The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
 
-Slice 05 started from clean `main` at `38e721b`, verified against the live remote in the [start snapshot](slice-05-start.json). The owner approved 10 confirmation requests per minute per account. Implementation, the local gate and independent review are complete. See the [slice report](reports/slice-05.md) and [independent review](reviews/slice-05-review-1.md).
+Slice 05 is complete and published at `a5aef78`. Local, independent and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) checks passed. The owner approved 10 confirmation requests per minute per account. The [start snapshot](slice-05-start.json), [slice report](reports/slice-05.md), [independent review](reviews/slice-05-review-1.md) and [publication record](PUBLICATION.md#slice-05) preserve the evidence. Wait for owner acceptance and instruction before slice 06.
 
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
@@ -36,7 +36,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
 | Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
-| Customer/phone confirmation and reviewed organization/contact snapshots | Implemented in 05. Local gate, runtime and independent review passed. |
+| Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
 | Revisions/cancellation/no-show | Not started; 06 |
 | Preparation/handover/return/extension | Not started; 07 |
 | Settlements, disputes and independent remainder | Not started; 08 |

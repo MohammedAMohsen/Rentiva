@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-09. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-10. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -38,6 +38,13 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42777491162](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. It ran both test modes, strict audit and OpenAPI, and the four HTTP/worker exercises. See the [recorded job results](reports/slice-04-evidence/github-code-ci.json).
 - The following metadata commit records the completed code publication and its CI evidence. Use the live remote ref and GitHub Actions for its closing status.
 
+## Slice 05
+
+- The [full local gate](reports/slice-05-evidence/gate/results.json), [isolated Postman and worker run](reports/slice-05-evidence/runtime.json) and [independent review](reviews/slice-05-review-1.md) passed. Both local test modes discovered 306 tests. The default mode retained two inherited Axes skips. The final isolated run passed 76 checks, including a funded confirmation and replay with Redis stopped.
+- Code checkpoint [`a5aef78fe793b8209b1273c8649cc95c1497ccbc`](https://github.com/MohammedAMohsen/Rentiva/commit/a5aef78fe793b8209b1273c8649cc95c1497ccbc) was pushed normally to the existing private `main`. The live remote matched it after push.
+- [GitHub CI run 42791411601](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) passed on that checkpoint. It ran both test modes, strict audit and OpenAPI, and the five HTTP/worker exercises. See the [recorded job results](reports/slice-05-evidence/github-code-ci.json).
+- The following metadata commit records the code publication and CI. Use the live remote ref and GitHub Actions for its closing status.
+
 ## Next-session handoff
 
-Slice 04 is published with the isolated USD and O-02 policy. Review the [slice report](reports/slice-04.md), [progress](PROGRESS.md) and [build plan](BUILD-PLAN.md#05--atomic-customer-and-phone-quote-confirmation). Slice 05 starts after the owner's review and instruction. Independent review and successful-slice publication authorizations persist.
+Review the [slice 05 report](reports/slice-05.md) and [progress](PROGRESS.md). Start slice 06 after the owner accepts slice 05 and requests it. The next [build plan section](BUILD-PLAN.md#06--reviewed-changes-cancellation-and-no-show) covers reviewed changes, cancellation and no-show. The scheduled full-system review follows slice 06.
