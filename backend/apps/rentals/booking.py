@@ -1,0 +1,277 @@
+import re
+from datetime import date, datetime
+from hashlib import sha256
+from uuid import UUID
+
+from django.db import connection, transaction
+from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from rest_framework.exceptions import APIException, NotAuthenticated, NotFound, ValidationError
+
+from apps.accounts.access import lock_access
+from apps.accounts.operating import (
+    CommercialOperationsDisabled,
+    current_operating_version,
+    lock_operating_state,
+    rentals_open,
+)
+from apps.catalog.models import EquipmentModel, PackageVersion
+from apps.notifications.services import record_result
+from apps.wallet.ledger import lock_booking_wallet, post_booking_charge
+
+from .cart import cart_lines
+from .models import (
+    Booking,
+    BookingLine,
+    CapacityDemand,
+    Cart,
+    CartLine,
+    OperationIntent,
+    PriceSegment,
+    Quote,
+    RentalSlot,
+    Revision,
+)
+from .quotes import expand_lines, price_cart, refresh_package_versions
+
+BOOKING_KEY_PATTERN = r"[A-Za-z0-9_-]{1,128}\Z"
+
+
+class BookingConflict(APIException):
+    status_code = 409
+
+    def __init__(self, code, detail, **fields):
+        self.default_code = code
+        super().__init__({"detail": detail})
+        self.detail.update(fields)
+
+
+def quote_changed(**fields):
+    return BookingConflict("quote_changed", "Review a current quote before confirming.", **fields)
+
+
+def quote_choices(quote):
+    if quote.cart_id:
+        cart = Cart.objects.get(pk=quote.cart_id, owner_id=quote.customer_id)
+        return cart, cart_lines(cart)
+    agreement = quote.agreement
+    selection = Cart(
+        start_date=date.fromisoformat(agreement["start_date"]),
+        end_date=date.fromisoformat(agreement["end_date"]),
+    )
+    models = EquipmentModel.objects.in_bulk({row["model_id"] for row in quote.phone_lines} - {None})
+    versions = PackageVersion.objects.select_related("package").in_bulk(
+        {row["package_version_id"] for row in quote.phone_lines} - {None}
+    )
+    lines = [
+        CartLine(
+            public_id=values["id"],
+            model=models.get(values["model_id"]),
+            package_version=versions.get(values["package_version_id"]),
+            quantity=values["quantity"],
+            excluded_optional=values["excluded_optional"],
+        )
+        for values in quote.phone_lines
+    ]
+    return selection, lines
+
+
+def lock_inventory(lines):
+    refresh_package_versions(lines, lock=True)
+    model_ids = {model_id for _, model_id, _, _, _ in expand_lines(lines)}
+    models = EquipmentModel.objects.filter(pk__in=model_ids)
+    sectors = set(models.values_list("category__sector_id", flat=True))
+    if sectors:
+        # Sector publication can hide a model without updating that model's row.
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT id FROM catalog_sector WHERE id = ANY(%s) ORDER BY id FOR SHARE",
+                [sorted(sectors)],
+            )
+    list(models.select_for_update().order_by("pk").values_list("pk", flat=True))
+    if models.exclude(category__sector_id__in=sectors).exists():
+        raise quote_changed()
+
+
+def reviewed_values(preview):
+    # Check freshness against agreement values. Availability is verified separately.
+    reviewed = {
+        key: value
+        for key, value in preview.items()
+        if key
+        not in {
+            "checked_at",
+            "commercial_enabled",
+            "items",
+            "schema",
+            "kind",
+            "organization_name",
+            "contact",
+            "language",
+        }
+    }
+    reviewed["items"] = [
+        {
+            key: value
+            for key, value in item.items()
+            if key not in {"availability", "verified_model_quantity"}
+        }
+        for item in preview["items"]
+    ]
+    return reviewed
+
+
+def verify_quote(quote, selection, lines, version, expected_revision):
+    now = timezone.now()
+    try:
+        preview = price_cart(selection, lines, version, now)
+    except ValidationError as error:
+        raise quote_changed(fields=error.detail) from None
+
+    if (
+        quote.expires_at <= now
+        or quote.revision != expected_revision
+        or (quote.cart_id and selection.revision != quote.revision)
+        or not quote.agreement["contact"]["phone"]
+    ):
+        raise quote_changed(preview=preview)
+    unavailable = [item for item in preview["items"] if item["availability"] == "unavailable"]
+    if unavailable:
+        raise BookingConflict("capacity_unavailable", "An item is unavailable.", preview=preview)
+    if any(item["availability"] == "verification_unavailable" for item in preview["items"]):
+        raise BookingConflict(
+            "verification_unavailable", "Availability could not be verified.", preview=preview
+        )
+    if reviewed_values(quote.agreement) != reviewed_values(preview):
+        raise quote_changed(preview=preview)
+
+
+def record_booking(quote, version):
+    snapshot = quote.agreement
+    booking = Booking.objects.create(customer_id=quote.customer_id)
+    revision = Revision.objects.create(
+        booking=booking,
+        sequence=1,
+        quote=quote,
+        pickup_at=datetime.fromisoformat(snapshot["pickup_starts_at"]),
+        due_at=datetime.fromisoformat(snapshot["return_due_at"]),
+        operating_version=version,
+        policy_id=version.policy_id,
+        currency=quote.currency,
+        currency_exponent=quote.currency_exponent,
+        rent_minor=quote.rent_minor,
+        deposit_minor=quote.deposit_minor,
+        agreement=snapshot,
+    )
+    lines = BookingLine.objects.bulk_create(
+        BookingLine(
+            revision=revision,
+            model_id=item["model_id"],
+            quantity=item["quantity"],
+            package=item["package"] or "",
+            package_version=item["package_version"],
+            essential=item["essential"],
+            rent_minor=int(item["rent_minor"]),
+            deposit_minor=int(item["deposit_minor"]),
+        )
+        for item in snapshot["items"]
+    )
+    CapacityDemand.objects.bulk_create(
+        CapacityDemand(
+            booking=booking,
+            line_key=line.line_key,
+            model_id=line.model_id,
+            quantity=line.quantity,
+            period=DateTimeTZRange(
+                revision.pickup_at, datetime.fromisoformat(item["occupancy_ends_at"]), "[)"
+            ),
+        )
+        for line, item in zip(lines, snapshot["items"], strict=True)
+    )
+    slots = RentalSlot.objects.bulk_create(
+        RentalSlot(booking=booking, line_key=line.line_key, ordinal=ordinal)
+        for line in lines
+        for ordinal in range(1, line.quantity + 1)
+    )
+    details = {
+        line.line_key: (line, item) for line, item in zip(lines, snapshot["items"], strict=True)
+    }
+    start, end = (date.fromisoformat(snapshot[key]) for key in ("start_date", "end_date"))
+    segments = PriceSegment.objects.bulk_create(
+        PriceSegment(
+            line=details[slot.line_key][0],
+            slot=slot,
+            start_date=start,
+            end_date=end,
+            daily_minor=int(details[slot.line_key][1]["daily_minor"]),
+        )
+        for slot in slots
+    )
+    booking.current_revision = revision
+    booking.save(update_fields=["current_revision"])
+    return revision, segments
+
+
+@transaction.atomic
+def confirm_booking(actor, quote_id, revision, key):
+    if not actor.is_authenticated:
+        raise NotAuthenticated()
+    if not isinstance(key, str) or not re.fullmatch(BOOKING_KEY_PATTERN, key):
+        raise ValidationError({"Idempotency-Key": "Enter a key using letters, digits, - or _."})
+    if not isinstance(quote_id, UUID) or type(revision) is not int or not 0 <= revision < 2**63:
+        raise ValidationError({"quote_id": "Provide a valid quote ID and revision."})
+
+    digest = sha256(f"{quote_id}:{revision}".encode("ascii")).hexdigest()
+    intent, created = OperationIntent.objects.get_or_create(
+        actor=actor,
+        action=OperationIntent.Action.BOOKING_CONFIRM,
+        key=key,
+        defaults={"payload_digest": digest},
+    )
+    lock_access(actor)
+    if not created:
+        if intent.payload_digest != digest:
+            raise BookingConflict("idempotency_conflict", "This key belongs to another request.")
+        return booking_result(actor, key), False
+
+    quotes = Quote.objects.filter(customer=actor, public_id=quote_id)
+    if not quotes.exists():
+        raise NotFound()
+    if not rentals_open(current_operating_version()):
+        raise CommercialOperationsDisabled()
+    version = lock_operating_state()
+    if not rentals_open(version):
+        raise CommercialOperationsDisabled()
+    quote = quotes.select_for_update().get()
+    if Revision.objects.filter(quote=quote).exists():
+        raise BookingConflict("quote_consumed", "This quote has already been confirmed.")
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT phone FROM accounts_profile WHERE user_id = %s FOR SHARE", [actor.pk]
+        )
+        contact = cursor.fetchone()
+    if not contact or not contact[0]:
+        raise BookingConflict("phone_required", "Complete the account phone before confirming.")
+
+    selection, lines = quote_choices(quote)
+    lock_inventory(lines)
+    # A wallet wait can outlast the quote or pickup window.
+    wallet = lock_booking_wallet(actor) if quote.rent_minor or quote.deposit_minor else None
+    verify_quote(quote, selection, lines, version, revision)
+    result, segments = record_booking(quote, version)
+    post_booking_charge(wallet, actor, result, segments)
+    record_result("booking.confirmed", result.booking_id, actor.pk)
+    intent.result = result
+    intent.save(update_fields=["result"])
+    return result, True
+
+
+def booking_result(actor, key):
+    return get_object_or_404(
+        Revision.objects.select_related("booking", "quote"),
+        booking__customer=actor,
+        operationintent__actor=actor,
+        operationintent__action=OperationIntent.Action.BOOKING_CONFIRM,
+        operationintent__key=key,
+    )

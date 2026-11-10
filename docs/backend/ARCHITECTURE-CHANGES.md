@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-09. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-10. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -56,3 +56,7 @@ The owner accepted closure of slice 03 and approved the following O-02 values an
 Finance obtains the trusted reference from the receiving institution's record and matches the receiving account, currency and amount. Use amount, date and file checksum as corroborating details. An ambiguous transfer identity or an amount mismatch leaves the request in `needs_matching` until resolved. Confirm one verified identity and one wallet credit in the same transaction. Prove this in A5 with concurrent submissions from two accounts using different proof images for the same synthetic transfer.
 
 The live channel and retention policy await the collection institution and its requirements. Before commercial use, confirm the operating jurisdiction, the channel's authoritative reference and uniqueness scope, the supported proof formats and sizes, original-file requirements, and retention for proof, verified-transfer records and backups. Other O-02 evidence categories and account closure remain with their owning slices. The owner will initiate slice 04 in a new session.
+
+## 2026-11-10 — Slice 04 accepted and booking confirmation throttle approved
+
+The owner accepted the published slice 04, authorized slice 05 and approved 10 booking confirmation requests per minute per authenticated account. Use a DRF scope for `POST /bookings/` across cart and phone quotes. Retain independent Nginx controls and the existing database-backed result lookup. This approval does not open commercial operations.

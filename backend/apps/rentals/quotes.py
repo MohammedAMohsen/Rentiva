@@ -4,18 +4,21 @@ from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 
-from apps.accounts.models import Profile
+from apps.accounts.access import lock_access
+from apps.accounts.models import AuditEvent, Profile, User
 from apps.accounts.operating import current_operating_version
-from apps.catalog.models import CatalogStatus, PackageComponent
+from apps.catalog.models import CatalogStatus, Package, PackageComponent
 from apps.catalog.queries import model_details
+from apps.wallet.ledger import MAX_MINOR
 
 from .availability import Availability, check_availability
 from .calendar import RentalCalendar, RentalSettingsUnavailable
-from .cart import CartConflict, find_cart, lock_cart_owner
-from .models import MergeIntent, Quote
+from .cart import CartConflict, find_cart, lock_cart_owner, normalized_lines, resolve_lines
+from .models import Cart, MergeIntent, Quote
 
 
 class QuoteConflict(APIException):
@@ -63,7 +66,7 @@ def expand_lines(lines):
             yield line, line.model_id, line.model.slug, line.quantity, None
         else:
             for part in component_lists[line.package_version_id]:
-                if part.model.slug not in line.excluded_optional:
+                if part.essential or part.model.slug not in line.excluded_optional:
                     yield (
                         line,
                         part.model_id,
@@ -138,6 +141,9 @@ def price_cart(cart, lines, version, now):
                 item["occupancy_ends_at"] = periods[model_id][0].upper.isoformat()
         items.append(item)
 
+    if rent + deposit > MAX_MINOR:
+        raise ValidationError({"cart": "The rent and deposit exceed the supported total."})
+
     return {
         "checked_at": now.isoformat(),
         "start_date": cart.start_date.isoformat(),
@@ -174,6 +180,21 @@ def preview_cart(cart, lines):
         return {"code": "invalid_rental_dates", "fields": error.detail}
 
 
+def refresh_package_versions(lines, *, lock=False):
+    packages = Package.objects.filter(
+        pk__in={line.package_version.package_id for line in lines if line.package_version_id}
+    )
+    if lock:
+        # Package writers lock the parent before locking affected models.
+        list(packages.select_for_update().order_by("pk").values_list("pk", flat=True))
+    current = {package.pk: package for package in packages.select_related("current_version")}
+    for line in lines:
+        if line.package_version_id:
+            package = current[line.package_version.package_id]
+            package.current_version.package = package
+            line.package_version = package.current_version
+
+
 @transaction.atomic
 def create_quote(actor, revision, agreement):
     actor = lock_cart_owner(actor)
@@ -183,9 +204,27 @@ def create_quote(actor, revision, agreement):
     if MergeIntent.objects.filter(account=actor, resolved_at=None).exists():
         raise CartConflict(cart, "Resolve the pending guest choices first.")
 
-    version = current_operating_version()
     lines = list(cart.lines.select_related("model", "package_version__package"))
-    preview = price_cart(cart, lines, version, timezone.now())
+    refresh_package_versions(lines)
+    return save_quote(actor, actor, cart, lines, revision, agreement)
+
+
+@transaction.atomic
+def create_phone_quote(actor, customer_id, start_date, end_date, lines, agreement):
+    lock_access(actor, "operations")
+    customer = get_object_or_404(User, pk=customer_id, is_active=True, is_banned=False)
+    selection = Cart(start_date=start_date, end_date=end_date)
+    choices = normalized_lines(selection, resolve_lines(lines, []))
+    quote = save_quote(customer, actor, selection, choices, 1, agreement, channel="phone")
+    AuditEvent.objects.create(
+        actor=actor, action="rental.phone_quote_created", object_ref=quote.public_id
+    )
+    return quote
+
+
+def save_quote(customer, author, selection, lines, revision, agreement, *, channel="cart"):
+    version = current_operating_version()
+    preview = price_cart(selection, lines, version, timezone.now())
     statuses = {item["availability"] for item in preview["items"]}
     if "unavailable" in statuses:
         raise QuoteConflict("capacity_unavailable", "Review unavailable choices.", preview)
@@ -194,20 +233,33 @@ def create_quote(actor, revision, agreement):
             "verification_unavailable", "Availability could not be verified.", preview
         )
 
-    profile = Profile.objects.filter(user=actor).first()
+    profile = Profile.objects.filter(user=customer).first()
     organization = agreement.get("organization_name") or getattr(profile, "organization_name", "")
     if agreement["kind"] == "organization" and not organization:
         raise ValidationError({"organization_name": "Enter the organization for this agreement."})
     contact = agreement.get("contact") or {
-        "name": actor.get_full_name(),
+        "name": customer.get_full_name(),
         "phone": getattr(profile, "phone", ""),
-        "email": actor.email,
+        "email": customer.email,
     }
     created = timezone.now()
+    phone_lines = []
+    if channel == "phone":
+        phone_lines = [
+            {
+                "id": str(line.public_id),
+                "model_id": line.model_id,
+                "package_version_id": line.package_version_id,
+                "excluded_optional": line.excluded_optional,
+                "quantity": line.quantity,
+            }
+            for line in lines
+        ]
     return Quote.objects.create(
-        customer=actor,
-        author=actor,
-        cart=cart,
+        customer=customer,
+        author=author,
+        channel=channel,
+        cart=selection if channel == "cart" else None,
         revision=revision,
         created_at=created,
         expires_at=created + timedelta(seconds=settings.QUOTE_SECONDS),
@@ -217,6 +269,7 @@ def create_quote(actor, revision, agreement):
         currency_exponent=preview["currency_exponent"],
         rent_minor=int(preview["rent_minor"]),
         deposit_minor=int(preview["deposit_minor"]),
+        phone_lines=phone_lines,
         agreement={
             **preview,
             "schema": 1,

@@ -23,10 +23,21 @@ def operating_status():
     version = current_operating_version()
     enabled = bool(version and version.commercial_enabled and version.policy_approved)
     return {
-        "rentals_enabled": enabled,
+        "rentals_enabled": rentals_open(version),
         "topups_enabled": bool(enabled and isolated_topup_currency(version)),
         "gateway_enabled": bool(enabled and version.gateway_state == "enabled"),
     }
+
+
+def rentals_open(version):
+    if not (
+        version and version.commercial_enabled and version.policy_approved and version.policy_id
+    ):
+        return False
+    return (
+        CalendarSerializer(data=version.configuration.get("calendar")).is_valid()
+        and CurrencySerializer(data=version.configuration.get("currency")).is_valid()
+    )
 
 
 def lock_operating_state():

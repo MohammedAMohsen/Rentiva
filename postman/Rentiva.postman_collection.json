@@ -7094,6 +7094,2539 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 05 — atomic cart and phone booking confirmation",
+      "item": [
+        {
+          "name": "01 Prepare phone quote in preview mode",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/quotes/",
+            "description": "Operations prepares a draft while the store is in preview mode. Expect 201 and copy quote_id into booking_phone_quote.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/quotes/",
+                "description": "Operations prepares a draft while the store is in preview mode. Expect 201 and copy quote_id into booking_phone_quote.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/quotes/",
+                "description": "Operations creates a draft. Copy quote_id into booking_phone_quote.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Find the phone draft as its owner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/quotes/",
+            "description": "The customer finds their own draft in the paginated quote list. Expect 200."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/quotes/",
+                "description": "The customer finds their own draft in the paginated quote list. Expect 200."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/quotes/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Review the phone agreement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/quotes/{{booking_phone_quote}}/",
+            "description": "The quote owner reads the terms and expiry before confirming. Expect 200."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/quotes/{{booking_phone_quote}}/",
+                "description": "The quote owner reads the terms and expiry before confirming. Expect 200."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"channel\": \"phone\",\n  \"rent_minor\": \"200\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/quotes/{{booking_phone_quote}}/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Refuse phone confirmation while closed",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_phone_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The phone quote owner attempts confirmation while the isolated gate is closed. Expect 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_phone_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The phone quote owner attempts confirmation while the isolated gate is closed. Expect 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"commercial_operations_disabled\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_phone_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_phone_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Open the disposable gate and fund the quote owner before confirming.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Set up the customer cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/cart/",
+            "description": "The customer sets the account cart dates and equipment for quote review. Expect revision 1.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/cart/",
+                "description": "The customer sets the account cart dates and equipment for quote review. Expect revision 1.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/cart/",
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Review a cart quote",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/cart/quote/",
+            "description": "The customer reviews the cart quote before confirming. Expect 201 and copy quote_id and revision.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"agreement\": {\n    \"kind\": \"organization\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/cart/quote/",
+                "description": "The customer reviews the cart quote before confirming. Expect 201 and copy quote_id and revision.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"agreement\": {\n    \"kind\": \"organization\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"channel\": \"cart\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/cart/quote/",
+                "description": "Copy quote_id and revision.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"agreement\": {\n    \"kind\": \"organization\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Refuse cart confirmation while closed",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_cart_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The cart quote owner attempts confirmation while the isolated gate is closed. Expect 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The cart quote owner attempts confirmation while the isolated gate is closed. Expect 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"commercial_operations_disabled\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Open the disposable gate and fund the quote owner before confirming.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Refuse confirmation without funds",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_cart_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The customer attempts confirmation with the disposable gate open and an empty wallet. Expect a 409 shortfall.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The customer attempts confirmation with the disposable gate open and an empty wallet. Expect a 409 shortfall.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"insufficient_funds\",\n  \"shortfall_minor\": \"1100\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Open the disposable fixture gate first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Open the disposable gate and fund the quote owner before confirming.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Confirm the cart quote once",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_cart_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The funded quote owner confirms the cart quote. Expect 201 and copy booking_id into the environment.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The funded quote owner confirms the cart quote. Expect 201 and copy booking_id into the environment.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Fund the wallet through the isolated top-up flow. Copy booking_id into booking_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Replay the committed cart result",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_cart_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The owner repeats the committed key and inputs while the disposable gate is closed. Expect the saved booking with 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The owner repeats the committed key and inputs while the disposable gate is closed. Expect the saved booking with 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Close the disposable fixture gate before replay.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Recover a lost response by key",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/operations/{{booking_cart_key}}/?action=booking_confirm",
+            "description": "The owner retrieves the committed booking by the original key and action. Expect 200."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/operations/{{booking_cart_key}}/?action=booking_confirm",
+                "description": "The owner retrieves the committed booking by the original key and action. Expect 200."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/operations/{{booking_cart_key}}/?action=booking_confirm",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Read the immutable booking",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+            "description": "The owner reads their saved agreement and committed amounts. Expect 200."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+                "description": "The owner reads their saved agreement and committed amounts. Expect 200."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13 Read the owner booking list",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The owner checks their paginated bookings. Expect one booking at this point."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The owner checks their paginated bookings. Expect one booking at this point."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14 Hide booking details from another customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+            "description": "A different signed-in customer tries the owner’s booking ID. Expect 404."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+                "description": "A different signed-in customer tries the owner’s booking ID. Expect 404."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/",
+                "description": "Use the bearer token of the booking owner."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "15 Read the committed inbox event",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/notifications/",
+            "description": "The customer reads their funding and booking events. Expect two notifications at this point."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/notifications/",
+                "description": "The customer reads their funding and booking events. Expect two notifications at this point."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 2\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/notifications/",
+                "description": ""
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "16 Confirm the phone draft as its customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_phone_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The funded phone quote owner confirms after reopening the disposable gate. Expect 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_phone_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The funded phone quote owner confirms after reopening the disposable gate. Expect 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_phone_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Reopen the disposable fixture gate before confirming.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_phone_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 Prepare another phone draft for price-change review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/quotes/",
+            "description": "Operations prepares a second phone draft for a price-change exercise. Expect 201 and copy quote_id into booking_stale_quote.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/quotes/",
+                "description": "Operations prepares a second phone draft for a price-change exercise. Expect 201 and copy quote_id into booking_stale_quote.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/quotes/",
+                "description": "Copy quote_id into booking_stale_quote.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_id\": {{booking_customer_id}},\n  \"start_date\": \"{{booking_day}}\",\n  \"end_date\": \"{{booking_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"{{booking_model}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"agreement\": {\n    \"kind\": \"personal\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "18 Require review after the price changes",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_stale_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The owner confirms the stale draft after the disposable catalog price changes. Expect a 409 with the current preview.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_stale_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The owner confirms the stale draft after the disposable catalog price changes. Expect a 409 with the current preview.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"quote_changed\",\n  \"preview\": {\n    \"rent_minor\": \"250\"\n  }\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_stale_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Publish the changed price on the disposable catalog first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice05-fresh-quote-example"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Restore availability if needed. Prepare and review a fresh phone quote at the current price, then confirm with a fresh key and sufficient funds.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_refreshed_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"250\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "19 Refuse reuse of a key with changed inputs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_cart_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The customer sends different inputs under the committed cart key. Expect 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The customer sends different inputs under the committed cart key. Expect 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"idempotency_conflict\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Repeat the original cart quote ID, revision and confirmation key to recover the committed result.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "20 Refuse a consumed quote with another key",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_reused_quote_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The customer tries the consumed cart quote with a second key. Expect 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_reused_quote_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The customer tries the consumed cart quote with a second key. Expect 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"quote_consumed\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_reused_quote_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_cart_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Repeat the original cart quote ID, revision and confirmation key to recover the committed result.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_cart_quote}}\",\n  \"revision\": {{booking_cart_revision}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"200\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "21 Refuse confirmation when the last unit becomes unavailable",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{booking_stale_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/",
+            "description": "The owner tries to confirm when the third unit is in maintenance and the other two units cover earlier bookings. Expect 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_stale_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "The owner tries to confirm when the third unit is in maintenance and the other two units cover earlier bookings. Expect 409.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"capacity_unavailable\"\n}"
+            },
+            {
+              "name": "Bearer token missing",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{booking_stale_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Place one of the three ready units in maintenance after the other two bookings confirm.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_stale_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            },
+            {
+              "name": "Success with valid preconditions",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice05-fresh-quote-example"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/",
+                "description": "Restore availability if needed. Prepare and review a fresh phone quote at the current price, then confirm with a fresh key and sufficient funds.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quote_id\": \"{{booking_refreshed_quote}}\",\n  \"revision\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\",\n  \"rent_minor\": \"250\",\n  \"deposit_minor\": \"900\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

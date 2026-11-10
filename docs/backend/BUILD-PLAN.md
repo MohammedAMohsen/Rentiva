@@ -264,8 +264,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
 | 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
-| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete and published 2026-11-10; local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
-| 05–14 | Record separately before each authorized slice | Not started |
+| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
+| 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Implementation, local gate and independent review passed. [Slice report](reports/slice-05.md). |
+| 06–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -300,7 +301,7 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
 
-Later scope proposals from 04 remain proposals: confirmation `10/min`, topup `5/hour`, assistant `5/min`. Review each with its owning slice, preserving independent Nginx controls. A local fixture value is not a commercial policy. Missing/incomplete commercial configuration must fail closed throughout.
+The owner approved the `10/min` per-account confirmation scope for slice 05. The `5/min` assistant proposal remains for its owning slice. Preserve independent Nginx controls. A local fixture value is not a commercial policy. Missing/incomplete commercial configuration must fail closed throughout.
 
 ## First-slice tool cards
 
@@ -326,4 +327,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 04 is published with the approved isolated O-02 handoff. Local, independent and CI checks passed. See the [wallet report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04). Wait for the owner's review before slice 05. Independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint.** The owner accepted the published slice 04 on 2026-11-10 and authorized slice 05. See the [wallet report](reports/slice-04.md), [publication](PUBLICATION.md#slice-04) and [slice 05 start snapshot](slice-05-start.json). Independent review and successful-slice publication authorizations continue throughout Stage 05.

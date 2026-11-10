@@ -116,6 +116,7 @@ class LedgerEntry(models.Model):
     class Kind(models.TextChoices):
         TOPUP = "topup"
         TOPUP_CORRECTION = "topup_correction"
+        RENT = "rent"
         HOLD = "hold"
         RELEASE = "release"
 
@@ -170,6 +171,7 @@ class FundAllocation(models.Model):
     entry = models.ForeignKey(LedgerEntry, on_delete=models.PROTECT, related_name="allocations")
     source = models.ForeignKey(FundingSource, on_delete=models.PROTECT)
     hold = models.ForeignKey(Hold, null=True, on_delete=models.PROTECT, related_name="allocations")
+    segment = models.ForeignKey("rentals.PriceSegment", null=True, on_delete=models.PROTECT)
     amount_minor = models.PositiveBigIntegerField()
     original_allocation = models.ForeignKey(
         "self", null=True, on_delete=models.PROTECT, related_name="reversals"

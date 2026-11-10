@@ -184,10 +184,11 @@ def verify_worker(check):
 def seed_capacity_benchmark(first):
     from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 
+    from apps.accounts.models import User
     from apps.accounts.operating import current_operating_version
     from apps.catalog.models import EquipmentModel
     from apps.rentals.calendar import RentalCalendar
-    from apps.rentals.models import CapacityDemand
+    from apps.rentals.models import Booking, CapacityDemand
 
     seed_benchmark_catalog()
     models = list(
@@ -197,10 +198,14 @@ def seed_capacity_benchmark(first):
     )
     calendar = RentalCalendar.from_configuration(current_operating_version().configuration)
     start = calendar.instant(first, calendar.pickup_start)
+    customer = User.objects.create(
+        username="capacity-fixture", email="capacity-fixture@example.test"
+    )
+    bookings = Booking.objects.bulk_create(Booking(customer=customer) for _ in range(5000))
     CapacityDemand.objects.bulk_create(
         CapacityDemand(
             model_id=models[number % 300],
-            booking_id=uuid4(),
+            booking=booking,
             line_key=uuid4(),
             quantity=1,
             period=DateTimeTZRange(
@@ -209,7 +214,7 @@ def seed_capacity_benchmark(first):
                 "[)",
             ),
         )
-        for number in range(5000)
+        for number, booking in enumerate(bookings)
     )
     return CapacityDemand.objects.filter(
         model_id=models[0],

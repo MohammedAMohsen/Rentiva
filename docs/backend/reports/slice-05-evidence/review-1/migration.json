@@ -1,0 +1,6 @@
+{
+  "baseline": "slice 04 schema with existing quote and wallet",
+  "upgrade": "quote and wallet preserved; capacity and slot foreign keys verified",
+  "rollback_before_booking_writes": "quote and wallet preserved",
+  "disposable_database_removed": true
+}

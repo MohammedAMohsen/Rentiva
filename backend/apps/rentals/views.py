@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.accounts.permissions import CanManageUnits
+from apps.accounts.permissions import CanOperate
 
 from .models import Unit
 from .serializers import (
@@ -18,7 +18,7 @@ from .services import cancel_block, create_block, create_unit, update_unit
 
 
 class UnitViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
-    permission_classes = [IsAuthenticated, CanManageUnits]
+    permission_classes = [IsAuthenticated, CanOperate]
     serializer_class = UnitSerializer
     queryset = Unit.objects.all()
     lookup_value_regex = r"[0-9]{1,19}"

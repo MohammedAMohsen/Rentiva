@@ -118,3 +118,12 @@ The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and re
 - The committed result records an inbox notification and pending email delivery. The channel dispatcher and recovery follow in slice 11.
 
 Follow the [isolated local and Postman guide](docs/backend/SLICE-04-LOCAL.md) and [slice report](docs/backend/reports/slice-04.md).
+
+## Stage 05 slice 05 API
+
+- `POST /api/v1/staff/quotes/` prepares a draft for one customer ID. It requires the current `operations` grant. The owner finds the draft at `GET /quotes/` and reviews its terms at `GET /quotes/{quote_id}/`.
+- `POST /api/v1/bookings/` takes `quote_id`, `revision` and an `Idempotency-Key` header. A new confirmation returns `201`. The same key and inputs recover the committed result with `200`, and `GET /operations/{key}/?action=booking_confirm` supports recovery when the response is lost. Confirmation is limited to 10 requests per minute per account.
+- `GET /api/v1/bookings/` lists the caller's bookings. `GET /bookings/{booking_id}/` returns the saved agreement. `GET /notifications/` lists the caller's committed result notifications.
+- The service checks the commercial gate, current quote terms, allocatable capacity and funds before committing the booking, rent charge, deposit hold and notification together. A price or policy change requires a new review. Actual unit assignment follows during preparation.
+
+Follow the [isolated local and Postman guide](docs/backend/SLICE-05-LOCAL.md) for both quote paths and the Redis outage exercise.

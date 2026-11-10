@@ -906,6 +906,94 @@ paths:
               schema:
                 $ref: '#/components/schemas/SetPasswordRetype'
           description: ''
+  /api/v1/bookings/:
+    get:
+      operationId: bookings_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingSummaryList'
+          description: ''
+    post:
+      operationId: bookings_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BookingConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BookingConfirmRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingConflict'
+          description: ''
+  /api/v1/bookings/{booking_id}/:
+    get:
+      operationId: bookings_retrieve
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
   /api/v1/cart/:
     get:
       operationId: cart_retrieve
@@ -1541,6 +1629,28 @@ paths:
               schema:
                 $ref: '#/components/schemas/BrowserAccessToken'
           description: A JWT pair for the signed-in account.
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - notifications
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
   /api/v1/operating-status/:
     get:
       operationId: operating_status_retrieve
@@ -1556,6 +1666,37 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OperatingStatus'
+          description: ''
+  /api/v1/operations/{key}/:
+    get:
+      operationId: operations_retrieve
+      parameters:
+      - in: query
+        name: action
+        schema:
+          enum:
+          - booking_confirm
+          type: string
+          minLength: 1
+        description: '* `booking_confirm` - Booking Confirm'
+        required: true
+      - in: path
+        name: key
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{1,128}$
+        required: true
+      tags:
+      - operations
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
           description: ''
   /api/v1/policies/current/:
     get:
@@ -1643,6 +1784,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PrivateProfile'
+          description: ''
+  /api/v1/quotes/:
+    get:
+      operationId: quotes_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - quotes
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQuoteSummaryList'
           description: ''
   /api/v1/quotes/{quote_id}/:
     get:
@@ -2561,6 +2724,39 @@ paths:
               schema:
                 $ref: '#/components/schemas/Tag'
           description: ''
+  /api/v1/staff/quotes/:
+    post:
+      operationId: staff_quotes_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhoneQuoteCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PhoneQuoteCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PhoneQuoteCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhoneQuoteReceipt'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteConflict'
+          description: ''
   /api/v1/staff/settings/:
     get:
       operationId: staff_settings_retrieve
@@ -2749,6 +2945,204 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Staff'
+          description: ''
+  /api/v1/staff/topups/:
+    get:
+      operationId: staff_topups_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      - in: query
+        name: state
+        schema:
+          type: string
+          enum:
+          - approved
+          - corrected
+          - matched
+          - needs_matching
+          - rejected
+          - submitted
+        description: |-
+          * `submitted` - Submitted
+          * `needs_matching` - Needs Matching
+          * `matched` - Matched
+          * `approved` - Approved
+          * `rejected` - Rejected
+          * `corrected` - Corrected
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTopUpList'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/:
+    get:
+      operationId: staff_topups_retrieve
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/approve/:
+    post:
+      operationId: staff_topups_approve_create
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveTopUpRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApproveTopUpRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApproveTopUpRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/correct/:
+    post:
+      operationId: staff_topups_correct_create
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/match/:
+    post:
+      operationId: staff_topups_match_create
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchTransferRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MatchTransferRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MatchTransferRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/reject/:
+    post:
+      operationId: staff_topups_reject_create
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopUpReasonRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
           description: ''
   /api/v1/staff/units/:
     get:
@@ -2940,6 +3334,147 @@ paths:
               schema:
                 $ref: '#/components/schemas/Block'
           description: ''
+  /api/v1/topups/:
+    get:
+      operationId: topups_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - topups
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTopUpList'
+          description: ''
+    post:
+      operationId: topups_create
+      tags:
+      - topups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopUpSubmitRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopUpSubmitRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopUpSubmitRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUp'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUp'
+          description: ''
+  /api/v1/topups/{topup_id}/:
+    get:
+      operationId: topups_retrieve
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - topups
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUpDetail'
+          description: ''
+  /api/v1/topups/{topup_id}/proof/:
+    get:
+      operationId: topups_proof_retrieve
+      parameters:
+      - in: header
+        name: X-File-Reference
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - topups
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/wallet/:
+    get:
+      operationId: wallet_retrieve
+      tags:
+      - wallet
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wallet'
+          description: ''
+  /api/v1/wallet/ledger/:
+    get:
+      operationId: wallet_ledger_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - wallet
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLedgerEntryList'
+          description: ''
   /api/health/:
     get:
       operationId: api_health_retrieve
@@ -3099,6 +3634,14 @@ components:
       required:
       - language
       - value
+    ApproveTopUpRequest:
+      type: object
+      properties:
+        review_id:
+          type: string
+          format: uuid
+      required:
+      - review_id
     AvailabilityEnum:
       enum:
       - available
@@ -3191,6 +3734,125 @@ components:
       - kind
       - reason
       - starts_at
+    Booking:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        created_at:
+          type: string
+          format: date-time
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        quote_id:
+          type: string
+          format: uuid
+        agreement:
+          $ref: '#/components/schemas/SavedAgreement'
+      required:
+      - agreement
+      - booking_id
+      - created_at
+      - currency
+      - currency_exponent
+      - deposit_minor
+      - due_at
+      - pickup_at
+      - quote_id
+      - rent_minor
+      - revision
+      - state
+    BookingConfirmRequest:
+      type: object
+      properties:
+        quote_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - quote_id
+      - revision
+    BookingConflict:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        preview:
+          $ref: '#/components/schemas/CartPricing'
+        shortfall_minor:
+          type: string
+        fields:
+          type: object
+          additionalProperties: {}
+      required:
+      - code
+      - detail
+    BookingState:
+      enum:
+      - confirmed
+      type: string
+      description: '* `confirmed` - Confirmed'
+    BookingSummary:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        created_at:
+          type: string
+          format: date-time
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+      required:
+      - booking_id
+      - created_at
+      - currency
+      - currency_exponent
+      - deposit_minor
+      - due_at
+      - pickup_at
+      - rent_minor
+      - revision
+      - state
     Brand:
       type: object
       properties:
@@ -3708,6 +4370,14 @@ components:
       - labels
       - sector
       - slug
+    ChannelEnum:
+      enum:
+      - cart
+      - phone
+      type: string
+      description: |-
+        * `cart` - cart
+        * `phone` - phone
     CsrfBootstrap:
       type: object
       properties:
@@ -3867,7 +4537,7 @@ components:
           readOnly: true
         state:
           allOf:
-          - $ref: '#/components/schemas/StateEnum'
+          - $ref: '#/components/schemas/PrivateFileState'
           readOnly: true
         error_code:
           type: string
@@ -4013,6 +4683,53 @@ components:
       required:
       - email
       - grants
+    LedgerEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/LedgerEntryKindEnum'
+          readOnly: true
+        delta_available:
+          type: string
+          readOnly: true
+        delta_held:
+          type: string
+          readOnly: true
+        original_entry_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - delta_available
+      - delta_held
+      - id
+      - kind
+      - original_entry_id
+    LedgerEntryKindEnum:
+      enum:
+      - topup
+      - topup_correction
+      - rent
+      - hold
+      - release
+      type: string
+      description: |-
+        * `topup` - Topup
+        * `topup_correction` - Topup Correction
+        * `rent` - Rent
+        * `hold` - Hold
+        * `release` - Release
     LoginAccessToken:
       type: object
       properties:
@@ -4072,6 +4789,51 @@ components:
           minLength: 1
       required:
       - email
+    MatchTransferRequest:
+      type: object
+      properties:
+        previous_review_id:
+          type: string
+          format: uuid
+          nullable: true
+        institution:
+          type: string
+          minLength: 1
+          maxLength: 40
+        receiving_account:
+          type: string
+          minLength: 1
+          maxLength: 40
+        currency:
+          type: string
+          minLength: 1
+          pattern: ^[A-Z]{3}$
+        reference:
+          oneOf:
+          - type: string
+            default: ''
+            maxLength: 120
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+          - type: string
+            maxLength: 0
+        amount_minor:
+          type: string
+          nullable: true
+        transferred_on:
+          type: string
+          format: date
+          nullable: true
+        customer_confirmed:
+          type: boolean
+          default: false
+        note:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - currency
+      - institution
+      - receiving_account
     MergeIntent:
       type: object
       properties:
@@ -4191,6 +4953,29 @@ components:
       - names
       - sku
       - slug
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        kind:
+          type: string
+        resource_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - kind
+      - read_at
+      - resource_id
     Operating:
       type: object
       properties:
@@ -4361,6 +5146,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Block'
+    PaginatedBookingSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingSummary'
     PaginatedBrandList:
       type: object
       required:
@@ -4522,6 +5330,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Invitation'
+    PaginatedLedgerEntryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerEntry'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
     PaginatedPriceVersionList:
       type: object
       required:
@@ -4545,6 +5399,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PriceVersion'
+    PaginatedQuoteSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuoteSummary'
     PaginatedSectorList:
       type: object
       required:
@@ -4683,6 +5560,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Tag'
+    PaginatedTopUpList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopUp'
     PaginatedUnitList:
       type: object
       required:
@@ -4942,6 +5842,47 @@ components:
       description: |-
         * `account` - account
         * `guest` - guest
+    PhoneQuoteCreateRequest:
+      type: object
+      properties:
+        customer_id:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartLineWriteRequest'
+        agreement:
+          $ref: '#/components/schemas/AgreementRequest'
+      required:
+      - agreement
+      - customer_id
+      - end_date
+      - lines
+      - start_date
+    PhoneQuoteReceipt:
+      type: object
+      properties:
+        quote_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - expires_at
+      - quote_id
+      - revision
     PhysicalStateEnum:
       enum:
       - ready
@@ -5124,6 +6065,18 @@ components:
       - quantity
       - requested_model_quantity
       - verified_model_quantity
+    PrivateFileState:
+      enum:
+      - pending
+      - ready
+      - rejected
+      - purged
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `ready` - Ready
+        * `rejected` - Rejected
+        * `purged` - Purged
     PrivateProfile:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -5176,6 +6129,23 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
+    ProofDescriptor:
+      type: object
+      properties:
+        download_url:
+          type: string
+          readOnly: true
+        download_reference:
+          type: string
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - download_reference
+      - download_url
+      - expires_at
     PublicAccessory:
       type: object
       properties:
@@ -5305,10 +6275,12 @@ components:
       enum:
       - avatar
       - catalog_image
+      - transfer_proof
       type: string
       description: |-
         * `avatar` - Avatar
         * `catalog_image` - Catalog Image
+        * `transfer_proof` - Transfer Proof
     Quote:
       type: object
       properties:
@@ -5317,6 +6289,8 @@ components:
           format: uuid
         revision:
           type: integer
+        channel:
+          $ref: '#/components/schemas/ChannelEnum'
         created_at:
           type: string
           format: date-time
@@ -5338,6 +6312,7 @@ components:
           $ref: '#/components/schemas/SavedAgreement'
       required:
       - agreement
+      - channel
       - created_at
       - currency
       - currency_exponent
@@ -5376,6 +6351,44 @@ components:
           $ref: '#/components/schemas/AgreementRequest'
       required:
       - agreement
+      - revision
+    QuoteSummary:
+      type: object
+      properties:
+        quote_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        channel:
+          $ref: '#/components/schemas/ChannelEnum'
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        expired:
+          type: boolean
+          readOnly: true
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+      required:
+      - channel
+      - created_at
+      - currency
+      - currency_exponent
+      - deposit_minor
+      - expired
+      - expires_at
+      - quote_id
+      - rent_minor
       - revision
     RelationEnum:
       enum:
@@ -5682,7 +6695,7 @@ components:
           readOnly: true
         state:
           allOf:
-          - $ref: '#/components/schemas/StateEnum'
+          - $ref: '#/components/schemas/PrivateFileState'
           readOnly: true
       required:
       - file_id
@@ -5790,16 +6803,88 @@ components:
       - id
       - slug
       - status
-    StateEnum:
-      enum:
-      - pending
-      - ready
-      - rejected
-      type: string
-      description: |-
-        * `pending` - Pending
-        * `ready` - Ready
-        * `rejected` - Rejected
+    StaffTopUpDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/TopUpState'
+          readOnly: true
+        requested_minor:
+          type: string
+          readOnly: true
+        verified_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        submitted_reference:
+          type: string
+          readOnly: true
+        rejection_reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        proof:
+          allOf:
+          - $ref: '#/components/schemas/ProofDescriptor'
+          nullable: true
+          readOnly: true
+        reversed_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        correction_remainder_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        customer_email:
+          type: string
+          format: email
+          readOnly: true
+        review:
+          allOf:
+          - $ref: '#/components/schemas/TransferReview'
+          nullable: true
+          readOnly: true
+        correction_reason:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - closed_at
+      - correction_reason
+      - correction_remainder_minor
+      - created_at
+      - currency
+      - customer_email
+      - exponent
+      - id
+      - proof
+      - rejection_reason
+      - requested_minor
+      - reversed_minor
+      - review
+      - state
+      - submitted_reference
+      - verified_minor
     Tag:
       type: object
       properties:
@@ -5855,6 +6940,217 @@ components:
           minLength: 1
       required:
       - token
+    TopUp:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/TopUpState'
+          readOnly: true
+        requested_minor:
+          type: string
+          readOnly: true
+        verified_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        submitted_reference:
+          type: string
+          readOnly: true
+        rejection_reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - closed_at
+      - created_at
+      - currency
+      - exponent
+      - id
+      - rejection_reason
+      - requested_minor
+      - state
+      - submitted_reference
+      - verified_minor
+    TopUpDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/TopUpState'
+          readOnly: true
+        requested_minor:
+          type: string
+          readOnly: true
+        verified_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        submitted_reference:
+          type: string
+          readOnly: true
+        rejection_reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        proof:
+          allOf:
+          - $ref: '#/components/schemas/ProofDescriptor'
+          nullable: true
+          readOnly: true
+        reversed_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        correction_remainder_minor:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - closed_at
+      - correction_remainder_minor
+      - created_at
+      - currency
+      - exponent
+      - id
+      - proof
+      - rejection_reason
+      - requested_minor
+      - reversed_minor
+      - state
+      - submitted_reference
+      - verified_minor
+    TopUpReasonRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - reason
+    TopUpState:
+      enum:
+      - submitted
+      - needs_matching
+      - matched
+      - approved
+      - rejected
+      - corrected
+      type: string
+      description: |-
+        * `submitted` - Submitted
+        * `needs_matching` - Needs Matching
+        * `matched` - Matched
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `corrected` - Corrected
+    TopUpSubmitRequest:
+      type: object
+      properties:
+        evidence_id:
+          type: string
+          format: uuid
+        requested_minor:
+          type: string
+        submitted_reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+      required:
+      - evidence_id
+      - requested_minor
+      - submitted_reference
+    TransferReview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        institution:
+          type: string
+          readOnly: true
+        receiving_account:
+          type: string
+          readOnly: true
+        reference:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+          nullable: true
+        transferred_on:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        customer_confirmed:
+          type: boolean
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        matched:
+          type: boolean
+          readOnly: true
+        reviewed_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount_minor
+      - currency
+      - customer_confirmed
+      - id
+      - institution
+      - matched
+      - note
+      - receiving_account
+      - reference
+      - reviewed_at
+      - transferred_on
     Unit:
       type: object
       properties:
@@ -5920,6 +7216,28 @@ components:
       required:
       - file
       - purpose
+    Wallet:
+      type: object
+      properties:
+        currency:
+          type: string
+          readOnly: true
+          nullable: true
+        exponent:
+          type: integer
+          readOnly: true
+          nullable: true
+        available_minor:
+          type: string
+          readOnly: true
+        held_minor:
+          type: string
+          readOnly: true
+      required:
+      - available_minor
+      - currency
+      - exponent
+      - held_minor
   securitySchemes:
     bearerAuth:
       type: http

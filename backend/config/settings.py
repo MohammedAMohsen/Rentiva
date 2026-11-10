@@ -319,6 +319,7 @@ REST_FRAMEWORK = {
         'search': '20/min',
         'cart': '30/min',
         'quote': '20/min',
+        'booking_confirm': '10/min',
         'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
         'topup_submit': '5/hour',
         'topup_review': '30/min',
@@ -344,6 +345,7 @@ SPECTACULAR_SETTINGS = {
     'SCHEMA_PATH_PREFIX': '/api/v[0-9]/',
     'COMPONENT_SPLIT_REQUEST': True,
     'ENUM_NAME_OVERRIDES': {
+        'BookingState': 'apps.rentals.models.Booking.State',
         'TopUpState': 'apps.wallet.models.TopUpRequest.State',
         'PrivateFileState': 'apps.files.models.FileObject.State',
         'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],

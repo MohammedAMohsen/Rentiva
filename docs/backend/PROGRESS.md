@@ -4,7 +4,9 @@ Updated 2026-11-10.
 
 ## Checkpoint
 
-Slice 04 is complete and published at `dc4bd28`. The local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. Stop for owner review before slice 05. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
+The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
+
+Slice 05 started from clean `main` at `38e721b`, verified against the live remote in the [start snapshot](slice-05-start.json). The owner approved 10 confirmation requests per minute per account. Implementation, the local gate and independent review are complete. See the [slice report](reports/slice-05.md) and [independent review](reviews/slice-05-review-1.md).
 
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
@@ -34,7 +36,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
 | Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
-| Customer/phone confirmation and reviewed organization/contact snapshots | Not started; 05 |
+| Customer/phone confirmation and reviewed organization/contact snapshots | Implemented in 05. Local gate, runtime and independent review passed. |
 | Revisions/cancellation/no-show | Not started; 06 |
 | Preparation/handover/return/extension | Not started; 07 |
 | Settlements, disputes and independent remainder | Not started; 08 |
@@ -96,3 +98,7 @@ Compared the product and acceptance matrices with the implemented routes, tests 
 | Isolation and operation | A9 coverage grows with each private resource. A13 has isolated local fixtures and an HTTP path. A15 commercial opening proof, A16 committed action under Redis outage and A17 deployment rehearsal remain with their owning slices/stage. PWA integration remains in 06 frontend. |
 
 Cart limits preserve both sources in pending review when an automatic merge would exceed 100 retained lines. Exact replay returns the same merged state while its revision remains current. Later edits return a conflict and a refreshed preview. These bounds and the staged capacity UUID references are implementation details within the approved design. The booking reference becomes a foreign key when slice 05 introduces `Booking`.
+
+## Slice 05 verification
+
+The booking slice covers the capacity and balance races in `test_last_unit_is_committed_once` and `test_last_balance_is_committed_once_for_distinct_models`. `test_a3_failing_after_rent_and_before_deposit_restores_sources` and `test_failure_after_wallet_rolls_back_every_write_and_key_can_retry` verify atomicity at two failure points. The reviewed snapshot and source links are covered by `test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement`. `test_retry_lookup_conflict_and_private_reads` and `test_phone_quote_is_owner_only_and_staff_never_confirms_it` verify recovery and resource isolation. `test_changed_price_policy_or_expired_quote_requires_review` covers server authority over revised terms. The real [Postman and outage exercise](reports/slice-05-evidence/functional-final.json) checks both confirmation sources while closed, then the committed booking and durable notice during Redis downtime.

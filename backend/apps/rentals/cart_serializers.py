@@ -205,9 +205,10 @@ class SavedAgreementSerializer(CartPricingSerializer):
     language = serializers.ChoiceField(choices=(("ar", "Arabic"), ("en", "English")))
 
 
-class QuoteSerializer(serializers.Serializer):
+class QuoteSummarySerializer(serializers.Serializer):
     quote_id = serializers.UUIDField(source="public_id")
     revision = serializers.IntegerField()
+    channel = serializers.ChoiceField(choices=("cart", "phone"))
     created_at = serializers.DateTimeField()
     expires_at = serializers.DateTimeField()
     expired = serializers.SerializerMethodField()
@@ -215,7 +216,10 @@ class QuoteSerializer(serializers.Serializer):
     currency_exponent = serializers.IntegerField()
     rent_minor = serializers.CharField()
     deposit_minor = serializers.CharField()
-    agreement = SavedAgreementSerializer()
 
     def get_expired(self, quote) -> bool:
         return quote.expires_at <= timezone.now()
+
+
+class QuoteSerializer(QuoteSummarySerializer):
+    agreement = SavedAgreementSerializer()

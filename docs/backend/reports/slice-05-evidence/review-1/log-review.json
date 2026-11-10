@@ -1,0 +1,53 @@
+{
+  "web": {
+    "lines": 836,
+    "http_5xx": [
+      503
+    ],
+    "traceback_lines": 36,
+    "error_lines": 14,
+    "redis_broker_disconnect_logged": false
+  },
+  "worker": {
+    "lines": 139,
+    "http_5xx": [],
+    "traceback_lines": 3,
+    "error_lines": 1,
+    "redis_broker_disconnect_logged": true
+  },
+  "nginx-error": {
+    "lines": 0,
+    "http_5xx": [],
+    "traceback_lines": 0,
+    "error_lines": 0,
+    "redis_broker_disconnect_logged": false
+  },
+  "redis": {
+    "lines": 10,
+    "http_5xx": [],
+    "traceback_lines": 0,
+    "error_lines": 0,
+    "redis_broker_disconnect_logged": false
+  },
+  "nginx": {
+    "lines": 0,
+    "http_5xx": [],
+    "traceback_lines": 0,
+    "error_lines": 0,
+    "redis_broker_disconnect_logged": false
+  },
+  "review": {
+    "unexpected_http_5xx": [],
+    "expected_5xx": {
+      "endpoint": "/api/health/",
+      "status": 503,
+      "cause": "isolated Redis stopped intentionally"
+    },
+    "unexpected_errors": [],
+    "expected_errors": [
+      "django-redis suppressed errors after deliberate Redis stop",
+      "cache dependency health check",
+      "Celery broker connection loss after deliberate Redis stop"
+    ]
+  }
+}

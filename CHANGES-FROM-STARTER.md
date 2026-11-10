@@ -144,3 +144,9 @@ Rentiva adds revisioned guest/account carts, atomic registration and login linki
 ## Stage 05 slice 04
 
 Rentiva adds a source-backed wallet, private proof-linked manual top-ups, immutable ledger movements, hold and release primitives, and durable notification intent for finance outcomes. PostgreSQL enforces the verified transfer identity across customer accounts. Decisions and corrections enter the wallet services and preserve source allocations and the history of matching. The private file worker applies the approved isolated proof size, decoder, normalization and retention policy. New requests require the locked commercial gate and the isolated configuration. See the [local guide](docs/backend/SLICE-04-LOCAL.md) and [slice report](docs/backend/reports/slice-04.md).
+
+## Stage 05 slice 05
+
+- Rentiva adds private booking confirmation for reviewed cart and phone quotes, plus owner booking, operation result and inbox reads. Existing authentication and Nginx controls apply. The dedicated confirmation scope is `10/min` per account.
+- Confirmation reuses PostgreSQL operating, authorization and inventory locks. The saved agreement, capacity, source-backed rent and deposit effects, and durable notice share one transaction. The new migrations link capacity rows to bookings and link money allocations to the priced slot segment. Earlier migrations stay intact.
+- [OpenAPI](docs/backend/openapi.yaml), [Postman instructions](docs/backend/SLICE-05-LOCAL.md) and [CI](.github/workflows/ci.yml) cover the new contract. CI runs the isolated booking flow with a real worker and a Redis outage.

@@ -18,7 +18,7 @@ class CanManageCatalog(BasePermission):
         return has_grant(request.user, "catalog.manage")
 
 
-class CanManageUnits(BasePermission):
+class CanOperate(BasePermission):
     def has_permission(self, request, view):
         return has_grant(request.user, "operations")
 

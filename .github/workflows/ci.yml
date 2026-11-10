@@ -121,6 +121,7 @@ jobs:
       - run: python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
       - run: python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json
       - run: python scripts/verify_slice04.py --functional-only --output /tmp/rentiva-slice04-runtime.json
+      - run: python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05-runtime.json
 
   # Uncomment once the project has a frontend/ directory.
   #

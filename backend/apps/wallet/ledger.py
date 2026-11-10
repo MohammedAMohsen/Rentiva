@@ -19,6 +19,15 @@ class LedgerBalanceError(RuntimeError):
     """The wallet projections no longer agree with the financial records."""
 
 
+class InsufficientFunds(APIException):
+    status_code = 409
+    default_code = "insufficient_funds"
+
+    def __init__(self, shortfall):
+        super().__init__({"detail": "The wallet cannot cover rent and deposit."})
+        self.detail["shortfall_minor"] = str(shortfall)
+
+
 def validate_positive_minor(amount):
     if type(amount) is not int or not 0 < amount <= MAX_MINOR:
         raise ValidationError({"amount_minor": "Enter a positive minor-unit amount."})
@@ -101,6 +110,81 @@ def _lock_owner_wallet(wallet_id, actor):
     return wallet
 
 
+def _lock_available_sources(wallet):
+    # Take locks by ID, then spend in funding order.
+    sources = list(wallet.sources.select_for_update().filter(available_minor__gt=0).order_by("id"))
+    return sorted(sources, key=lambda source: (source.available_since, source.pk))
+
+
+def _allocate_available(sources, portions, *, hold=None):
+    allocations = []
+    changed = {}
+    index = 0
+    for segment, amount in portions:
+        while amount and index < len(sources):
+            source = sources[index]
+            portion = min(amount, source.available_minor)
+            source.available_minor -= portion
+            if not source.available_minor:
+                index += 1
+            if not portion:
+                continue
+            if hold is not None:
+                source.held_minor += portion
+            allocations.append(
+                FundAllocation(source=source, hold=hold, segment=segment, amount_minor=portion)
+            )
+            changed[source.pk] = source
+            amount -= portion
+        if amount:
+            raise LedgerBalanceError("Funding sources do not cover the wallet balance.")
+    FundingSource.objects.bulk_update(changed.values(), ["available_minor", "held_minor"])
+    return allocations
+
+
+def lock_booking_wallet(actor):
+    return Wallet.objects.select_for_update().filter(owner=actor).first()
+
+
+def post_booking_charge(wallet, actor, revision, segments):
+    """Post both effects inside the confirmation transaction with the wallet locked."""
+    rent, deposit = revision.rent_minor, revision.deposit_minor
+    required = rent + deposit
+    if not required:
+        return
+    if wallet is None:
+        raise InsufficientFunds(required)
+    if (wallet.currency, wallet.exponent) != (revision.currency, revision.currency_exponent):
+        raise MoneyConflict()
+    if wallet.available_minor < required:
+        raise InsufficientFunds(required - wallet.available_minor)
+
+    sources = _lock_available_sources(wallet)
+    if rent:
+        rent_parts = (
+            (segment, segment.daily_minor * ((segment.end_date - segment.start_date).days + 1))
+            for segment in segments
+        )
+        allocations = _allocate_available(sources, rent_parts)
+        _write_entry(
+            wallet, actor, LedgerEntry.Kind.RENT, revision.booking_id, -rent, 0, allocations
+        )
+    if deposit:
+        hold = Hold.objects.create(
+            wallet=wallet,
+            kind=Hold.Kind.DEPOSIT,
+            subject_ref=revision.booking_id,
+            remaining_minor=deposit,
+        )
+        deposit_parts = (
+            (segment, segment.line.deposit_minor // segment.line.quantity) for segment in segments
+        )
+        allocations = _allocate_available(sources, deposit_parts, hold=hold)
+        _write_entry(
+            wallet, actor, LedgerEntry.Kind.HOLD, hold.public_id, -deposit, deposit, allocations
+        )
+
+
 @transaction.atomic
 def create_hold(wallet_id, actor, kind, subject_ref, amount):
     """Reserve available funds for a subject authorized by the calling workflow."""
@@ -124,20 +208,7 @@ def create_hold(wallet_id, actor, kind, subject_ref, amount):
         subject_ref=subject_ref,
         remaining_minor=amount,
     )
-    # Acquire source locks by ID, then allocate in funding order.
-    sources = list(wallet.sources.select_for_update().filter(available_minor__gt=0).order_by("id"))
-    sources.sort(key=lambda source: (source.available_since, source.id))
-    remaining = amount
-    allocations = []
-    for source in sources:
-        portion = min(remaining, source.available_minor)
-        source.available_minor -= portion
-        source.held_minor += portion
-        source.save(update_fields=["available_minor", "held_minor"])
-        allocations.append(FundAllocation(source=source, hold=hold, amount_minor=portion))
-        remaining -= portion
-        if not remaining:
-            break
+    allocations = _allocate_available(_lock_available_sources(wallet), [(None, amount)], hold=hold)
     _write_entry(wallet, actor, LedgerEntry.Kind.HOLD, hold.public_id, -amount, amount, allocations)
     return hold
 
@@ -186,6 +257,7 @@ def release_hold(wallet_id, actor, hold_id, operation_ref, amount):
             FundAllocation(
                 source=source,
                 hold=hold,
+                segment_id=row.segment_id,
                 amount_minor=portion,
                 original_allocation=row,
             )

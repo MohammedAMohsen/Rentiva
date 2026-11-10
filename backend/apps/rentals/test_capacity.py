@@ -9,10 +9,11 @@ from django.db import IntegrityError, connection, connections, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.test import TestCase, TransactionTestCase
 
+from apps.accounts.models import User
 from apps.catalog.models import Brand, Category, EquipmentModel, Sector
 
 from .availability import check_availability
-from .models import Allocation, CapacityDemand, RentalSlot, Unit, UnitBlock
+from .models import Allocation, Booking, CapacityDemand, RentalSlot, Unit, UnitBlock
 
 START = datetime(2026, 11, 9, 7, tzinfo=UTC)
 
@@ -44,8 +45,12 @@ def make_model(slug="camera"):
 
 
 def make_demand(model, window, quantity=1):
+    customer, _ = User.objects.get_or_create(
+        username="capacity-fixture", defaults={"email": "capacity-fixture@example.test"}
+    )
     return CapacityDemand.objects.create(
-        model=model, booking_id=uuid4(), line_key=uuid4(), quantity=quantity, period=window
+        model=model, booking=Booking.objects.create(customer=customer),
+        line_key=uuid4(), quantity=quantity, period=window,
     )
 
 
