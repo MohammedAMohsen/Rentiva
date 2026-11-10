@@ -45,6 +45,13 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42791411601](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) passed on that checkpoint. It ran both test modes, strict audit and OpenAPI, and the five HTTP/worker exercises. See the [recorded job results](reports/slice-05-evidence/github-code-ci.json).
 - The following metadata commit records the code publication and CI. Use the live remote ref and GitHub Actions for its closing status.
 
+## Slice 06
+
+- The [local gate](reports/slice-06-evidence/gate.json), [independent review](reviews/slice-06-review-2.md), and [full-system review](PROGRESS.md#second-periodic-system-review-after-slice-06) passed. Both test modes discovered 328 tests; the default mode retained two original Axes skips. The [isolated runtime](reports/slice-06-evidence/runtime.json) passed 45 checks, and both measured actions met their p95 targets at both levels of concurrency.
+- Code checkpoint [`72b61990300515a4efc7fab2cc88a0e0e9042c6a`](https://github.com/MohammedAMohsen/Rentiva/commit/72b61990300515a4efc7fab2cc88a0e0e9042c6a) was pushed normally to the private `main`, then the live remote ref was verified at that SHA.
+- [GitHub CI run 42871844822](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822) passed on that checkpoint. Both test modes, the strict audit and schema checks, and all six isolated HTTP/worker exercises passed. [Run and step evidence](reports/slice-06-evidence/github-code-ci.json) records the result.
+- The following metadata commit records publication and CI. It changes documentation and evidence only. Use the live remote ref and GitHub Actions for its closing status.
+
 ## Next-session handoff
 
-Review the [slice 05 report](reports/slice-05.md) and [progress](PROGRESS.md). Start slice 06 after the owner accepts slice 05 and requests it. The next [build plan section](BUILD-PLAN.md#06--reviewed-changes-cancellation-and-no-show) covers reviewed changes, cancellation and no-show. The scheduled full-system review follows slice 06.
+Review the [slice 06 report](reports/slice-06.md) and [progress](PROGRESS.md). Start 07 after the owner accepts 06 and requests it. The [slice 07 plan](BUILD-PLAN.md#07--preparation-handover-and-partial-returns) covers preparation, handover, partial returns, inspection and extension, including the handover lock and wallet refund headroom follow-through.

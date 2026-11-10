@@ -10,6 +10,8 @@ The owner accepted closure of slice 05 and authorized slice 06 on 2026-11-10. Sl
 
 Slice 06 began from [clean local and live main](slice-06-start.json) at `14b75bc` after the §11 light restart. The owner clarified [the saved day used for the cancellation fee](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified). Reviewed changes, cancellation and no-show passed the [local gate](reports/slice-06-evidence/gate.json), [independent review](reviews/slice-06-review-2.md) and [second periodic system review](#second-periodic-system-review-after-slice-06). The [slice report](reports/slice-06.md) gives the checks and the handoff to 07.
 
+Slice 06 was published at `72b6199` and passed [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822). See the [publication record](PUBLICATION.md#slice-06). Slice 07 awaits the owner's acceptance and request to continue.
+
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
 The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. [Slice 03 entry](slice-03-start.json) records the clean local and live remote `main` checkpoint.
@@ -39,7 +41,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
 | Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
-| Revisions/cancellation/no-show | Implemented in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
+| Revisions/cancellation/no-show | Complete and published in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
 | Preparation/handover/return/extension | Not started; 07 |
 | Settlements, disputes and independent remainder | Not started; 08 |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
