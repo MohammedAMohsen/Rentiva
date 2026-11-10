@@ -31,8 +31,13 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42655612177](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed on Ubuntu 24.04 with Python 3.12 and PostgreSQL 16. The run passed both 264-test modes, strict audit and OpenAPI, and the three isolated HTTP/worker exercises. See the [job results](reports/slice-03-evidence/github-code-ci.json) and [test summary](reports/slice-03-evidence/github-code-ci-summary.txt).
 - Closing metadata checkpoint [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](https://github.com/MohammedAMohsen/Rentiva/commit/89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5) matched the live remote after push and passed [CI run 42656454697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42656454697). It changes documentation and evidence only. The owner accepted slice 03 on 2026-11-09.
 
+## Slice 04
+
+- The [full local gate](reports/slice-04-evidence/gate/results.json), [isolated Postman and worker run](reports/slice-04-evidence/runtime.json) and [independent review](reviews/slice-04-review-1.md) passed. Each local test mode discovered 288 tests. The default mode retained two inherited Axes skips. The isolated runtime passed 65 checks, including approval and replay during a Redis outage.
+- Code checkpoint [`dc4bd288bdef76daa6ceb5be6661a8499fe58e0c`](https://github.com/MohammedAMohsen/Rentiva/commit/dc4bd288bdef76daa6ceb5be6661a8499fe58e0c) was pushed normally to the existing private `main`. The live remote matched it after push. This checkpoint includes the owner's five local O-02 handoff edits recorded in the [start snapshot](slice-04-start.json).
+- [GitHub CI run 42777491162](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. It ran both test modes, strict audit and OpenAPI, and the four HTTP/worker exercises. See the [recorded job results](reports/slice-04-evidence/github-code-ci.json).
+- The following metadata commit records the completed code publication and its CI evidence. Use the live remote ref and GitHub Actions for its closing status.
+
 ## Next-session handoff
 
-Slice 03 is published and accepted. The owner will start slice 04 in a new session. Use the [handoff](PROGRESS.md#slice-04-handoff), [build plan](BUILD-PLAN.md#04--wallet-ledger-and-manual-topups) and [slice report](reports/slice-03.md) for the light restart. Independent review and successful-slice publication authorizations persist.
-
-The [isolated slice 04 approval](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) covers proof, access, retention and synthetic transfer identity and matching with the approved HQ currency. Production O-01 values and live channel and retention decisions remain open. Commercial opening, provider activation and deployment follow their own approval.
+Slice 04 is published with the isolated USD and O-02 policy. Review the [slice report](reports/slice-04.md), [progress](PROGRESS.md) and [build plan](BUILD-PLAN.md#05--atomic-customer-and-phone-quote-confirmation). Slice 05 starts after the owner's review and instruction. Independent review and successful-slice publication authorizations persist.

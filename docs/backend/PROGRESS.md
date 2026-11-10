@@ -4,6 +4,8 @@ Updated 2026-11-10.
 
 ## Checkpoint
 
+Slice 04 is complete and published at `dc4bd28`. The local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. Stop for owner review before slice 05. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
+
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
 The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. [Slice 03 entry](slice-03-start.json) records the clean local and live remote `main` checkpoint.
@@ -31,7 +33,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Operating versions/current reference and default-closed flags | Implemented in 01; full commercial action guards wait for 04–07 |
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
-| Wallet, topups, source ledger | Implemented in 04. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
+| Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Not started; 05 |
 | Revisions/cancellation/no-show | Not started; 06 |
 | Preparation/handover/return/extension | Not started; 07 |

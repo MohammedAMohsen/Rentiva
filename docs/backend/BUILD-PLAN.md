@@ -264,7 +264,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
 | 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
 | 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
-| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Local gate and independent review passed 2026-11-10 |
+| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete and published 2026-11-10; local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
 | 05–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -326,4 +326,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 03 is published with verified CI and accepted by the owner. Slice 04 passed the local and independent gates. See the [wallet report](reports/slice-04.md) and the [handoff baseline](PROGRESS.md#slice-04-handoff). Independent review and successful-slice publication authorizations continue throughout 05.
+**Current checkpoint.** Slice 04 is published with the approved isolated O-02 handoff. Local, independent and CI checks passed. See the [wallet report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04). Wait for the owner's review before slice 05. Independent review and successful-slice publication authorizations continue throughout 05.
