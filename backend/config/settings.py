@@ -355,6 +355,7 @@ SPECTACULAR_SETTINGS = {
         ],
         'CatalogStatusAction': ['published', 'suspended', 'archived'],
         'AgreementKind': ['personal', 'organization'],
+        'InspectionKind': 'apps.rentals.models.Inspection.Kind',
         'SpecificationKind': [
             ('text', 'Text'), ('integer', 'Integer'), ('decimal', 'Decimal'),
             ('boolean', 'Boolean'), ('enum', 'Enum'),
@@ -520,6 +521,7 @@ CELERY_BEAT_SCHEDULE = {
 
 PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
 ISOLATED_TOPUPS = os.getenv('ISOLATED_TOPUPS', 'false').lower() == 'true'
+ISOLATED_INSPECTION_PHOTOS = os.getenv('ISOLATED_INSPECTION_PHOTOS', 'false').lower() == 'true'
 PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
 STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))
 GUEST_CART_SECONDS = int(os.getenv('GUEST_CART_SECONDS', '604800'))
@@ -536,6 +538,7 @@ for setting_name, setting_value in (
 CELERY_BEAT_SCHEDULE.update({
     'cleanup-guest-carts': {'task': 'apps.rentals.tasks.cleanup_guest_carts', 'schedule': 3600.0},
     'scan-booking-no-shows': {'task': 'apps.rentals.tasks.scan_booking_no_shows', 'schedule': 60.0},
+    'scan-operational-issues': {'task': 'apps.rentals.tasks.scan_operational_issues', 'schedule': 60.0},
     'cleanup-change-previews': {'task': 'apps.rentals.tasks.cleanup_change_previews', 'schedule': 3600.0},
     'resume-private-files': {'task': 'apps.files.tasks.resume_pending_files', 'schedule': 60.0},
     'cleanup-private-files': {'task': 'apps.files.tasks.cleanup_private_files', 'schedule': 3600.0},

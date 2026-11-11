@@ -208,6 +208,7 @@ The HQ calendar, timezone, single currency and feasibility limits belong to the 
 | Setting | Default | Use |
 |---|---|---|
 | `ISOLATED_TOPUPS` | `False` | Enables synthetic transfer-proof uploads only in the disposable environment. New requests also require a locked, enabled and approved operating version with the approved USD currency. |
+| `ISOLATED_INSPECTION_PHOTOS` | `False` | Enables synthetic inspection-photo uploads for the isolated slice 07 flow. Set it for Django and the Celery worker in the disposable environment. |
 | Transfer proof policy | 5 MiB, 20 megapixels | Static JPEG/PNG/WebP. Normalized to private PNG. Unlinked and rejected uploads have a 24-hour grace. Linked files follow the approved 30-day retention and preservation holds. |
 | Isolated action throttles | 5/hour submission, 30/min finance writes | Scoped DRF throttles, plus the Nginx per-address top-up limit. |
 

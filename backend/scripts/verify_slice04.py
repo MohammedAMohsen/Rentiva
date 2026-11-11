@@ -35,7 +35,7 @@ def curl(request, variables, *, receipt=None):
         config.append(f"data-binary = {json.dumps(resolve(body['raw'], variables))}")
     elif body and body["mode"] == "formdata":
         for field in body["formdata"]:
-            value = f"@{receipt}" if field["type"] == "file" else field["value"]
+            value = f"@{receipt}" if field["type"] == "file" else resolve(field["value"], variables)
             config.append(f"form = {json.dumps(field['key'] + '=' + value)}")
     response = subprocess.run(
         ["curl", "--disable", "--config", "-"],

@@ -26,6 +26,7 @@ class FileUploadView(generics.GenericAPIView):
             request.user,
             serializer.validated_data["file"],
             serializer.validated_data["purpose"],
+            booking_id=serializer.validated_data.get("booking_id"),
         )
         return Response(FileSerializer(item).data, status=status.HTTP_202_ACCEPTED)
 
@@ -40,6 +41,8 @@ class FileDetailView(generics.RetrieveAPIView):
         queryset = FileObject.objects.filter(owner=self.request.user)
         if not has_grant(self.request.user, "catalog.manage"):
             queryset = queryset.exclude(purpose=FileObject.Purpose.CATALOG_IMAGE)
+        if not has_grant(self.request.user, "operations"):
+            queryset = queryset.exclude(purpose=FileObject.Purpose.INSPECTION_PHOTO)
         return queryset
 
     def retrieve(self, request, *args, **kwargs):

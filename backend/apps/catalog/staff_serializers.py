@@ -96,6 +96,7 @@ class ModelWriteSerializer(serializers.ModelSerializer):
             "description",
             "guide",
             "handling_minutes",
+            "requires_pickup_id",
             "policy",
             "aliases",
             "specifications",

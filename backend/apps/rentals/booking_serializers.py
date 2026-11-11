@@ -49,8 +49,12 @@ class BookingSummarySerializer(serializers.Serializer):
 
 
 def actions_for(state):
-    if state in (Booking.State.CONFIRMED, Booking.State.PREPARING):
+    if state == Booking.State.PREPARING:
+        return ["copy", "amend", "cancel", "pickup_code"]
+    if state == Booking.State.CONFIRMED:
         return ["copy", "amend", "cancel"]
+    if state in (Booking.State.HANDED_OVER, Booking.State.PARTIAL_RETURN):
+        return ["copy", "extend"]
     return ["copy"]
 
 

@@ -202,6 +202,7 @@ def save_equipment(actor, values, pk=None):
         "description",
         "guide",
         "handling_minutes",
+        "requires_pickup_id",
         "policy",
     }:
         raise ValidationError({"model": "Unsupported equipment fields."})

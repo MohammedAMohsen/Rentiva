@@ -994,6 +994,221 @@ paths:
               schema:
                 $ref: '#/components/schemas/Booking'
           description: ''
+  /api/v1/bookings/{booking_id}/changes/:
+    post:
+      operationId: bookings_changes_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeCommitRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangeCommitRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangeCommitRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResult'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResult'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeConflict'
+          description: ''
+  /api/v1/bookings/{booking_id}/copy/:
+    post:
+      operationId: bookings_copy_create
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopyBookingRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CopyBookingRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CopyBookingRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CopiedBooking'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CopyBookingConflict'
+          description: ''
+  /api/v1/bookings/{booking_id}/operations/:
+    get:
+      operationId: bookings_operations_retrieve
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationalBooking'
+          description: ''
+  /api/v1/bookings/{booking_id}/pickup-code/:
+    post:
+      operationId: bookings_pickup_code_create
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PickupCodeRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PickupCodeRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PickupCodeRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupCode'
+          description: ''
+  /api/v1/bookings/{booking_id}/preview/:
+    post:
+      operationId: bookings_preview_create
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePreviewRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePreviewRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePreviewRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingChangePreview'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeConflict'
+          description: ''
+  /api/v1/bookings/{booking_id}/revisions/:
+    get:
+      operationId: bookings_revisions_list
+      parameters:
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingTimelineList'
+          description: ''
   /api/v1/cart/:
     get:
       operationId: cart_retrieve
@@ -1572,6 +1787,56 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/files/{file_id}/inspection-download/:
+    get:
+      operationId: files_inspection_download_retrieve
+      parameters:
+      - in: header
+        name: X-File-Reference
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - files
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/files/{file_id}/inspection-reference/:
+    get:
+      operationId: files_inspection_reference_retrieve
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - files
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogPreview'
+          description: ''
   /api/v1/files/{file_id}/preview/:
     get:
       operationId: files_preview_retrieve
@@ -1676,9 +1941,14 @@ paths:
         schema:
           enum:
           - booking_confirm
+          - booking_change
+          - company_inability
           type: string
           minLength: 1
-        description: '* `booking_confirm` - Booking Confirm'
+        description: |-
+          * `booking_confirm` - Booking Confirm
+          * `booking_change` - Booking Change
+          * `company_inability` - Company Inability
         required: true
       - in: path
         name: key
@@ -1696,7 +1966,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Booking'
+                $ref: '#/components/schemas/BookingOperationResult'
           description: ''
   /api/v1/policies/current/:
     get:
@@ -1828,6 +2098,275 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/staff/bookings/:
+    get:
+      operationId: staff_bookings_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffBookingListList'
+          description: ''
+  /api/v1/staff/bookings/{booking_id}/inability/:
+    post:
+      operationId: staff_bookings_inability_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: booking_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyInabilityRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompanyInabilityRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompanyInabilityRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyInabilityResult'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyInabilityResult'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeConflict'
+          description: ''
+  /api/v1/staff/bookings/{id}/:
+    get:
+      operationId: staff_bookings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOperationalBooking'
+          description: ''
+  /api/v1/staff/bookings/{id}/handover/:
+    post:
+      operationId: staff_bookings_handover_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoverRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HandoverRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HandoverRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOperationalBooking'
+          description: ''
+  /api/v1/staff/bookings/{id}/prepare/:
+    post:
+      operationId: staff_bookings_prepare_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepareRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PrepareRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PrepareRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOperationalBooking'
+          description: ''
+  /api/v1/staff/bookings/{id}/units/{allocation_id}/inspect/:
+    post:
+      operationId: staff_bookings_units_inspect_create
+      parameters:
+      - in: path
+        name: allocation_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InspectionWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InspectionWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InspectionWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffInspection'
+          description: ''
+  /api/v1/staff/bookings/{id}/units/{allocation_id}/return/:
+    post:
+      operationId: staff_bookings_units_return_create
+      parameters:
+      - in: path
+        name: allocation_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Return'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Return'
+          description: ''
+  /api/v1/staff/calendar/:
+    get:
+      operationId: staff_calendar_list
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffBookingListList'
           description: ''
   /api/v1/staff/catalog/:
     get:
@@ -2724,6 +3263,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/Tag'
           description: ''
+  /api/v1/staff/emergency-closures/:
+    post:
+      operationId: staff_emergency_closures_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClosureWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClosureWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClosureWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Closure'
+          description: ''
   /api/v1/staff/quotes/:
     post:
       operationId: staff_quotes_create
@@ -2945,6 +3511,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Staff'
+          description: ''
+  /api/v1/staff/today/:
+    get:
+      operationId: staff_today_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffBookingListList'
           description: ''
   /api/v1/staff/topups/:
     get:
@@ -3553,6 +4141,21 @@ components:
       required:
       - token
       - uid
+    AddedModelRequest:
+      type: object
+      properties:
+        model:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+      required:
+      - model
+      - quantity
     AgreementContact:
       type: object
       properties:
@@ -3634,6 +4237,49 @@ components:
       required:
       - language
       - value
+    Allocation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slot_id:
+          type: integer
+          readOnly: true
+        unit_id:
+          type: integer
+          readOnly: true
+        asset_no:
+          type: string
+        handed_over_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        return_record:
+          allOf:
+          - $ref: '#/components/schemas/Return'
+          readOnly: true
+          nullable: true
+        inspections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Inspection'
+          readOnly: true
+      required:
+      - asset_no
+      - due_at
+      - handed_over_at
+      - id
+      - inspections
+      - return_record
+      - slot_id
+      - unit_id
     ApproveTopUpRequest:
       type: object
       properties:
@@ -3642,6 +4288,47 @@ components:
           format: uuid
       required:
       - review_id
+    AssignmentRequest:
+      type: object
+      properties:
+        accessories:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+          maxItems: 50
+        condition:
+          type: string
+          minLength: 1
+          maxLength: 500
+        customer_note:
+          type: string
+          maxLength: 500
+        team_note:
+          type: string
+          maxLength: 500
+        photos:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 4
+        slot_id:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        unit_id:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+      required:
+      - accessories
+      - condition
+      - slot_id
+      - unit_id
     AvailabilityEnum:
       enum:
       - available
@@ -3761,24 +4448,74 @@ components:
           type: string
         deposit_minor:
           type: string
+        available_actions:
+          type: array
+          items:
+            type: string
+          readOnly: true
         quote_id:
           type: string
           format: uuid
+          nullable: true
         agreement:
           $ref: '#/components/schemas/SavedAgreement'
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingLineReference'
+          readOnly: true
+        difference:
+          allOf:
+          - $ref: '#/components/schemas/ChangeDifference'
+          nullable: true
       required:
       - agreement
+      - available_actions
       - booking_id
       - created_at
       - currency
       - currency_exponent
       - deposit_minor
+      - difference
       - due_at
+      - lines
       - pickup_at
       - quote_id
       - rent_minor
       - revision
       - state
+    BookingChangePreview:
+      type: object
+      properties:
+        preview_id:
+          type: string
+          format: uuid
+        action:
+          $ref: '#/components/schemas/BookingChangePreviewActionEnum'
+        expires_at:
+          type: string
+          format: date-time
+        difference:
+          $ref: '#/components/schemas/ChangeDifference'
+      required:
+      - action
+      - difference
+      - expires_at
+      - preview_id
+    BookingChangePreviewActionEnum:
+      enum:
+      - amend
+      - extend
+      - cancel
+      - company_inability
+      - no_show
+      type: string
+      description: |-
+        * `amend` - Amend
+        * `extend` - Extend
+        * `cancel` - Cancel
+        * `company_inability` - Company Inability
+        * `no_show` - No Show
     BookingConfirmRequest:
       type: object
       properties:
@@ -3810,11 +4547,131 @@ components:
       required:
       - code
       - detail
+    BookingLineReference:
+      type: object
+      properties:
+        line_key:
+          type: string
+          format: uuid
+        model_id:
+          type: integer
+        quantity:
+          type: integer
+        essential:
+          type: boolean
+          nullable: true
+      required:
+      - essential
+      - line_key
+      - model_id
+      - quantity
+    BookingOperationResult:
+      oneOf:
+      - $ref: '#/components/schemas/BookingResult'
+      - $ref: '#/components/schemas/CompanyInabilityResult'
+    BookingResult:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        created_at:
+          type: string
+          format: date-time
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        rent_minor:
+          type: string
+        deposit_minor:
+          type: string
+        available_actions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        quote_id:
+          type: string
+          format: uuid
+          nullable: true
+        agreement:
+          $ref: '#/components/schemas/SavedAgreement'
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingLineReference'
+          readOnly: true
+        difference:
+          allOf:
+          - $ref: '#/components/schemas/ChangeDifference'
+          nullable: true
+      required:
+      - agreement
+      - available_actions
+      - booking_id
+      - created_at
+      - currency
+      - currency_exponent
+      - deposit_minor
+      - difference
+      - due_at
+      - lines
+      - pickup_at
+      - quote_id
+      - rent_minor
+      - revision
+      - state
+    BookingSlot:
+      type: object
+      properties:
+        slot_id:
+          type: integer
+        line_key:
+          type: string
+          format: uuid
+        model_id:
+          type: integer
+        ordinal:
+          type: integer
+        requires_pickup_id:
+          type: boolean
+      required:
+      - line_key
+      - model_id
+      - ordinal
+      - requires_pickup_id
+      - slot_id
     BookingState:
       enum:
       - confirmed
+      - preparing
+      - handed_over
+      - partial_return
+      - inspection
+      - closed
+      - cancelled
+      - no_show
       type: string
-      description: '* `confirmed` - Confirmed'
+      description: |-
+        * `confirmed` - Confirmed
+        * `preparing` - Preparing
+        * `handed_over` - Handed Over
+        * `partial_return` - Partial Return
+        * `inspection` - Inspection
+        * `closed` - Closed
+        * `cancelled` - Cancelled
+        * `no_show` - No Show
     BookingSummary:
       type: object
       properties:
@@ -3842,7 +4699,13 @@ components:
           type: string
         deposit_minor:
           type: string
+        available_actions:
+          type: array
+          items:
+            type: string
+          readOnly: true
       required:
+      - available_actions
       - booking_id
       - created_at
       - currency
@@ -3851,6 +4714,25 @@ components:
       - due_at
       - pickup_at
       - rent_minor
+      - revision
+      - state
+    BookingTimeline:
+      type: object
+      properties:
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        action:
+          type: string
+          readOnly: true
+        happened_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - happened_at
       - revision
       - state
     Brand:
@@ -3906,6 +4788,28 @@ components:
       required:
       - full_refund_before_hours
       - later_fee
+    CancelledDays:
+      type: object
+      properties:
+        line_key:
+          type: string
+          format: uuid
+        slot:
+          type: integer
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        daily_minor:
+          type: string
+      required:
+      - daily_minor
+      - end_date
+      - line_key
+      - slot
+      - start_date
     Cart:
       type: object
       properties:
@@ -4370,6 +5274,145 @@ components:
       - labels
       - sector
       - slug
+    ChangeCommitRequest:
+      type: object
+      properties:
+        preview_id:
+          type: string
+          format: uuid
+      required:
+      - preview_id
+    ChangeConflict:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        difference:
+          $ref: '#/components/schemas/ChangeDifference'
+        shortfall_minor:
+          type: string
+      required:
+      - code
+      - detail
+    ChangeDifference:
+      type: object
+      properties:
+        base_revision:
+          type: integer
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        fee_minor:
+          type: string
+        rent_refund_minor:
+          type: string
+        deposit_release_minor:
+          type: string
+        new_rent_minor:
+          type: string
+        new_deposit_minor:
+          type: string
+        amount_due_minor:
+          type: string
+        wallet_credit_minor:
+          type: string
+        agreement:
+          $ref: '#/components/schemas/SavedAgreement'
+        cancelled_days:
+          type: array
+          items:
+            $ref: '#/components/schemas/CancelledDays'
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceReturn'
+      required:
+      - agreement
+      - amount_due_minor
+      - base_revision
+      - cancelled_days
+      - currency
+      - currency_exponent
+      - deposit_release_minor
+      - fee_minor
+      - new_deposit_minor
+      - new_rent_minor
+      - rent_refund_minor
+      - sources
+      - wallet_credit_minor
+    ChangePreviewRequestActionEnum:
+      enum:
+      - amend
+      - cancel
+      - extend
+      type: string
+      description: |-
+        * `amend` - amend
+        * `cancel` - cancel
+        * `extend` - extend
+    ChangePreviewRequestRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        action:
+          $ref: '#/components/schemas/ChangePreviewRequestActionEnum'
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        quantities:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineQuantityRequest'
+        additions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AddedModelRequest'
+      required:
+      - action
+      - revision
+    ChangeTotals:
+      type: object
+      properties:
+        base_revision:
+          type: integer
+        currency:
+          type: string
+        currency_exponent:
+          type: integer
+        fee_minor:
+          type: string
+        rent_refund_minor:
+          type: string
+        deposit_release_minor:
+          type: string
+        new_rent_minor:
+          type: string
+        new_deposit_minor:
+          type: string
+        amount_due_minor:
+          type: string
+        wallet_credit_minor:
+          type: string
+      required:
+      - amount_due_minor
+      - base_revision
+      - currency
+      - currency_exponent
+      - deposit_release_minor
+      - fee_minor
+      - new_deposit_minor
+      - new_rent_minor
+      - rent_refund_minor
+      - wallet_credit_minor
     ChannelEnum:
       enum:
       - cart
@@ -4378,6 +5421,124 @@ components:
       description: |-
         * `cart` - cart
         * `phone` - phone
+    Closure:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          maxLength: 500
+        recorded_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - ends_at
+      - id
+      - reason
+      - recorded_at
+      - starts_at
+    ClosureWriteRequest:
+      type: object
+      properties:
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - ends_at
+      - reason
+      - starts_at
+    CompanyInabilityRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        quantities:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineQuantityRequest'
+        purpose_lost:
+          type: boolean
+          default: false
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - quantities
+      - reason
+      - revision
+    CompanyInabilityResult:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        difference:
+          $ref: '#/components/schemas/ChangeTotals'
+      required:
+      - booking_id
+      - difference
+      - revision
+    CopiedBooking:
+      type: object
+      properties:
+        cart:
+          $ref: '#/components/schemas/Cart'
+        copied_as_models:
+          type: boolean
+      required:
+      - cart
+      - copied_as_models
+    CopyBookingConflict:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        cart:
+          allOf:
+          - $ref: '#/components/schemas/Cart'
+          description: Current cart when it prevents copying.
+      required:
+      - code
+      - detail
+    CopyBookingRequest:
+      type: object
+      properties:
+        cart_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+      required:
+      - cart_revision
     CsrfBootstrap:
       type: object
       properties:
@@ -4604,6 +5765,29 @@ components:
             $ref: '#/components/schemas/GrantsEnum'
       required:
       - grants
+    HandoverRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        code:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 64
+        recipient_name:
+          type: string
+          minLength: 1
+          maxLength: 301
+        identity_checked:
+          type: boolean
+          default: false
+      required:
+      - code
+      - recipient_name
+      - revision
     Health:
       type: object
       properties:
@@ -4617,6 +5801,91 @@ components:
       - cache
       - database
       - status
+    Inspection:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/InspectionKind'
+        result:
+          $ref: '#/components/schemas/ResultEnum'
+        recorded_at:
+          type: string
+          format: date-time
+        accessories: {}
+        condition:
+          type: string
+          maxLength: 500
+        customer_note:
+          type: string
+          maxLength: 500
+        photos:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        supersedes:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - condition
+      - id
+      - kind
+      - photos
+      - recorded_at
+      - result
+    InspectionKind:
+      enum:
+      - handover
+      - return
+      type: string
+      description: |-
+        * `handover` - Handover
+        * `return` - Return
+    InspectionWriteRequest:
+      type: object
+      properties:
+        accessories:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+          maxItems: 50
+        condition:
+          type: string
+          minLength: 1
+          maxLength: 500
+        customer_note:
+          type: string
+          maxLength: 500
+        team_note:
+          type: string
+          maxLength: 500
+        photos:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 4
+        result:
+          $ref: '#/components/schemas/ResultEnum'
+        supersedes:
+          type: string
+          format: uuid
+        correction_reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - accessories
+      - condition
+      - result
     Invitation:
       type: object
       properties:
@@ -4721,6 +5990,7 @@ components:
       - topup
       - topup_correction
       - rent
+      - rent_refund
       - hold
       - release
       type: string
@@ -4728,8 +5998,22 @@ components:
         * `topup` - Topup
         * `topup_correction` - Topup Correction
         * `rent` - Rent
+        * `rent_refund` - Rent Refund
         * `hold` - Hold
         * `release` - Release
+    LineQuantityRequest:
+      type: object
+      properties:
+        line_key:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - line_key
+      - quantity
     LoginAccessToken:
       type: object
       properties:
@@ -4932,6 +6216,8 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+        requires_pickup_id:
+          type: boolean
         policy:
           type: integer
           nullable: true
@@ -5040,6 +6326,39 @@ components:
             maxLength: 20000
       required:
       - configuration
+    OperationalBooking:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        prepared_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        allocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allocation'
+          readOnly: true
+      required:
+      - allocations
+      - booking_id
+      - due_at
+      - pickup_at
+      - prepared_at
+      - revision
     PackageComponent:
       type: object
       properties:
@@ -5169,6 +6488,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/BookingSummary'
+    PaginatedBookingTimelineList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingTimeline'
     PaginatedBrandList:
       type: object
       required:
@@ -5468,6 +6810,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Specification'
+    PaginatedStaffBookingListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffBookingList'
     PaginatedStaffList:
       type: object
       required:
@@ -5756,6 +7121,8 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+        requires_pickup_id:
+          type: boolean
         policy:
           type: integer
           nullable: true
@@ -5915,6 +7282,37 @@ components:
       - contact_email
       - pickup_address
       - pickup_directions
+    PickupCode:
+      type: object
+      properties:
+        code:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - code
+      - expires_at
+    PickupCodeRequestRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        prepared_at:
+          type: string
+          format: date-time
+        acknowledge_condition:
+          type: boolean
+        recipient_name:
+          type: string
+          minLength: 1
+          maxLength: 301
+      required:
+      - acknowledge_condition
+      - prepared_at
+      - revision
     Policy:
       type: object
       properties:
@@ -5939,6 +7337,20 @@ components:
       description: |-
         * `ar` - Arabic
         * `en` - English
+    PrepareRequest:
+      type: object
+      properties:
+        revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssignmentRequest'
+      required:
+      - assignments
+      - revision
     Price:
       type: object
       properties:
@@ -6055,6 +7467,13 @@ components:
         occupancy_ends_at:
           type: string
           format: date-time
+        line_key:
+          type: string
+          format: uuid
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/SavedPriceSegment'
       required:
       - availability
       - cart_line
@@ -6276,11 +7695,13 @@ components:
       - avatar
       - catalog_image
       - transfer_proof
+      - inspection_photo
       type: string
       description: |-
         * `avatar` - Avatar
         * `catalog_image` - Catalog Image
         * `transfer_proof` - Transfer Proof
+        * `inspection_photo` - Inspection Photo
     Quote:
       type: object
       properties:
@@ -6405,6 +7826,37 @@ components:
           type: string
       required:
       - access
+    ResultEnum:
+      enum:
+      - clear
+      - missing
+      - damaged
+      type: string
+      description: |-
+        * `clear` - Clear
+        * `missing` - Missing
+        * `damaged` - Damaged
+    Return:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        returned_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        inspect_by:
+          type: string
+          format: date-time
+      required:
+      - due_at
+      - id
+      - inspect_by
+      - returned_at
     SavedAgreement:
       type: object
       properties:
@@ -6488,6 +7940,28 @@ components:
       - start_date
       - terms
       - timezone
+    SavedPriceSegment:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        daily_minor:
+          type: string
+        price_version:
+          type: integer
+          nullable: true
+        quantity:
+          type: integer
+      required:
+      - daily_minor
+      - end_date
+      - price_version
+      - quantity
+      - start_date
     Sector:
       type: object
       properties:
@@ -6557,6 +8031,20 @@ components:
       - current_password
       - new_password
       - re_new_password
+    SourceReturn:
+      type: object
+      properties:
+        topup_id:
+          type: string
+          format: uuid
+        rent_refund_minor:
+          type: string
+        deposit_release_minor:
+          type: string
+      required:
+      - deposit_release_minor
+      - rent_refund_minor
+      - topup_id
     SpecValue:
       type: object
       properties:
@@ -6681,6 +8169,73 @@ components:
       - grants
       - updated_at
       - user_id
+    StaffAllocation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slot_id:
+          type: integer
+          readOnly: true
+        unit_id:
+          type: integer
+          readOnly: true
+        asset_no:
+          type: string
+        handed_over_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        return_record:
+          allOf:
+          - $ref: '#/components/schemas/Return'
+          readOnly: true
+          nullable: true
+        inspections:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffInspection'
+          readOnly: true
+      required:
+      - asset_no
+      - due_at
+      - handed_over_at
+      - id
+      - inspections
+      - return_record
+      - slot_id
+      - unit_id
+    StaffBookingList:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        at_risk:
+          type: boolean
+      required:
+      - at_risk
+      - booking_id
+      - due_at
+      - pickup_at
+      - revision
     StaffImage:
       type: object
       properties:
@@ -6702,6 +8257,50 @@ components:
       - labels
       - position
       - state
+    StaffInspection:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/InspectionKind'
+        result:
+          $ref: '#/components/schemas/ResultEnum'
+        recorded_at:
+          type: string
+          format: date-time
+        accessories: {}
+        condition:
+          type: string
+          maxLength: 500
+        customer_note:
+          type: string
+          maxLength: 500
+        photos:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        supersedes:
+          type: string
+          format: uuid
+          nullable: true
+        team_note:
+          type: string
+          maxLength: 500
+        correction_reason:
+          type: string
+          maxLength: 500
+      required:
+      - condition
+      - id
+      - kind
+      - photos
+      - recorded_at
+      - result
     StaffModel:
       type: object
       properties:
@@ -6747,6 +8346,9 @@ components:
         handling_minutes:
           type: integer
           readOnly: true
+        requires_pickup_id:
+          type: boolean
+          readOnly: true
         policy:
           type: integer
           readOnly: true
@@ -6776,9 +8378,58 @@ components:
       - images
       - names
       - policy
+      - requires_pickup_id
       - sku
       - slug
       - status
+    StaffOperationalBooking:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        revision:
+          type: integer
+        state:
+          $ref: '#/components/schemas/BookingState'
+        pickup_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        prepared_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        allocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffAllocation'
+          readOnly: true
+        slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingSlot'
+          readOnly: true
+        recipient_name:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+      - allocations
+      - booking_id
+      - due_at
+      - items
+      - pickup_at
+      - prepared_at
+      - recipient_name
+      - revision
+      - slots
     StaffPackage:
       type: object
       properties:
@@ -7213,6 +8864,9 @@ components:
         file:
           type: string
           format: binary
+        booking_id:
+          type: string
+          format: uuid
       required:
       - file
       - purpose

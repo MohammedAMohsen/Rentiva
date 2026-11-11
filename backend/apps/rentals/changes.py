@@ -24,12 +24,15 @@ from .booking import BOOKING_KEY_PATTERN, BookingConflict, booking_result, lock_
 from .calendar import RentalCalendar
 from .cart import MAX_CART_LINES, MAX_CART_QUANTITY
 from .change_plan import build_change
+from .closures import pickup_closures
+from .extension import build_extension
 from .models import (
     Allocation,
     Booking,
     BookingChange,
     BookingLine,
     CapacityDemand,
+    OperationalIssue,
     OperationIntent,
     PriceSegment,
     RentalSlot,
@@ -38,6 +41,8 @@ from .models import (
 )
 
 OPEN_BOOKINGS = (Booking.State.CONFIRMED, Booking.State.PREPARING)
+EXTENDABLE_BOOKINGS = (Booking.State.HANDED_OVER, Booking.State.PARTIAL_RETURN)
+CUSTOMER_CHANGES = (BookingChange.Kind.AMEND, BookingChange.Kind.CANCEL, BookingChange.Kind.EXTEND)
 
 
 def _get_booking(booking_id, *, owner=None):
@@ -53,10 +58,10 @@ def _get_booking(booking_id, *, owner=None):
     return booking
 
 
-def _assert_current(booking, sequence):
+def _assert_current(booking, sequence, states=OPEN_BOOKINGS):
     if booking.current_revision.sequence != sequence:
         raise BookingConflict("booking_revision_conflict", "Review the current booking revision.")
-    if booking.state not in OPEN_BOOKINGS:
+    if booking.state not in states:
         raise BookingConflict("booking_state_conflict", "The booking no longer allows this action.")
 
 
@@ -111,6 +116,10 @@ def _calculate(booking, kind, requested, version, wallet, now, reference):
     if kind == BookingChange.Kind.AMEND and booking.no_show_at and now >= booking.no_show_at:
         raise BookingConflict("pickup_day_ended", "The pickup day has ended.")
     revision = booking.current_revision
+    if kind == BookingChange.Kind.EXTEND:
+        plan = build_extension(booking, requested, version, now)
+        difference = _difference(revision, plan, [], [])
+        return plan, [], [], dict(difference, operational_state=booking.state)
     plan = build_change(revision, kind, requested, version, now, reference)
     refunds, releases = booking_returns(wallet, plan.cancelled, plan.removed_slots)
     return plan, refunds, releases, _difference(revision, plan, refunds, releases)
@@ -119,11 +128,17 @@ def _calculate(booking, kind, requested, version, wallet, now, reference):
 def _validate_requested(kind, requested):
     fields = {
         BookingChange.Kind.AMEND: {"quantities", "additions", "start_date", "end_date"},
+        BookingChange.Kind.EXTEND: {"end_date"},
         BookingChange.Kind.COMPANY_INABILITY: {"quantities", "reason", "purpose_lost"},
         BookingChange.Kind.CANCEL: set(),
     }
     if not isinstance(requested, dict) or requested.keys() - fields[kind]:
         raise ValidationError({"action": "The requested fields are not allowed for this action."})
+    if kind == BookingChange.Kind.EXTEND:
+        try:
+            date.fromisoformat(requested["end_date"])
+        except (KeyError, ValueError, TypeError):
+            raise ValidationError({"end_date": "Provide a valid return date."}) from None
     for name, minimum in (("quantities", 0), ("additions", 1)):
         values = requested.get(name, {})
         if (
@@ -145,12 +160,13 @@ def _validate_requested(kind, requested):
 def preview_change(actor, booking_id, sequence, kind, requested):
     if not actor.is_authenticated:
         raise NotAuthenticated()
-    if kind not in (BookingChange.Kind.AMEND, BookingChange.Kind.CANCEL):
+    if kind not in CUSTOMER_CHANGES:
         raise ValidationError({"action": "Choose a customer action."})
     _validate_requested(kind, requested)
     lock_access(actor)
     booking = _get_booking(booking_id, owner=actor)
-    _assert_current(booking, sequence)
+    states = EXTENDABLE_BOOKINGS if kind == BookingChange.Kind.EXTEND else OPEN_BOOKINGS
+    _assert_current(booking, sequence, states)
     now = timezone.now()
     reference = uuid4()
     wallet = Wallet.objects.filter(owner=actor).first()
@@ -245,6 +261,25 @@ def _record_lines(revision, plan):
                     deposit_parts.append((segment, proposal.deposit))
     PriceSegment.objects.bulk_create(segments)
 
+    if plan.extensions is not None:
+        extended = list(Allocation.objects.filter(pk__in=plan.extensions).order_by("pk"))
+        periods_by_demand = {}
+        for allocation in extended:
+            allocation.period = plan.extensions[allocation.pk]
+            allocation.due_at = revision.due_at
+            periods_by_demand[allocation.demand_id] = allocation.period
+        Allocation.objects.bulk_update(extended, ["period", "due_at"])
+        CapacityDemand.objects.bulk_update(
+            [CapacityDemand(pk=pk, period=period) for pk, period in periods_by_demand.items()],
+            ["period"],
+        )
+        OperationalIssue.objects.filter(
+            allocation_id__in=plan.extensions,
+            kind=OperationalIssue.Kind.LATE,
+            closed_at__isnull=True,
+        ).update(closed_at=timezone.now())
+        return rent_parts, deposit_parts
+
     Allocation.objects.filter(demand__booking_id=booking_id, active=True).update(active=False)
     CapacityDemand.objects.filter(booking_id=booking_id, active=True).update(active=False)
     CapacityDemand.objects.bulk_create(
@@ -281,8 +316,14 @@ def _apply(booking, change, plan, refunds, releases, wallet, actor):
     )
     rent_parts, deposit_parts = _record_lines(revision, plan)
     post_booking_adjustment(
-        wallet, actor, revision, prior.rent_minor, refunds, releases, rent_parts, deposit_parts
+        wallet, actor, revision, prior.rent_minor, refunds, releases, rent_parts, deposit_parts,
+        refundable=plan.extensions is None,
     )
+    if change.kind == BookingChange.Kind.EXTEND:
+        booking.current_revision = revision
+        booking.save(update_fields=["current_revision"])
+        record_result("booking.extended", booking.pk, booking.customer_id, occurrence_ref=change.pk)
+        return revision
     if change.kind == BookingChange.Kind.NO_SHOW:
         state, event = Booking.State.NO_SHOW, "booking.no_show"
     elif change.kind == BookingChange.Kind.COMPANY_INABILITY:
@@ -300,7 +341,12 @@ def _apply(booking, change, plan, refunds, releases, wallet, actor):
         if plan.lines
         else None
     )
-    booking.save(update_fields=["current_revision", "state", "no_show_at"])
+    booking.prepared_at = None
+    terminal = state in (Booking.State.CANCELLED, Booking.State.NO_SHOW)
+    booking.closed_at = timezone.now() if terminal else None
+    booking.save(
+        update_fields=["current_revision", "state", "no_show_at", "prepared_at", "closed_at"],
+    )
     record_result(event, booking.pk, booking.customer_id, occurrence_ref=change.pk)
     return revision
 
@@ -342,9 +388,12 @@ def commit_change(actor, booking_id, preview_id, key):
         pk=preview_id,
         actor=actor,
         base__booking=booking,
-        kind__in=[BookingChange.Kind.AMEND, BookingChange.Kind.CANCEL],
+        kind__in=CUSTOMER_CHANGES,
     )
-    _assert_current(booking, change.base.sequence)
+    _assert_current(
+        booking, change.base.sequence,
+        EXTENDABLE_BOOKINGS if change.kind == BookingChange.Kind.EXTEND else OPEN_BOOKINGS,
+    )
     _lock_inventory(booking, change.requested)
     wallet = lock_booking_wallet(booking.customer)
     now = timezone.now()
@@ -392,12 +441,14 @@ def company_inability(actor, booking_id, sequence, requested, key):
 
 @transaction.atomic
 def mark_no_show(booking_id, sequence):
+    active = lock_operating_state(require_open=False)
     booking = _get_booking(booking_id)
     if (
         booking.state not in OPEN_BOOKINGS
         or booking.current_revision.sequence != sequence
         or booking.no_show_at is None
         or booking.no_show_at > timezone.now()
+        or pickup_closures(booking.current_revision).exists()
     ):
         return False
     _lock_inventory(booking, {})
@@ -405,7 +456,7 @@ def mark_no_show(booking_id, sequence):
     kind = BookingChange.Kind.NO_SHOW
     reference = uuid5(booking.pk, f"no-show:{sequence}")
     plan, refunds, releases, difference = _calculate(
-        booking, kind, {}, current_operating_version(), wallet, timezone.now(), reference
+        booking, kind, {}, active, wallet, timezone.now(), reference
     )
     change = BookingChange.objects.create(
         id=reference,

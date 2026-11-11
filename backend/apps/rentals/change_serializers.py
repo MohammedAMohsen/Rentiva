@@ -24,7 +24,9 @@ def keyed_quantities(rows, key):
 
 class ChangePreviewRequestSerializer(serializers.Serializer):
     revision = serializers.IntegerField(min_value=1, max_value=2**31 - 1)
-    action = serializers.ChoiceField(choices=(BookingChange.Kind.AMEND, BookingChange.Kind.CANCEL))
+    action = serializers.ChoiceField(choices=(
+        BookingChange.Kind.AMEND, BookingChange.Kind.CANCEL, BookingChange.Kind.EXTEND,
+    ))
     start_date = serializers.DateField(required=False)
     end_date = serializers.DateField(required=False)
     quantities = LineQuantitySerializer(many=True, max_length=MAX_CART_LINES, required=False)
@@ -37,11 +39,17 @@ class ChangePreviewRequestSerializer(serializers.Serializer):
             key in values for key in ("start_date", "end_date", "quantities", "additions")
         ):
             raise serializers.ValidationError({"action": "Cancellation takes no adjustments."})
+        if values["action"] == BookingChange.Kind.EXTEND and set(values) != {
+            "action", "revision", "end_date",
+        }:
+            raise serializers.ValidationError({"end_date": "Provide only the new return date."})
         return values
 
     def requested(self):
         data = self.validated_data
         values = {key: data[key].isoformat() for key in ("start_date", "end_date") if key in data}
+        if data["action"] == BookingChange.Kind.EXTEND:
+            return values
         values["quantities"] = keyed_quantities(data.get("quantities", []), "line_key")
         values["additions"] = keyed_quantities(data.get("additions", []), "model")
         return values if data["action"] == BookingChange.Kind.AMEND else {}

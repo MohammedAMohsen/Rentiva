@@ -16,10 +16,21 @@ from .change_views import (
     CompanyInabilityView,
     CopyBookingView,
 )
+from .operation_views import (
+    EmergencyClosureView,
+    InspectionPhotoDownloadView,
+    InspectionPhotoReferenceView,
+    OwnerOperationsView,
+    PickupCodeView,
+    StaffBookingViewSet,
+    StaffCalendarView,
+    StaffTodayView,
+)
 from .views import UnitViewSet
 
 router = SimpleRouter()
 router.register("staff/units", UnitViewSet)
+router.register("staff/bookings", StaffBookingViewSet, basename="staff-bookings")
 
 urlpatterns = [
     path("cart/", CartView.as_view(), name="cart"),
@@ -30,6 +41,25 @@ urlpatterns = [
     path("staff/quotes/", PhoneQuoteView.as_view(), name="staff-quote-create"),
     path("bookings/", BookingListView.as_view(), name="bookings"),
     path("bookings/<uuid:booking_id>/", BookingDetailView.as_view(), name="booking-detail"),
+    path(
+        "bookings/<uuid:booking_id>/operations/", OwnerOperationsView.as_view(),
+        name="booking-operations",
+    ),
+    path(
+        "bookings/<uuid:booking_id>/pickup-code/", PickupCodeView.as_view(),
+        name="booking-pickup-code",
+    ),
+    path("staff/today/", StaffTodayView.as_view(), name="staff-today"),
+    path("staff/calendar/", StaffCalendarView.as_view(), name="staff-calendar"),
+    path("staff/emergency-closures/", EmergencyClosureView.as_view(), name="emergency-closure"),
+    path(
+        "files/<uuid:file_id>/inspection-reference/", InspectionPhotoReferenceView.as_view(),
+        name="inspection-photo-reference",
+    ),
+    path(
+        "files/<uuid:file_id>/inspection-download/", InspectionPhotoDownloadView.as_view(),
+        name="inspection-photo-download",
+    ),
     path(
         "bookings/<uuid:booking_id>/preview/", BookingPreviewView.as_view(), name="booking-preview"
     ),

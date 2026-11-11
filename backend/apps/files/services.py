@@ -48,19 +48,29 @@ def grace_deadline():
     return timezone.now() + timedelta(seconds=settings.PRIVATE_FILE_GRACE_SECONDS)
 
 
-def create_upload(owner, upload, purpose):
+def create_upload(owner, upload, purpose, *, booking_id=None):
     if purpose not in FileObject.Purpose.values:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     catalog_image = purpose == FileObject.Purpose.CATALOG_IMAGE
     transfer_proof = purpose == FileObject.Purpose.TRANSFER_PROOF
+    inspection_photo = purpose == FileObject.Purpose.INSPECTION_PHOTO
     if catalog_image and not has_grant(owner, "catalog.manage"):
         raise PermissionDenied("This action requires an explicit staff grant.")
     if transfer_proof and not settings.ISOLATED_TOPUPS:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
+    if inspection_photo and not settings.ISOLATED_INSPECTION_PHOTOS:
+        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
+    if inspection_photo and not has_grant(owner, "operations"):
+        raise PermissionDenied("This action requires an explicit staff grant.")
+    if inspection_photo != (booking_id is not None):
+        raise ValidationError({"booking_id": ["Provide the booking for an inspection photo."]})
+    evidence = transfer_proof or inspection_photo
     directory = "catalog-derivatives" if catalog_image else "avatars"
     if transfer_proof:
         directory = "transfer-proofs"
-    limit = MAX_PROOF_BYTES if transfer_proof else MAX_UPLOAD_SIZE
+    if inspection_photo:
+        directory = "inspection-photos"
+    limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
     if upload.size > limit:
         raise UploadTooLarge()
     source_bytes = upload.read(limit + 1)
@@ -69,15 +79,24 @@ def create_upload(owner, upload, purpose):
     # The browser's filename and MIME type never become a private storage key.
     identifier = uuid.uuid4()
     with transaction.atomic():
-        lock_access(owner, "catalog.manage" if catalog_image else None)
+        if inspection_photo:
+            from apps.rentals.inspection_photos import lock_photo_booking
+
+            booking = lock_photo_booking(owner, booking_id)
+        else:
+            lock_access(owner, "catalog.manage" if catalog_image else None)
         item = FileObject.objects.create(
             owner=owner,
             public_id=identifier,
             purpose=purpose,
             source_key=f"quarantine/{identifier}.upload",
-            storage_key=f"{directory}/{identifier}." + ("png" if transfer_proof else "webp"),
-            expires_at=timezone.now() + timedelta(hours=24) if transfer_proof else grace_deadline(),
+            storage_key=f"{directory}/{identifier}." + ("png" if evidence else "webp"),
+            expires_at=timezone.now() + timedelta(hours=24) if evidence else grace_deadline(),
         )
+        if inspection_photo:
+            from apps.rentals.models import InspectionPhoto
+
+            InspectionPhoto.objects.create(file=item, booking=booking)
 
         def store_source():
             # A surrounding transaction may still roll back. Writing only
@@ -103,8 +122,10 @@ def process_file(file_id):
     if item is None or item.state != FileObject.State.PENDING or item.expires_at <= timezone.now():
         return
     storage = private_storage()
-    transfer_proof = item.purpose == FileObject.Purpose.TRANSFER_PROOF
-    limit = MAX_PROOF_BYTES if transfer_proof else MAX_UPLOAD_SIZE
+    evidence = item.purpose in (
+        FileObject.Purpose.TRANSFER_PROOF, FileObject.Purpose.INSPECTION_PHOTO,
+    )
+    limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
     try:
         with storage.open(item.source_key, "rb") as original:
             # The original extension is untrusted and is deliberately discarded.
@@ -117,7 +138,7 @@ def process_file(file_id):
         # Read storage before decoding: an I/O failure is retryable; invalid
         # bytes decoded from memory are a content rejection.
         contents = ContentFile(source, name="source.upload")
-        image = normalize_transfer_image(contents) if transfer_proof else shrink(contents, 512)
+        image = normalize_transfer_image(contents) if evidence else shrink(contents, 512)
     except ValidationError:
         item.state = FileObject.State.REJECTED
         item.error_code = "file_invalid"
@@ -132,8 +153,8 @@ def process_file(file_id):
     image.seek(0)
     item.bytes = image.size
     item.checksum = hashlib.sha256(image.read()).hexdigest()
-    item.verified_type = "image/png" if transfer_proof else "image/webp"
-    if transfer_proof:
+    item.verified_type = "image/png" if evidence else "image/webp"
+    if evidence:
         # Keep quarantine available if the saved copy cannot be read back intact.
         try:
             with open_verified_image(item):
@@ -323,6 +344,11 @@ def verified_image_response(item, *, filename):
 
 @transaction.atomic
 def cleanup_file(file_id):
+    # Inspection evidence shares the booking lock with attachment and review.
+    from apps.rentals.inspection_photos import cleanup_inspection_photo
+
+    if FileObject.objects.filter(pk=file_id, purpose=FileObject.Purpose.INSPECTION_PHOTO).exists():
+        return cleanup_inspection_photo(file_id)
     item = FileObject.objects.select_for_update().filter(pk=file_id).first()
     if item is None or item.expires_at > timezone.now():
         return False

@@ -64,3 +64,11 @@ The owner accepted the published slice 04, authorized slice 05 and approved 10 b
 ## 2026-11-10 — Slice 05 accepted and saved cancellation day clarified
 
 The owner accepted closure of slice 05 and authorized slice 06. For late cancellation or no-show, use the saved price of the **first cancelled local day for each affected unit**, capped at the rent paid for that unit's cancelled days. For two cancelled days priced 40 and 60 in that order, the fee is 40. Attribute the fee to the oldest original allocations of the cancelled rent and restore the rest to its original sources. The exact 24-hour boundary, company inability without a fee and the separate late-return rule remain as approved.
+
+## 2026-11-10 — Slice 06 accepted and slice 07 pickup and evidence policies approved
+
+The owner accepted closure of slice 06 and authorized slice 07. The booking owner issues an eight-digit pickup code in their authenticated account after preparation. It is single use and expires after 30 minutes. Store only its digest. Issuing another code invalidates the previous one. Five failed checks for the booking in 15 minutes block further attempts until the window elapses. Issuing a new code does not reset that counter.
+
+The owner approved the following O-02 settings for isolated development, tests and presentation. Accept up to four static JPEG, PNG or WebP photos per unit per handover or inspection record, with a ceiling of 5 MiB and 20 megapixels per image. Verify decoded content and strip EXIF. Clean rejected or unlinked uploads after 24 hours. Retain linked photos for 30 days from the later of operational closure or the latest claim or review closure. Suspend deletion for an open claim or review. The booking owner and authorized operations or finance staff can download within their current resource scope. Production evidence policy remains open.
+
+The owner also approved suspending automated no-show when a recorded emergency closure overlaps any part of the saved pickup window. Show the affected booking to operations for review. If pickup cannot be completed, operations use the existing company-inability action with its full refund and no fee.

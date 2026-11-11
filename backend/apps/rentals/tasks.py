@@ -1,9 +1,20 @@
 from celery import shared_task
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from .changes import OPEN_BOOKINGS, mark_no_show
-from .models import Booking, BookingChange, Cart
+from .closures import overlaps_saved_pickup, saved_pickup_window
+from .models import (
+    Allocation,
+    Booking,
+    BookingChange,
+    Cart,
+    Inspection,
+    OperationalIssue,
+    ReturnRecord,
+)
+from .returns import update_unit_issue
 
 
 @shared_task
@@ -31,11 +42,38 @@ def scan_booking_no_shows():
             state__in=OPEN_BOOKINGS,
             no_show_at__lte=timezone.now(),
         )
+        .alias(saved_pickup_window=saved_pickup_window())
+        .filter(~overlaps_saved_pickup())
         .order_by("no_show_at", "pk")
         .values_list("pk", "current_revision__sequence")[:100]
     )
     for booking_id, revision in due:
         close_booking_no_show.delay(str(booking_id), revision)
+
+
+@shared_task
+def scan_operational_issues():
+    now = timezone.now()
+    late = OperationalIssue.objects.filter(
+        allocation_id=OuterRef("pk"), kind=OperationalIssue.Kind.LATE, closed_at__isnull=True,
+    )
+    late_ids = Allocation.objects.filter(
+        active=True, handed_over_at__isnull=False, due_at__lt=now,
+    ).filter(~Exists(late)).order_by("due_at", "pk").values_list("pk", flat=True)[:100]
+    inspected = Inspection.objects.filter(
+        allocation_id=OuterRef("allocation_id"), kind=Inspection.Kind.RETURN,
+    )
+    overdue = OperationalIssue.objects.filter(
+        allocation_id=OuterRef("allocation_id"), kind=OperationalIssue.Kind.INSPECTION_OVERDUE,
+        closed_at__isnull=True,
+    )
+    inspection_ids = ReturnRecord.objects.filter(inspect_by__lt=now).filter(
+        ~Exists(inspected), ~Exists(overdue),
+    ).order_by("inspect_by", "pk").values_list("allocation_id", flat=True)[:100]
+    for allocation_id in late_ids:
+        update_unit_issue(allocation_id, OperationalIssue.Kind.LATE)
+    for allocation_id in inspection_ids:
+        update_unit_issue(allocation_id, OperationalIssue.Kind.INSPECTION_OVERDUE)
 
 
 @shared_task

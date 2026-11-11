@@ -11,6 +11,7 @@ from .models import Unit
 class Availability:
     status: str
     verified_quantity: int | None = None
+    assignment: tuple[int, ...] = ()
 
 
 class SearchExhausted(Exception):
@@ -66,7 +67,7 @@ def peak_fits(periods, occupied, units, budget):
     return True
 
 
-def assignments_fit(periods, occupied, units, budget):
+def assignments_fit(periods, occupied, units, budget, *, pinned=(), selection=None):
     if not peak_fits(periods, occupied, units, budget):
         return False
     choices = []
@@ -80,16 +81,23 @@ def assignments_fit(periods, occupied, units, budget):
             return False
         if len(choices) + quantity > budget.attempts:
             raise SearchExhausted
-        choices.extend((period, candidates) for _ in range(quantity))
+        for _ in range(quantity):
+            position = len(choices)
+            allowed = candidates
+            if position < len(pinned):
+                if pinned[position] not in candidates:
+                    return False
+                allowed = [pinned[position]]
+            choices.append((position, period, allowed))
 
-    choices.sort(key=lambda item: len(item[1]))
+    choices.sort(key=lambda item: len(item[2]))
     assigned = defaultdict(list)
     # Explicit stack keeps long chains within the same work budget.
     positions = [0] * len(choices)
     placed = []
     while len(placed) < len(choices):
         position = len(placed)
-        period, candidates = choices[position]
+        _, period, candidates = choices[position]
         index = positions[position]
         if index == len(candidates):
             if not placed:
@@ -103,6 +111,9 @@ def assignments_fit(periods, occupied, units, budget):
         if not any(overlaps(period, other) for other in assigned[unit]):
             assigned[unit].append(period)
             placed.append(unit)
+    if selection is not None:
+        ordered = sorted(zip(choices, placed, strict=True), key=lambda pair: pair[0][0])
+        selection.extend(unit for _, unit in ordered)
     return True
 
 
@@ -128,9 +139,17 @@ def inventory_rows(requested, budget, cursor, exclude_booking):
             SELECT model_id, tstzrange(min(lower(period)), max(upper(period)), '[)') AS period
             FROM bounded GROUP BY model_id
         ), candidates AS (
-            SELECT unit.id, unit.model_id, envelope.period
+            SELECT unit.id, unit.model_id, envelope.period, unit.available_after
             FROM rentals_unit unit JOIN envelope ON envelope.model_id = unit.model_id
-            WHERE unit.physical_state = %s
+            WHERE (unit.physical_state = %s OR
+                   (unit.physical_state = %s AND unit.available_after > statement_timestamp()))
+              AND NOT EXISTS (
+                  SELECT 1 FROM rentals_allocation rental
+                  JOIN rentals_capacitydemand demand ON demand.id = rental.demand_id
+                  WHERE rental.unit_id = unit.id AND rental.active
+                    AND rental.handed_over_at IS NOT NULL AND rental.due_at <= statement_timestamp()
+                    AND demand.booking_id IS DISTINCT FROM %s
+              )
         )
         SELECT 'demand', model_id, id, NULL::bigint, period, quantity
         FROM bounded WHERE id <> 0
@@ -142,6 +161,10 @@ def inventory_rows(requested, budget, cursor, exclude_booking):
         FROM candidates unit
         JOIN rentals_unitblock block ON block.unit_id = unit.id AND block.period && unit.period
         WHERE block.cancelled_at IS NULL
+        UNION ALL
+        SELECT 'block', model_id, NULL, id,
+               tstzrange(lower(period), least(available_after, upper(period)), '[)'), 0
+        FROM candidates WHERE available_after > lower(period)
         UNION ALL
         SELECT 'allocation', unit.model_id, allocation.demand_id, unit.id, allocation.period, 0
         FROM envelope JOIN rentals_unit unit ON unit.model_id = envelope.model_id
@@ -157,6 +180,8 @@ def inventory_rows(requested, budget, cursor, exclude_booking):
             exclude_booking,
             budget.attempts + len(roots) + 1,
             Unit.State.READY,
+            Unit.State.INSPECTION,
+            exclude_booking,
             exclude_booking,
         ],
     )
@@ -173,7 +198,9 @@ def check_availability(requested, *, attempts, milliseconds, exclude_booking=Non
     )
 
 
-def check_availability_groups(requested, *, attempts, milliseconds, exclude_booking=None):
+def check_availability_groups(
+    requested, *, attempts, milliseconds, exclude_booking=None, pinned=None, suggest=False
+):
     """Test all proposed periods for each model, alongside its existing commitments."""
     if not requested:
         return {}
@@ -182,7 +209,9 @@ def check_availability_groups(requested, *, attempts, milliseconds, exclude_book
         with transaction.atomic(), connection.cursor() as cursor:
             cursor.execute("SHOW statement_timeout")
             original_timeout = cursor.fetchone()[0]
-            results = load_and_check(requested, budget, cursor, exclude_booking)
+            results = load_and_check(
+                requested, budget, cursor, exclude_booking, pinned or {}, suggest
+            )
             cursor.execute("SELECT set_config('statement_timeout', %s, true)", [original_timeout])
     except SearchExhausted:
         return dict.fromkeys(requested, Availability("verification_unavailable"))
@@ -193,7 +222,7 @@ def check_availability_groups(requested, *, attempts, milliseconds, exclude_book
     return results
 
 
-def load_and_check(requested, budget, cursor, exclude_booking):
+def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
     demands = {}
     units = defaultdict(list)
     occupied = defaultdict(list)
@@ -246,10 +275,21 @@ def load_and_check(requested, budget, cursor, exclude_booking):
             results[model] = Availability("unavailable", 0)
             continue
         try:
-            fits = assignments_fit(periods[model], occupied, units[model], budget)
+            fits = assignments_fit(
+                periods[model], occupied, units[model], budget, pinned=pinned.get(model, ())
+            )
             budget.remaining_ms()
             if fits:
                 results[model] = Availability("available", quantity)
+            elif model in pinned:
+                alternative = []
+                if suggest:
+                    assignments_fit(
+                        periods[model], occupied, units[model], budget, selection=alternative
+                    )
+                results[model] = Availability(
+                    "unavailable", assignment=tuple(alternative[:quantity]),
+                )
             elif len(proposed) == 1:
                 results[model] = Availability(
                     "unavailable",

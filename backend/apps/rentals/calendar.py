@@ -65,12 +65,23 @@ class RentalCalendar:
             raise ValidationError({"start_date": "The pickup window has passed."})
         return days
 
-    def occupancy_end(self, end, handling_minutes):
+    def next_workday(self, day):
+        for _ in range(366):
+            day += timedelta(days=1)
+            if self.is_open(day):
+                return day
+        return None
+
+    def occupancy_end(self, end, handling_minutes, *, returned_at=None):
         # Work remaining after closing carries over to subsequent open days.
-        due = self.instant(end, self.return_due)
+        due = returned_at or self.instant(end, self.return_due)
+        minutes_today = timedelta()
+        if self.is_open(end):
+            start = max(due, self.instant(end, self.opens))
+            minutes_today = max(timedelta(), self.instant(end, self.closes) - start)
         remaining = max(
             timedelta(),
-            timedelta(minutes=handling_minutes) - (self.instant(end, self.closes) - due),
+            timedelta(minutes=handling_minutes) - minutes_today,
         )
         for _ in range(366):
             end += timedelta(days=1)

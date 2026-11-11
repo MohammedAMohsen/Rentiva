@@ -17,6 +17,7 @@ from .booking import BookingConflict
 from .calendar import RentalCalendar
 from .cancellation import CancelledDays, cancellation_fee
 from .cart import MAX_CART_LINES
+from .closures import validate_open_windows
 from .models import BookingChange, CapacityDemand, PriceSegment, RentalSlot
 
 DAY = timedelta(days=1)
@@ -61,6 +62,7 @@ class ChangePlan:
     old_days: list[dict]
     new_rent: int
     new_deposit: int
+    extensions: dict[int, DateTimeTZRange] | None = None
 
     @property
     def fee(self):
@@ -95,6 +97,7 @@ def _dates(revision, requested, active, now):
     calendar = RentalCalendar.from_configuration(version.configuration)
     if moved:
         calendar.validate_dates(start, end, now)
+        validate_open_windows(calendar, start, end)
     elif old_end != end:
         if not (start <= end and calendar.is_open(end)):
             raise ValidationError({"end_date": "Choose an open return date on or after pickup."})
@@ -108,6 +111,7 @@ def _dates(revision, requested, active, now):
             raise ValidationError({"end_date": "Choose a date within the local booking horizon."})
         if calendar.instant(end, calendar.return_due) <= now:
             raise ValidationError({"end_date": "The requested return time has passed."})
+        validate_open_windows(calendar, None, end)
     return start, end, old_end, moved, version, calendar
 
 

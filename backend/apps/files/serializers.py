@@ -15,6 +15,7 @@ class AvatarSerializer(serializers.Serializer):
 class UploadSerializer(serializers.Serializer):
     purpose = serializers.ChoiceField(choices=FileObject.Purpose.choices)
     file = serializers.FileField()
+    booking_id = serializers.UUIDField(required=False)
 
 
 class CatalogPreviewSerializer(serializers.Serializer):

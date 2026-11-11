@@ -151,8 +151,23 @@ def _post_return(wallet, actor, reference, kind, parts, sources, hold=None):
     )
 
 
+def release_inspected_deposit(wallet, actor, booking_id, slot_id, reference):
+    _, releases = booking_returns(wallet, [], [slot_id])
+    if not releases:
+        return
+    sources = {
+        row.pk: row
+        for row in wallet.sources.select_for_update()
+        .filter(pk__in={part.original.source_id for part in releases})
+        .order_by("id")
+    }
+    hold = wallet.holds.get(kind=Hold.Kind.DEPOSIT, subject_ref=booking_id)
+    _post_return(wallet, actor, reference, LedgerEntry.Kind.RELEASE, releases, sources, hold)
+
+
 def post_booking_adjustment(
-    wallet, actor, revision, previous_rent, refunds, releases, rent_parts, deposit_parts
+    wallet, actor, revision, previous_rent, refunds, releases, rent_parts, deposit_parts,
+    *, refundable=True,
 ):
     rent = sum(amount for _, amount in rent_parts)
     deposit = sum(amount for _, amount in deposit_parts)
@@ -203,4 +218,5 @@ def post_booking_adjustment(
             _write_entry(
                 wallet, actor, LedgerEntry.Kind.HOLD, reference, -deposit, deposit, allocations
             )
-    adjust_refundable_rent(wallet, rent_delta)
+    if refundable:
+        adjust_refundable_rent(wallet, rent_delta)

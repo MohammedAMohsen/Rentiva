@@ -137,3 +137,12 @@ Follow the [isolated local and Postman guide](docs/backend/SLICE-05-LOCAL.md) fo
 - The Celery scanner uses the saved local pickup-day closing time. The no-show task rechecks the booking and revision under the booking lock. It records the wallet effects and the pending notice together.
 
 See the [isolated Postman and worker guide](docs/backend/SLICE-06-LOCAL.md).
+
+## Stage 05 slice 07 API
+
+- Operations read `GET /api/v1/staff/today/`, `/staff/calendar/` and `/staff/bookings/{id}/` for the saved equipment, assignment slots and potential schedule risks. `POST /staff/bookings/{id}/prepare/` checks the selected units against connected commitments before writing their condition and accessories.
+- The owner reads `/bookings/{id}/operations/`, acknowledges the current preparation and requests `/bookings/{id}/pickup-code/`. Operations complete `/staff/bookings/{id}/handover/` using the registered name and the code. Handover verifies every unit and releases the wallet's refundable-rent headroom in the same transaction.
+- Operations record `/staff/bookings/{id}/units/{allocation_id}/return/` and `/inspect/` per allocation. A repeated return recovers the same record. A clear inspection releases that unit's original deposit allocation unless a financial review is needed. The existing preview and commit routes accept `action=extend` for units still out.
+- An authorized emergency closure overlapping a saved pickup window sends the booking to operations review and suspends automated no-show. Inspection photos use private, current-resource download authorization and the isolated policy.
+
+See the [isolated operations and Postman guide](docs/backend/SLICE-07-LOCAL.md).

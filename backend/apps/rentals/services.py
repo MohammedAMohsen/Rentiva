@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -7,7 +9,7 @@ from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent
 from apps.catalog.models import CatalogStatus, EquipmentModel
 
-from .models import Unit, UnitBlock
+from .models import Inspection, ReturnRecord, Unit, UnitBlock
 
 
 def lock_unit(pk):
@@ -52,7 +54,19 @@ def update_unit(actor, pk, values):
         raise ValidationError({"physical_state": "Retired units cannot be changed."})
     if values.get("physical_state") == Unit.State.RETIRED:
         item.retired_at = timezone.now()
+    if values.get("physical_state") == Unit.State.READY:
+        returned = ReturnRecord.objects.filter(allocation__unit=item)
+        if returned.exists():
+            uninspected = returned.exclude(allocation__inspections__kind=Inspection.Kind.RETURN)
+            latest_clear = Inspection.objects.filter(
+                pk=item.latest_return_inspection_id,
+                result=Inspection.Result.CLEAR,
+            ).exists()
+            if uninspected.exists() or not latest_clear:
+                raise ValidationError({"physical_state": "Complete the latest return inspection."})
     old_state = item.physical_state
+    if any(getattr(item, field) != value for field, value in values.items()):
+        item.condition_version = uuid4()
     for field, value in values.items():
         setattr(item, field, value)
     item.save()
@@ -79,6 +93,8 @@ def create_block(actor, unit_id, starts_at, ends_at, kind, reason):
     if current:
         return current
     item = unit.blocks.create(period=period, kind=kind, reason=reason)
+    unit.condition_version = uuid4()
+    unit.save(update_fields=["condition_version"])
     AuditEvent.objects.create(
         actor=actor,
         action="inventory.block_created",
@@ -95,6 +111,8 @@ def cancel_block(actor, unit_id, block_id):
     if not item.cancelled_at:
         item.cancelled_at = timezone.now()
         item.save(update_fields=["cancelled_at"])
+        unit.condition_version = uuid4()
+        unit.save(update_fields=["condition_version"])
         AuditEvent.objects.create(
             actor=actor,
             action="inventory.block_cancelled",

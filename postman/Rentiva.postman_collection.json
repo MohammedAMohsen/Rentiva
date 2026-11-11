@@ -2,7 +2,7 @@
   "info": {
     "name": "Rentiva",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Stage 05 API examples for slices 01–04. Local test values only."
+    "description": "Stage 05 API examples for slices 01–07. Local test values only."
   },
   "auth": {
     "type": "bearer",
@@ -10749,6 +10749,1162 @@
                 }
               ],
               "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Slice 07 — physical rental operations",
+      "item": [
+        {
+          "name": "01 Read operations booking and slots",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/",
+            "description": "Copy the two slot IDs from slots into operations_slot_a and operations_slot_b."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/",
+                "description": "Copy the two slot IDs from slots into operations_slot_a and operations_slot_b."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"confirmed\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 Reject preparation without the operations grant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+            "description": "The booking owner cannot assign inventory.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"assignments\": []\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+                "description": "The booking owner cannot assign inventory.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"assignments\": []\n}"
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Upload synthetic inspection photo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/",
+            "description": "Choose a synthetic PNG and copy id into inspection_photo_id.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purpose",
+                  "type": "text",
+                  "value": "inspection_photo"
+                },
+                {
+                  "key": "booking_id",
+                  "type": "text",
+                  "value": "{{operations_booking_id}}"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/",
+                "description": "Choose a synthetic PNG and copy id into inspection_photo_id.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "purpose",
+                      "type": "text",
+                      "value": "inspection_photo"
+                    },
+                    {
+                      "key": "booking_id",
+                      "type": "text",
+                      "value": "{{operations_booking_id}}"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "202",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"purpose\": \"inspection_photo\",\n  \"state\": \"pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Wait for the worker to verify the photo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/",
+            "description": "Wait for state ready before attaching the image."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/",
+                "description": "Wait for state ready before attaching the image."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"ready\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Refuse assigning one unit twice",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+            "description": "The same unit cannot satisfy both overlapping slots.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"assignments\": [\n    {\n      \"slot_id\": \"{{operations_slot_a}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"photos\": [\n        \"{{inspection_photo_id}}\"\n      ]\n    },\n    {\n      \"slot_id\": \"{{operations_slot_b}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"team_note\": \"Inspect the case latch\"\n    }\n  ]\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+                "description": "The same unit cannot satisfy both overlapping slots.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"assignments\": [\n    {\n      \"slot_id\": \"{{operations_slot_a}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"photos\": [\n        \"{{inspection_photo_id}}\"\n      ]\n    },\n    {\n      \"slot_id\": \"{{operations_slot_b}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"team_note\": \"Inspect the case latch\"\n    }\n  ]\n}"
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"allocation_conflict\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Prepare both units",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+            "description": "Assign two distinct units with their condition, accessories and optional evidence.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"assignments\": [\n    {\n      \"slot_id\": \"{{operations_slot_a}}\",\n      \"unit_id\": \"{{operations_unit_a}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"photos\": [\n        \"{{inspection_photo_id}}\"\n      ]\n    },\n    {\n      \"slot_id\": \"{{operations_slot_b}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"team_note\": \"Inspect the case latch\"\n    }\n  ]\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/prepare/",
+                "description": "Assign two distinct units with their condition, accessories and optional evidence.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"assignments\": [\n    {\n      \"slot_id\": \"{{operations_slot_a}}\",\n      \"unit_id\": \"{{operations_unit_a}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"photos\": [\n        \"{{inspection_photo_id}}\"\n      ]\n    },\n    {\n      \"slot_id\": \"{{operations_slot_b}}\",\n      \"unit_id\": \"{{operations_unit_b}}\",\n      \"condition\": \"Ready\",\n      \"accessories\": [\n        \"Case\"\n      ],\n      \"team_note\": \"Inspect the case latch\"\n    }\n  ]\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"preparing\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 Review the prepared condition as owner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/operations/",
+            "description": "Copy prepared_at into operations_prepared_at."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/operations/",
+                "description": "Copy prepared_at into operations_prepared_at."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"preparing\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Reject another customer's operational read",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/operations/",
+            "description": "This account does not own the booking."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/operations/",
+                "description": "This account does not own the booking."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Acknowledge condition and issue pickup code",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/pickup-code/",
+            "description": "Copy code into pickup_code as a secret. The response contains the one-time code.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"prepared_at\": \"{{operations_prepared_at}}\",\n  \"acknowledge_condition\": true\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/pickup-code/",
+                "description": "Copy code into pickup_code as a secret. The response contains the one-time code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"prepared_at\": \"{{operations_prepared_at}}\",\n  \"acknowledge_condition\": true\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "10 Hand over both units",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/handover/",
+            "description": "Use the registered name and the code during the pickup window. Copy allocations[0].id into operations_allocation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"code\": \"{{pickup_code}}\",\n  \"recipient_name\": \"{{operations_recipient}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/handover/",
+                "description": "Use the registered name and the code during the pickup window. Copy allocations[0].id into operations_allocation.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"code\": \"{{pickup_code}}\",\n  \"recipient_name\": \"{{operations_recipient}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"handed_over\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Refuse replay of consumed code",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/handover/",
+            "description": "Repeating pickup creates no second handover.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"code\": \"{{pickup_code}}\",\n  \"recipient_name\": \"{{operations_recipient}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/handover/",
+                "description": "Repeating pickup creates no second handover.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"code\": \"{{pickup_code}}\",\n  \"recipient_name\": \"{{operations_recipient}}\"\n}"
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"booking_state_conflict\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "12 Receive one unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/return/",
+            "description": "Record one physical return, leaving the other unit out."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/return/",
+                "description": "Record one physical return, leaving the other unit out."
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "13 Recover the same return",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/return/",
+            "description": "The same allocation recovers its existing return."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/return/",
+                "description": "The same allocation recovers its existing return."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "14 Inspect the returned unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/inspect/",
+            "description": "Record the condition and release that unit's original-source deposit.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"clear\",\n  \"condition\": \"Good\",\n  \"accessories\": [\n    \"Case\"\n  ]\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/bookings/{{operations_booking_id}}/units/{{operations_allocation}}/inspect/",
+                "description": "Record the condition and release that unit's original-source deposit.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"result\": \"clear\",\n  \"condition\": \"Good\",\n  \"accessories\": [\n    \"Case\"\n  ]\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"result\": \"clear\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "15 Preview extension for the outstanding unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/preview/",
+            "description": "Copy preview_id into operations_extension_preview after reviewing the additional rent.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"action\": \"extend\",\n  \"end_date\": \"{{operations_extension_day}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/preview/",
+                "description": "Copy preview_id into operations_extension_preview after reviewing the additional rent.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 1,\n  \"action\": \"extend\",\n  \"end_date\": \"{{operations_extension_day}}\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "16 Commit the reviewed extension",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operations_extension_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/changes/",
+            "description": "Confirm the reviewed added days for the unit still out.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{operations_extension_preview}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{operations_extension_key}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/bookings/{{operations_booking_id}}/changes/",
+                "description": "Confirm the reviewed added days for the unit still out.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{operations_extension_preview}}\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"state\": \"partial_return\",\n  \"revision\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 Read operations calendar",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/calendar/?start_date={{operations_extension_day}}&end_date={{operations_extension_day}}",
+            "description": "Read the current schedule with risk flags."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/calendar/?start_date={{operations_extension_day}}&end_date={{operations_extension_day}}",
+                "description": "Read the current schedule with risk flags."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "18 Request a private inspection photo reference",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/inspection-reference/",
+            "description": "Copy download_reference into inspection_photo_reference."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/inspection-reference/",
+                "description": "Copy download_reference into inspection_photo_reference."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "19 Download the inspection photo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{inspection_photo_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/inspection-download/",
+            "description": "Send the reference in a header and keep the current owner token."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{inspection_photo_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/files/{{inspection_photo_id}}/inspection-download/",
+                "description": "Send the reference in a header and keep the current owner token."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                }
+              ],
+              "body": null
             }
           ]
         }

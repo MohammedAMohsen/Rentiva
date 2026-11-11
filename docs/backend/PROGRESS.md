@@ -1,6 +1,6 @@
 # Stage 05 progress
 
-Updated 2026-11-10.
+Updated 2026-11-11.
 
 ## Checkpoint
 
@@ -10,7 +10,11 @@ The owner accepted closure of slice 05 and authorized slice 06 on 2026-11-10. Sl
 
 Slice 06 began from [clean local and live main](slice-06-start.json) at `14b75bc` after the §11 light restart. The owner clarified [the saved day used for the cancellation fee](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified). Reviewed changes, cancellation and no-show passed the [local gate](reports/slice-06-evidence/gate.json), [independent review](reviews/slice-06-review-2.md) and [second periodic system review](#second-periodic-system-review-after-slice-06). The [slice report](reports/slice-06.md) gives the checks and the handoff to 07.
 
-Slice 06 was published at `72b6199` and passed [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822). See the [publication record](PUBLICATION.md#slice-06). Slice 07 awaits the owner's acceptance and request to continue.
+Slice 06 was published at `72b6199` and passed [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822). See the [publication record](PUBLICATION.md#slice-06). The owner accepted closure and authorized slice 07 on 2026-11-10.
+
+Slice 07 began with the §11 light restart from [clean local and live main](slice-07-start.json) at `489e7fd`, with [passing GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42872707597) on the closing documentation commit. The owner approved the [pickup-code and isolated inspection-evidence policies](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved). Implementation follows the [slice plan](BUILD-PLAN.md#07--preparation-handover-and-partial-returns).
+
+The owner requested resuming the interrupted slice on 2026-11-11. All work was preserved. The resumed review fixed stale condition acknowledgment after a physical return or inventory change and removed timestamp ordering from inspection revision selection. The final [local gate](reports/slice-07-evidence/gate.json) found 351 tests per mode, [runtime](reports/slice-07-evidence/runtime.json) passed 64 checks, and the [independent review](reviews/slice-07-review-1.md) passed with the same test counts and a restored slice-06 booking. Publication follows under the continuing authorization.
 
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
@@ -42,7 +46,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
 | Revisions/cancellation/no-show | Complete and published in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
-| Preparation/handover/return/extension | Not started; 07 |
+| Preparation/handover/return/extension | Implemented and locally/independently verified in 07. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
 | Settlements, disputes and independent remainder | Not started; 08 |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
 | Support/receipts/internal notes | Not started; 10 |
@@ -136,3 +140,18 @@ The [product and acceptance matrices](/home/mohammed/MyFiles/Rentiva/03-architec
 | §8.8 isolated operation | 02 public browsing while closed, 04 top-up refusal, 05 both confirmation refusals and `test_date_move_reprices_and_requires_commercial_gate`; 06 also allows funded reductions while closed. Full isolated journey remains 14. |
 
 The next order remains 07 physical operations, 08 settlements/disputes, 09 external refunds and closure, 10 support, 11 delivery recovery, 12 assistant, 13 portal/contract, and 14 full journey. The first cancelled saved day is the only new policy clarification in 06. Refund headroom is a wallet-owned projection under the existing wallet lock; 07 must release it at actual handover. The revised agreements and durable notice remain in the original transaction boundary. O-01–O-05 remain open only where listed in the [plan](BUILD-PLAN.md#choices-needed-before-their-dependent-work).
+
+## Slice 07 verification
+
+| Rule | Verification added in 07 |
+|---|---|
+| §8.1 capacity | `test_a2_preparation_preserves_the_other_booking`, the maintenance/swap and confirmation/swap races, and the confirmation/extension race protect connected commitments. |
+| §8.2 atomic outcomes | The actual handover races against cancellation and no-show retain one state and financial result. `test_pickup_isolated_visual_id_and_no_partial_effect` checks refusal before a partial handover. |
+| §8.3 source-backed money | Per-slot return and clear inspection release the original deposit portions. `test_late_return_keeps_only_affected_deposit_for_review` preserves the deposit for the affected late unit. Runtime reconciles the wallet. |
+| §8.4 saved versions | Extension preserves retained price segments. The independent frozen-clock inspection test follows the supersedes chain. Repeated preparation invalidates the earlier acknowledgment even with a frozen clock. |
+| §8.5 privacy | Owner/other-customer/staff tests cover operations reads, photo scope, permission revocation and removal of team notes from owner responses. |
+| §8.6 server authority | Pickup expiry, replay and failure counters are checked by the service. Preparation captures the unit condition version and refuses a stale acknowledgment after return, inspection or inventory changes. |
+| §8.7 durable outcomes | Return replay identifies the existing physical record. The real Celery scan creates one late issue on repeat, and domain outcomes retain their notification intent. |
+| §8.8 isolation | The isolated operations verifier uses disposable PostgreSQL, Redis, private files and worker mail. Inspection-photo uploads require the default-disabled isolated setting. |
+
+The [slice report](reports/slice-07.md) records the full gate, runtime and measured performance. The next owning slice remains 08 for versioned settlement, objection and financial decision over the saved physical records.

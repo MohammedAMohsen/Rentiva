@@ -66,6 +66,7 @@ class EquipmentModel(models.Model):
     guide = models.JSONField(default=dict)
     status = models.CharField(max_length=16, choices=CatalogStatus, default=CatalogStatus.DRAFT)
     handling_minutes = models.PositiveIntegerField(default=0)
+    requires_pickup_id = models.BooleanField(default=False)
     policy = models.ForeignKey(
         "accounts.PolicyVersion",
         null=True,

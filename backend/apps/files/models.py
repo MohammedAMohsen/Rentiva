@@ -9,6 +9,7 @@ class FileObject(models.Model):
         AVATAR = "avatar"
         CATALOG_IMAGE = "catalog_image"
         TRANSFER_PROOF = "transfer_proof"
+        INSPECTION_PHOTO = "inspection_photo"
 
     class State(models.TextChoices):
         PENDING = "pending"

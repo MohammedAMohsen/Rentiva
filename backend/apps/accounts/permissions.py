@@ -23,6 +23,11 @@ class CanOperate(BasePermission):
         return has_grant(request.user, "operations")
 
 
+class CanCloseEmergency(BasePermission):
+    def has_permission(self, request, view):
+        return has_grant(request.user, "operations.emergency_close")
+
+
 class CanManageFinance(BasePermission):
     def has_permission(self, request, view):
         return has_grant(request.user, "finance")

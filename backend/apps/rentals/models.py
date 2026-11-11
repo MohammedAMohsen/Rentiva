@@ -22,6 +22,15 @@ class Unit(models.Model):
     serial_no = models.CharField(max_length=80, blank=True)
     physical_state = models.CharField(max_length=16, choices=State, default=State.READY)
     retired_at = models.DateTimeField(null=True, editable=False)
+    available_after = models.DateTimeField(null=True, editable=False)
+    latest_return_inspection = models.ForeignKey(
+        "Inspection",
+        null=True,
+        editable=False,
+        on_delete=models.PROTECT,
+        related_name="+",
+    )
+    condition_version = models.UUIDField(default=uuid.uuid4, editable=False)
 
     class Meta:
         ordering = ["asset_no", "pk"]
@@ -117,9 +126,25 @@ class Allocation(models.Model):
     unit = models.ForeignKey(Unit, on_delete=models.PROTECT)
     period = DateTimeRangeField()
     active = models.BooleanField(default=True)
+    handed_over_at = models.DateTimeField(null=True, editable=False)
+    due_at = models.DateTimeField(null=True, editable=False)
 
     class Meta:
+        indexes = [
+            models.Index(
+                fields=["unit", "due_at"],
+                name="active_handed_unit_due_idx",
+                condition=Q(active=True, handed_over_at__isnull=False),
+            ),
+        ]
         constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(handed_over_at__isnull=True, due_at__isnull=True)
+                    | Q(handed_over_at__isnull=False, due_at__isnull=False)
+                ),
+                name="allocation_handover_has_due_at",
+            ),
             models.CheckConstraint(
                 condition=Q(
                     period__isempty=False,
@@ -238,6 +263,9 @@ class Booking(models.Model):
         CONFIRMED = "confirmed"
         PREPARING = "preparing"
         HANDED_OVER = "handed_over"
+        PARTIAL_RETURN = "partial_return"
+        INSPECTION = "inspection"
+        CLOSED = "closed"
         CANCELLED = "cancelled"
         NO_SHOW = "no_show"
 
@@ -249,13 +277,16 @@ class Booking(models.Model):
     state = models.CharField(max_length=16, choices=State, default=State.CONFIRMED)
     created_at = models.DateTimeField(auto_now_add=True)
     no_show_at = models.DateTimeField(null=True)
+    prepared_at = models.DateTimeField(null=True, editable=False)
+    closed_at = models.DateTimeField(null=True, editable=False)
 
     class Meta:
         ordering = ["-created_at", "-id"]
         indexes = [
             models.Index(fields=["customer", "-created_at", "-id"]),
             models.Index(
-                fields=["no_show_at", "id"], name="booking_no_show_due_idx",
+                fields=["no_show_at", "id"],
+                name="booking_no_show_due_idx",
                 condition=Q(state__in=["confirmed", "preparing"]),
             ),
         ]
@@ -282,6 +313,8 @@ class Revision(models.Model):
 
     @property
     def result_state(self):
+        if self.change_id and self.change.kind == BookingChange.Kind.EXTEND:
+            return self.change.difference["operational_state"]
         if self.change_id and self.change.kind == BookingChange.Kind.NO_SHOW:
             return Booking.State.NO_SHOW
         if self.change_id and not self.agreement["items"]:
@@ -295,8 +328,10 @@ class Revision(models.Model):
                 condition=Q(due_at__gt=models.F("pickup_at")), name="revision_period_valid"
             ),
             models.CheckConstraint(
-                condition=(Q(quote__isnull=False, change__isnull=True)
-                           | Q(quote__isnull=True, change__isnull=False)),
+                condition=(
+                    Q(quote__isnull=False, change__isnull=True)
+                    | Q(quote__isnull=True, change__isnull=False)
+                ),
                 name="revision_one_origin",
             ),
         ]
@@ -305,6 +340,7 @@ class Revision(models.Model):
 class BookingChange(models.Model):
     class Kind(models.TextChoices):
         AMEND = "amend"
+        EXTEND = "extend"
         CANCEL = "cancel"
         COMPANY_INABILITY = "company_inability"
         NO_SHOW = "no_show"
@@ -381,5 +417,113 @@ class OperationIntent(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["actor", "action", "key"], name="actor_operation_key_unique"
+            ),
+        ]
+
+
+class PickupCode(models.Model):
+    booking = models.OneToOneField(Booking, on_delete=models.PROTECT)
+    digest = models.CharField(max_length=64, blank=True, editable=False)
+    recipient_name = models.CharField(max_length=301, blank=True)
+    prepared_at = models.DateTimeField()
+    issued_at = models.DateTimeField()
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True)
+    failed_since = models.DateTimeField(null=True)
+    failures = models.PositiveSmallIntegerField(default=0)
+
+
+class ReturnRecord(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    allocation = models.OneToOneField(
+        Allocation,
+        on_delete=models.PROTECT,
+        related_name="return_record",
+    )
+    returned_at = models.DateTimeField()
+    due_at = models.DateTimeField()
+    inspect_by = models.DateTimeField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+
+
+class Inspection(models.Model):
+    class Kind(models.TextChoices):
+        HANDOVER = "handover"
+        RETURN = "return"
+
+    class Result(models.TextChoices):
+        CLEAR = "clear"
+        MISSING = "missing"
+        DAMAGED = "damaged"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    allocation = models.ForeignKey(Allocation, on_delete=models.PROTECT, related_name="inspections")
+    kind = models.CharField(max_length=12, choices=Kind)
+    result = models.CharField(max_length=12, choices=Result)
+    recorded_at = models.DateTimeField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    accessories = models.JSONField(default=list)
+    condition = models.CharField(max_length=500)
+    customer_note = models.CharField(max_length=500, blank=True)
+    team_note = models.CharField(max_length=500, blank=True)
+    correction_reason = models.CharField(max_length=500, blank=True)
+    supersedes = models.OneToOneField("self", null=True, on_delete=models.PROTECT)
+    unit_condition_version = models.UUIDField(null=True, editable=False)
+
+    class Meta:
+        indexes = [models.Index(fields=["allocation", "kind", "-recorded_at"])]
+
+
+class InspectionPhoto(models.Model):
+    file = models.OneToOneField("files.FileObject", on_delete=models.PROTECT)
+    booking = models.ForeignKey(Booking, on_delete=models.PROTECT)
+    inspection = models.ForeignKey(
+        Inspection, null=True, on_delete=models.PROTECT, related_name="photos"
+    )
+
+
+class OperationalIssue(models.Model):
+    class Kind(models.TextChoices):
+        LATE = "late"
+        LATE_REVIEW = "late_review"
+        DAMAGED = "damaged"
+        MISSING = "missing"
+        INSPECTION_OVERDUE = "inspection_overdue"
+
+    booking = models.ForeignKey(Booking, on_delete=models.PROTECT)
+    allocation = models.ForeignKey(Allocation, on_delete=models.PROTECT)
+    kind = models.CharField(max_length=24, choices=Kind)
+    opened_at = models.DateTimeField()
+    closed_at = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["allocation", "kind"],
+                condition=Q(closed_at__isnull=True),
+                name="active_allocation_issue_unique",
+            ),
+        ]
+        indexes = [models.Index(fields=["booking", "closed_at"])]
+
+
+class EmergencyClosure(models.Model):
+    period = DateTimeRangeField()
+    reason = models.CharField(max_length=500)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [GistIndex(fields=["period"], name="emergency_closure_period_idx")]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(
+                    period__isempty=False,
+                    period__lower_inf=False,
+                    period__upper_inf=False,
+                    period__lower_inc=True,
+                    period__upper_inc=False,
+                ),
+                name="emergency_closure_bounded_range",
             ),
         ]

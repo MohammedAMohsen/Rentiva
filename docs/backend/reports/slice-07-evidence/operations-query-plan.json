@@ -1,0 +1,14 @@
+{
+  "postgresql": "18.6",
+  "scope": "EXPLAIN (ANALYZE, BUFFERS) of the operations day count with 5000 synthetic bookings",
+  "before_union": {
+    "estimated_cost": 107835.15,
+    "execution_ms": 93.363,
+    "jit_ms": 65.404
+  },
+  "after_union": {
+    "estimated_cost": 2181.21,
+    "execution_ms": 15.473,
+    "jit": false
+  }
+}

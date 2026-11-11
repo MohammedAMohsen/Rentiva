@@ -167,6 +167,10 @@ Start with the reviewed difference and preserved source references; then commit 
 
 At successful handover, release the booking's refundable-rent headroom using `adjust_refundable_rent` under the wallet lock in the same transaction; before handover, slice 06 maintains it from the active agreement. Test the handover/cancellation race with the actual pickup action and wallet projection.
 
+**Build sequence.** Start with scoped operations reads and assignment under the existing model and unit locks. Prove that preparation rejects the unsafe A/B choice and accepts the safe one. Then add pickup verification and atomic handover, including the booking-lock races with cancellation and no-show. Record each physical return and inspection, keeping unsafe units blocked and releasing the original hold allocation for a cleared unit. Extend preview/commit for the units still out and test the race for new capacity. Finish with the operations risk list, Postman, the full gate and an independent review.
+
+The [owner-approved pickup-code and isolated inspection-evidence policies](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) govern this implementation.
+
 ### 08 — Versioned settlements and disputes
 
 **Goal:** the customer can inspect and dispute a precisely versioned late/damage/missing-item claim before a human financial decision.
@@ -270,8 +274,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
 | 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
 | 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
-| 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete and published 2026-11-10 at `72b6199`; local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
-| 07–14 | Record separately before each authorized slice | Not started |
+| 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
+| 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Implemented and verified 2026-11-11. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. Publication follows. |
+| 08–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -300,7 +305,7 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
 | First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
 | O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
-| O-02 | [Transfer proof values and access](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) are approved for isolated slice 04 work. Live transfer proof, retention and any PDF inspection await separate review. | Live transfer proof; evidence policy in 07/10 and closure in 09 |
+| O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) and [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) are approved for their isolated slices. Live evidence, production retention and any PDF inspection await separate review. | Live evidence; support evidence in 10 and closure in 09 |
 | Financial channel scope | The synthetic uniqueness key and manual matching are approved for slice 04. Confirm how the live collection institution identifies one transfer and verifies and masks refund sources. | Live transfer matching and 09 refund destinations |
 | O-04 | Owner supplies support hours/reminder/delayed-support-mail timings. Arabic fallback with English/account preference stays approved. | 10–11 configured schedules |
 | O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
@@ -332,4 +337,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 06 is published at `72b6199`. The local gate, independent review, scheduled full-system review and GitHub CI passed. See the [report](reports/slice-06.md) and [publication](PUBLICATION.md#slice-06). Stop before slice 07 pending owner acceptance and request. Independent review and successful-slice publication authorizations continue throughout Stage 05.
+**Current checkpoint.** Slice 07 is implemented and passed its local gate, independent review and isolated runtime under the [approved policies](#07--preparation-handover-and-partial-returns). See the [report](reports/slice-07.md). Publish the reviewed work under the continuing authorization and verify CI, then stop for owner review before 08.

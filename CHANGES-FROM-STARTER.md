@@ -156,3 +156,9 @@ Rentiva adds a source-backed wallet, private proof-linked manual top-ups, immuta
 - Rentals now records reviewed changes against a base revision and saves retained price segments with their original references. Confirmation checks the reviewed difference under the booking, inventory and wallet locks before saving the next revision.
 - Wallet returns are linked to the original allocation. A late cancellation or no-show keeps the first cancelled saved day for each affected slot, capped by the rent paid for that slot's cancelled days. Reductions and company inability still settle while the commercial gate is closed.
 - A no-show worker acts on a booking ID and current revision after the saved pickup-day closing time. Financial effects refer to the same recorded event. Result recovery stays scoped to the customer or the currently authorized Operations actor who submitted the action.
+
+## 2026-11-10 — Stage 05 slice 07: physical operations
+
+- Rentals adds checked assignment, prepared condition acknowledgment, single-use pickup codes, per-unit return and inspection, and operations day/calendar views. Handover and pre-handover refunds share the booking and wallet locks.
+- Inspection photos reuse the private file pipeline, with the approved isolated retention and resource-specific access rules. Return holds use the original funding allocations. Potential late or condition claims remain linked to physical records for slice 08.
+- An extension reuses booking preview/commit and saves current-rate segments for outstanding units only. Emergency closures suspend affected no-show decisions and preserve the intervals needed for settlement review.
