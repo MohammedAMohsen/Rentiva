@@ -18,6 +18,7 @@ from apps.wallet.ledger import MAX_MINOR
 from .availability import Availability, check_availability
 from .calendar import RentalCalendar, RentalSettingsUnavailable
 from .cart import CartConflict, find_cart, lock_cart_owner, normalized_lines, resolve_lines
+from .closures import validate_open_windows
 from .models import Cart, MergeIntent, Quote
 
 
@@ -33,6 +34,7 @@ class QuoteConflict(APIException):
 def date_availability(configuration, models, start, end, now):
     calendar = RentalCalendar.from_configuration(configuration)
     days = calendar.validate_dates(start, end, now)
+    validate_open_windows(calendar, start, end)
     pickup_at = calendar.instant(start, calendar.pickup_start)
     requested = {}
     statuses = {}
