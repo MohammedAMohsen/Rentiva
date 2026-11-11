@@ -52,6 +52,13 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42871844822](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822) passed on that checkpoint. Both test modes, the strict audit and schema checks, and all six isolated HTTP/worker exercises passed. [Run and step evidence](reports/slice-06-evidence/github-code-ci.json) records the result.
 - The following metadata commit records publication and CI. It changes documentation and evidence only. Use the live remote ref and GitHub Actions for its closing status.
 
+## Slice 07
+
+- The [local gate](reports/slice-07-evidence/gate.json) and [independent review](reviews/slice-07-review-1.md) passed on 2026-11-11 with 351 tests discovered in each mode. The default mode retained the two original Axes skips. Both local and independent isolated runtime checks passed 64 comparisons, including the real worker and Postman flow. The operations day/calendar p95 measurements met the approved targets.
+- The initial publication was `ced84296e826053c963b7a3c8eb63eef84f30bea`. The staging list omitted the already-reviewed `quotes.py` changes. Follow-up [`2fd54775c0f61800192fb838dbc90ac56662ce7e`](https://github.com/MohammedAMohsen/Rentiva/commit/2fd54775c0f61800192fb838dbc90ac56662ce7e) published that file. The [publication preflight](reports/slice-07-evidence/publication-preflight.json) verifies that all 187 published Python sources match the independent reviewed snapshot. Both pushes used ordinary history-preserving updates to the private `main`.
+- [GitHub CI run 42985180319](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) passed on the complete code checkpoint `2fd5477`. Both test modes, strict audit/schema checks and all seven isolated runtime exercises passed. [Run and step evidence](reports/slice-07-evidence/github-code-ci.json) records the result.
+- The following metadata commit records publication and CI. It changes documentation and evidence only. Use the live remote ref and GitHub Actions for its closing status.
+
 ## Next-session handoff
 
-Review the [slice 06 report](reports/slice-06.md) and [progress](PROGRESS.md). Start 07 after the owner accepts 06 and requests it. The [slice 07 plan](BUILD-PLAN.md#07--preparation-handover-and-partial-returns) covers preparation, handover, partial returns, inspection and extension, including the handover lock and wallet refund headroom follow-through.
+Review the [slice 07 report](reports/slice-07.md) and [progress](PROGRESS.md). Start 08 after the owner accepts 07 and requests it. The [slice 08 plan](BUILD-PLAN.md#08--versioned-settlements-and-disputes) covers versioned settlement, objections, human finance decisions and the independent amount beyond the remaining held deposit. Preserve the physical return records, condition versions, original funding references and emergency-closure intervals supplied by 07.

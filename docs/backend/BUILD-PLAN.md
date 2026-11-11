@@ -19,6 +19,8 @@ On 2026-11-08, after slice 01 passed, the owner explicitly instructed “ارف�
 
 Publication state and immutable checkpoints are recorded in [PUBLICATION.md](PUBLICATION.md). This authorizes repository publication, not deployment, live providers, commercial opening or unapproved tools/architecture changes.
 
+On 2026-11-11 the owner explicitly reconfirmed commit/push of slice 07 and publication of its CI evidence in the current session after automatic approval review required a current-session statement. This reconfirmation covers the reviewed slice and its publication records.
+
 ## Entry checkpoint
 
 | Item | Verified state |
@@ -275,7 +277,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
 | 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
 | 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
-| 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Implemented and verified 2026-11-11. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. Publication follows. |
+| 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-07). |
 | 08–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -337,4 +339,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 07 is implemented and passed its local gate, independent review and isolated runtime under the [approved policies](#07--preparation-handover-and-partial-returns). See the [report](reports/slice-07.md). Publish the reviewed work under the continuing authorization and verify CI, then stop for owner review before 08.
+**Current checkpoint.** Slice 07 is published at `2fd5477` with passing local, independent, runtime and GitHub CI checks under the [approved policies](#07--preparation-handover-and-partial-returns). See the [report](reports/slice-07.md) and [publication](PUBLICATION.md#slice-07). Stop for owner review before 08.

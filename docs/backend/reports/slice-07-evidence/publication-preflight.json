@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-11",
+  "code_commit": "2fd54775c0f61800192fb838dbc90ac56662ce7e",
+  "reviewed_python_files": 187,
+  "all_published_python_sources_match_independent_snapshot": true,
+  "publication_sequence": [
+    "ced84296e826053c963b7a3c8eb63eef84f30bea",
+    "2fd54775c0f61800192fb838dbc90ac56662ce7e"
+  ],
+  "followup_reason": "The initial staging list omitted the already-reviewed quotes.py changes; the follow-up publishes that file with its reviewed hash."
+}
