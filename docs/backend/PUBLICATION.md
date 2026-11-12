@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-10. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-12. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -59,6 +59,14 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - [GitHub CI run 42985180319](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) passed on the complete code checkpoint `2fd5477`. Both test modes, strict audit/schema checks and all seven isolated runtime exercises passed. [Run and step evidence](reports/slice-07-evidence/github-code-ci.json) records the result.
 - The following metadata commit records publication and CI. It changes documentation and evidence only. Use the live remote ref and GitHub Actions for its closing status.
 
+## Slice 08
+
+- The owner accepted 07 and authorized 08 on 2026-11-12. The [start snapshot](slice-08-start.json) records clean local and live remote main at `0c7f4b7`.
+- The [ten-command local gate](reports/slice-08-evidence/gate.json) and [independent review](reviews/slice-08-review-1.md) passed with 376 tests per mode; the default retained the two inherited Axes skips. Local and independent isolated runtime runs each passed 65 checks and six performance measurements. The independent review closed one critical and three error findings; no blocking findings remain.
+- Code checkpoint [`b6b19d45800988def6169dc2b9e2dce5c337cc38`](https://github.com/MohammedAMohsen/Rentiva/commit/b6b19d45800988def6169dc2b9e2dce5c337cc38) was pushed normally to the private `main`; the live remote ref matched it after push. The [preflight](reports/slice-08-evidence/publication-preflight.json) verifies all 236 reviewed non-document files against the worktree and Git index. The same hashes were checked against the committed source before push; no source was omitted.
+- [GitHub CI run 43207006136](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43207006136) passed on that code checkpoint using Python 3.12/PostgreSQL 16. Both 376-test modes, strict audit and schema, and all eight isolated HTTP/worker exercises passed. [Run and step evidence](reports/slice-08-evidence/github-code-ci.json) and [actual test summary](reports/slice-08-evidence/github-code-ci-summary.txt) record the result.
+- The following metadata commit records publication and CI without changing the reviewed product source. Use the live remote ref and GitHub Actions for its closing status. Stop before 09 for owner review.
+
 ## Next-session handoff
 
-Review the [slice 07 report](reports/slice-07.md) and [progress](PROGRESS.md). Start 08 after the owner accepts 07 and requests it. The [slice 08 plan](BUILD-PLAN.md#08--versioned-settlements-and-disputes) covers versioned settlement, objections, human finance decisions and the independent amount beyond the remaining held deposit. Preserve the physical return records, condition versions, original funding references and emergency-closure intervals supplied by 07.
+Review the [slice 08 report](reports/slice-08.md) and [progress](PROGRESS.md). Start 09 only after the owner accepts 08 and requests it. The [slice 09 plan](BUILD-PLAN.md#09--external-refunds-reconciliation-and-account-closure) covers reviewed external refund destinations, reconciliation and final account closure. Resolve the isolated destination and O-02 closure/retention policies before their dependent work. Preserve outstanding independent amounts, disputes, evidence and original funding references.

@@ -4,7 +4,7 @@ Updated 2026-11-12.
 
 ## Checkpoint
 
-The owner accepted closure of slice 07 and authorized slice 08 on 2026-11-12. The §11 light restart read the plan, decisions and owning reading set. Local and live remote main were clean at `0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`. [Slice 08 start](slice-08-start.json) records the boundary. Implementation, the ten-command local gate and [independent review](reviews/slice-08-review-1.md) passed: 376 tests per mode, with two inherited default skips. Both isolated runtime runs passed 65 checks and six performance measurements. Authorized Git publication and CI verification are in progress. Stop before 09 for owner review.
+The owner accepted closure of slice 07 and authorized slice 08 on 2026-11-12. The §11 light restart read the plan, decisions and owning reading set. Local and live remote main were clean at `0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`. [Slice 08 start](slice-08-start.json) records the boundary. Slice 08 is complete and published at `b6b19d4`. The ten-command local gate and [independent review](reviews/slice-08-review-1.md) passed: 376 tests per mode, with two inherited default skips. Both isolated runtime runs passed 65 checks and six performance measurements. [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43207006136) passed both test modes and all eight isolated runtime exercises. See the [publication record](PUBLICATION.md#slice-08). Stop before 09 for owner review.
 
 The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
 
@@ -51,7 +51,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
 | Revisions/cancellation/no-show | Complete and published in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
 | Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
-| Settlements, disputes and independent remainder | Implemented in 08; full local gate, independent review and local/independent runtime passed. Git publication and CI verification are in progress. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
+| Settlements, disputes and independent remainder | Complete and published in 08 at `b6b19d4`; full local gate, independent review, local/independent runtime and GitHub CI passed. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
 | Support/receipts/internal notes | Not started; 10 |
 | Durable notifications/channels/recovery | 04 commits top-up result, inbox and pending email intent together. Booking reuses them in 05. Dispatch and recovery follow in 11. |
