@@ -1,8 +1,10 @@
 # Stage 05 progress
 
-Updated 2026-11-11.
+Updated 2026-11-12.
 
 ## Checkpoint
+
+The owner accepted closure of slice 07 and authorized slice 08 on 2026-11-12. The §11 light restart read the plan, decisions and owning reading set. Local and live remote main were clean at `0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`. [Slice 08 start](slice-08-start.json) records the boundary. Implementation, the ten-command local gate and [independent review](reviews/slice-08-review-1.md) passed: 376 tests per mode, with two inherited default skips. Both isolated runtime runs passed 65 checks and six performance measurements. Authorized Git publication and CI verification are in progress. Stop before 09 for owner review.
 
 The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
 
@@ -16,7 +18,7 @@ Slice 07 began with the §11 light restart from [clean local and live main](slic
 
 The owner requested resuming the interrupted slice on 2026-11-11. All work was preserved. The resumed review fixed stale condition acknowledgment after a physical return or inventory change and removed timestamp ordering from inspection revision selection. The final [local gate](reports/slice-07-evidence/gate.json) found 351 tests per mode, [runtime](reports/slice-07-evidence/runtime.json) passed 64 checks, and the [independent review](reviews/slice-07-review-1.md) passed with the same test counts and a restored slice-06 booking.
 
-The owner explicitly authorized commit/push of 07 and its CI records in this session. Slice 07 is published at `2fd5477`, with passing [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) for both test modes and all seven isolated runtime exercises. The [publication record](PUBLICATION.md#slice-07) preserves the initial commit, the follow-up that included the omitted reviewed quote validation, and the verified source hashes. Stop before 08 for owner review.
+The owner explicitly authorized commit/push of 07 and its CI records in that session. Slice 07 is published at `2fd5477`, with passing [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) for both test modes and all seven isolated runtime exercises. The [publication record](PUBLICATION.md#slice-07) preserves the initial commit, the follow-up that included the omitted reviewed quote validation, and the verified source hashes. The owner subsequently accepted 07 and authorized 08 as recorded above.
 
 The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
@@ -49,7 +51,7 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
 | Revisions/cancellation/no-show | Complete and published in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
 | Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
-| Settlements, disputes and independent remainder | Not started; 08 |
+| Settlements, disputes and independent remainder | Implemented in 08; full local gate, independent review and local/independent runtime passed. Git publication and CI verification are in progress. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
 | External refunds/reconciliation/final closure | Not started; 09; closure also needs O-02 |
 | Support/receipts/internal notes | Not started; 10 |
 | Durable notifications/channels/recovery | 04 commits top-up result, inbox and pending email intent together. Booking reuses them in 05. Dispatch and recovery follow in 11. |
@@ -156,4 +158,19 @@ The next order remains 07 physical operations, 08 settlements/disputes, 09 exter
 | §8.7 durable outcomes | Return replay identifies the existing physical record. The real Celery scan creates one late issue on repeat, and domain outcomes retain their notification intent. |
 | §8.8 isolation | The isolated operations verifier uses disposable PostgreSQL, Redis, private files and worker mail. Inspection-photo uploads require the default-disabled isolated setting. |
 
-The [slice report](reports/slice-07.md) records the full gate, runtime and measured performance. The next owning slice remains 08 for versioned settlement, objection and financial decision over the saved physical records.
+The [slice report](reports/slice-07.md) records the full gate, runtime and measured performance. Slice 08 builds versioned settlement, objection and financial decision over these saved physical records.
+
+## Slice 08 verification
+
+| Rule | Verification added in 08 |
+|---|---|
+| §8.1 capacity | Settlements do not allocate units or restore physical readiness. `test_partial_return_settlement_cannot_spend_another_units_deposit` follows a partial return without changing the other allocation. |
+| §8.2 atomic outcomes | `test_publication_is_atomic_when_notification_fails` proves rollback. Three real PostgreSQL lock races cover a new revision versus a stale decision, a decision before revision, and repeated current decision. |
+| §8.3 source-backed money | A14 covers S1/D1/S2/D2 and spent released funds. Reduced assessments refund original collected allocations. A separate record holds the amount beyond the unit's remaining deposit; no other unit, booking or new top-up funds it. The headroom test preserves later settlement refunds at the bigint limit. |
+| §8.4 saved versions | Previous revisions, line facts, calendar version, evidence and original disputes remain readable. A new revision receives a complete local three-workday window; explicit ancestor resolutions are required. |
+| §8.5 privacy | Owner, finance, operations and revoked-grant tests cover current/history reads, operation recovery and private evidence downloads. Foreign inspections and all-clear damage claims are refused. |
+| §8.6 server authority | Hour/24-hour boundaries and closure union are computed from saved rental facts. The current revision and deadline are reread under the booking lock. The scanner flags human review without deciding or debiting. |
+| §8.7 durable outcomes | Publication commits details, evidence references, inbox notification and delivery intent together. Operation keys recover committed publication, dispute and decision results without repeating financial movements. |
+| §8.8 isolation | Both implementer and independent reviewer exercised the 20-request Postman flow and real worker in disposable PostgreSQL/Redis/Nginx environments: 65 functional checks each. The local guide confines deadline staging to disposable fixture databases. |
+
+See the [slice 08 report](reports/slice-08.md) for current gate/review/publication status. Slice 09 owns external refund, reconciliation and closure; approved closure/retention and refund-destination policies are required before their dependent work.

@@ -11909,6 +11909,1898 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 08 — Versioned settlements and disputes",
+      "item": [
+        {
+          "name": "01 Publish S1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-publish-s1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/",
+            "description": "Publish S1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 0,\n  \"reason\": \"Synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"30\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Publish S1",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-publish-s1"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Publish S1",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 0,\n  \"reason\": \"Synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"30\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1,\n  \"total_minor\": \"30\",\n  \"current_held_minor\": \"30\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-publish-s1"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Publish S1",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 0,\n  \"reason\": \"Synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"30\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "02 Inspect current claim",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+            "description": "Inspect current claim"
+          },
+          "response": [
+            {
+              "name": "Inspect current claim",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Inspect current claim"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1,\n  \"total_minor\": \"30\"\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Inspect current claim"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "03 Other owner cannot inspect",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+            "description": "Other owner cannot inspect"
+          },
+          "response": [
+            {
+              "name": "Other owner cannot inspect",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Other owner cannot inspect"
+              },
+              "status": "Refused",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"code\": \"not_found\"}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Other owner cannot inspect"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "04 Operations cannot decide finance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/",
+            "description": "Operations cannot decide finance"
+          },
+          "response": [
+            {
+              "name": "Operations cannot decide finance",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Operations cannot decide finance"
+              },
+              "status": "Refused",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"code\": \"permission_denied\"}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Operations cannot decide finance"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "05 Dispute S1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-dispute-s1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+            "description": "Dispute S1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 1,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s1}}\",\n      \"amount_minor\": \"30\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Dispute S1",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-dispute-s1"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+                "description": "Dispute S1",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 1,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s1}}\",\n      \"amount_minor\": \"30\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"amount_minor\": \"30\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-dispute-s1"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+                "description": "Dispute S1",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 1,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s1}}\",\n      \"amount_minor\": \"30\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "06 Publish S2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-publish-s2"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revise/",
+            "description": "Publish S2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 1,\n  \"reason\": \"Updated synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"70\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Publish S2",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-publish-s2"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revise/",
+                "description": "Publish S2",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 1,\n  \"reason\": \"Updated synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"70\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 2,\n  \"total_minor\": \"70\",\n  \"current_held_minor\": \"30\",\n  \"independent_minor\": \"40\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-publish-s2"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revise/",
+                "description": "Publish S2",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_id\": \"{{settlement_booking_id}}\",\n  \"allocation_id\": \"{{settlement_allocation_id}}\",\n  \"expected_revision\": 1,\n  \"reason\": \"Updated synthetic repair estimate\",\n  \"lines\": [\n    {\n      \"kind\": \"damaged\",\n      \"amount_minor\": \"70\",\n      \"rationale\": \"Repair of damaged case, wear excluded\",\n      \"evidence\": [\n        \"{{settlement_photo_id}}\"\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "07 Reject stale S1 decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-old-decision"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+            "description": "Reject stale S1 decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 1,\n  \"assessed_minor\": \"30\",\n  \"rationale\": \"Old decision must fail\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Reject stale S1 decision",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-old-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Reject stale S1 decision",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 1,\n  \"assessed_minor\": \"30\",\n  \"rationale\": \"Old decision must fail\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Refused",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"settlement_revision_conflict\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-old-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Reject stale S1 decision",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 1,\n  \"assessed_minor\": \"30\",\n  \"rationale\": \"Old decision must fail\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "08 Read original S1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+            "description": "Read original S1"
+          },
+          "response": [
+            {
+              "name": "Read original S1",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+                "description": "Read original S1"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1,\n  \"total_minor\": \"30\"\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+                "description": "Read original S1"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "09 Finance reads original dispute",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+            "description": "Finance reads original dispute"
+          },
+          "response": [
+            {
+              "name": "Finance reads original dispute",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+                "description": "Finance reads original dispute"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/revisions/{{settlement_revision_s1}}/",
+                "description": "Finance reads original dispute"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "10 Dispute S2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-dispute-s2"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+            "description": "Dispute S2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 2,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s2}}\",\n      \"amount_minor\": \"70\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Dispute S2",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-dispute-s2"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+                "description": "Dispute S2",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s2}}\",\n      \"amount_minor\": \"70\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"amount_minor\": \"70\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-dispute-s2"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/disputes/",
+                "description": "Dispute S2",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"reason\": \"Synthetic cost dispute\",\n  \"lines\": [\n    {\n      \"line_id\": \"{{settlement_line_s2}}\",\n      \"amount_minor\": \"70\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "11 Recover published result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/operations/slice08-publish-s2/?action=publish",
+            "description": "Recover published result"
+          },
+          "response": [
+            {
+              "name": "Recover published result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/operations/slice08-publish-s2/?action=publish",
+                "description": "Recover published result"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"action\": \"publish\"\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/operations/slice08-publish-s2/?action=publish",
+                "description": "Recover published result"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "12 Refuse decision before deadline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-final-decision"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+            "description": "Refuse decision before deadline",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Refuse decision before deadline",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Refuse decision before deadline",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Refused",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"dispute_window_open\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Refuse decision before deadline",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "13 Owner requests evidence reference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+            "description": "Owner requests evidence reference"
+          },
+          "response": [
+            {
+              "name": "Owner requests evidence reference",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+                "description": "Owner requests evidence reference"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+                "description": "Owner requests evidence reference"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "14 Owner downloads evidence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{settlement_photo_reference}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-download/",
+            "description": "Owner downloads evidence"
+          },
+          "response": [
+            {
+              "name": "Owner downloads evidence",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{settlement_photo_reference}}"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-download/",
+                "description": "Owner downloads evidence"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": null
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{settlement_photo_reference}}"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-download/",
+                "description": "Owner downloads evidence"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "15 Other owner cannot read evidence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+            "description": "Other owner cannot read evidence"
+          },
+          "response": [
+            {
+              "name": "Other owner cannot read evidence",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+                "description": "Other owner cannot read evidence"
+              },
+              "status": "Refused",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"code\": \"not_found\"}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/files/{{settlement_photo_id}}/inspection-reference/",
+                "description": "Other owner cannot read evidence"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "16 Decide current revision after deadline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-final-decision"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+            "description": "Finance only. After the current deadline, resolve both disputes and assess 50. In a disposable fixture only, use the documented stage_decision_fixture before this request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Decide current revision after deadline",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Finance only. After the current deadline, resolve both disputes and assess 50. In a disposable fixture only, use the documented stage_decision_fixture before this request.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"assessed_minor\": \"50\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Finance only. After the current deadline, resolve both disputes and assess 50. In a disposable fixture only, use the documented stage_decision_fixture before this request.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "17 Recover same decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "slice08-final-decision"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+            "description": "Recover same decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Recover same decision",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Recover same decision",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"assessed_minor\": \"50\"\n}"
+            },
+            {
+              "name": "Conflicting or unauthorized request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice08-final-decision"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/{{settlement_case_id}}/decide/",
+                "description": "Recover same decision",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_revision\": 2,\n  \"assessed_minor\": \"50\",\n  \"rationale\": \"Human review accepts repair cost 50 and resolves both objections\",\n  \"resolved_disputes\": [\n    \"{{settlement_dispute_s1}}\",\n    \"{{settlement_dispute_s2}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"settlement_revision_conflict\", \"detail\": \"Review the current settlement.\"}"
+            }
+          ]
+        },
+        {
+          "name": "18 Read final amounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+            "description": "Read final amounts"
+          },
+          "response": [
+            {
+              "name": "Read final amounts",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Read final amounts"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"current_held_minor\": \"0\",\n  \"collected_minor\": \"30\",\n  \"independent\": {\n    \"amount_minor\": \"20\",\n    \"collected_minor\": \"0\",\n    \"state\": \"due\"\n  }\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/{{settlement_case_id}}/",
+                "description": "Read final amounts"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "19 Owner claim list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/settlements/",
+            "description": "Owner claim list"
+          },
+          "response": [
+            {
+              "name": "Owner claim list",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/",
+                "description": "Owner claim list"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/settlements/",
+                "description": "Owner claim list"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        },
+        {
+          "name": "20 Finance claim list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/settlements/",
+            "description": "Finance claim list"
+          },
+          "response": [
+            {
+              "name": "Finance claim list",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Finance claim list"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1\n}"
+            },
+            {
+              "name": "Resource outside current scope",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/settlements/",
+                "description": "Finance claim list"
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": "{\"detail\": \"Not found.\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

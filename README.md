@@ -146,3 +146,22 @@ See the [isolated Postman and worker guide](docs/backend/SLICE-06-LOCAL.md).
 - An authorized emergency closure overlapping a saved pickup window sends the booking to operations review and suspends automated no-show. Inspection photos use private, current-resource download authorization and the isolated policy.
 
 See the [isolated operations and Postman guide](docs/backend/SLICE-07-LOCAL.md).
+
+## Stage 05 slice 08 API
+
+- Owners read `/api/v1/settlements/`, `/{case_id}/`, and
+  `/{case_id}/revisions/{revision_id}/`. The history list is
+  `/{case_id}/revisions/`. Details distinguish publication snapshots from current
+  held, collected and independent amounts.
+- Finance publishes at `POST /api/v1/staff/settlements/`, then uses
+  `/{case_id}/revise/` and `/{case_id}/decide/`. Each mutation carries an
+  `Idempotency-Key` and expected revision. Finance history uses the same
+  `revisions/` paths under `/staff/settlements/`.
+- The owner posts disputed current line amounts and a reason to
+  `/settlements/{case_id}/disputes/`. Open ancestral disputes remain attached to
+  their original revisions and must be explicitly reviewed in the current decision.
+- `GET /settlements/operations/{key}/?action=publish|dispute|decide` recovers an
+  owned committed result with current authorization. The deadline scanner only
+  marks cases for review. No timer debits money or collects independent debt.
+
+See the [isolated Postman and worker guide](docs/backend/SLICE-08-LOCAL.md).

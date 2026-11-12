@@ -61,9 +61,25 @@ def _write_entry(
     return entry
 
 
+def settlement_refund_headroom(wallet):
+    effects = wallet.entries.filter(
+        kind__in=[
+            LedgerEntry.Kind.SETTLEMENT,
+            LedgerEntry.Kind.SETTLEMENT_REFUND,
+        ]
+    ).aggregate(held=Sum("delta_held", default=0), available=Sum("delta_available", default=0))
+    return -effects["held"] - effects["available"]
+
+
 def credit_transfer(wallet, actor, transfer):
     # Leave room for paid rent that can return before handover.
-    balance = wallet.available_minor + wallet.held_minor + wallet.refundable_rent_minor
+    # A later human correction can refund a settlement charge to its original source.
+    balance = (
+        wallet.available_minor
+        + wallet.held_minor
+        + wallet.refundable_rent_minor
+        + settlement_refund_headroom(wallet)
+    )
     if balance + transfer.amount_minor > MAX_MINOR:
         raise MoneyConflict()
     source = FundingSource.objects.create(
@@ -155,7 +171,14 @@ def adjust_refundable_rent(wallet, delta):
     if not delta:
         return
     refundable = wallet.refundable_rent_minor + delta
-    if refundable < 0 or wallet.available_minor + wallet.held_minor + refundable > MAX_MINOR:
+    if (
+        refundable < 0
+        or wallet.available_minor
+        + wallet.held_minor
+        + refundable
+        + settlement_refund_headroom(wallet)
+        > MAX_MINOR
+    ):
         raise LedgerBalanceError("Refundable rent does not agree with the wallet balance.")
     wallet.refundable_rent_minor = refundable
     wallet.save(update_fields=["refundable_rent_minor"])

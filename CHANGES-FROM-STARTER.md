@@ -162,3 +162,16 @@ Rentiva adds a source-backed wallet, private proof-linked manual top-ups, immuta
 - Rentals adds checked assignment, prepared condition acknowledgment, single-use pickup codes, per-unit return and inspection, and operations day/calendar views. Handover and pre-handover refunds share the booking and wallet locks.
 - Inspection photos reuse the private file pipeline, with the approved isolated retention and resource-specific access rules. Return holds use the original funding allocations. Potential late or condition claims remain linked to physical records for slice 08.
 - An extension reuses booking preview/commit and saves current-rate segments for outstanding units only. Emergency closures suspend affected no-show decisions and preserve the intervals needed for settlement review.
+
+## Stage 05 slice 08 — versioned settlements
+
+Add immutable published claim revisions, per-line disputes, explicit human
+financial decisions and linked source movements. Each returned allocation has
+its own claim case. Publication and dispute release only the remaining original
+deposit allocations; a higher revised assessment creates an independent
+remainder without recapturing released money. Corrected decisions refund their
+original settlement allocations. Account notices and pending delivery records
+commit with each result. Private photo cleanup preserves open claims and
+independent amounts. The deadline worker only flags human review. Owner/finance
+history and replay APIs, Postman and an isolated worker/proxy exercise accompany
+the change. No provider or commercial configuration was activated.

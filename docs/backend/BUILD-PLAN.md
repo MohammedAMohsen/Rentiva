@@ -182,6 +182,8 @@ The [owner-approved pickup-code and isolated inspection-evidence policies](ARCHI
 - Dependencies: 07 and durable notifications. Rules §8.2/3/4/5/7, IDEA-01/06 and Q-03. Finish: isolation; hour/24-hour late boundaries, emergency-closure interval union and partial returns; third business day's **end of local date**, including after hours; material change restarts the full window. A14 covers S1/S2/D1/D2, 100/30/70 with 30 held and independent 40, spent released funds, reduced claim, stale decision versus new revision, and repeated current decision. No recapture of released funds, negative balance or timer settlement. Postman: publish/inspect/dispute/revise/reject old decision/resolve.
 - Read: `07`, `09`, `10`, `11`, ADR-002/003/004/005/007. New tools: none; explain version/deadline semantics in report 07. Implementer + independent reviewer for settlement/source/deadline correctness.
 
+**Slice 08 execution.** Owner accepted 07 and authorized 08 on 2026-11-12. Start at [slice-08-start.json](slice-08-start.json). Build models/calculation, then atomic services/APIs. One fresh independent reviewer runs the complete protocol with emphasis on sources, deadlines and competing revisions. Each case covers one returned allocation, keeping partial returns financially separate. Acceptance: A14, real PostgreSQL races, Postman/worker exercise, bounded reads, full gate and independent pass. No new dependency or live integration.
+
 ### 09 — External refunds, reconciliation and account closure
 
 **Goal:** eligible money returns to reviewed funding destinations without duplicate sending, and closing an account preserves outstanding obligations/history.
@@ -278,7 +280,8 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
 | 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
 | 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-07). |
-| 08–14 | Record separately before each authorized slice | Not started |
+| 08 | [`0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`](slice-08-start.json); clean local and live remote main | Implemented 2026-11-12; full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. Git publication and CI verification in progress. |
+| 09–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -339,4 +342,4 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Current checkpoint.** Slice 07 is published at `2fd5477` with passing local, independent, runtime and GitHub CI checks under the [approved policies](#07--preparation-handover-and-partial-returns). See the [report](reports/slice-07.md) and [publication](PUBLICATION.md#slice-07). Stop for owner review before 08.
+**Current checkpoint.** Slice 08 implementation, the full local gate and independent review passed. Git publication and CI verification are in progress. See the [report](reports/slice-08.md). Stop for owner review before 09; no 09 implementation is authorized yet.

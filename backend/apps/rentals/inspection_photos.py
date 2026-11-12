@@ -13,6 +13,7 @@ from apps.accounts.access import lock_access
 from apps.files.models import FileObject
 from apps.files.services import FileNotReady, verified_image_response
 from apps.files.storage import private_storage
+from apps.wallet.models import Dispute, SettlementCase, SettlementDecision, SettlementLine
 
 from .booking import BookingConflict
 from .models import Booking, Inspection, InspectionPhoto, OperationalIssue
@@ -80,13 +81,13 @@ def _read_photo(actor, file_id):
     grants = access.grants if access else ()
     if photo.booking.customer_id == actor.pk or "operations" in grants:
         return photo.file
-    if (
-        "finance" in grants
-        and OperationalIssue.objects.filter(
+    if "finance" in grants and (
+        OperationalIssue.objects.filter(
             allocation_id=photo.inspection.allocation_id,
             kind__in=CLAIM_KINDS,
             closed_at__isnull=True,
         ).exists()
+        or SettlementLine.objects.filter(evidence=photo).exists()
     ):
         return photo.file
     raise NotFound()
@@ -154,6 +155,15 @@ def cleanup_inspection_photo(file_id):
         return True
     if booking.closed_at is None:
         return False
+    cases = SettlementCase.objects.filter(booking=booking)
+    if (
+        cases.filter(independent__amount_minor__gt=0).exclude(independent__state="closed").exists()
+        or cases.exclude(current_revision__decision__isnull=False).exists()
+        or Dispute.objects.filter(
+            revision__case__booking=booking, resolved_at__isnull=True
+        ).exists()
+    ):
+        return False
     claims = OperationalIssue.objects.filter(booking=booking, kind__in=CLAIM_KINDS)
     if claims.filter(closed_at__isnull=True).exists():
         return False
@@ -163,8 +173,11 @@ def cleanup_inspection_photo(file_id):
         kind=Inspection.Kind.RETURN,
         supersedes__isnull=False,
     ).aggregate(latest=Max("recorded_at"))["latest"]
+    last_decision = SettlementDecision.objects.filter(revision__case__booking=booking).aggregate(
+        latest=Max("decided_at")
+    )["latest"]
     retention_start = max(
-        value for value in (booking.closed_at, last_review, last_correction) if value
+        value for value in (booking.closed_at, last_review, last_correction, last_decision) if value
     )
     if retention_start + PHOTO_RETENTION > now:
         return False

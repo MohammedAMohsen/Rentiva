@@ -323,6 +323,7 @@ REST_FRAMEWORK = {
         'file_upload': os.getenv('FILE_UPLOAD_RATE', '10/min'),
         'topup_submit': '5/hour',
         'topup_review': '30/min',
+        'settlement': '30/min',
     },
 }
 
@@ -536,6 +537,7 @@ for setting_name, setting_value in (
     if setting_value <= 0:
         raise ImproperlyConfigured(f'{setting_name} must be positive.')
 CELERY_BEAT_SCHEDULE.update({
+    'scan-settlement-deadlines': {'task': 'apps.wallet.tasks.scan_settlement_deadlines', 'schedule': 60.0},
     'cleanup-guest-carts': {'task': 'apps.rentals.tasks.cleanup_guest_carts', 'schedule': 3600.0},
     'scan-booking-no-shows': {'task': 'apps.rentals.tasks.scan_booking_no_shows', 'schedule': 60.0},
     'scan-operational-issues': {'task': 'apps.rentals.tasks.scan_operational_issues', 'schedule': 60.0},

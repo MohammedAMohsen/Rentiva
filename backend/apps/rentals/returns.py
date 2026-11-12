@@ -10,6 +10,7 @@ from rest_framework.exceptions import ValidationError
 from apps.notifications.services import record_result
 from apps.wallet.booking_adjustments import release_inspected_deposit
 from apps.wallet.ledger import LedgerBalanceError, lock_booking_wallet
+from apps.wallet.models import SettlementCase
 
 from .booking import BookingConflict
 from .calendar import RentalCalendar
@@ -165,7 +166,9 @@ def inspect_return(actor, booking_id, allocation_id, values):
             and unit.physical_state == Unit.State.MAINTENANCE
         ):
             unit.physical_state = Unit.State.READY
-        if not pending_issues.exists():
+        if not pending_issues.exists() and not SettlementCase.objects.filter(
+            allocation=allocation
+        ).exists():
             wallet = lock_booking_wallet(booking.customer)
             if wallet is None and allocation.slot.deposit_minor:
                 raise LedgerBalanceError("The deposit wallet is missing.")

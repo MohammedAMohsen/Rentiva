@@ -121,6 +121,8 @@ class LedgerEntry(models.Model):
         RENT_REFUND = "rent_refund"
         HOLD = "hold"
         RELEASE = "release"
+        SETTLEMENT = "settlement"
+        SETTLEMENT_REFUND = "settlement_refund"
 
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT, related_name="entries")
@@ -204,3 +206,16 @@ class TopUpCorrection(models.Model):
                 name="correction_reversal_entry",
             ),
         ]
+
+
+from .settlement_models import (  # noqa: E402,F401
+    Dispute,
+    DisputeReview,
+    IndependentSettlement,
+    SettlementCase,
+    SettlementDecision,
+    SettlementLine,
+    SettlementMovement,
+    SettlementOperation,
+    SettlementRevision,
+)

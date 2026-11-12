@@ -8,6 +8,7 @@ class NotificationSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     kind = serializers.CharField(source="event.kind")
     resource_id = serializers.UUIDField(source="event.resource_ref")
+    occurrence_id = serializers.UUIDField(source="event.occurrence_ref", allow_null=True)
     created_at = serializers.DateTimeField()
     read_at = serializers.DateTimeField(allow_null=True)
 
