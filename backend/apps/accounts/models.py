@@ -12,8 +12,9 @@ import uuid
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser, UserManager
+from django.core.exceptions import PermissionDenied
 from django.core.validators import RegexValidator
-from django.db import models
+from django.db import models, transaction
 from django.db.models.functions import Lower
 
 
@@ -62,6 +63,8 @@ class User(AbstractUser):
         ),
     )
 
+    closed_at = models.DateTimeField(null=True, editable=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -80,6 +83,7 @@ class User(AbstractUser):
             models.UniqueConstraint(Lower("email"), name="user_email_ci_unique"),
         ]
 
+    @transaction.atomic
     def save(self, *args, **kwargs):
         """A banned account cannot be active.
 
@@ -87,7 +91,11 @@ class User(AbstractUser):
         there left `is_active` alone — the account kept working. update_fields
         has to grow to match, or the change is computed and never written.
         """
-        if self.is_banned and self.is_active:
+        if self.pk and User.objects.select_for_update(no_key=True).filter(
+            pk=self.pk
+        ).values_list("closed_at", flat=True).first():
+            raise PermissionDenied("A closed account cannot be modified or reopened.")
+        if (self.is_banned or self.closed_at) and self.is_active:
             self.is_active = False
             update_fields = kwargs.get("update_fields")
             if update_fields is not None and "is_active" not in update_fields:

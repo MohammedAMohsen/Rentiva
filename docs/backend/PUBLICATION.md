@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-12. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-13. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -66,7 +66,25 @@ GitHub reported inherited checkout/setup-python Node20 deprecation (runner force
 - Code checkpoint [`b6b19d45800988def6169dc2b9e2dce5c337cc38`](https://github.com/MohammedAMohsen/Rentiva/commit/b6b19d45800988def6169dc2b9e2dce5c337cc38) was pushed normally to the private `main`; the live remote ref matched it after push. The [preflight](reports/slice-08-evidence/publication-preflight.json) verifies all 236 reviewed non-document files against the worktree and Git index. The same hashes were checked against the committed source before push; no source was omitted.
 - [GitHub CI run 43207006136](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43207006136) passed on that code checkpoint using Python 3.12/PostgreSQL 16. Both 376-test modes, strict audit and schema, and all eight isolated HTTP/worker exercises passed. [Run and step evidence](reports/slice-08-evidence/github-code-ci.json) and [actual test summary](reports/slice-08-evidence/github-code-ci-summary.txt) record the result.
 - The following metadata commit records publication and CI without changing the reviewed product source. Use the live remote ref and GitHub Actions for its closing status. Stop before 09 for owner review.
+- Closing metadata checkpoint `9a7f788ac11ed1f682852c707bae8af48113ba66` matched clean local/live main and passed [CI run 43208089269](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43208089269), reverified on 2026-11-13. The owner accepted closure of 08 that day and requested the 09 policy review/handoff only.
 
-## Next-session handoff
+## Historical handoff before slice 09
 
-Review the [slice 08 report](reports/slice-08.md) and [progress](PROGRESS.md). Start 09 only after the owner accepts 08 and requests it. The [slice 09 plan](BUILD-PLAN.md#09--external-refunds-reconciliation-and-account-closure) covers reviewed external refund destinations, reconciliation and final account closure. Resolve the isolated destination and O-02 closure/retention policies before their dependent work. Preserve outstanding independent amounts, disputes, evidence and original funding references.
+The owner accepted 08 and explicitly approved the full detailed S09-D1/D2/D3 policies for the isolated environment on 2026-11-13. Read the [slice 09 handoff](PROGRESS.md#slice-09-handoff), [approved plan](BUILD-PLAN.md#slice-09-decisions-approved-on-2026-11-13), [approval record](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved), and [08 report](reports/slice-08.md). Do not request those policy approvals again. At that preparation checkpoint 09 was unstarted; the owner subsequently gave the explicit new-session start instruction on 2026-11-13. Preserve outstanding independent amounts, disputes, evidence and original funding references.
+
+The owner explicitly instructed preserving the four local handoff/approval files (BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md and PUBLICATION.md) and including them with the **first successful slice 09 publication** under the established full-gate, independent/periodic-review and scoped commit/push procedure. They were preserved at the actual 09 start in slice-09-start.json and reports/slice-09-evidence/starting-handoff.patch; successful 09 publication includes them. This earlier documentation-only boundary does not supersede the later explicit implementation instruction.
+
+
+## Slice 09
+
+- The owner authorized implementation on 2026-11-13 under the approved isolated
+  S09-D1/D2/D3 policies. The light restart verified main/closing CI at `9a7f788`;
+  the four saved local handoff edits are preserved in the start snapshot/patch.
+- The local ten-command gate passed 421 tests in each mode, retaining two inherited
+  default Axes skips. Runtime passed 153 checks and 12 performance measurements.
+- [Independent complete-protocol and periodic system review](reviews/slice-09-review-2.md)
+  passed. All six findings are closed. Its 47-file manifest covers all 46 changed
+  execution files and OpenAPI, with no source drift. Private-main publication
+  proceeds under the continuing authorization; remote/CI results follow here.
+- This records Git publication work only; deployment, live channels, commercial
+  opening and slice 10 remain outside this session's completion actions.

@@ -35,3 +35,22 @@ def flag_settlement_review(case_id):
         and not SettlementDecision.objects.filter(revision=revision).exists()
     ):
         SettlementRevision.objects.filter(pk=revision.pk).update(review_due=True)
+
+
+@shared_task
+def scan_refund_attempts():
+    from datetime import timedelta
+
+    from .models import RefundAttempt
+    from .refund_processing import recover_refund_attempt
+
+    count = 0
+    for identifier in (
+        RefundAttempt.objects.filter(
+            part__state="processing", started_at__lte=timezone.now() - timedelta(minutes=15)
+        )
+        .order_by("started_at", "pk")
+        .values_list("pk", flat=True)[:100]
+    ):
+        count += recover_refund_attempt(identifier)
+    return count

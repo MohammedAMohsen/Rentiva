@@ -101,9 +101,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -143,9 +143,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -192,9 +192,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -234,9 +234,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -288,9 +288,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -341,9 +341,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -363,7 +363,9 @@ paths:
       - jwtAuth: []
       responses:
         '204':
-          description: No response body
+          description: Account closed and sessions revoked.
+        '409':
+          description: Resolve blockers, or isolated closure is disabled.
   /api/v1/auth/users/activation/:
     post:
       operationId: auth_users_activation_create
@@ -380,9 +382,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -441,6 +443,42 @@ paths:
               schema:
                 $ref: '#/components/schemas/CustomUser'
           description: ''
+  /api/v1/auth/users/closure/:
+    get:
+      operationId: auth_users_closure_retrieve
+      description: |-
+        Djoser's user endpoints plus four of our own, under /api/v1/auth/.
+
+        Inherited, and worth knowing about because they exist whether or not
+        anyone writes a line for them:
+
+            POST   users/                      register
+            POST   users/activation/           activate from the mailed link
+            POST   users/resend_activation/
+            POST   users/reset_password/       ask for a reset link
+            POST   users/reset_password_confirm/
+            POST   users/set_password/         change (needs current_password)
+            GET    users/me/                   the signed-in account
+            DELETE users/me/                   password-protected isolated closure
+
+        Closure is enabled only with the approved isolated retention workflow.
+        Current-password proof is retained, including for Google-only accounts:
+        they must set a password first. Nothing cascades through historical data.
+
+        The **kwargs on every custom action below is required: the API version
+        arrives as a URL keyword argument.
+      tags:
+      - auth
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountClosureReview'
+          description: ''
   /api/v1/auth/users/confirm-email-change/:
     post:
       operationId: auth_users_confirm_email_change_create
@@ -457,9 +495,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -502,9 +540,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -534,9 +572,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -569,9 +607,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -616,9 +654,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -662,9 +700,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -694,9 +732,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -743,9 +781,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -792,9 +830,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -874,9 +912,9 @@ paths:
             POST   users/reset_password_confirm/
             POST   users/set_password/         change (needs current_password)
             GET    users/me/                   the signed-in account
-            DELETE users/me/                   password proof, then 409 closure guard
+            DELETE users/me/                   password-protected isolated closure
 
-        Closure remains unavailable until the stage 05 retention workflow exists.
+        Closure is enabled only with the approved isolated retention workflow.
         Current-password proof is retained, including for Google-only accounts:
         they must set a password first. Nothing cascades through historical data.
 
@@ -2098,6 +2136,376 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/refunds/:
+    get:
+      operationId: refunds_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - refunds
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRefundList'
+          description: ''
+    post:
+      operationId: refunds_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - refunds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDetail'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDetail'
+          description: ''
+  /api/v1/refunds/{id}/:
+    get:
+      operationId: refunds_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refunds
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDetail'
+          description: ''
+  /api/v1/refunds/{id}/consent/:
+    post:
+      operationId: refunds_consent_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refunds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDetail'
+          description: ''
+  /api/v1/refunds/{id}/preview/:
+    post:
+      operationId: refund_destination_repreview
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refunds
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundPreview'
+          description: ''
+  /api/v1/refunds/operations/{key}/:
+    get:
+      operationId: refunds_operations_retrieve
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: key
+        schema:
+          type: string
+        required: true
+      tags:
+      - refunds
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDetail'
+          description: ''
+  /api/v1/refunds/preview/:
+    post:
+      operationId: refunds_preview_create
+      tags:
+      - refunds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundPreview'
+          description: ''
+  /api/v1/settlements/:
+    get:
+      operationId: settlements_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - settlements
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSettlementSummaryList'
+          description: ''
+  /api/v1/settlements/{case_id}/:
+    get:
+      operationId: settlements_retrieve
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - settlements
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+          description: ''
+  /api/v1/settlements/{case_id}/disputes/:
+    post:
+      operationId: settlements_disputes_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - settlements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisputeInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DisputeInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DisputeInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+          description: ''
+  /api/v1/settlements/{case_id}/revisions/:
+    get:
+      operationId: settlements_revisions_list
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - settlements
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSettlementSummaryList'
+          description: ''
+  /api/v1/settlements/{case_id}/revisions/{revision_id}/:
+    get:
+      operationId: settlements_revisions_retrieve
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: revision_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - settlements
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+          description: ''
+  /api/v1/settlements/operations/{key}/:
+    get:
+      operationId: settlements_operations_retrieve
+      parameters:
+      - in: query
+        name: action
+        schema:
+          enum:
+          - publish
+          - dispute
+          - decide
+          type: string
+          minLength: 1
+        description: |-
+          * `publish` - publish
+          * `dispute` - dispute
+          * `decide` - decide
+        required: true
+      - in: path
+        name: key
+        schema:
+          type: string
+        required: true
+      tags:
+      - settlements
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementOperation'
           description: ''
   /api/v1/staff/bookings/:
     get:
@@ -3323,6 +3731,273 @@ paths:
               schema:
                 $ref: '#/components/schemas/QuoteConflict'
           description: ''
+  /api/v1/staff/refund-parts/{id}/match/:
+    post:
+      operationId: staff_refund_parts_match_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundMatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundMatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundMatchRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundPart'
+          description: ''
+  /api/v1/staff/refund-parts/{id}/reject/:
+    post:
+      operationId: staff_refund_parts_reject_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundReasonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundReasonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundReasonRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundPart'
+          description: ''
+  /api/v1/staff/refund-parts/{id}/report/:
+    post:
+      operationId: staff_refund_parts_report_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundReportRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundReportRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundReportRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundPart'
+          description: ''
+  /api/v1/staff/refund-parts/{id}/start/:
+    post:
+      operationId: staff_refund_parts_start_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundPart'
+          description: ''
+  /api/v1/staff/refund-report/:
+    get:
+      operationId: staff_refund_report_retrieve
+      parameters:
+      - in: query
+        name: export
+        schema:
+          type: boolean
+      - in: query
+        name: reconcile
+        schema:
+          type: boolean
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundSummary'
+          description: ''
+  /api/v1/staff/refund-sources/:
+    get:
+      operationId: staff_refund_sources_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRefundSourceList'
+          description: ''
+  /api/v1/staff/refund-sources/{source_id}/destination/:
+    post:
+      operationId: staff_refund_sources_destination_create
+      parameters:
+      - in: path
+        name: source_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundDestinationInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundDestinationInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundDestinationInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundDestination'
+          description: ''
+  /api/v1/staff/refunds/:
+    get:
+      operationId: staff_refunds_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRefundList'
+          description: ''
+  /api/v1/staff/refunds/{id}/:
+    get:
+      operationId: staff_refunds_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundDetail'
+          description: ''
   /api/v1/staff/settings/:
     get:
       operationId: staff_settings_retrieve
@@ -3363,6 +4038,216 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Operating'
+          description: ''
+  /api/v1/staff/settlements/:
+    get:
+      operationId: staff_settlements_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSettlementSummaryList'
+          description: ''
+    post:
+      operationId: staff_settlements_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+          description: ''
+  /api/v1/staff/settlements/{case_id}/:
+    get:
+      operationId: staff_settlements_retrieve
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+          description: ''
+  /api/v1/staff/settlements/{case_id}/decide/:
+    post:
+      operationId: staff_settlements_decide_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecisionInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecisionInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+          description: ''
+  /api/v1/staff/settlements/{case_id}/revise/:
+    post:
+      operationId: staff_settlements_revise_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublishSettlementRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+          description: ''
+  /api/v1/staff/settlements/{case_id}/revisions/:
+    get:
+      operationId: staff_settlements_revisions_list
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSettlementSummaryList'
+          description: ''
+  /api/v1/staff/settlements/{case_id}/revisions/{revision_id}/:
+    get:
+      operationId: staff_settlements_revisions_retrieve
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: revision_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
           description: ''
   /api/v1/staff/team/:
     get:
@@ -4107,6 +4992,18 @@ components:
       - accessory_model
       - quantity
       - relation
+    AccountClosureReview:
+      type: object
+      properties:
+        eligible:
+          type: boolean
+        blockers:
+          type: array
+          items:
+            type: string
+      required:
+      - blockers
+      - eligible
     Activation:
       type: object
       description: |-
@@ -5421,6 +6318,35 @@ components:
       description: |-
         * `cart` - cart
         * `phone` - phone
+    ClaimLineInputKindEnum:
+      enum:
+      - damaged
+      - missing
+      type: string
+      description: |-
+        * `damaged` - damaged
+        * `missing` - missing
+    ClaimLineInputRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/ClaimLineInputKindEnum'
+        amount_minor:
+          type: string
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 500
+        evidence:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 8
+      required:
+      - amount_minor
+      - kind
+      - rationale
     Closure:
       type: object
       properties:
@@ -5686,6 +6612,146 @@ components:
       - first_name
       - last_name
       - username
+    Decision:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        settlement_revision:
+          type: string
+          format: uuid
+          readOnly: true
+        assessed_minor:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - assessed_minor
+      - decided_at
+      - id
+      - rationale
+      - settlement_revision
+    DecisionInputRequest:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          minimum: 1
+        assessed_minor:
+          type: string
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 500
+        resolved_disputes:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+      required:
+      - assessed_minor
+      - expected_revision
+      - rationale
+      - resolved_disputes
+    Dispute:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        settlement_revision:
+          type: string
+          format: uuid
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        lines:
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - amount_minor
+      - created_at
+      - id
+      - lines
+      - reason
+      - resolved_at
+      - settlement_revision
+    DisputeInputRequest:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/DisputedLineRequest'
+      required:
+      - expected_revision
+      - lines
+      - reason
+    DisputeReview:
+      type: object
+      properties:
+        dispute_id:
+          type: string
+          format: uuid
+          readOnly: true
+        reviewed_revision_id:
+          type: string
+          format: uuid
+          readOnly: true
+        decision_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        dispute:
+          allOf:
+          - $ref: '#/components/schemas/Dispute'
+          readOnly: true
+      required:
+      - decision_id
+      - dispute
+      - dispute_id
+      - reviewed_revision_id
+    DisputedLineRequest:
+      type: object
+      properties:
+        line_id:
+          type: string
+          format: uuid
+        amount_minor:
+          type: string
+      required:
+      - amount_minor
+      - line_id
     File:
       type: object
       properties:
@@ -5801,6 +6867,45 @@ components:
       - cache
       - database
       - status
+    Independent:
+      type: object
+      properties:
+        originating_revision_id:
+          type: string
+          format: uuid
+          readOnly: true
+        current_assessment_revision_id:
+          type: string
+          format: uuid
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        collected_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/IndependentStateEnum'
+          readOnly: true
+      required:
+      - amount_minor
+      - collected_minor
+      - current_assessment_revision_id
+      - originating_revision_id
+      - state
+    IndependentStateEnum:
+      enum:
+      - under_review
+      - disputed
+      - due
+      - closed
+      type: string
+      description: |-
+        * `under_review` - Under review
+        * `disputed` - Disputed
+        * `due` - Due
+        * `closed` - Closed
     Inspection:
       type: object
       properties:
@@ -5993,6 +7098,9 @@ components:
       - rent_refund
       - hold
       - release
+      - settlement
+      - settlement_refund
+      - external_refund
       type: string
       description: |-
         * `topup` - Topup
@@ -6001,6 +7109,9 @@ components:
         * `rent_refund` - Rent Refund
         * `hold` - Hold
         * `release` - Release
+        * `settlement` - Settlement
+        * `settlement_refund` - Settlement Refund
+        * `external_refund` - External Refund
     LineQuantityRequest:
       type: object
       properties:
@@ -6249,6 +7360,10 @@ components:
         resource_id:
           type: string
           format: uuid
+        occurrence_id:
+          type: string
+          format: uuid
+          nullable: true
         created_at:
           type: string
           format: date-time
@@ -6260,6 +7375,7 @@ components:
       - created_at
       - id
       - kind
+      - occurrence_id
       - read_at
       - resource_id
     Operating:
@@ -6764,6 +7880,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/QuoteSummary'
+    PaginatedRefundList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Refund'
+    PaginatedRefundSourceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundSource'
     PaginatedSectorList:
       type: object
       required:
@@ -6787,6 +7949,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Sector'
+    PaginatedSettlementSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SettlementSummary'
     PaginatedSpecificationList:
       type: object
       required:
@@ -7690,6 +8875,38 @@ components:
       - key
       - kind
       - labels
+    PublishSettlementRequest:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        allocation_id:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_revision:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+        inspection_id:
+          type: string
+          format: uuid
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClaimLineInputRequest'
+      required:
+      - allocation_id
+      - booking_id
+      - expected_revision
+      - lines
+      - reason
     PurposeEnum:
       enum:
       - avatar
@@ -7811,6 +9028,489 @@ components:
       - quote_id
       - rent_minor
       - revision
+    Refund:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundState'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - amount_minor
+      - closed_at
+      - created_at
+      - currency
+      - exponent
+      - id
+      - state
+    RefundAmountRequest:
+      type: object
+      properties:
+        amount_minor:
+          type: string
+      required:
+      - amount_minor
+    RefundAttempt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        send_reference:
+          type: string
+          format: uuid
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+        reported_outcome:
+          type: string
+          readOnly: true
+        reported_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - destination_id
+      - id
+      - reported_at
+      - reported_outcome
+      - send_reference
+      - started_at
+    RefundConfirmRequest:
+      type: object
+      properties:
+        preview_id:
+          type: string
+          format: uuid
+      required:
+      - preview_id
+    RefundDestination:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        available:
+          type: boolean
+          readOnly: true
+        account:
+          type: string
+          readOnly: true
+        verification_reference:
+          type: string
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account
+      - available
+      - created_at
+      - id
+      - reason
+      - verification_reference
+      - version
+    RefundDestinationInputRequest:
+      type: object
+      properties:
+        transfer_reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        payer_reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        account:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        verification_reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+        available:
+          type: boolean
+          default: true
+        expected_version:
+          type: integer
+          maximum: 2147483646
+          minimum: 0
+      required:
+      - account
+      - expected_version
+      - payer_reference
+      - reason
+      - transfer_reference
+      - verification_reference
+    RefundDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundState'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundPart'
+          readOnly: true
+      required:
+      - amount_minor
+      - closed_at
+      - created_at
+      - currency
+      - exponent
+      - id
+      - parts
+      - state
+    RefundMatchOutcomeEnum:
+      enum:
+      - complete
+      - unsent
+      type: string
+      description: |-
+        * `complete` - complete
+        * `unsent` - unsent
+    RefundMatchRequest:
+      type: object
+      properties:
+        send_reference:
+          type: string
+          format: uuid
+        amount_minor:
+          type: string
+        currency:
+          type: string
+          minLength: 1
+          pattern: ^[A-Z]{3}$
+        destination_id:
+          type: string
+          format: uuid
+        outcome:
+          $ref: '#/components/schemas/RefundMatchOutcomeEnum'
+        verification_reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - amount_minor
+      - currency
+      - destination_id
+      - outcome
+      - reason
+      - send_reference
+      - verification_reference
+    RefundPart:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        source_id:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundState'
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          readOnly: true
+        destination_version:
+          type: integer
+          readOnly: true
+        masked_destination:
+          type: string
+          readOnly: true
+        consent_id:
+          type: string
+          format: uuid
+          readOnly: true
+        attempt:
+          allOf:
+          - $ref: '#/components/schemas/RefundAttempt'
+          readOnly: true
+          nullable: true
+        reason:
+          type: string
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - amount_minor
+      - attempt
+      - closed_at
+      - consent_id
+      - destination_id
+      - destination_version
+      - id
+      - masked_destination
+      - reason
+      - source_id
+      - state
+    RefundPreview:
+      type: object
+      properties:
+        state:
+          type: string
+          readOnly: true
+        preview_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        unverified_minor:
+          type: string
+          readOnly: true
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundPreviewPart'
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - amount_minor
+      - currency
+      - expires_at
+      - exponent
+      - parts
+      - preview_id
+      - state
+      - unverified_minor
+    RefundPreviewPart:
+      type: object
+      properties:
+        source_id:
+          type: integer
+          readOnly: true
+        part_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        amount_minor:
+          type: string
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        masked_destination:
+          type: string
+          readOnly: true
+      required:
+      - amount_minor
+      - destination_id
+      - masked_destination
+      - part_id
+      - source_id
+      - version
+    RefundReasonRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - reason
+    RefundReportOutcomeEnum:
+      enum:
+      - sent
+      - unknown
+      type: string
+      description: |-
+        * `sent` - sent
+        * `unknown` - unknown
+    RefundReportRequest:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/RefundReportOutcomeEnum'
+      required:
+      - outcome
+    RefundSource:
+      type: object
+      properties:
+        source_id:
+          type: integer
+          readOnly: true
+        transfer_reference:
+          type: string
+          readOnly: true
+        available_minor:
+          type: string
+          readOnly: true
+        held_minor:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        destination:
+          allOf:
+          - $ref: '#/components/schemas/RefundDestination'
+          readOnly: true
+          nullable: true
+      required:
+      - available_minor
+      - destination
+      - held_minor
+      - source_id
+      - state
+      - transfer_reference
+    RefundState:
+      enum:
+      - requested
+      - needs_consent
+      - processing
+      - sent
+      - unknown
+      - complete
+      - rejected
+      - partial
+      type: string
+      description: |-
+        * `requested` - Requested
+        * `needs_consent` - Needs Consent
+        * `processing` - Processing
+        * `sent` - Sent
+        * `unknown` - Unknown
+        * `complete` - Complete
+        * `rejected` - Rejected
+        * `partial` - Partial
+    RefundSummary:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundSummaryRow'
+          readOnly: true
+        reconciled:
+          type: boolean
+          readOnly: true
+      required:
+      - reconciled
+      - results
+    RefundSummaryRow:
+      type: object
+      properties:
+        currency:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        count:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+      required:
+      - amount_minor
+      - count
+      - currency
+      - state
     RelationEnum:
       enum:
       - rentable
@@ -8031,6 +9731,327 @@ components:
       - current_password
       - new_password
       - re_new_password
+    SettlementDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        case_id:
+          type: string
+          format: uuid
+          readOnly: true
+        booking_id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation_id:
+          type: integer
+          readOnly: true
+        revision:
+          type: integer
+          readOnly: true
+        current_revision:
+          type: string
+          format: uuid
+          readOnly: true
+        previous_revision_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+        deadline_exclusive_at:
+          type: string
+          format: date-time
+          readOnly: true
+        deadline_local_date:
+          type: string
+          format: date
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        currency_exponent:
+          type: integer
+          readOnly: true
+        total_minor:
+          type: string
+          readOnly: true
+        held_minor:
+          type: string
+          readOnly: true
+        independent_minor:
+          type: string
+          readOnly: true
+        review_due:
+          type: boolean
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        inspection_id:
+          type: string
+          format: uuid
+          readOnly: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/SettlementLine'
+          readOnly: true
+        disputes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Dispute'
+          readOnly: true
+        decision:
+          allOf:
+          - $ref: '#/components/schemas/Decision'
+          readOnly: true
+          nullable: true
+        independent:
+          allOf:
+          - $ref: '#/components/schemas/Independent'
+          readOnly: true
+          nullable: true
+        current_held_minor:
+          type: string
+          readOnly: true
+        collected_minor:
+          type: string
+          readOnly: true
+        dispute_reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/DisputeReview'
+          readOnly: true
+        movements:
+          type: array
+          items:
+            $ref: '#/components/schemas/SettlementMovement'
+          readOnly: true
+      required:
+      - allocation_id
+      - booking_id
+      - case_id
+      - collected_minor
+      - currency
+      - currency_exponent
+      - current_held_minor
+      - current_revision
+      - deadline_exclusive_at
+      - deadline_local_date
+      - decision
+      - dispute_reviews
+      - disputes
+      - held_minor
+      - id
+      - independent
+      - independent_minor
+      - inspection_id
+      - lines
+      - movements
+      - previous_revision_id
+      - published_at
+      - reason
+      - review_due
+      - revision
+      - timezone
+      - total_minor
+    SettlementEvidence:
+      type: object
+      properties:
+        file_id:
+          type: string
+          format: uuid
+          readOnly: true
+        inspection_id:
+          type: string
+          format: uuid
+          readOnly: true
+      required:
+      - file_id
+      - inspection_id
+    SettlementLine:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/SettlementLineKindEnum'
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+          readOnly: true
+        facts:
+          readOnly: true
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/SettlementEvidence'
+          readOnly: true
+      required:
+      - amount_minor
+      - evidence
+      - facts
+      - id
+      - kind
+      - rationale
+    SettlementLineKindEnum:
+      enum:
+      - late
+      - damaged
+      - missing
+      type: string
+      description: |-
+        * `late` - Late
+        * `damaged` - Damaged
+        * `missing` - Missing
+    SettlementMovement:
+      type: object
+      properties:
+        entry_id:
+          type: string
+          format: uuid
+          readOnly: true
+        revision_id:
+          type: string
+          format: uuid
+          readOnly: true
+        decision_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        kind:
+          type: string
+          readOnly: true
+        delta_available:
+          type: string
+          readOnly: true
+        delta_held:
+          type: string
+          readOnly: true
+      required:
+      - decision_id
+      - delta_available
+      - delta_held
+      - entry_id
+      - kind
+      - revision_id
+    SettlementOperation:
+      type: object
+      properties:
+        action:
+          type: string
+        result_ref:
+          type: string
+          format: uuid
+        case_id:
+          type: string
+          format: uuid
+        revision_id:
+          type: string
+          format: uuid
+      required:
+      - action
+      - case_id
+      - result_ref
+      - revision_id
+    SettlementSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        case_id:
+          type: string
+          format: uuid
+          readOnly: true
+        booking_id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation_id:
+          type: integer
+          readOnly: true
+        revision:
+          type: integer
+          readOnly: true
+        current_revision:
+          type: string
+          format: uuid
+          readOnly: true
+        previous_revision_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+        deadline_exclusive_at:
+          type: string
+          format: date-time
+          readOnly: true
+        deadline_local_date:
+          type: string
+          format: date
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        currency_exponent:
+          type: integer
+          readOnly: true
+        total_minor:
+          type: string
+          readOnly: true
+        held_minor:
+          type: string
+          readOnly: true
+        independent_minor:
+          type: string
+          readOnly: true
+        review_due:
+          type: boolean
+          readOnly: true
+      required:
+      - allocation_id
+      - booking_id
+      - case_id
+      - currency
+      - currency_exponent
+      - current_revision
+      - deadline_exclusive_at
+      - deadline_local_date
+      - held_minor
+      - id
+      - independent_minor
+      - previous_revision_id
+      - published_at
+      - review_due
+      - revision
+      - timezone
+      - total_minor
     SourceReturn:
       type: object
       properties:
@@ -8454,6 +10475,110 @@ components:
       - id
       - slug
       - status
+    StaffRefundDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundState'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffRefundPart'
+          readOnly: true
+      required:
+      - amount_minor
+      - closed_at
+      - created_at
+      - currency
+      - exponent
+      - id
+      - parts
+      - state
+    StaffRefundPart:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        source_id:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundState'
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          readOnly: true
+        destination_version:
+          type: integer
+          readOnly: true
+        masked_destination:
+          type: string
+          readOnly: true
+        consent_id:
+          type: string
+          format: uuid
+          readOnly: true
+        attempt:
+          allOf:
+          - $ref: '#/components/schemas/RefundAttempt'
+          readOnly: true
+          nullable: true
+        reason:
+          type: string
+          readOnly: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        destination:
+          allOf:
+          - $ref: '#/components/schemas/RefundDestination'
+          readOnly: true
+      required:
+      - amount_minor
+      - attempt
+      - closed_at
+      - consent_id
+      - destination
+      - destination_id
+      - destination_version
+      - id
+      - masked_destination
+      - reason
+      - source_id
+      - state
     StaffTopUpDetail:
       type: object
       properties:

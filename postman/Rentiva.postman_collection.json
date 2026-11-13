@@ -13801,6 +13801,2963 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 09 — Refunds, matching and closure",
+      "item": [
+        {
+          "name": "01 Preview oldest eligible sources",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/preview/",
+            "description": "Preview oldest eligible sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_minor\": \"150\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Preview oldest eligible sources",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview oldest eligible sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"150\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"ready\", \"amount_minor\": \"150\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview oldest eligible sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"150\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "02 Confirm source-backed refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-request"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/",
+            "description": "Confirm source-backed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Confirm source-backed refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-request"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm source-backed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [],
+              "body": "{\"amount_minor\": \"150\", \"state\": \"requested\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-request"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm source-backed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "03 Replay same refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-request"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/",
+            "description": "Replay same refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Replay same refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-request"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Replay same refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"amount_minor\": \"150\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-request"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Replay same refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "04 Other customer cannot open refund",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/{{refund_id}}/",
+            "description": "Other customer cannot open refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+          },
+          "response": [
+            {
+              "name": "Other customer cannot open refund",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_id}}/",
+                "description": "Other customer cannot open refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Refused",
+              "code": 404,
+              "header": [],
+              "body": "{\"code\": \"not_found\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_id}}/",
+                "description": "Other customer cannot open refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "05 Operations cannot read finance sources",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-sources/",
+            "description": "Operations cannot read finance sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+          },
+          "response": [
+            {
+              "name": "Operations cannot read finance sources",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/",
+                "description": "Operations cannot read finance sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Refused",
+              "code": 403,
+              "header": [],
+              "body": "{\"code\": \"permission_denied\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/",
+                "description": "Operations cannot read finance sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "06 Finance reads original funding sources",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-sources/",
+            "description": "Finance reads original funding sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+          },
+          "response": [
+            {
+              "name": "Finance reads original funding sources",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/",
+                "description": "Finance reads original funding sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"count\": 2}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/",
+                "description": "Finance reads original funding sources; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "07 Closure blocked by balances and refund",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/auth/users/me/",
+            "description": "Closure blocked by balances and refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Closure blocked by balances and refund",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/auth/users/me/",
+                "description": "Closure blocked by balances and refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Refused",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"account_closure_blocked\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/auth/users/me/",
+                "description": "Closure blocked by balances and refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "08 Reserve first send attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-start-first"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/start/",
+            "description": "Reserve first send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Reserve first send attempt",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-start-first"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/start/",
+                "description": "Reserve first send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"processing\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-start-first"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/start/",
+                "description": "Reserve first send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "09 Record sent first part",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-sent-first"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/report/",
+            "description": "Record sent first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"sent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Record sent first part",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-sent-first"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/report/",
+                "description": "Record sent first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"outcome\": \"sent\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"sent\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-sent-first"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/report/",
+                "description": "Record sent first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"outcome\": \"sent\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "10 Match completed first part",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-match-first"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/match/",
+            "description": "Match completed first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"100\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-first\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Match completed first part",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-first"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/match/",
+                "description": "Match completed first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"100\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-first\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"complete\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-first"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_first}}/match/",
+                "description": "Match completed first part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"100\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-first\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "11 Reserve second send attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-start-second"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+            "description": "Reserve second send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Reserve second send attempt",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-start-second"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+                "description": "Reserve second send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"processing\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-start-second"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+                "description": "Reserve second send attempt; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "12 Record unknown second result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-unknown-second"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/report/",
+            "description": "Record unknown second result; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"unknown\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Record unknown second result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-unknown-second"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/report/",
+                "description": "Record unknown second result; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"outcome\": \"unknown\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"unknown\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-unknown-second"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/report/",
+                "description": "Record unknown second result; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"outcome\": \"unknown\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "13 Recover attempt without resend",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-recover-second"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+            "description": "Recover attempt without resend; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Recover attempt without resend",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-recover-second"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+                "description": "Recover attempt without resend; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"unknown\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-recover-second"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/start/",
+                "description": "Recover attempt without resend; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "14 Refuse blind release of unknown",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-blind-reject"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/reject/",
+            "description": "Refuse blind release of unknown; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Cannot release an unknown transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Refuse blind release of unknown",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-blind-reject"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/reject/",
+                "description": "Refuse blind release of unknown; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Cannot release an unknown transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Refused",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"refund_matching_required\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-blind-reject"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/reject/",
+                "description": "Refuse blind release of unknown; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Cannot release an unknown transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "15 Match second part as proven unsent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-match-second"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/match/",
+            "description": "Match second part as proven unsent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"50\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"unsent\",\n  \"verification_reference\": \"slice09-match-second\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Match second part as proven unsent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-second"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/match/",
+                "description": "Match second part as proven unsent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"50\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"unsent\",\n  \"verification_reference\": \"slice09-match-second\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"rejected\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-second"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_second}}/match/",
+                "description": "Match second part as proven unsent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"50\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"unsent\",\n  \"verification_reference\": \"slice09-match-second\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "16 Preview small unattempted refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/preview/",
+            "description": "Preview small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_minor\": \"10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Preview small unattempted refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"ready\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "17 Confirm small unattempted refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-small"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/",
+            "description": "Confirm small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Confirm small unattempted refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-small"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [],
+              "body": "{\"amount_minor\": \"10\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-small"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm small unattempted refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "18 Reject an unattempted part",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-reject-small"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_small}}/reject/",
+            "description": "Reject an unattempted part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Synthetic transfer never attempted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Reject an unattempted part",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-reject-small"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_small}}/reject/",
+                "description": "Reject an unattempted part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Synthetic transfer never attempted\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"rejected\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-reject-small"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_small}}/reject/",
+                "description": "Reject an unattempted part; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Synthetic transfer never attempted\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "19 Preview remaining funds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/preview/",
+            "description": "Preview remaining funds; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_minor\": \"80\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Preview remaining funds",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview remaining funds; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"80\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"ready\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/preview/",
+                "description": "Preview remaining funds; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"80\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "20 Confirm final refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-final"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/",
+            "description": "Confirm final refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Confirm final refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-final"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm final refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "header": [],
+              "body": "{\"amount_minor\": \"80\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-final"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/",
+                "description": "Confirm final refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "21 Verify replacement for same original payee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-sources/{{refund_source_second}}/destination/",
+            "description": "Verify replacement for same original payee; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transfer_reference\": \"{{refund_transfer_second}}\",\n  \"payer_reference\": \"payer-runtime-second\",\n  \"account\": \"test-runtime-second-replacement\",\n  \"verification_reference\": \"slice09-replacement\",\n  \"reason\": \"Original unavailable; trusted same payee verified\",\n  \"expected_version\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Verify replacement for same original payee",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/{{refund_source_second}}/destination/",
+                "description": "Verify replacement for same original payee; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"transfer_reference\": \"{{refund_transfer_second}}\",\n  \"payer_reference\": \"payer-runtime-second\",\n  \"account\": \"test-runtime-second-replacement\",\n  \"verification_reference\": \"slice09-replacement\",\n  \"reason\": \"Original unavailable; trusted same payee verified\",\n  \"expected_version\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"version\": 2}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-sources/{{refund_source_second}}/destination/",
+                "description": "Verify replacement for same original payee; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"transfer_reference\": \"{{refund_transfer_second}}\",\n  \"payer_reference\": \"payer-runtime-second\",\n  \"account\": \"test-runtime-second-replacement\",\n  \"verification_reference\": \"slice09-replacement\",\n  \"reason\": \"Original unavailable; trusted same payee verified\",\n  \"expected_version\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "22 Refuse stale destination consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-stale-start"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+            "description": "Refuse stale destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Refuse stale destination consent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-stale-start"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+                "description": "Refuse stale destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Refused",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"refund_consent_required\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-stale-start"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+                "description": "Refuse stale destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "23 Preview changed destination",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/preview/",
+            "description": "Preview changed destination; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Preview changed destination",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/preview/",
+                "description": "Preview changed destination; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"ready\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/preview/",
+                "description": "Preview changed destination; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "24 Approve fresh destination consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-fresh-consent"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/consent/",
+            "description": "Approve fresh destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Approve fresh destination consent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-fresh-consent"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/consent/",
+                "description": "Approve fresh destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"requested\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-fresh-consent"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/refunds/{{refund_final_id}}/consent/",
+                "description": "Approve fresh destination consent; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "25 Reserve final send",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-final-start"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+            "description": "Reserve final send; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Reserve final send",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-final-start"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+                "description": "Reserve final send; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"processing\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-final-start"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/start/",
+                "description": "Reserve final send; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "26 Match final completed refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "slice09-match-final"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/match/",
+            "description": "Match final completed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"80\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-final\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Match final completed refund",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-final"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/match/",
+                "description": "Match final completed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"80\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-final\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"complete\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "slice09-match-final"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-parts/{{refund_part_final}}/match/",
+                "description": "Match final completed refund; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"send_reference\": \"{{refund_send_reference}}\",\n  \"amount_minor\": \"80\",\n  \"currency\": \"USD\",\n  \"destination_id\": \"{{refund_destination_id}}\",\n  \"outcome\": \"complete\",\n  \"verification_reference\": \"slice09-match-final\",\n  \"reason\": \"Trusted synthetic channel result; no live transfer\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "27 Export reconciled finance summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refund-report/?export=true&reconcile=true",
+            "description": "Export reconciled finance summary; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+          },
+          "response": [
+            {
+              "name": "Export reconciled finance summary",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-report/?export=true&reconcile=true",
+                "description": "Export reconciled finance summary; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"reconciled\": true}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-report/?export=true&reconcile=true",
+                "description": "Export reconciled finance summary; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "28 Close eligible zero-balance account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/auth/users/me/",
+            "description": "Close eligible zero-balance account; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Close eligible zero-balance account",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/auth/users/me/",
+                "description": "Close eligible zero-balance account; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 204,
+              "header": [],
+              "body": null
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/auth/users/me/",
+                "description": "Close eligible zero-balance account; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{refund_current_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "29 Old access token is immediately refused",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/wallet/",
+            "description": "Old access token is immediately refused; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+          },
+          "response": [
+            {
+              "name": "Old access token is immediately refused",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "Old access token is immediately refused; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Refused",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"user_inactive\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": "{{base_url}}/api/v1/wallet/",
+                "description": "Old access token is immediately refused; use the indicated owner or finance account. Copy returned IDs as explained in SLICE-09-LOCAL.md."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "database": "rentiva_slice01_644aa2e82938",
+  "fixture_accounts": 500,
+  "synthetic_owner": 1,
+  "non_test_email_count": 0,
+  "active_connections_before_drop": 0,
+  "removed_without_force": true
+}

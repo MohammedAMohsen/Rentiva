@@ -18,7 +18,8 @@ from .models import Allocation, Booking, CapacityDemand, Inspection, PriceSegmen
 def lock_operation_booking(actor, booking_id, *, staff=True, check_closure=False):
     if not actor.is_authenticated:
         raise NotAuthenticated()
-    lock_access(actor, "operations" if staff else None)
+    owner_id = Booking.objects.filter(pk=booking_id).values_list("customer_id", flat=True).first()
+    lock_access(actor, "operations" if staff else None, owners=[owner_id] if owner_id else [])
     if check_closure:
         lock_operating_state(require_open=False)
     return _get_booking(booking_id, owner=None if staff else actor)

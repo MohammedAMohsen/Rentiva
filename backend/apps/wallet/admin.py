@@ -2,10 +2,34 @@ from django.contrib import admin
 
 from apps.accounts.access import has_grant
 
-from .models import SettlementCase, SettlementDecision, SettlementRevision
+from .models import (
+    FundingPayee,
+    RefundAttempt,
+    RefundDestination,
+    RefundMatch,
+    RefundOperation,
+    RefundPart,
+    RefundPreview,
+    RefundRequest,
+    SettlementCase,
+    SettlementDecision,
+    SettlementRevision,
+)
 
 
-@admin.register(SettlementCase, SettlementRevision, SettlementDecision)
+@admin.register(
+    SettlementCase,
+    SettlementRevision,
+    SettlementDecision,
+    FundingPayee,
+    RefundDestination,
+    RefundPreview,
+    RefundRequest,
+    RefundPart,
+    RefundAttempt,
+    RefundMatch,
+    RefundOperation,
+)
 class SettlementAdmin(admin.ModelAdmin):
     list_display = ("pk",)
 

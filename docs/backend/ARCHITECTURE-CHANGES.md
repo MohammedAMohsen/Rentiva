@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-10. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-13. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -72,3 +72,31 @@ The owner accepted closure of slice 06 and authorized slice 07. The booking owne
 The owner approved the following O-02 settings for isolated development, tests and presentation. Accept up to four static JPEG, PNG or WebP photos per unit per handover or inspection record, with a ceiling of 5 MiB and 20 megapixels per image. Verify decoded content and strip EXIF. Clean rejected or unlinked uploads after 24 hours. Retain linked photos for 30 days from the later of operational closure or the latest claim or review closure. Suspend deletion for an open claim or review. The booking owner and authorized operations or finance staff can download within their current resource scope. Production evidence policy remains open.
 
 The owner also approved suspending automated no-show when a recorded emergency closure overlaps any part of the saved pickup window. Show the affected booking to operations for review. If pickup cannot be completed, operations use the existing company-inability action with its full refund and no fee.
+
+## 2026-11-13 — Slice 08 accepted and isolated slice 09 policies approved
+
+The owner accepted closure of slice 08, then explicitly approved **S09-D1, S09-D2 and S09-D3 in the full detailed wording recorded in the plan**, for the isolated environment only. Source: the owner's instruction beginning “أعتمد S09-D1 وS09-D2 وS09-D3 بالصيغ التفصيلية المسجلة في الخطة، للبيئة المعزولة فقط.” The [complete approved text](BUILD-PLAN.md#slice-09-decisions-approved-on-2026-11-13) is the normative policy; the following table is a summary, not a replacement or an expansion.
+
+| Decision | Approved isolated policy |
+|---|---|
+| S09-D1 — refund destination | Synthetic manual USD channel; finance verifies the original payer destination separately from the company's receiving account. Oldest eligible source first, masked versioned preview and customer consent. A verified alternative is for the same original payee and requires fresh consent. No added fee, arbitrary third-party redirect, or second send/release of an unknown part before matching. No new file category, live channel or provider integration. |
+| S09-D2 — account closure | Current-password proof, zero balances/holds and resolved rental/refund/claim/correction obligations. No automatic cancellation, payout, debt forgiveness or history deletion. Atomically recheck owner/staff races, revoke sessions, prevent reactivation, minimize live profile data and retain protected history. Later registration with the former email creates a separate account. Pending delivery intents alone do not block closure; staff responsibilities require team management first. |
+| S09-D3 — retention | Immediate minimization at successful closure; retain minimal identity, immutable agreements and necessary financial/audit/idempotency history for the isolated database's lifetime. Keep the existing 24-hour temporary-file and 30-day linked-evidence clocks, with open-review/refund/unknown/independent-claim preservation holds; closure does not shorten or restart those clocks. Isolated backups, if used, keep seven days and restoration reapplies minimization before access. |
+
+These approvals settle the identified isolated destination/closure/retention prerequisites for 09. Production O-02, jurisdiction/live institutions and providers remain open; support evidence and schedules retain their owning slices. No deployment, live transfer or commercial opening is authorized.
+
+The owner explicitly instructed recording the approval and updating the next-session handoff, **then stopping before implementation**. Policy approval is not a start instruction. Keep BUILD-PLAN.md, PROGRESS.md, PUBLICATION.md and this decision log local/uncommitted now; preserve and include all four requested handoff changes with the **first successful slice 09 publication** under the existing full-gate, independent-review, periodic-system-review and scoped commit/push procedure. Do not publish a separate handoff commit now. Capture the actual scoped implementation baseline only when the owner starts 09 in the new session.
+
+
+## 2026-11-13 — slice 09 implementation within approved isolated policies
+
+Implemented the approved S09-D1/D2/D3 using existing apps/transactions: versioned
+verified original-payee destinations (including unavailable status), customer
+preview/consent, source holds, one frozen manual attempt and explicit outcome
+matching. Added finance-scoped reconciliation/report/export and protected
+password-confirmed closure after atomic obligation checks. Closed identities use
+non-personal unique placeholders; stale identity saves cannot reactivate them.
+Evidence cleanup follows original source allocations, open financial cases and
+the latest related closure/review, with Booking → Wallet → File ordering.
+No new dependency, live channel, production retention rule or commercial opening.
+The periodic post-09 trace and remaining 10–14/stage 06/07 work are in PROGRESS.md.

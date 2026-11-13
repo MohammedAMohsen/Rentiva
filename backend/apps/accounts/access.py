@@ -27,11 +27,11 @@ def has_grant(user, grant):
     return StaffAccess.objects.filter(user=user, grants__contains=[grant]).exists()
 
 
-def lock_access(actor, grant=None, *, targets=()):
+def lock_access(actor, grant=None, *, targets=(), owners=()):
     """Hold current identity/grants until the caller's transaction commits."""
     if not connection.in_atomic_block:
         raise TransactionManagementError("Lock access inside transaction.atomic().")
-    user_ids = sorted({actor.pk, *targets})
+    user_ids = sorted({actor.pk, *targets, *owners})
     # Shared locks let independent actions proceed. Ban/revocation writes wait;
     # sorted target locks also prevent two team editors locking each other backwards.
     with connection.cursor() as cursor:
@@ -46,8 +46,10 @@ def lock_access(actor, grant=None, *, targets=()):
                 [user_id],
             )
     current = User.objects.get(pk=actor.pk)
-    if not current.is_active or current.is_banned:
+    if not current.is_active or current.is_banned or current.closed_at:
         raise PermissionDenied("This account cannot perform this action.")
+    if User.objects.filter(pk__in=owners, closed_at__isnull=False).exists():
+        raise PermissionDenied("This customer account is closed.")
     access = StaffAccess.objects.filter(user=current).first()
     if grant and (access is None or grant not in access.grants):
         raise PermissionDenied("This action requires an explicit staff grant.")

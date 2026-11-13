@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "check": "compile",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "compilemessages",
+        "--ignore=.venv"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 1.314,
+      "log": "gate/compile.txt"
+    },
+    {
+      "check": "ruff",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 0.019,
+      "log": "gate/ruff.txt"
+    },
+    {
+      "check": "migrations",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 1.676,
+      "log": "gate/migrations.txt"
+    },
+    {
+      "check": "openapi",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "spectacular",
+        "--validate",
+        "--fail-on-warn",
+        "--file",
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/openapi.yaml"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 3.07,
+      "log": "gate/openapi.txt"
+    },
+    {
+      "check": "tests-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 91.897,
+      "log": "gate/tests-default.txt"
+    },
+    {
+      "check": "tests-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "environment": {
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 103.294,
+      "log": "gate/tests-axes.txt"
+    },
+    {
+      "check": "deploy",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "environment": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com"
+      },
+      "exit_code": 0,
+      "seconds": 2.16,
+      "log": "gate/deploy.txt"
+    },
+    {
+      "check": "deploy-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "environment": {
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 2.105,
+      "log": "gate/deploy-axes.txt"
+    },
+    {
+      "check": "pip-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 0.699,
+      "log": "gate/pip-check.txt"
+    },
+    {
+      "check": "audit",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/pip-audit",
+        "--strict",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/tmp/rentiva-audit-cache",
+        "--progress-spinner",
+        "off",
+        "--timeout",
+        "60"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "seconds": 25.079,
+      "log": "gate/audit.txt"
+    }
+  ]
+}

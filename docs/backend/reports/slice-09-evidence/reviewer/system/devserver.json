@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "path": "/api/ready/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/operating-status/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/catalog/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/refunds/",
+      "status": 401
+    }
+  ],
+  "database": "rentiva_review09_web_8274317d9fc9",
+  "database_removed": true,
+  "status": "passed"
+}

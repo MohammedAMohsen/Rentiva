@@ -213,3 +213,12 @@ The HQ calendar, timezone, single currency and feasibility limits belong to the 
 | Isolated action throttles | 5/hour submission, 30/min finance writes | Scoped DRF throttles, plus the Nginx per-address top-up limit. |
 
 [Local guide and fixture](docs/backend/SLICE-04-LOCAL.md).
+
+
+## Slice 09 isolated policy switches
+
+`ISOLATED_REFUNDS` and `ISOLATED_ACCOUNT_CLOSURE` default to `False`. Enable
+only for the approved synthetic USD manual refund/closure environment. They do
+not open commercial operations or configure a bank/provider. The refund scanner
+runs every five minutes and flags attempts older than 15 minutes; it moves no
+money. See `docs/backend/SLICE-09-LOCAL.md` for retention and restore restrictions.

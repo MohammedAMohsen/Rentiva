@@ -347,6 +347,7 @@ SPECTACULAR_SETTINGS = {
     'COMPONENT_SPLIT_REQUEST': True,
     'ENUM_NAME_OVERRIDES': {
         'BookingState': 'apps.rentals.models.Booking.State',
+        'RefundState': 'apps.wallet.models.RefundRequest.State',
         'TopUpState': 'apps.wallet.models.TopUpRequest.State',
         'PrivateFileState': 'apps.files.models.FileObject.State',
         'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],
@@ -624,3 +625,13 @@ if TESTING:
 
     # Quiet by default. TEST_LOG=ERROR shows the traceback behind a 500.
     LOGGING['root']['level'] = os.getenv('TEST_LOG', 'CRITICAL')
+
+# Approved manual refunds and closure are confined to synthetic environments.
+ISOLATED_REFUNDS = env_bool("ISOLATED_REFUNDS")
+ISOLATED_ACCOUNT_CLOSURE = env_bool("ISOLATED_ACCOUNT_CLOSURE")
+
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["refund_action"] = "20/min"
+
+CELERY_BEAT_SCHEDULE["scan-refund-attempts"] = {
+    "task": "apps.wallet.tasks.scan_refund_attempts", "schedule": crontab(minute="*/5"),
+}

@@ -37,7 +37,7 @@ from .settlement_money import (
 )
 
 
-def _attempt(actor, action, key, values):
+def _attempt(actor, action, key, values, *, owner_id=None):
     if not isinstance(key, str) or not re.fullmatch(BOOKING_KEY_PATTERN, key):
         raise ValidationError(
             {"Idempotency-Key": "Use 1–128 letters, digits, underscores or hyphens."}
@@ -49,7 +49,10 @@ def _attempt(actor, action, key, values):
     operation = SettlementOperation.objects.select_for_update().get(pk=operation.pk)
     if operation.digest != digest:
         raise BookingConflict("idempotency_conflict", "This key belongs to different inputs.")
-    lock_access(actor, "finance" if action in ("publish", "decide") else None)
+    lock_access(
+        actor, "finance" if action in ("publish", "decide") else None,
+        owners=[owner_id] if owner_id else [],
+    )
     return operation
 
 
@@ -164,7 +167,8 @@ def publish_settlement(
         lines=lines,
         inspection_id=inspection_id,
     )
-    operation = _attempt(actor, "publish", key, values)
+    owner_id = Booking.objects.filter(pk=booking_id).values_list("customer_id", flat=True).first()
+    operation = _attempt(actor, "publish", key, values, owner_id=owner_id)
     if operation.result_ref:
         return SettlementRevision.objects.get(pk=operation.result_ref)
     calendar_version = lock_operating_state(require_open=False)

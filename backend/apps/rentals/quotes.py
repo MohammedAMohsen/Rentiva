@@ -213,7 +213,7 @@ def create_quote(actor, revision, agreement):
 
 @transaction.atomic
 def create_phone_quote(actor, customer_id, start_date, end_date, lines, agreement):
-    lock_access(actor, "operations")
+    lock_access(actor, "operations", owners=[customer_id])
     customer = get_object_or_404(User, pk=customer_id, is_active=True, is_banned=False)
     selection = Cart(start_date=start_date, end_date=end_date)
     choices = normalized_lines(selection, resolve_lines(lines, []))

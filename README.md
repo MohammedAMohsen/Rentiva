@@ -165,3 +165,22 @@ See the [isolated operations and Postman guide](docs/backend/SLICE-07-LOCAL.md).
   marks cases for review. No timer debits money or collects independent debt.
 
 See the [isolated Postman and worker guide](docs/backend/SLICE-08-LOCAL.md).
+
+
+### Isolated external refunds and account closure (slice 09)
+
+`ISOLATED_REFUNDS=True` enables the synthetic USD manual refund channel.
+Finance verifies original-payee destinations through `/staff/refund-sources/`
+and its `/{source_id}/destination/` action. Customers use `/refunds/preview/`
+and `/refunds/`; changed destinations require fresh per-request preview/consent.
+Finance reserves a `/staff/refund-parts/{id}/start/` attempt before recording
+`report/` or `match/`; unknown outcomes never authorize resending or release.
+`/staff/refund-report/` provides currency/state totals, optional reconciliation,
+and a separately authorized audited export. No external transfer is performed.
+
+`ISOLATED_ACCOUNT_CLOSURE=True` enables current-password-protected
+`DELETE /auth/users/me/` after all blockers are resolved. `GET /auth/users/closure/`
+reviews owner-scoped blockers; DELETE rechecks them atomically. Successful closure
+revokes tokens, removes live profile/contact data and preserves protected history.
+The default guard remains outside isolated environments. See
+[the local setup and Postman flow](docs/backend/SLICE-09-LOCAL.md).

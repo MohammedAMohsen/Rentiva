@@ -1,0 +1,21 @@
+Creating test database for alias 'default'...
+...........................................................ss...............................................................................................................ERROR 2026-11-13 09:07:33,949 django.request Service Unavailable: /api/v1/catalog/images/4d736d1a-7a56-49e9-8757-e596c6630457/
+....................ERROR 2026-11-13 09:07:38,615 django.request Service Unavailable: /api/v1/files/73e12cbc-8884-4766-aed4-2348b6bd3c9c/download/
+......................................................................................................................ERROR 2026-11-13 09:08:09,589 django.request Service Unavailable: /api/v1/staff/topups/661c433f-08c8-46ba-a5f1-e20c8a2f6b95/approve/
+ERROR 2026-11-13 09:08:09,624 django.request Service Unavailable: /api/v1/topups/661c433f-08c8-46ba-a5f1-e20c8a2f6b95/proof/
+...............................ERROR 2026-11-13 09:08:16,774 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-13 09:08:16,780 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-13 09:08:16,786 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-13 09:08:16,826 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-13 09:08:16,857 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-13 09:08:16,988 django.request Service Unavailable: /api/ready/
+.................................ERROR 2026-11-13 09:08:28,360 django.request Service Unavailable: /api/v1/files/
+................................ERROR 2026-11-13 09:08:47,006 django.request Service Unavailable: /api/ready/
+....
+----------------------------------------------------------------------
+Ran 418 tests in 79.303s
+
+OK (skipped=2)
+Destroying test database for alias 'default'...
+Found 418 test(s).
+System check identified no issues (0 silenced).

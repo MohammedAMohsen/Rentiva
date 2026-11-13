@@ -29,6 +29,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.rentals.cart import link_guest_cart
 from apps.rentals.cart_cookie import clear_cart_cookie, read_cart_cookie
 
+from .closure import close_account, closure_blockers
 from .google_auth import get_or_create_user_from_google, verify_google_token
 from .models import Profile
 from .serializers import (
@@ -62,9 +63,9 @@ class CustomUserViewSet(UserViewSet):
         POST   users/reset_password_confirm/
         POST   users/set_password/         change (needs current_password)
         GET    users/me/                   the signed-in account
-        DELETE users/me/                   password proof, then 409 closure guard
+        DELETE users/me/                   password-protected isolated closure
 
-    Closure remains unavailable until the stage 05 retention workflow exists.
+    Closure is enabled only with the approved isolated retention workflow.
     Current-password proof is retained, including for Google-only accounts:
     they must set a password first. Nothing cascades through historical data.
 
@@ -93,16 +94,33 @@ class CustomUserViewSet(UserViewSet):
             clear_cart_cookie(response)
         return response
 
+    @extend_schema(responses={
+        204: OpenApiResponse(description="Account closed and sessions revoked."),
+        409: OpenApiResponse(description="Resolve blockers, or isolated closure is disabled."),
+    })
     def destroy(self, request, *args, **kwargs):
         # Retain password proof but never call the inherited cascading delete.
         instance = self.get_object()
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(
-            {"detail": "Account closure is unavailable until the retention workflow is ready.",
-             "code": "account_closure_unavailable"},
-            status=status.HTTP_409_CONFLICT,
-        )
+        close_account(instance, serializer.validated_data["current_password"])
+        response = Response(status=status.HTTP_204_NO_CONTENT)
+        clear_refresh_cookie(response)
+        clear_cart_cookie(response)
+        return response
+
+    @extend_schema(responses=inline_serializer(name="AccountClosureReview", fields={
+        "eligible": serializers.BooleanField(),
+        "blockers": serializers.ListField(child=serializers.CharField()),
+    }))
+    @action(detail=False, methods=["GET"], url_path="closure")
+    def closure(self, request, **kwargs):
+        from django.conf import settings
+
+        blockers = closure_blockers(request.user)
+        if not settings.ISOLATED_ACCOUNT_CLOSURE:
+            blockers.append("account_closure_unavailable")
+        return Response({"eligible": not blockers, "blockers": blockers})
 
     # These send mail, so they get the tight `auth` budget: on the general
     # rate a stranger could fire 120 messages a minute from our own relay,
@@ -115,7 +133,7 @@ class CustomUserViewSet(UserViewSet):
     })
 
     def get_throttles(self):
-        if self.action in self.MAIL_SENDING_ACTIONS:
+        if self.action in self.MAIL_SENDING_ACTIONS or self.action == "destroy":
             self.throttle_scope = "auth"
             return [ScopedRateThrottle()]
         return super().get_throttles()

@@ -123,6 +123,7 @@ class LedgerEntry(models.Model):
         RELEASE = "release"
         SETTLEMENT = "settlement"
         SETTLEMENT_REFUND = "settlement_refund"
+        EXTERNAL_REFUND = "external_refund"
 
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT, related_name="entries")
@@ -208,6 +209,16 @@ class TopUpCorrection(models.Model):
         ]
 
 
+from .refund_models import (  # noqa: E402,F401
+    FundingPayee,
+    RefundAttempt,
+    RefundDestination,
+    RefundMatch,
+    RefundOperation,
+    RefundPart,
+    RefundPreview,
+    RefundRequest,
+)
 from .settlement_models import (  # noqa: E402,F401
     Dispute,
     DisputeReview,

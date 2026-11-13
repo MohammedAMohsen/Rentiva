@@ -112,7 +112,9 @@ class UserAdmin(BaseUserAdmin):
         nobody proved, so the ban lifts and it stays inactive.
         """
         lifted = queryset.update(is_banned=False)
-        restored = queryset.filter(last_login__isnull=False).update(is_active=True)
+        restored = queryset.filter(
+            last_login__isnull=False, closed_at__isnull=True
+        ).update(is_active=True)
         self.message_user(
             request,
             f"{lifted} ban(s) lifted; {restored} account(s) reactivated. "

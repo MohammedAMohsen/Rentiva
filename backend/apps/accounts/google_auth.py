@@ -78,7 +78,7 @@ def get_or_create_user_from_google(payload):
             user.save(update_fields=["password"])
         return user
 
-    if user.is_banned:
+    if user.is_banned or user.closed_at:
         return user
 
     # Signed up the ordinary way, never opened the activation mail, now

@@ -110,7 +110,11 @@ def submit_topup(owner, evidence_id, requested_minor, submitted_reference):
 
 
 def _locked_case(actor, identifier):
-    lock_access(actor, "finance")
+    owner_id = (
+        TopUpRequest.objects.filter(public_id=identifier)
+        .values_list("wallet__owner_id", flat=True).first()
+    )
+    lock_access(actor, "finance", owners=[owner_id] if owner_id else [])
     wallet_id = (
         TopUpRequest.objects.filter(public_id=identifier)
         .values_list("wallet_id", flat=True)

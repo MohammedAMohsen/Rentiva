@@ -40,7 +40,7 @@ def digest(value):
 
 def lock_cart_owner(actor, *, allow_inactive=False):
     user = User.objects.select_for_update(no_key=True).get(pk=actor.pk)
-    if user.is_banned or (not allow_inactive and not user.is_active):
+    if user.is_banned or user.closed_at or (not allow_inactive and not user.is_active):
         raise PermissionDenied("This account cannot update a cart.")
     return user
 

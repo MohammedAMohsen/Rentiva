@@ -131,6 +131,12 @@ def cleanup_inspection_photo(file_id):
     if booking_id is None:
         return False
     booking = Booking.objects.select_for_update().get(pk=booking_id)
+    from apps.wallet.models import Wallet
+    from apps.wallet.refund_retention import refund_evidence_retained
+
+    wallet = Wallet.objects.select_for_update().filter(owner_id=booking.customer_id).first()
+    if wallet and refund_evidence_retained(wallet.pk):
+        return False
     photo = (
         InspectionPhoto.objects.select_related("file")
         .select_for_update(of=("file",))

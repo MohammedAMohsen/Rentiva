@@ -1,6 +1,15 @@
 from django.urls import path
 from rest_framework.routers import SimpleRouter
 
+from .refund_views import (
+    RefundDestinationView,
+    RefundFinanceReportView,
+    RefundOperationView,
+    RefundSourceView,
+    RefundViewSet,
+    StaffRefundPartViewSet,
+    StaffRefundViewSet,
+)
 from .settlement_views import (
     SettlementHistoricalDetailView,
     SettlementHistoryView,
@@ -18,7 +27,15 @@ router.register("staff/topups", StaffTopUpViewSet, basename="staff-topup")
 router.register("settlements", SettlementViewSet, basename="settlement")
 router.register("staff/settlements", StaffSettlementViewSet, basename="staff-settlement")
 
+router.register("refunds", RefundViewSet, basename="refund")
+router.register("staff/refunds", StaffRefundViewSet, basename="staff-refund")
+router.register("staff/refund-parts", StaffRefundPartViewSet, basename="staff-refund-part")
+
 urlpatterns = [
+    path("staff/refund-sources/", RefundSourceView.as_view()),
+    path("staff/refund-sources/<int:source_id>/destination/", RefundDestinationView.as_view()),
+    path("staff/refund-report/", RefundFinanceReportView.as_view()),
+    path("refunds/operations/<slug:key>/", RefundOperationView.as_view()),
     path("staff/settlements/<uuid:case_id>/revisions/", StaffSettlementHistoryView.as_view()),
     path(
         "staff/settlements/<uuid:case_id>/revisions/<uuid:revision_id>/",

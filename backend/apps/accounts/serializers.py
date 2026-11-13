@@ -140,7 +140,7 @@ class ActivationSerializer(UidAndTokenSerializer):
 
         # Activation sets is_active, which is what enforces a ban: without
         # this a banned person only had to ask for a fresh link.
-        if self.user.is_banned:
+        if self.user.is_banned or self.user.closed_at:
             self.fail("invalid_token")
 
         # Djoser refuses a link for an already-active account, and replacing
@@ -178,7 +178,7 @@ class LowercasedEmailSerializer(SendEmailResetSerializer):
         None makes the endpoint answer as it would for an unknown address.
         """
         user = super().get_user(is_active=is_active)
-        if user is not None and user.is_banned:
+        if user is not None and (user.is_banned or user.closed_at):
             return None
         return user
 

@@ -1,0 +1,18 @@
+Creating test database for alias 'default'...
+F
+======================================================================
+FAIL: test_reconciliation_queries_do_not_grow_with_refund_parts (apps.wallet.tests_review_refunds.RefundReconciliationQueryReviewTests.test_reconciliation_queries_do_not_grow_with_refund_parts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/wallet/tests_review_refunds.py", line 85, in test_reconciliation_queries_do_not_grow_with_refund_parts
+    self.assertEqual(len(many), len(first))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16 != 12
+
+----------------------------------------------------------------------
+Ran 1 test in 0.389s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+Found 1 test(s).
+System check identified no issues (0 silenced).

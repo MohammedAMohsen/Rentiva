@@ -26,8 +26,10 @@ def curl(request, variables, *, receipt=None):
         "max-time = 15",
         'dump-header = "-"',
     ]
-    token = resolve(request["auth"]["bearer"][0]["value"], variables)
-    headers = [f"Authorization: Bearer {token}"]
+    headers = []
+    if request["auth"]["type"] == "bearer":
+        token = resolve(request["auth"]["bearer"][0]["value"], variables)
+        headers.append(f"Authorization: Bearer {token}")
     headers.extend(f"{row['key']}: {resolve(row['value'], variables)}" for row in request["header"])
     config.extend(f"header = {json.dumps(header)}" for header in headers)
     body = request.get("body")

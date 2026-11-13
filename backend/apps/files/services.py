@@ -349,6 +349,34 @@ def cleanup_file(file_id):
 
     if FileObject.objects.filter(pk=file_id, purpose=FileObject.Purpose.INSPECTION_PHOTO).exists():
         return cleanup_inspection_photo(file_id)
+    from apps.wallet.models import FundingSource, TopUpRequest, Wallet
+    from apps.wallet.refund_retention import funding_bookings
+
+    wallet_id = (
+        TopUpRequest.objects.filter(evidence_id=file_id).values_list("wallet_id", flat=True).first()
+    )
+    if wallet_id:
+        source_id = (
+            FundingSource.objects.filter(transfer__topup__evidence_id=file_id)
+            .values_list("pk", flat=True)
+            .first()
+        )
+        # Match financial review's Booking -> Wallet -> File lock order.
+        locked_bookings = set()
+        if source_id:
+            locked_bookings = set(
+                funding_bookings(source_id)
+                .select_for_update()
+                .order_by("pk")
+                .values_list("pk", flat=True)
+            )
+        Wallet.objects.select_for_update().get(pk=wallet_id)
+        if (
+            source_id
+            and set(funding_bookings(source_id).values_list("pk", flat=True)) - locked_bookings
+        ):
+            # A new allocation committed while we waited. Retry with all bookings locked.
+            return False
     item = FileObject.objects.select_for_update().filter(pk=file_id).first()
     if item is None or item.expires_at > timezone.now():
         return False
@@ -375,6 +403,18 @@ def cleanup_file(file_id):
 
 
 def purge_linked_proof(item):
+    from apps.wallet.models import FundingSource
+    from apps.wallet.refund_retention import (
+        funding_case_evidence_retained,
+        refund_evidence_retained,
+    )
+
+    source = FundingSource.objects.filter(transfer__topup__evidence=item).first()
+    if source and (
+        refund_evidence_retained(source.wallet_id, source_id=source.pk)
+        or funding_case_evidence_retained(source.pk)
+    ):
+        return False
     if item.state == FileObject.State.PURGED:
         return False
     storage = private_storage()

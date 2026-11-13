@@ -50,18 +50,24 @@ def _send(subject, to, text, html):
 @shared_task(**MAIL_TASK)
 def send_activation_email(user_id):
     user = User.objects.get(pk=user_id)
+    if user.closed_at:
+        return
     _send(subject_for(user, "activation"), user.email, *activation_message(user))
 
 
 @shared_task(**MAIL_TASK)
 def send_reset_password_email(user_id):
     user = User.objects.get(pk=user_id)
+    if user.closed_at:
+        return
     _send(subject_for(user, "reset_password"), user.email, *reset_password_message(user))
 
 
 @shared_task(**MAIL_TASK)
 def send_password_changed_email(user_id):
     user = User.objects.get(pk=user_id)
+    if user.closed_at:
+        return
     _send(subject_for(user, "password_changed"), user.email, *password_changed_message(user))
 
 
@@ -74,6 +80,8 @@ def send_email_change_notice(user_id, old_email, new_email):
     send the warning to whoever asked for the change.
     """
     user = User.objects.get(pk=user_id)
+    if user.closed_at:
+        return
     _send(
         subject_for(user, "email_change_requested"),
         old_email,
@@ -84,6 +92,8 @@ def send_email_change_notice(user_id, old_email, new_email):
 @shared_task(**MAIL_TASK)
 def send_change_email(user_id):
     user = User.objects.get(pk=user_id)
+    if user.closed_at:
+        return
     if not user.pending_email:
         # Confirmed or cancelled while this job sat in the queue. No address
         # left to write to, and sending to None raises.

@@ -29,6 +29,8 @@ def set_staff_grants(actor, user_id, grants):
     access = StaffAccess.objects.filter(user_id=user_id).first()
     if access is None:
         raise NotFound()
+    if User.objects.filter(pk=user_id, closed_at__isnull=False).exists():
+        raise PermissionDenied("A closed account cannot receive staff grants.")
     previous = access.grants
     access.grants = grants
     access.save(update_fields=["grants", "updated_at"])
