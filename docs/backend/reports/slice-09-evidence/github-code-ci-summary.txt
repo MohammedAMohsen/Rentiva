@@ -1,0 +1,39 @@
+Code checkpoint: 7447af5bac21b96877d1c568951aa1b65f640faf
+CI: https://github.com/MohammedAMohsen/Rentiva/actions/runs/43405173720
+Conclusion: success
+
+Backend (Django)	Run pip-audit --strict -r requirements.txt	2026-11-13T09:57:02.1280302Z No known vulnerabilities found
+Backend (Django)	Run python manage.py test	2026-11-13T09:58:01.7965305Z Ran 421 tests in 46.766s
+Backend (Django)	Run python manage.py test	2026-11-13T09:58:01.7978156Z OK (skipped=2)
+Backend (Django)	Run python manage.py test	2026-11-13T09:58:02.4457733Z Found 421 test(s).
+Backend (Django)	Run python manage.py test	2026-11-13T09:59:01.5056305Z Ran 421 tests in 50.411s
+Backend (Django)	Run python manage.py test	2026-11-13T09:59:01.9971218Z Found 421 test(s).
+Backend (Django)	Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json	2026-11-13T09:59:17.1922213Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json	2026-11-13T09:59:17.1922652Z   "checks": 25,
+Backend (Django)	Run python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json	2026-11-13T09:59:30.2358840Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json	2026-11-13T09:59:30.2359203Z   "checks": 68,
+Backend (Django)	Run python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json	2026-11-13T09:59:42.2392130Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json	2026-11-13T09:59:42.2394803Z   "checks": 39,
+Backend (Django)	Run python scripts/verify_slice04.py --functional-only --output /tmp/rentiva-slice04-runtime.json	2026-11-13T09:59:54.8525692Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice04.py --functional-only --output /tmp/rentiva-slice04-runtime.json	2026-11-13T09:59:54.8526406Z   "checks": 65,
+Backend (Django)	Run python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05-runtime.json	2026-11-13T10:00:09.4028266Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05-runtime.json	2026-11-13T10:00:09.4029919Z   "checks": 76,
+Backend (Django)	Run python scripts/verify_slice06.py --functional-only --output /tmp/rentiva-slice06-runtime.json	2026-11-13T10:00:21.8548695Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice06.py --functional-only --output /tmp/rentiva-slice06-runtime.json	2026-11-13T10:00:21.8550337Z   "checks": 45,
+Backend (Django)	Run python scripts/verify_slice07.py --functional-only --output /tmp/rentiva-slice07-runtime.json	2026-11-13T10:00:36.0044682Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice07.py --functional-only --output /tmp/rentiva-slice07-runtime.json	2026-11-13T10:00:36.0045208Z   "checks": 64,
+Backend (Django)	Run python scripts/verify_slice08.py --functional-only --output /tmp/rentiva-slice08-runtime.json	2026-11-13T10:00:49.3051822Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice08.py --functional-only --output /tmp/rentiva-slice08-runtime.json	2026-11-13T10:00:49.3052275Z   "checks": 65,
+Backend (Django)	Run python scripts/verify_slice09.py --functional-only --output /tmp/rentiva-slice09-runtime.json	2026-11-13T10:01:06.8317418Z   "result": "passed",
+Backend (Django)	Run python scripts/verify_slice09.py --functional-only --output /tmp/rentiva-slice09-runtime.json	2026-11-13T10:01:06.8317831Z   "checks": 153,
+
+Successful runtime steps:
+Run python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
+Run python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
+Run python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json
+Run python scripts/verify_slice04.py --functional-only --output /tmp/rentiva-slice04-runtime.json
+Run python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05-runtime.json
+Run python scripts/verify_slice06.py --functional-only --output /tmp/rentiva-slice06-runtime.json
+Run python scripts/verify_slice07.py --functional-only --output /tmp/rentiva-slice07-runtime.json
+Run python scripts/verify_slice08.py --functional-only --output /tmp/rentiva-slice08-runtime.json
+Run python scripts/verify_slice09.py --functional-only --output /tmp/rentiva-slice09-runtime.json

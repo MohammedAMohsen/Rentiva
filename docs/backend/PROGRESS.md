@@ -10,8 +10,11 @@ Both local/independent test modes found 421 tests; default retains two inherited
 Axes skips. Each final 09 runtime passed 153 checks and 12 performance measurements;
 the independent prior 01–08 journeys passed 447 checks. Six findings are closed.
 The [47-file final manifest](reports/slice-09-evidence/reviewer/final/final-source-sha256.json)
-will be checked against the index and committed source before the authorized
-private-main publication. Publication/CI evidence follows in PUBLICATION.md.
+matched the index and committed source at `7447af5`, pushed to private main.
+[GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43405173720)
+passed on that code checkpoint: both 421-test modes, strict audit/schema and all
+nine isolated HTTP/worker journeys. [Publication evidence](PUBLICATION.md#slice-09)
+records the code checkpoint and following documentation-only closing commit.
 Stop before 10 for owner review. The four approved local handoff edits are
 preserved in [the start snapshot](slice-09-start.json).
 

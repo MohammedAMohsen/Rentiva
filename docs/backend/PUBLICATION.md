@@ -84,7 +84,23 @@ The owner explicitly instructed preserving the four local handoff/approval files
   default Axes skips. Runtime passed 153 checks and 12 performance measurements.
 - [Independent complete-protocol and periodic system review](reviews/slice-09-review-2.md)
   passed. All six findings are closed. Its 47-file manifest covers all 46 changed
-  execution files and OpenAPI, with no source drift. Private-main publication
-  proceeds under the continuing authorization; remote/CI results follow here.
+  execution files and OpenAPI, with no source drift. The prior 01–08 runtime
+  journeys also passed 447 checks during the independent system review.
 - This records Git publication work only; deployment, live channels, commercial
   opening and slice 10 remain outside this session's completion actions.
+
+- Code checkpoint [`7447af5bac21b96877d1c568951aa1b65f640faf`](https://github.com/MohammedAMohsen/Rentiva/commit/7447af5bac21b96877d1c568951aa1b65f640faf) was pushed
+  normally to the existing private `MohammedAMohsen/Rentiva` main; the live
+  remote ref matched after push. The preflight verified all 47 reviewed files
+  against both worktree/index and the committed tree, with no omission.
+  [Committed source check](reports/slice-09-evidence/committed-source-check.json)
+  and [preflight](reports/slice-09-evidence/publication-preflight.json) preserve it.
+- [GitHub CI run 43405173720](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43405173720)
+  passed on that checkpoint using Python 3.12/PostgreSQL 16. Both 421-test modes,
+  strict audit/schema and all nine isolated HTTP/worker journeys passed.
+  [Run and step evidence](reports/slice-09-evidence/github-code-ci.json) and the
+  [actual test/runtime summary](reports/slice-09-evidence/github-code-ci-summary.txt)
+  preserve the result.
+- The following metadata commit records publication and CI without changing the
+  reviewed product source. Use the live remote ref and GitHub Actions for its
+  closing status. Stop before 10 for owner review.
