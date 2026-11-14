@@ -17,8 +17,14 @@ passed with 460 tests in each mode (two inherited default Axes skips only) and
 no source drift. The independent gate also passed all ten commands and both
 460-test modes. Both [slice review](reviews/slice-10-review-2.md) and the separate
 [post-10 system review](reviews/system-after-slice-10-review.md) passed; all twelve
-findings are closed. Publication/CI verification is next; no commit/push for 10
-yet. Stop before 11 for owner review.
+findings are closed. Code checkpoint `2a8e75661fdf6eb056ef77e1d26615d38831ed01`
+was pushed normally to private main; the live ref and all 33 committed source
+hashes matched. [CI run 43587502834](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43587502834)
+passed: both 460-test modes, strict audit/schema and all ten isolated journeys
+(693 checks). [Publication evidence](PUBLICATION.md#slice-10-current-session)
+records the code checkpoint and the following documentation-only closing commit.
+Slice 10 is complete/published; stop before 11 for owner review and an explicit
+continuation instruction.
 
 The earlier resource wait and auto-review refusal are historical: the owner
 explicitly replied “استأنف الفحوص الآن”, authorizing the resumed checks. The shared

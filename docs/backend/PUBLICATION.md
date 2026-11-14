@@ -142,4 +142,22 @@ tests in each mode (two inherited default Axes skips only). The latest independe
 runtime passed 93 checks and ten performance targets; the ten helper-final runtime
 journeys total 693 checks. Both the independent slice review and separate post-10
 system review passed, with all twelve findings closed. The 33-file source manifest
-is unchanged. Publication/CI for 10 are pending; this entry is not a push claim.
+is unchanged.
+
+Code checkpoint [`2a8e75661fdf6eb056ef77e1d26615d38831ed01`](https://github.com/MohammedAMohsen/Rentiva/commit/2a8e75661fdf6eb056ef77e1d26615d38831ed01)
+was pushed normally to the existing private main on 2026-11-14. The live remote
+ref matched it. All 33 reviewed files matched the index and committed tree;
+[preflight](reports/slice-10-evidence/publication-preflight.json) and
+[committed-source check](reports/slice-10-evidence/committed-source-check.json)
+preserve the checks. The four saved handoff edits are included in this first
+successful slice publication. [CI run 43587502834](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43587502834)
+passed on that exact checkpoint using Python 3.12/PostgreSQL 16: both 460-test
+modes, strict audit/schema and all ten isolated HTTP/worker journeys (693 checks).
+[Run/step evidence](reports/slice-10-evidence/github-code-ci.json) and
+[actual test/runtime summary](reports/slice-10-evidence/github-code-ci-summary.txt)
+preserve the result.
+
+The following documentation-only closing commit records that publication and CI
+without changing any of the 33 reviewed source files. Its closing status is verified
+against the live remote ref and GitHub Actions. Stop before 11 for owner review;
+no deployment, provider activation or commercial opening occurred.
