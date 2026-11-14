@@ -1,0 +1,10 @@
+{
+  "recorded_at_utc": "2026-11-13 19:32:01 UTC",
+  "status": "rejected_before_execution",
+  "action": "Resume isolated functional runtimes 08, 09, 10, then 01–07 on the final verifier helper.",
+  "reviewer": "/root/slice10_review",
+  "reason": "آخر تفويض موثوق من المستخدم طلب انتظار انتهاء أعمال المشاريع الأخرى؛ تحقق المساعد من زوال الشرط لا يُعد موافقة مستخدم جديدة.",
+  "execution_started": false,
+  "counted_as_runtime_or_test_result": false,
+  "next_step": "The parent asked the owner for explicit resumption authorization. No heavy command will be retried until the response arrives."
+}

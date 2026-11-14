@@ -16758,6 +16758,2095 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 10 — Support and receipts",
+      "item": [
+        {
+          "name": "Support hours",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/support/hours/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Support hours. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/support/hours/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Support hours. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"configured\": true}"
+            }
+          ]
+        },
+        {
+          "name": "Enable optional support email",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/v1/support/preferences/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email_enabled\": true}"
+            },
+            "description": "Enable optional support email. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/v1/support/preferences/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email_enabled\": true}"
+                },
+                "description": "Enable optional support email. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"email_enabled\": true}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/v1/support/preferences/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email_enabled\": true}"
+                },
+                "description": "Enable optional support email. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Create general conversation",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "description": "Create general conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "description": "Create general conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "description": "Create general conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Assignment queue",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/staff/conversations/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assign_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Assignment queue. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/staff/conversations/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assign_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Assignment queue. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"count\": 1}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/staff/conversations/",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Assignment queue. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Assign support agent",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/assign/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assign_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"agent_id\": {{agent_id}}}"
+            },
+            "description": "Assign support agent. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/assign/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assign_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"agent_id\": {{agent_id}}}"
+                },
+                "description": "Assign support agent. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/assign/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"agent_id\": {{agent_id}}}"
+                },
+                "description": "Assign support agent. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Customer message",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "support-5"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"A question about the rental\"}"
+            },
+            "description": "Customer message. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-5"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"A question about the rental\"}"
+                },
+                "description": "Customer message. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\"body\": \"A question about the rental\", \"from_staff\": false}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-5"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"A question about the rental\"}"
+                },
+                "description": "Customer message. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "List conversations without reading",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "List conversations without reading. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "List conversations without reading. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"count\": 1}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "List conversations without reading. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Fetch displayed candidates",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Fetch displayed candidates. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Fetch displayed candidates. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"results\": [{\"body\": \"A question about the rental\", \"shown_at\": null}]}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Fetch displayed candidates. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Acknowledge displayed question",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"messages\": [\"{{question_id}}\"]}"
+            },
+            "description": "Acknowledge displayed question. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"messages\": [\"{{question_id}}\"]}"
+                },
+                "description": "Acknowledge displayed question. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"acknowledged\": 1}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"messages\": [\"{{question_id}}\"]}"
+                },
+                "description": "Acknowledge displayed question. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Visible reply",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "support-reply"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"The team has replied\"}"
+            },
+            "description": "Visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"The team has replied\"}"
+                },
+                "description": "Visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\"body\": \"The team has replied\", \"from_staff\": true}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"The team has replied\"}"
+                },
+                "description": "Visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Repeat visible reply",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "support-reply"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"The team has replied\"}"
+            },
+            "description": "Repeat visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"The team has replied\"}"
+                },
+                "description": "Repeat visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"body\": \"The team has replied\", \"from_staff\": true}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"The team has replied\"}"
+                },
+                "description": "Repeat visible reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Internal team note",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "support-11"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"Team-only note\"}"
+            },
+            "description": "Internal team note. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-11"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"Team-only note\"}"
+                },
+                "description": "Internal team note. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\"body\": \"Team-only note\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-11"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"Team-only note\"}"
+                },
+                "description": "Internal team note. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Reconnect visible messages",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Reconnect visible messages. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Reconnect visible messages. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"results\": [{\"body\": \"A question about the rental\"}, {\"body\": \"The team has replied\"}]}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Reconnect visible messages. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Account notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/notifications/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Account notifications. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/notifications/",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Account notifications. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"count\": 1}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/notifications/",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Account notifications. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Acknowledge displayed reply",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"messages\": [\"{{reply_id}}\"]}"
+            },
+            "description": "Acknowledge displayed reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"messages\": [\"{{reply_id}}\"]}"
+                },
+                "description": "Acknowledge displayed reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"acknowledged\": 1}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/receipts/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"messages\": [\"{{reply_id}}\"]}"
+                },
+                "description": "Acknowledge displayed reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Close conversation",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"state\": \"closed\"}"
+            },
+            "description": "Close conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"state\": \"closed\"}"
+                },
+                "description": "Close conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"closed\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"state\": \"closed\"}"
+                },
+                "description": "Close conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Reopen conversation",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"state\": \"open\"}"
+            },
+            "description": "Reopen conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"state\": \"open\"}"
+                },
+                "description": "Reopen conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/state/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"state\": \"open\"}"
+                },
+                "description": "Reopen conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Read support preference",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/support/preferences/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read support preference. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/support/preferences/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read support preference. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"email_enabled\": true}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/support/preferences/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read support preference. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Read conversation detail",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read conversation detail. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read conversation detail. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read conversation detail. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Open notified reply",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/{{reply_id}}/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Open notified reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/{{reply_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Open notified reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"body\": \"The team has replied\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/{{reply_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Open notified reply. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Read separate team notes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read separate team notes. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read separate team notes. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"results\": [{\"body\": \"Team-only note\"}]}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/notes/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read separate team notes. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Other customer cannot read conversation",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{other_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Other customer cannot read conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{other_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Other customer cannot read conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Error",
+              "code": 404,
+              "header": [],
+              "body": "{\"code\": \"not_found\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Other customer cannot read conversation. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Changed message key conflicts",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "support-reply"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{support_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"Different reply under the same key\"}"
+            },
+            "description": "Changed message key conflicts. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{support_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"Different reply under the same key\"}"
+                },
+                "description": "Changed message key conflicts. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Error",
+              "code": 409,
+              "header": [],
+              "body": "{\"code\": \"message_key_conflict\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/conversations/{{conversation_id}}/messages/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "support-reply"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"body\": \"Different reply under the same key\"}"
+                },
+                "description": "Changed message key conflicts. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Read notification independently",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/notifications/{{notice_id}}/read/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "description": "Read notification independently. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/notifications/{{notice_id}}/read/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "description": "Read notification independently. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"kind\": \"support.reply\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/notifications/{{notice_id}}/read/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "description": "Read notification independently. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Document preservation hold",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assign_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"enabled\": true, \"reason\": \"Independent case review\"}"
+            },
+            "description": "Document preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assign_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"enabled\": true, \"reason\": \"Independent case review\"}"
+                },
+                "description": "Document preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"enabled\": true, \"reason\": \"Independent case review\"}"
+                },
+                "description": "Document preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        },
+        {
+          "name": "Release preservation hold",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assign_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"enabled\": false, \"reason\": \"Review resolved\"}"
+            },
+            "description": "Release preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assign_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"enabled\": false, \"reason\": \"Review resolved\"}"
+                },
+                "description": "Release preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\"state\": \"open\"}"
+            },
+            {
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/staff/conversations/{{conversation_id}}/preservation/",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"enabled\": false, \"reason\": \"Review resolved\"}"
+                },
+                "description": "Release preservation hold. Use the indicated customer, current support assignee or assignment supervisor. See SLICE-10-LOCAL.md for display and scope requirements."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "body": "{\"code\": \"not_authenticated\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

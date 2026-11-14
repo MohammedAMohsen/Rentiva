@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+    "scripts/verify_slice10.py",
+    "--output",
+    "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/final/runtime.json"
+  ],
+  "exit_code": 0,
+  "seconds": 93.658,
+  "changed_source": []
+}

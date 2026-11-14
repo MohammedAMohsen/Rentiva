@@ -1,0 +1,47 @@
+{
+  "database": "rentiva_review10_smoke_762ba6ee24",
+  "checks": [
+    {
+      "check": "development server ready",
+      "status": 200
+    },
+    {
+      "check": "anonymous conversation denied",
+      "status": 401
+    },
+    {
+      "check": "configured support hours",
+      "status": true
+    },
+    {
+      "check": "create own conversation",
+      "status": 201
+    },
+    {
+      "check": "send own message",
+      "status": 201
+    },
+    {
+      "check": "fetch visible page",
+      "status": 200
+    },
+    {
+      "check": "fetch does not create read receipt",
+      "status": null
+    },
+    {
+      "check": "deep message target",
+      "status": 200
+    },
+    {
+      "check": "private no-store",
+      "status": true
+    },
+    {
+      "check": "no traceback in development server",
+      "status": false
+    }
+  ],
+  "status": "passed",
+  "disposable_database_removed": true
+}

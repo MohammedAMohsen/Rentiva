@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-13. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-14. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -104,3 +104,42 @@ The owner explicitly instructed preserving the four local handoff/approval files
 - The following metadata commit records publication and CI without changing the
   reviewed product source. Use the live remote ref and GitHub Actions for its
   closing status. Stop before 10 for owner review.
+- Closing metadata checkpoint `559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1`
+  matched clean local/live main and passed
+  [CI run 43406399007](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43406399007),
+  reverified on 2026-11-13. The owner accepted closure of 09 that day.
+
+## Handoff before slice 10
+
+The owner approved **S10-D1–D4 as proposed for isolated development, tests and
+presentation**, then explicitly requested recording the approval, preparing the
+new-session handoff and stopping before implementation. The
+[complete policies](BUILD-PLAN.md#slice-10-decisions-approved-on-2026-11-13),
+[approval record](ARCHITECTURE-CHANGES.md#2026-11-13--slice-09-accepted-and-isolated-slice-10-policies-approved)
+and [handoff](PROGRESS.md#slice-10-handoff) preserve the scope. Slice 10 has not
+started; policy approval is not a start instruction.
+
+At preparation entry, local/live main were clean
+`559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1`, and its completed CI was reverified
+as successful. This preparation changes only BUILD-PLAN.md, PROGRESS.md,
+ARCHITECTURE-CHANGES.md and PUBLICATION.md locally. The owner explicitly instructed
+**preserving all four local updates and including them with the first successful
+slice 10 publication**, following the complete local gate, independent review,
+due full-system review, scoped commit/push and remote/CI verification procedure.
+No standalone handoff commit/push is made. Capture the actual implementation
+baseline and saved starting documentation diff only after the owner starts 10 in
+the new session. No deployment, provider activation or commercial opening.
+
+## Slice 10 current session
+
+The owner explicitly started 10 on 2026-11-13 according to the approved plan and
+handoff, including S10-D1–D4 and the preserved four local documentation edits.
+The [start snapshot](slice-10-start.json) records live main `559bb86` and successful
+CI 43406399007. The standing scoped private-main publication authorization applies
+after the complete gate, independent review and additional post-10 system review.
+On 2026-11-14 both local and independent ten-command gates passed, including 460
+tests in each mode (two inherited default Axes skips only). The latest independent
+runtime passed 93 checks and ten performance targets; the ten helper-final runtime
+journeys total 693 checks. Both the independent slice review and separate post-10
+system review passed, with all twelve findings closed. The 33-file source manifest
+is unchanged. Publication/CI for 10 are pending; this entry is not a push claim.

@@ -100,3 +100,40 @@ Evidence cleanup follows original source allocations, open financial cases and
 the latest related closure/review, with Booking → Wallet → File ordering.
 No new dependency, live channel, production retention rule or commercial opening.
 The periodic post-09 trace and remaining 10–14/stage 06/07 work are in PROGRESS.md.
+
+## 2026-11-13 — Slice 09 accepted and isolated slice 10 policies approved
+
+The owner explicitly accepted closure of slice 09, then approved **S10-D1,
+S10-D2, S10-D3 and S10-D4 in the proposed wording for isolated development,
+tests and presentation**. Source: the owner's instruction beginning “أعتمد
+S10-D1 وS10-D2 وS10-D3 وS10-D4 بالصيغة المقترحة للتطوير والاختبار والعرض
+المعزول.” The [complete approved policy](BUILD-PLAN.md#slice-10-decisions-approved-on-2026-11-13)
+is normative; this table summarizes it without extending the approval.
+
+| Decision | Approved isolated policy |
+|---|---|
+| S10-D1 — attachments | Static JPEG/PNG/WebP, 5 MiB and 20,000,000 pixels per image, three per message; decoded-content validation, EXIF removal and a processed private copy. PDF/Office/archive/audio/video deferred. Current participant/team visibility applies; support receives only the permitted top-up summary, not independent finance-proof access. |
+| S10-D2 — retention | Rejected/unlinked uploads 24 hours; linked attachments while open, then 30 days from latest final closure/review, with reopening and related matching/unknown-refund/dispute/independent-claim/documented holds suspending deletion. Text/assignment/receipt history lasts for the isolated database, subject to removal of unnecessary general-support content at account closure and protection of necessary cases/history under S09-D2/D3. Existing financial evidence clocks and seven-day isolated backups remain. |
+| S10-D3 — hours | Sunday–Thursday 09:00–18:00, Asia/Gaza, current isolated holidays, separate support configuration. Messages accepted outside hours with the next opening shown; no response-time SLA. |
+| S10-D4 — optional email | Site notice at visible-reply commit; ordinary optional email after 15 actual minutes if not displayed and current preference permits; important reply due immediately, still respecting preference. Group nearby replies, deduplicate, and recheck message display/preference/closed identity before sending. No sensitive text/attachments in email. 10 persists/tests the intent; dispatch/recovery stays with 11. |
+
+No production support/retention policy, provider, deployment or commercial opening
+is approved. The identified isolated 10 support policy prerequisites are resolved;
+remaining reminder timings and live-provider decisions keep their owning slices.
+
+The owner instructed recording approval and preparing the next-session handoff,
+**then stopping before implementing 10**. Preserve the local edits to
+BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md and PUBLICATION.md and include
+them with the first successful slice 10 publication under the existing complete
+gate, independent/full-system-review and scoped commit/push procedure. No separate
+handoff commit/push is authorized now. Approval of these policies is not the new
+session's start instruction; do not create its implementation baseline yet.
+
+## 2026-11-13 — slice 10 authorized implementation
+
+The owner explicitly requested starting 10 in the application, preserving the four
+local handoff edits and applying S10-D1–D4, with independent and post-10 full-system
+reviews. No new policy prerequisite was found before coding. Documented preservation
+release records a new review time; assignment may be resolved after customer closure,
+and assigned staff can read protected history without creating new content. These
+implement the approved retention/access contract. Channel dispatch/recovery remains 11.

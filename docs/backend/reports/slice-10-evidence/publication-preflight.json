@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-11-14T10:54:07.632921+00:00",
+  "baseline": "559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1",
+  "reviewed_source_files": 33,
+  "unscoped_changes": [],
+  "secret_scan": "passed",
+  "saved_postman_tokens": "empty",
+  "gate_local": "passed",
+  "gate_independent": "passed",
+  "independent_slice_review": "passed",
+  "independent_system_review": "passed",
+  "starting_diff_sha256": "a99c9808ead814e28852510827c1a51f025a41b515c6cd3bd524d063c82039df"
+}

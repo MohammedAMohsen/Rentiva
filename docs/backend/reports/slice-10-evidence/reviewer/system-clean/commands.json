@@ -1,0 +1,119 @@
+[
+  {
+    "slice": 1,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice01.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice01.json"
+    ],
+    "exit_code": 0,
+    "seconds": 42.159,
+    "changed_source": []
+  },
+  {
+    "slice": 2,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice02.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice02.json"
+    ],
+    "exit_code": 0,
+    "seconds": 44.01,
+    "changed_source": []
+  },
+  {
+    "slice": 3,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice03.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice03.json"
+    ],
+    "exit_code": 0,
+    "seconds": 46.117,
+    "changed_source": []
+  },
+  {
+    "slice": 4,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice04.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice04.json"
+    ],
+    "exit_code": 0,
+    "seconds": 45.499,
+    "changed_source": []
+  },
+  {
+    "slice": 5,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice05.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice05.json"
+    ],
+    "exit_code": 0,
+    "seconds": 43.896,
+    "changed_source": []
+  },
+  {
+    "slice": 6,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice06.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice06.json"
+    ],
+    "exit_code": 0,
+    "seconds": 42.651,
+    "changed_source": []
+  },
+  {
+    "slice": 7,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice07.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice07.json"
+    ],
+    "exit_code": 0,
+    "seconds": 46.037,
+    "changed_source": []
+  },
+  {
+    "slice": 8,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice08.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice08.json"
+    ],
+    "exit_code": 1,
+    "seconds": 100.415,
+    "changed_source": []
+  },
+  {
+    "slice": 9,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice09.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-clean/slice09.json"
+    ],
+    "exit_code": 1,
+    "seconds": 82.415,
+    "changed_source": []
+  }
+]

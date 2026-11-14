@@ -1,6 +1,6 @@
 # Rentiva
 
-Rental equipment software for one company and headquarters, covering multiple sectors. The backend has private accounts, staff grants and invitations, closed operating configuration, private files and an optional avatar. Stage 05 slice 02 adds the public catalog, direct search, comparison and staff inventory. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
+Rental equipment software for one company and headquarters, covering multiple sectors. The backend includes private accounts, staff grants, catalog/inventory, source-backed bookings/wallet/refunds, physical operations, settlements and assigned support with actual-display receipts. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
@@ -35,11 +35,11 @@ Versioned routes start at `/api/v1/`. API responses are `Cache-Control: no-store
 | `POST /auth/users/logout/` | Bearer access, empty JSON, owned refresh cookie and CSRF; revokes that session and expires its cookie |
 | `GET/PUT/PATCH /profile/me/` | Owner only: `phone`, `organization_name`, `preferred_language`, `theme`, read-only `avatar` and write-only `avatar_file`. No people list or username lookup |
 | `GET /auth/users/me/` | Private identity without a photo; staff API access does not create a customer directory |
-| `DELETE /auth/users/me/` | Current-password proof, then `409 account_closure_unavailable`; no delete/deactivation. Admin deletion is blocked |
+| `DELETE /auth/users/me/` | Current-password proof and obligation checks; approved isolated closure/minimization when `ISOLATED_ACCOUNT_CLOSURE=True`, otherwise `409 account_closure_unavailable`. Admin deletion is blocked |
 
 Refresh cookie: host-only, HttpOnly, SameSite=Lax, path `/api/v1/auth/`, Secure outside DEBUG. Ordinary private API calls still require `Authorization: Bearer <access>`; the cookie alone grants no profile access. Keep access in frontend memory. After login rotates CSRF, read the new CSRF cookie or bootstrap again. Postman uses its cookie jar and current CSRF header. There is no JSON-refresh fallback. [Django CSRF guidance](https://docs.djangoproject.com/en/6.0/howto/csrf/) supports this header/cookie flow.
 
-Account activation/recovery/email changes retain distinct token purposes, expiry, password proof, revocation and `transaction.on_commit` scheduling. All five messages have Arabic/English subjects, text and escaped HTML, using the private preference or Arabic fallback. Phone completion is not SMS verification; the first-booking requirement belongs to the future stage 05 service. Existing account mail enqueueing can still fail after commit when the broker is unavailable; durable domain delivery is stage 05 work.
+Account activation/recovery/email changes retain distinct token purposes, expiry, password proof, revocation and `transaction.on_commit` scheduling. All five messages have Arabic/English subjects, text and escaped HTML, using the private preference or Arabic fallback. Phone completion is required by booking confirmation; it is not SMS verification. Existing account mail enqueueing can still fail after commit when the broker is unavailable; durable domain delivery is stage 05 work.
 
 ## Readiness and private storage
 
@@ -47,7 +47,7 @@ Account activation/recovery/email changes retain distinct token purposes, expiry
 
 Ready uses connection/SQL time limits and internal diagnostics. Migration records/tables do not prove arbitrary out-of-band DDL consistency or guarantee every future write. Stage 07 also bounds its HTTP probe. Technical ready is independent of commercial activation.
 
-`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the file writer. Avatar and catalog images share the private-file pipeline with isolated transfer proof. Support and inspection evidence await their owning slices. Staff/Admin status grants no avatar or transfer-proof access.
+`PRIVATE_MEDIA_ROOT` must be a separate non-nested tree from public `MEDIA_ROOT`, outside the repository in production. There is no private alias or DEBUG route; `/private/` and `/private-media/` cannot fall through to the SPA. Private permissions are 0600/0700 for the file writer. Avatar and catalog images share the private-file pipeline with isolated transfer proof. Isolated inspection and support images use the same decoded-content guards and protected storage. Staff/Admin status grants no avatar or transfer-proof access.
 
 ## Verification and remaining checkpoints
 
@@ -88,7 +88,7 @@ The owner authorized local Git initialization and publication of this stage 04 h
 - `PATCH /api/v1/profile/me/` with `avatar_file`: link a ready owned avatar-purpose file, or null to clear it. Failure preserves the previous image. `avatar` returns file ID, download URL, `download_reference` and expiry.
 - `GET /api/v1/files/{id}/download/`: Bearer plus `X-File-Reference`, current ownership/link and 5-minute expiry; WebP, private/no-store/nosniff. References stay out of URLs/logs. The development CORS allowlist admits this header without widening allowed origins.
 
-No avatar is required at signup. The no-avatar booking case remains a slice 05 test because booking is not built yet. The 24-hour cleanup grace applies to temporary/unlinked avatars, with preservation/reference checks; it is not an evidence-retention policy. `process_pending_files` and the worker scanner can recover pending work. Only local development migrations ran; no provider, deployment or commercial opening occurred.
+No avatar is required at signup or booking; the slice 05 booking tests cover confirmation without one. The 24-hour cleanup grace applies to temporary/unlinked avatars, with preservation/reference checks; it is not an evidence-retention policy. `process_pending_files` and the worker scanner can recover pending work. Only local development migrations ran; no provider, deployment or commercial opening occurred.
 
 ## Stage 05 slice 02 API
 
@@ -184,3 +184,18 @@ reviews owner-scoped blockers; DELETE rechecks them atomically. Successful closu
 revokes tokens, removes live profile/contact data and preserves protected history.
 The default guard remains outside isolated environments. See
 [the local setup and Postman flow](docs/backend/SLICE-09-LOCAL.md).
+
+## Stage 05 slice 10 — assigned support
+
+Customers open general or owned booking/top-up conversations, send images and text,
+close/reopen, and acknowledge messages only after actual display. Current assignees
+read/reply and keep team notes on separate routes. `support.assign` manages the
+summary-only queue and assignment/preservation history; it grants no content access.
+A top-up context contains only its state/public reference, never proof or amounts.
+
+Opaque `after`/`before` cursors retrieve ten visible messages per page. Notification
+read state is separate from displayed-message receipts. A visible reply commits one
+site notification and optional-email intent atomically; full channel dispatch is 11.
+`ISOLATED_SUPPORT=True` enables approved image limits and public support hours.
+Production support hours/retention remain unconfigured. See the [local guide](docs/backend/SLICE-10-LOCAL.md)
+and [report](docs/backend/reports/slice-10.md).

@@ -1,10 +1,35 @@
 # Stage 05 progress
 
-Updated 2026-11-13.
+Updated 2026-11-14.
 
 ## Checkpoint
 
-Slice 09 passed the complete local gate, [independent review](reviews/slice-09-review-2.md)
+Slice 10 started 2026-11-13 under the owner's explicit instruction and approved
+S10-D1–D4. [Start snapshot](slice-10-start.json) preserves HEAD/live main `559bb86`,
+passing closing CI and the four local handoff diffs. On 2026-11-14 the owner
+requested continuing after the session limit. The 33-file source manifest and
+starting patch were reverified unchanged. The replacement independent reviewer
+`/root/slice10_review_resumed` continues the evidence from `/root/slice10_review`.
+Its latest isolated runtime passed 93 checks and ten performance measurements;
+the implementer's latest runtime passed 93 checks. Both removed their disposable
+databases and retained clean full service logs. The final local ten-command gate
+passed with 460 tests in each mode (two inherited default Axes skips only) and
+no source drift. The independent gate also passed all ten commands and both
+460-test modes. Both [slice review](reviews/slice-10-review-2.md) and the separate
+[post-10 system review](reviews/system-after-slice-10-review.md) passed; all twelve
+findings are closed. Publication/CI verification is next; no commit/push for 10
+yet. Stop before 11 for owner review.
+
+The earlier resource wait and auto-review refusal are historical: the owner
+explicitly replied “استأنف الفحوص الآن”, authorizing the resumed checks. The shared
+helper's cleanup/log-retention correction has now passed all ten saved runtime
+journeys (693 checks); the latest 10 run also includes both final privacy guards.
+Failed and interrupted attempts remain preserved as non-acceptance evidence.
+
+### Accepted history before 10
+
+The owner accepted closure of slice 09 on 2026-11-13. It passed the complete local gate,
+[independent review](reviews/slice-09-review-2.md)
 and [third periodic system review](#third-periodic-system-review-after-slice-09).
 Both local/independent test modes found 421 tests; default retains two inherited
 Axes skips. Each final 09 runtime passed 153 checks and 12 performance measurements;
@@ -15,8 +40,17 @@ matched the index and committed source at `7447af5`, pushed to private main.
 passed on that code checkpoint: both 421-test modes, strict audit/schema and all
 nine isolated HTTP/worker journeys. [Publication evidence](PUBLICATION.md#slice-09)
 records the code checkpoint and following documentation-only closing commit.
-Stop before 10 for owner review. The four approved local handoff edits are
-preserved in [the start snapshot](slice-09-start.json).
+At this preparation entry, local/live main matched
+`559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1`, with clean Git before these four
+documentation edits and [successful closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43406399007),
+reverified on 2026-11-13. The previous four approved handoff edits are preserved
+in [the 09 start snapshot](slice-09-start.json) and published with 09.
+
+The owner then approved the complete isolated S10-D1–D4 policies and requested
+the [slice 10 handoff](#slice-10-handoff), explicitly stopping before implementation.
+No identified isolated 10 policy prerequisite remains unresolved. The current
+four handoff/approval edits stay local/uncommitted for the first successful 10
+publication. Slice 10 is not started and needs the owner's new-session start instruction.
 
 The owner accepted closure of slice 08 on 2026-11-13 and requested a policy review and new-session handoff, explicitly stopping before 09 implementation. Slice 08 code is published at `b6b19d4`; closing metadata `9a7f788ac11ed1f682852c707bae8af48113ba66` matched the clean local and live remote main during this preparation. Its [closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43208089269) was rechecked as successful. The ten-command local gate and [independent review](reviews/slice-08-review-1.md) passed with 376 tests per mode (two inherited default skips); local/independent runtime passed 65 checks and six performance measurements. [Publication](PUBLICATION.md#slice-08) preserves the evidence. The owner subsequently approved the full detailed [S09-D1/D2/D3 policies](BUILD-PLAN.md#slice-09-decisions-approved-on-2026-11-13) for the isolated environment only, recorded in [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved). This earlier handoff boundary has now been superseded by the owner's explicit 09 start instruction.
 
@@ -45,6 +79,76 @@ The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md
 Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`, equal to `origin/main` and the live remote main ref at that checkpoint. The initial completed slice was local/uncommitted under the earlier Git restriction. The owner's follow-up on 2026-11-08 authorizes publication now and automatically after every successful stage 05 slice. Code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` was pushed and passed GitHub CI; see [PUBLICATION.md](PUBLICATION.md) for immutable evidence and the following metadata-commit convention. Stage 04 documents remain the historical handoff. No deployment or live-provider activation ran.
 
 The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The [final slice gate](reports/slice-01-evidence/gate-accepted-final-results.json) passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. [Resumed runtime](reports/slice-01-evidence/runtime-resumed.json) passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the [slice report](reports/slice-01.md) for complete evidence and current review status.
+
+## Slice 10 handoff
+
+Historical preparation; the current-session owner start instruction supersedes its implementation stop. Policies and saved documentation boundaries remain binding.
+
+- **Accepted checkpoint:** the owner accepted closure of 09. Code `7447af5`,
+  closing metadata `559bb86`, both published with successful CI. The complete
+  [09 report](reports/slice-09.md), [independent review](reviews/slice-09-review-2.md)
+  and [post-09 system review](#third-periodic-system-review-after-slice-09) remain
+  the accepted baseline: 421 tests per mode, two inherited default Axes skips,
+  153 runtime checks/12 performance measurements and 447 independent prior-journey
+  checks. Do not repeat completed implementation or treat this handoff as a 10 pass.
+- **Approved policies:** [S10-D1–D4 in full](BUILD-PLAN.md#slice-10-decisions-approved-on-2026-11-13),
+  with their [owner-approval record](ARCHITECTURE-CHANGES.md#2026-11-13--slice-09-accepted-and-isolated-slice-10-policies-approved).
+  Static JPEG/PNG/WebP only, 5 MiB/20 million pixels each, three per message;
+  24-hour rejected/unlinked expiry and 30-day linked-attachment retention after
+  latest final closure/review, with the approved preservation holds. Text and
+  assignment/receipt history live for the isolated database, subject to the
+  approved minimization at account closure. Support hours are Sunday–Thursday
+  09:00–18:00 Asia/Gaza with current isolated holidays and independent settings.
+  Site notice is immediate; ordinary optional email is due after 15 actual
+  minutes if unseen, important optional email immediately, respecting the current
+  preference. Group nearby replies and deduplicate; full channel sending/recovery
+  remains 11. Read the full approved wording before coding; this is only a summary.
+- **Reading:** Backend prompt §11 light restart; this file, BUILD-PLAN.md and
+  ARCHITECTURE-CHANGES.md; README/CODE-STYLE; architecture `05-files-and-storage.md`,
+  `08-support.md`, `09-notifications.md` and ADR-005/007. Read 09 report/review and
+  the current account access/closure, private-file, event/notification source before
+  extending it. Use source paths under the application; references remain read-only.
+- **Scope and starting points:** build the planned `support` app for conversation
+  creation/context, assignment/history, visible replies, protected team notes,
+  close/reopen, message attachments and actual-view receipts. Reuse
+  `accounts/access.py`, `accounts/closure.py`, the operating configuration,
+  `files/{models,services,views}.py` and `notifications/{models,services}.py`.
+  Preserve source-backed financial boundaries and current grants. A linked top-up
+  is summary-only for support; financial evidence requires independent permission.
+  Opaque polling cursors are already explained in report 09; no WebSocket/package
+  is proposed. Do not build the full 11 dispatcher in this slice.
+- **Acceptance:** inherited full gate, named isolation/visibility tests and real
+  PostgreSQL races; atomic idempotent send/link/notice and no partial message on
+  failed attachment; cursor/receipt checks after reassignment or grant revocation;
+  list/background fetch and notification reads do not imply actual message display;
+  reconnect retrieves every missed visible batch without leaking internal notes,
+  identifiers or attachments. Test file limits/expiry, reopened and financial holds,
+  account-closure minimization and owner/staff races against new obligations.
+  Verify outside-hours acceptance/next opening and the ordinary/important due-time,
+  preference/read/closed account intent contracts without claiming live mail.
+- **Delivery and review:** use the existing 10 plan for ordered Postman requests,
+  actual isolated HTTP/worker checks, query counts and p95 method. Retain the 421-test
+  baseline and add meaningful new tests. Obtain an independent complete §6.4 pass.
+  **A further full-system review is due after 10**, when architecture group 6 closes,
+  in addition to the completed post-09 review; the independent reviewer checks the
+  whole system. Update the feature/rule/remaining/deviation trace and report it.
+  Successful publication uses the standing scoped private-main commit/push,
+  remote-ref and completed-CI verification, then stops before 11 for owner review.
+- **Remaining boundaries:** isolated O-02/O-04 support prerequisites are approved;
+  do not ask for them again. Production evidence/retention/support hours, live
+  channels/providers and remaining reminder timings keep their owning decisions.
+  Raise a newly found material policy/architecture change before its dependent code.
+  No deployment, service installation, provider activation or commercial opening.
+- **Next-session Git boundary:** preparation started from clean local/live
+  `559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1`, with closing CI success reverified.
+  Only BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md and PUBLICATION.md are
+  changed locally by this handoff. The owner explicitly instructed preserving
+  them and including them with the **first successful slice 10 publication**;
+  no standalone handoff commit/push now. At the actual authorized start, verify
+  Git/live CI again and capture the scoped starting snapshot/diff including these
+  edits. Do not create `slice-10-start.json` until that point. No code, migration,
+  test or API contract has been changed and no test suite rerun for this preparation.
+  **Stop here; implementation waits for the owner's start instruction in a new session.**
 
 ## Slice 09 handoff
 
@@ -79,7 +183,7 @@ Historical preparation on 2026-11-13, before the owner's subsequent explicit sta
 | Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
 | Settlements, disputes and independent remainder | Complete and published in 08 at `b6b19d4`; full local gate, independent review, local/independent runtime and GitHub CI passed. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
 | External refunds/reconciliation/final closure | Implemented in 09 under isolated S09-D1/D2/D3: source-backed preview/holds, frozen attempts/matching, financial reports/export and password-protected closure/minimization. Final gate/review/publication recorded in the report. Production O-02 remains open. |
-| Support/receipts/internal notes | Not started; 10 |
+| Support/receipts/internal notes | Implemented in 10 under isolated S10-D1–D4; final gate/reviews/publication pending. |
 | Durable notifications/channels/recovery | 04 commits top-up result, inbox and pending email intent together. Booking reuses them in 05. Dispatch and recovery follow in 11. |
 | Assistant | Not started; 12 |
 | Portal/report/language/cache-contract completion | Not started; distributed reads then 13 |
@@ -208,7 +312,7 @@ Its actual result and commands are linked from the slice 09 report.
 | Unit capacity/preparation, pickup code, handover, partial return, inspection, maintenance/risk and activity | Implemented 03/05/07. Customer-visible facts remain separate from team notes. Physical readiness remains independent of financial dispute state. |
 | Late/damage/missing settlement, revision history, disputes, human decision and independent remainder | Implemented 08. Uncovered money is followed independently; no hidden recapture or negative wallet. 09 extends evidence holds through related open cases/latest review. No collection workflow is claimed for an independent debt. |
 | Customer/staff portal data, calendars and financial reports | Partial: owner bookings/wallet/inbox, operations day/calendar and financial refund report exist. Remaining dashboard/report/content/language reads and exports belong to 13. |
-| Support, contextual attachments, assignment, polling, internal notes and displayed-message receipts | Not started; 10. Support evidence policy and schedule require their owning decisions. |
+| Support, contextual attachments, assignment, polling, internal notes and displayed-message receipts | Not started; 10. Isolated S10-D1–D4 were subsequently approved on 2026-11-13; the local handoff is ready, implementation awaits a new-session start instruction. |
 | Durable outcome notices, channel preferences, reminders, dispatch and recovery | Partial: Event/Notification/Delivery intents commit with domain outcomes since 04. Full delivery attempts/scanner, reminders, channel matching, support notifications and preference audit remain 10–11. |
 | Assistant, compatibility guidance, measured suggestions, quotas/cost and fallback | Not started; 12. Ordinary catalog/cart/booking works independently. No AI provider or financial AI tool is enabled. |
 | Arabic/English and PWA/cache contract | Partial: account preferences and base translated mail/private no-store exist. Whole API/template language audit and frontend contract remain 13; actual Service Worker/offline/logout/RTL behavior belongs to stage 06. |
@@ -219,13 +323,13 @@ Its actual result and commands are linked from the slice 09 report.
 | §8.1 capacity | `test_last_unit_is_committed_once`, `test_a2_preparation_preserves_the_other_booking`, allocation exclusion and swap/extension races; settlements/refunds do not allocate units. |
 | §8.2 atomicity/concurrency | Booking/change rollback tests, settlement publication rollback and revision/decision races, `test_two_previews_cannot_hold_the_same_last_money`, refund start/match races, closure-versus-owner/staff obligation tests. |
 | §8.3 original-source money | A5 duplicate-transfer test, original-allocation cancellation/release/correction, A14 S1/S2/D1/D2, `test_a6_two_sources_one_complete_other_unknown_never_resends`, same-key matching and source reconciliation. |
-| §8.4 immutable agreements/history | Reviewed quote/contact/policy and saved price segment tests; versioned inspection/settlement/dispute records; frozen refund destination and closed-account protected history tests. |
+| §8.4 immutable agreements/history | Reviewed quote/contact/policy and saved price segment tests; versioned inspection/settlement/dispute records; frozen refund destination and closed account protected history tests. |
 | §8.5 access/privacy | Two-owner, unauthorized/revoked finance, private evidence and export grant tests across delivered apps; `test_stale_identity_and_google_cannot_reopen_closed_account`, closure minimization/revocation and reviewer placeholder collision tests. Support boundaries remain 10. |
 | §8.6 server authority | Saved price/deadline/fee checks, unchanged/expired refund preview refusal, same original-payee verification and unavailable-destination refusal, preview JSON/OpenAPI contract tests, and current-password closure recheck. AI output authority remains 12. |
 | §8.7 durable result/recovery | Atomic event/inbox/delivery intent; repeated operation lookup and worker no-show/inspection/settlement scans. Real refund worker flags an abandoned attempt unknown once without moving money. Full channel delivery/reconciliation remains 11; A16 is not closed wholesale. |
 | §8.8 isolated operation | Public reads while closed, A15 topup/confirmation refusal and refund on existing money while closed; disposable PostgreSQL/Redis/Nginx/Gunicorn/Celery verifier. Full A13 journey remains 14; A17 remains stage 07. |
 
-**Remaining order:** 10 support and evidence/schedule decision; 11 channel/reminder/recovery;
+**Remaining order:** 10 support/receipts under approved isolated S10-D1–D4; 11 channel/reminder/recovery;
 12 assistant/search evaluation; 13 portal/content/language/cache contract; 14 whole journey
 and final Backend handoff. Then stage 06 frontend and stage 07 launch by separate authorization.
 
@@ -239,3 +343,50 @@ No new dependency, unapproved product/architecture deviation or production polic
 Seven-day isolated backup retention and replaying later closure records before restored
 access are documented; no backup was created by this slice. Full operational restore proof
 remains required before launch, and this record does not mark it passed.
+
+## Full-system review after slice 10
+
+The additional group-6 review passed, separately from the accepted post-09 review.
+Independent reviewer `/root/slice10_review` read the complete idea/decisions,
+architecture/ADRs, Backend prompt and code style. After the session limit,
+`/root/slice10_review_resumed` reread the full reference and continued review on
+2026-11-14. Its own gate passed all ten commands and both 460-test modes against
+the unchanged 33-file source manifest (baseline 421). The latest runtime passed
+93 checks and ten performance targets; the saved ten helper-final journeys total
+693 checks. Evidence ownership is distinguished in the two final review reports.
+
+| Feature/trace group | Current implemented scope and remaining work |
+|---|---|
+| Private account, grants, invitations and optional avatar | Implemented 01; isolated closure/minimization 09, support responsibilities/history 10. Frontend avatar/fallback remains 06. |
+| Public sectors/categories/brands/models/specifications/packages/direct search | Implemented 02. Measured multilingual/error-search/assistant evaluation remains 12; portal/content reads 13. |
+| Guest/account cart, explicit merge, dates, availability and quote snapshot | Implemented 03. Quotes remain nonbinding; original-source/immutable-agreement checks remain in the regression suite. |
+| Source ledger, manual funding, matching and correction | Implemented 04. Real transfer channel and production evidence policy remain unconfigured. |
+| Atomic cart/phone quote confirmation | Implemented 05. Owner confirmation remains the sole commercial commitment path. |
+| Change/cancel/no-show | Implemented 06; source-backed refund and unchanged original on failure are preserved. |
+| Preparation, pickup, physical returns/inspection and extensions | Implemented 07. Customer-visible facts and team notes remain separate; physical readiness does not follow financial timers. |
+| Versioned settlement, disputes and independent remainder | Implemented 08; unknown refunds/source holds 09. Human decisions remain explicit; no negative wallet/hidden collection. |
+| External refund/reconciliation/account closure | Implemented 09 under isolated policies. Closure preserves necessary source/case history and rejects unresolved obligations. |
+| Assigned support, contextual images, internal notes, polling and actual-display receipts | Implemented and independently reviewed 10 under S10-D1–D4. A12 covers list/background unread, explicit display and idempotent reply. |
+| Event/inbox/delivery intent, preferences and support hours | Atomic intent through 10. Full channel attempts/scanner/reconciliation, reminders, Push and provider integration remain 11. A11/A16 are partial. |
+| Assistant, compatibility and quality/budget evaluation | 12, not started. Ordinary search/cart/booking remains independent. |
+| Portal/report/content/language/frontend cache contract | Existing domain reads are partial. Complete 13; actual frontend/PWA/RTL and browser cache behavior remains 06. |
+| Full journey and release operation | A13/Backend handoff 14; A17 deployment/restore drills 07. No deployment/commercial activation is claimed. |
+
+| Governing rule | Existing evidence and added 10 coverage |
+|---|---|
+| §8.1 capacity/no overlapping allocation | `rentals/test_capacity.py`, booking/change/operations concurrency suites; prior 01–09 runtime journeys rerun independently. |
+| §8.2 one transaction | Booking/change/top-up/refund suites; `support/tests.py::test_attachment_atomicity_and_three_limit` and rollback test; `support/test_concurrency.py` replay. |
+| §8.3 documented money | Wallet ledger/top-up/settlement/refund and review suites remain; support context exposes state only and creates no financial action. |
+| §8.4 immutable agreement | Booking/change/operations/settlement snapshot and revision tests remain; support context cannot rewrite the agreement. |
+| §8.5 private customer data | Accounts/files/catalog/rentals/wallet isolation suites plus support route/attachment/cursor/receipt and reassignment/revocation tests. |
+| §8.6 server authority/customer confirmation | Booking quote/account/permission checks, A15 gate and phone confirmation tests remain; support actions cannot confirm bookings or move money. AI read-only tools remain12. |
+| §8.7 notice after commit/true display | Atomic support reply/notice/intent and rollback/replay tests; notification reads stay separate, first receipt survives two windows. Full external dispatch 11. |
+| §8.8 isolated operation | Closed-commercial-gate A15 and all disposable runtime journeys remain; no real money/provider/deployment. A16 channel recovery 11, whole journey 14, A17 stage 07. |
+
+No new product/architecture decision was needed for 10. All twelve review findings
+are closed, including protected correction evidence, closed-account privacy and
+current authorization for linked-file metadata. No unapproved deviation remains.
+Remaining order: 11 delivery/reminder/recovery, 12 assistant,
+13 portal/language/cache contract, 14 full journey/handoff, then separately authorized
+frontend 06 and launch 07. Production evidence/support schedules, remaining reminder
+values and providers retain their owning decisions.

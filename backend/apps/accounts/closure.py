@@ -75,6 +75,10 @@ def closure_blockers(owner):
         expires_at__gt=timezone.now(),
     ).exists():
         blockers.append("pending_staff_invitation")
+    from apps.support.models import Conversation
+
+    if Conversation.objects.filter(assigned_to=owner).exists():
+        blockers.append("support_assignments")
     return blockers
 
 
@@ -114,6 +118,9 @@ def minimize_closed_account(owner, closed_at):
     MergeIntent.objects.filter(account=owner, resolved_at__isnull=True).update(
         resolved_at=closed_at
     )
+    from apps.support.retention import minimize_support
+
+    minimize_support(owner, closed_at)
     owner.closed_at = closed_at
     owner.first_name = owner.last_name = ""
     owner.pending_email = owner.pending_email_set_at = owner.last_login = None

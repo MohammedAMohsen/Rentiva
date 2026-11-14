@@ -6,6 +6,7 @@ the output contains only statuses, timing and fixture counts.
 
 import argparse
 import concurrent.futures
+import gc
 import hashlib
 import http.cookiejar
 import json
@@ -388,6 +389,7 @@ def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=N
         "python": platform.python_version(),
         "hardware": {"logical_cpus": os.cpu_count(), "machine": platform.machine()},
         "platform": platform.platform(),
+        "load_average_start": os.getloadavg(),
     }
     with tempfile.TemporaryDirectory(prefix="rentiva-slice01-") as scratch:
         scratch = Path(scratch)
@@ -573,6 +575,8 @@ def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=N
                 benchmark_routes(web_port, content, report, functional_only=functional_only)
             report["gate_status"] = "passed"
         finally:
+            # Collect completed task results before their temporary Redis disappears.
+            gc.collect()
             for process in reversed(processes):
                 if process.poll() is None:
                     process.terminate()
@@ -583,18 +587,19 @@ def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=N
                         process.wait(timeout=5)
             for stream in streams:
                 stream.close()
-            if report["gate_status"] != "passed":
-                output.parent.mkdir(parents=True, exist_ok=True)
-                for name in ("web", "worker", "nginx-error"):
-                    diagnostic = scratch / f"{name}.txt"
-                    if diagnostic.exists():
-                        lines = diagnostic.read_text().splitlines()
-                        text = "\n".join(lines[-180:])
-                        for secret in (env["SECRET_KEY"], env["DB_PASSWORD"]):
-                            if secret:
-                                text = text.replace(secret, "<redacted>")
-                        text = re.sub(r"eyJ[\w-]+\.eyJ[\w-]+\.[\w-]+", "<redacted>", text)
-                        (output.parent / f"{output.stem}-{name}.txt").write_text(text + "\n")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            report["service_logs"] = {}
+            for name in ("web", "worker", "nginx-error"):
+                diagnostic = scratch / f"{name}.txt"
+                if diagnostic.exists():
+                    contents = diagnostic.read_text()
+                    for secret in (env["SECRET_KEY"], env["DB_PASSWORD"]):
+                        if secret:
+                            contents = contents.replace(secret, "<redacted>")
+                    contents = re.sub(r"eyJ[\w-]+\.eyJ[\w-]+\.[\w-]+", "<redacted>", contents)
+                    target = output.parent / f"{output.stem}-{name}.txt"
+                    target.write_text(contents)
+                    report["service_logs"][name] = target.name
             if "django" in sys.modules:
                 from django.db import connections
 
@@ -605,6 +610,7 @@ def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=N
                         sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database))
                     )
                 report["disposable_database_removed"] = True
+            report["load_average_end"] = os.getloadavg()
             report["finished_at_utc"] = datetime.now(UTC).isoformat()
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(json.dumps(report, indent=2) + "\n")

@@ -182,7 +182,7 @@ the change. No provider or commercial configuration was activated.
 Added verified original-payee/destination versions, customer previews/consent,
 source-bound refund parts/holds, attempt-first manual outcome matching and scoped
 finance reports/export. A worker only flags abandoned attempts for matching.
-Added explicit closed-account state and isolated password-protected minimization,
+Added explicit closed account state and isolated password-protected minimization,
 reusing the existing token revocation and avatar lifecycle. Sensitive owner/staff
 writes share the customer identity lock; closure holds it exclusively. Protected
 agreements/ledger references remain. Closed accounts cannot be reopened by stale
@@ -190,3 +190,12 @@ identity writes or Google/activation flows. Existing file clocks now include
 open refunds and their latest completion. Original funding proofs also follow
 linked rentals, settlements, disputes and independent claims, then the latest
 closure/review under Booking → Wallet → File locks. No new dependency/provider.
+
+## Stage 05 slice 10
+
+Add assigned support, separate internal notes, opaque message cursors, actual-display
+receipts, private support images and retention/minimization. Reply/site notice/email
+intent commit together. Notification reads remain separate. Shared identity locking
+permits explicitly read-only access to preserved closed account history; new content
+continues to reject closed customers. Active support assignments prevent staff closure
+until reassigned/unassigned. No new dependency or delivery dispatcher.

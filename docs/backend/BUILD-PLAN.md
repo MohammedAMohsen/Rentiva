@@ -207,9 +207,9 @@ The accepted sent/unknown/matched protocol remains mandatory: reserve the attemp
 
 Require zero available and held wallet balances, no remaining holds or refundable-rent projection, no pending top-up/matching/correction, no open rental/inspection, no pending refund (including unknown), no undecided settlement/open dispute, and no outstanding independent claim or correction remainder. An account without a wallet is not required to create one. Staff grants/active staff responsibilities must first be resolved through team management; customer closure cannot remove a manager/superuser account. An ordinary pending delivery intent is not a financial obligation and must not block every closure while channel dispatch awaits 11. Recheck blockers atomically against competing new obligations from customer **and staff** paths. If a blocker exists, return actionable owner-scoped reasons and leave the account unchanged.
 
-On successful closure, retain an explicitly closed internal account record and protected historical references; do not invoke cascading user deletion. Revoke sessions/refresh tokens and prevent access tokens, activation, reset and Google flows from reopening it. Remove live login/contact data, pending email, profile phone/organization/preferences and unneeded drafts; replace identity fields with unique non-personal placeholders and make the password unusable. Unlink the avatar through its existing file lifecycle. Preserve immutable agreement/contact snapshots and necessary financial evidence under S09-D3. Future registration with the former email may create a new independent account after normal verification; it must not inherit or recover the closed account's resources. No automatic reopening or implicit history merge. The future dispatcher must not send pending notices to closed-account placeholder addresses; do not build the full 11 dispatcher in 09.
+On successful closure, retain an explicitly closed internal account record and protected historical references; do not invoke cascading user deletion. Revoke sessions/refresh tokens and prevent access tokens, activation, reset and Google flows from reopening it. Remove live login/contact data, pending email, profile phone/organization/preferences and unneeded drafts; replace identity fields with unique non-personal placeholders and make the password unusable. Unlink the avatar through its existing file lifecycle. Preserve immutable agreement/contact snapshots and necessary financial evidence under S09-D3. Future registration with the former email may create a new independent account after normal verification; it must not inherit or recover the closed account's resources. No automatic reopening or implicit history merge. The future dispatcher must not send pending notices to closed account placeholder addresses; do not build the full 11 dispatcher in 09.
 
-**S09-D3 — isolated retention.** Minimize live profile/contact/draft data at successful closure; do not defer that minimization for an arbitrary grace period. Keep the minimal closed-account identifier, immutable agreements/snapshots, ledger/source allocations, verified transfer uniqueness identities, refund parts/attempts/destination and consent versions, settlement/dispute decisions, and necessary audit/idempotency links for the lifetime of the isolated database. This preserves reconciliation and duplicate prevention; it is not a production retention term or a claim of complete anonymization.
+**S09-D3 — isolated retention.** Minimize live profile/contact/draft data at successful closure; do not defer that minimization for an arbitrary grace period. Keep the minimal closed account identifier, immutable agreements/snapshots, ledger/source allocations, verified transfer uniqueness identities, refund parts/attempts/destination and consent versions, settlement/dispute decisions, and necessary audit/idempotency links for the lifetime of the isolated database. This preserves reconciliation and duplicate prevention; it is not a production retention term or a claim of complete anonymization.
 
 Keep the approved category-specific evidence rules: 24 hours for rejected/unlinked temporary files; 30 days from the relevant case's final closure or later related review for linked financial proof/inspection evidence, using each category's existing clock. Account closure neither shortens nor restarts those clocks. Suspend cleanup for open matching, refund/unknown outcome, dispute, independent claim or explicit preservation hold, including evidence needed by a refund even if its top-up was already closed. Once a hold ends, use the latest related closure/review as the clock origin. Removing a blob must not remove its historical reference or audit metadata. Backups, if used, retain the already-approved isolated seven-day window; apply a closure/minimization record before restored data is made accessible and keep external channels disabled during restore. Disposable verifier databases/files are removed after their run; persistent presentation data lives until the whole isolated dataset is deliberately retired. No row-by-row financial-history purge, support/AI retention policy or production backup operation is authorized here.
 
@@ -221,8 +221,77 @@ S09-D1/D2/D3 are approved as detailed above; do not request the same approval ag
 
 - Build `support`: conversations/assignments/messages/context attachments/receipts, reopen/close, ordered idempotent send and opaque visibility-bound pagination/cursors. Visible staff reply creates one inbox event; internal notes never do. Linked topup context exposes only the authorized summary, not its proof.
 - Routes: `/conversations/`, messages, receipts and scoped staff assignment/reply actions; polling uses `after`/`before`, not WebSockets. Add configured public support hours and the delayed-mail intent.
-- Dependencies: 01/05–09 and O-02/O-04 support policy. Rules §8.5/7. Finish: isolation, role reassignment between fetch and acknowledgment, hidden internal IDs/notes, A12 list/background fetch still unread, actual displayed-message acknowledgment and duplicate windows, one reply/notice under replay, reconnect fetching all missed batches and attachment failure without a partial message. Postman: create/link/send/assign/fetch/receipt/reply/reconnect.
+- Dependencies: 01/05–09 and the approved isolated S10-D1–D4 policies below. Rules §8.5/7. Finish: isolation, role reassignment between fetch and acknowledgment, hidden internal IDs/notes, A12 list/background fetch still unread, actual displayed-message acknowledgment and duplicate windows, one reply/notice under replay, reconnect fetching all missed batches and attachment failure without a partial message. Postman: create/link/send/assign/fetch/receipt/reply/reconnect.
 - Read: `05`, `08`, `09`, ADR-005/007. New concept: opaque polling cursor, explained in report 09; no new package. Implementer + independent reviewer for resource/visibility boundaries.
+
+### Slice 10 decisions approved on 2026-11-13
+
+The owner accepted closure of slice 09, then explicitly approved **S10-D1, S10-D2,
+S10-D3 and S10-D4 as proposed for isolated development, tests and presentation**.
+Source: the owner's instruction beginning “أعتمد S10-D1 وS10-D2 وS10-D3 وS10-D4
+بالصيغة المقترحة للتطوير والاختبار والعرض المعزول.” The complete approved policy
+is recorded below; [the approval log](ARCHITECTURE-CHANGES.md#2026-11-13--slice-09-accepted-and-isolated-slice-10-policies-approved)
+summarizes it. This resolves the identified isolated O-02/O-04 support prerequisites,
+not production policy or the remaining reminder/provider decisions for 11.
+
+**S10-D1 — support attachments.** Accept static JPEG, PNG and WebP images only:
+at most 5 MiB and 20,000,000 decoded pixels per image, and three images per message.
+Verify the actual content by decoding it, strip EXIF and retain a processed private
+copy. Defer PDF, Office documents, archives, audio and video. Reuse the existing
+image-validation/private-storage path; there is no approved new document scanner
+or package. Customer-visible attachments are accessible only to currently
+authorized participants; internal-note attachments remain team-only. Linking a
+top-up exposes its permitted summary to support, while the transfer proof stays
+subject to independent finance authorization.
+
+**S10-D2 — support retention.** Rejected files and uploads not linked to a message
+expire after 24 hours. Keep linked attachments while the conversation is open,
+then for 30 days from its latest final closure or related review. Reopening
+suspends cleanup. Suspend deletion for related open matching, unknown refund,
+dispute, independent claim or documented preservation hold; the retention period
+starts after the last preservation reason ends. Keep conversation text and
+assignment/read-receipt history for the lifetime of the isolated database. At
+account closure remove unnecessary general-support content and preserve only the
+content needed for protected cases/history under S09-D2/D3. Preserve the existing
+financial-evidence retention clocks and necessary references. Isolated backups,
+if used, retain the already-approved seven-day window. This is not a production
+retention term or authorization to run a backup/restore operation.
+
+**S10-D3 — support hours.** Publish Sunday–Thursday 09:00–18:00 in `Asia/Gaza`,
+using the current isolated holidays (including 2026-11-18, with Friday/Saturday
+closed), in a support setting independent of the rental schedule. Accept messages
+outside these hours and expose the next opening time. These are team availability
+hours, not a promised response-time SLA.
+
+**S10-D4 — delayed support email.** A visible staff reply creates its account
+notification immediately at commit. An ordinary reply is eligible for optional
+email after 15 actual elapsed minutes if the customer has not displayed it and
+the current support-email preference is enabled. An authorized staff member may
+mark a reply important; its optional email is due immediately at commit, still
+respecting that preference. Group nearby replies and prevent duplicate email for
+the same reply; do not invent an additional numeric grouping window or rate
+limit as an approved owner policy. Recheck actual message display, the current
+preference and account closure before sending. Opening the notification alone
+does not prove display of its message. Email opens the authorized conversation
+and contains no sensitive text or attachments. The delayed email concerns a
+visible staff reply, not an automatic promise or customer email triggered merely
+by slow staff response. Slice 10 persists and tests the intent; channel dispatch
+and recovery remain in 11, using isolated mail/provider fakes before any separate
+live-provider decision.
+
+The owner explicitly started 10 in the new session on2026-11-13. The historical
+handoff below is superseded only as to its stop/start boundary; all four local
+documentation edits are preserved in [the starting diff](reports/slice-10-evidence/starting-handoff.diff).
+Policy approval is complete; do not ask for the same approvals again. Material
+new changes still need the owner's decision before dependent code. The owner
+explicitly requested documentation/handoff only and a stop before implementation.
+Keep BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md and PUBLICATION.md local
+and uncommitted. Preserve and include all four handoff edits with the **first
+successful slice 10 publication**, after its full gate, independent review and
+the due full-system review. Do not publish a standalone handoff commit. Capture
+the actual start snapshot/diff only when the owner authorizes 10 in a new session.
+The [handoff](PROGRESS.md#slice-10-handoff) records the reading set and acceptance
+boundaries. Its historical preparation stop was superseded by the owner start instruction; see the current slice table.
 
 ### 11 — Channels, reminders and independent delivery recovery
 
@@ -303,8 +372,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
 | 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-07). |
 | 08 | [`0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`](slice-08-start.json); clean local and live remote main | Complete and published 2026-11-12 at `b6b19d4`, accepted by the owner on 2026-11-13. Full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-08). |
-| 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete local/independent/periodic acceptance 2026-11-13: 421 tests per mode, 153 runtime checks and 12 performance measurements. Published code `7447af5`; CI 43405173720 passed both modes and all nine runtime journeys. Evidence in PUBLICATION.md; stop before 10. |
-| 10–14 | Record separately before each authorized slice | Not started |
+| 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
+| 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Implementation complete 2026-11-14. Local/independent gates passed with 460 tests per mode; independent and post-10 full-system reviews passed, all twelve findings closed. Publication/CI pending; stop before 11 for owner review. |
+| 11–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -333,9 +403,9 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
 | First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
 | O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
-| O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved) and [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) remain approved. S09-D2/D3 settle isolated 09 closure/minimization/retention, approved on 2026-11-13. Live evidence, production retention and PDF remain open. | Isolated 09 policy prerequisite resolved; support evidence remains 10 |
+| O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved), [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) and S09-D2/D3 remain approved. [S10-D1/D2](#slice-10-decisions-approved-on-2026-11-13) settle isolated support image limits, retention and account-closure minimization. Production evidence/retention and PDF inspection remain open. | Identified isolated 10 evidence prerequisites resolved; authorized implementation is under final verification |
 | Financial channel scope | Synthetic transfer identity/manual matching remain approved for 04. S09-D1 settles verified original-payee destinations and fresh consent for isolated 09, approved on 2026-11-13. Live institution and channel-specific requirements remain open. | Isolated 09 policy prerequisite resolved; live matching/refunds remain separate |
-| O-04 | Owner supplies support hours/reminder/delayed-support-mail timings. Arabic fallback with English/account preference stays approved. | 10–11 configured schedules |
+| O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) approve isolated support hours and ordinary 15-minute/important immediate optional-email intent. Arabic fallback with English/account preference stays approved. Pickup/return and other reminder timings remain with 11; production support schedules remain open. | Isolated 10 support schedule prerequisite resolved; remaining 11 timing decisions stay open |
 | O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
 

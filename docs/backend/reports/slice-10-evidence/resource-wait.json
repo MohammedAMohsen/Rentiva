@@ -1,0 +1,37 @@
+[
+  {
+    "observed_utc": "2026-11-13T19:18:50Z",
+    "load_1min": 3.93,
+    "available_memory_mib": 2174,
+    "free_swap_mib": 194,
+    "other_django_test_processes": 3
+  },
+  {
+    "observed_utc": "2026-11-13T19:20:59Z",
+    "load_1min": 2.62,
+    "available_memory_mib": 2132,
+    "free_swap_mib": 231,
+    "other_django_test_processes": 2
+  },
+  {
+    "observed_utc": "2026-11-13T19:23:40Z",
+    "load_1min": 2.47,
+    "available_memory_mib": 1775,
+    "free_swap_mib": 225,
+    "other_django_test_processes": 3
+  },
+  {
+    "observed_utc": "2026-11-13T19:26:39Z",
+    "load_1min": 1.0,
+    "available_memory_mib": 2093,
+    "free_swap_mib": 248,
+    "other_django_test_processes": 1
+  },
+  {
+    "observed_utc": "2026-11-13T19:28:30Z",
+    "load_1min": 0.85,
+    "available_memory_mib": 2660,
+    "free_swap_mib": 482,
+    "other_django_test_processes": 0
+  }
+]

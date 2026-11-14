@@ -10,6 +10,7 @@ class FileObject(models.Model):
         CATALOG_IMAGE = "catalog_image"
         TRANSFER_PROOF = "transfer_proof"
         INSPECTION_PHOTO = "inspection_photo"
+        SUPPORT_IMAGE = "support_image"
 
     class State(models.TextChoices):
         PENDING = "pending"

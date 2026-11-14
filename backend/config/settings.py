@@ -122,6 +122,7 @@ INSTALLED_APPS = [
     'apps.rentals',
     'apps.wallet',
     'apps.notifications',
+    'apps.support',
 ]
 
 MIDDLEWARE = [
@@ -634,4 +635,11 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["refund_action"] = "20/min"
 
 CELERY_BEAT_SCHEDULE["scan-refund-attempts"] = {
     "task": "apps.wallet.tasks.scan_refund_attempts", "schedule": crontab(minute="*/5"),
+}
+
+# Approved isolated support policy; production hours and evidence remain unconfigured.
+ISOLATED_SUPPORT = env_bool("ISOLATED_SUPPORT")
+SUPPORT_HOURS = {
+    "timezone": "Asia/Gaza", "weekdays": [6, 0, 1, 2, 3],
+    "opens": "09:00", "closes": "18:00", "holidays": ["2026-11-18"],
 }

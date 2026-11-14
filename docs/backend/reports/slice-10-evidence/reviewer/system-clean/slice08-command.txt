@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice08.py", line 226, in <module>
+    run(
+    ~~~^
+        args.output.resolve(),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        scenario_name="slice08",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 567, in run
+    catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice08.py", line 183, in scenario
+    task.get(timeout=20)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/result.py", line 253, in get
+    return self.backend.wait_for_pending(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, timeout=timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        on_message=on_message,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 300, in wait_for_pending
+    return result.maybe_throw(callback=callback, propagate=propagate)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/result.py", line 367, in maybe_throw
+    self.throw(value, self._to_remote_traceback(tb))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/result.py", line 360, in throw
+    self.on_ready.throw(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/vine/promises.py", line 235, in throw
+    reraise(type(exc), exc, tb)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/vine/utils.py", line 27, in reraise
+    raise value
+django.db.utils.OperationalError: connection timeout expired

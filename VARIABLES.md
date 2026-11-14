@@ -222,3 +222,12 @@ only for the approved synthetic USD manual refund/closure environment. They do
 not open commercial operations or configure a bank/provider. The refund scanner
 runs every five minutes and flags attempts older than 15 minutes; it moves no
 money. See `docs/backend/SLICE-09-LOCAL.md` for retention and restore restrictions.
+
+### Isolated support (slice 10)
+
+`ISOLATED_SUPPORT` defaults to false. Enabling it authorizes only the approved
+isolated image policy and Sunday–Thursday 09:00–18:00 Asia/Gaza support schedule,
+with 2026-11-18 closed. `SUPPORT_HOURS` is independent of rental configuration.
+Support images: static JPEG/PNG/WebP,5 MiB/20,000,000 pixels, three per message.
+Orphan/rejected expiry24 hours; linked retention30 days after latest closure/review,
+with reopen/financial/documented holds. Actual channel dispatch belongs to11.

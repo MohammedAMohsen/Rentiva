@@ -1,0 +1,34 @@
+[2026-11-13 21:33:16 +0200] [569757] [INFO] Starting gunicorn 26.2.0
+[2026-11-13 21:33:16 +0200] [569757] [INFO] Listening at: http://127.0.0.1:45691 (569757)
+[2026-11-13 21:33:16 +0200] [569757] [INFO] Using worker: sync
+[2026-11-13 21:33:16 +0200] [569763] [INFO] Booting worker with pid: 569763
+[2026-11-13 21:33:16 +0200] [569764] [INFO] Booting worker with pid: 569764
+[2026-11-13 21:33:16 +0200] [569765] [INFO] Booting worker with pid: 569765
+[2026-11-13 21:33:16 +0200] [569757] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [13/Nov/2026:19:33:17 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [13/Nov/2026:19:33:17 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/staff/settlements/ HTTP/1.0" 201 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/ HTTP/1.0" 200 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/revise/ HTTP/1.0" 201 1868 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/decide/ HTTP/1.0" 409 81 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/revisions/6c01277a-f6d5-4b62-a1b9-66b9a1bef6fc/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/revisions/6c01277a-f6d5-4b62-a1b9-66b9a1bef6fc/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/settlements/operations/slice08-publish-s2/?action=publish HTTP/1.0" 200 174 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "POST /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/decide/ HTTP/1.0" 409 79 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:18 +0000] "GET /api/v1/files/d71bdff7-fcd6-48d9-a34d-eddf96bcfe5d/inspection-reference/ HTTP/1.0" 200 275 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "GET /api/v1/files/d71bdff7-fcd6-48d9-a34d-eddf96bcfe5d/inspection-download/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "GET /api/v1/files/d71bdff7-fcd6-48d9-a34d-eddf96bcfe5d/inspection-reference/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "POST /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "POST /api/v1/staff/settlements/40c27d51-985f-4a01-b154-303d6637309c/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "GET /api/v1/settlements/40c27d51-985f-4a01-b154-303d6637309c/ HTTP/1.0" 200 3224 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "GET /api/v1/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:33:19 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+[2026-11-13 21:33:19 +0200] [569757] [INFO] Handling signal: term
+[2026-11-13 19:33:19 +0000] [569765] [INFO] Worker exiting (pid: 569765)
+[2026-11-13 19:33:19 +0000] [569764] [INFO] Worker exiting (pid: 569764)
+[2026-11-13 19:33:19 +0000] [569763] [INFO] Worker exiting (pid: 569763)
+[2026-11-13 21:33:20 +0200] [569757] [INFO] Shutting down: Master

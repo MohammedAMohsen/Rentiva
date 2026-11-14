@@ -1,0 +1,34 @@
+[2026-11-13 21:35:44 +0200] [570931] [INFO] Starting gunicorn 26.2.0
+[2026-11-13 21:35:44 +0200] [570931] [INFO] Listening at: http://127.0.0.1:47779 (570931)
+[2026-11-13 21:35:44 +0200] [570931] [INFO] Using worker: sync
+[2026-11-13 21:35:44 +0200] [570937] [INFO] Booting worker with pid: 570937
+[2026-11-13 21:35:44 +0200] [570938] [INFO] Booting worker with pid: 570938
+[2026-11-13 21:35:44 +0200] [570939] [INFO] Booting worker with pid: 570939
+[2026-11-13 21:35:44 +0200] [570931] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [13/Nov/2026:19:35:45 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [13/Nov/2026:19:35:45 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [13/Nov/2026:19:35:45 +0000] "GET /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/ HTTP/1.0" 200 1011 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:45 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/prepare/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/files/ HTTP/1.0" 202 209 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "GET /api/v1/files/c6917738-d936-4778-ae6d-29d919416a8f/ HTTP/1.0" 200 207 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "GET /api/v1/files/c6917738-d936-4778-ae6d-29d919416a8f/ HTTP/1.0" 200 207 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/prepare/ HTTP/1.0" 409 161 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/prepare/ HTTP/1.0" 200 1863 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "GET /api/v1/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/operations/ HTTP/1.0" 200 950 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "GET /api/v1/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/operations/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/pickup-code/ HTTP/1.0" 201 62 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/handover/ HTTP/1.0" 200 1951 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/handover/ HTTP/1.0" 409 86 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/units/1/return/ HTTP/1.0" 201 157 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/units/1/return/ HTTP/1.0" 200 157 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/staff/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/units/1/inspect/ HTTP/1.0" 201 251 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/preview/ HTTP/1.0" 200 1971 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "POST /api/v1/bookings/fb787754-5435-4606-84dd-250d6f31f3f0/changes/ HTTP/1.0" 201 3892 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:46 +0000] "GET /api/v1/staff/calendar/?start_date=2026-11-19&end_date=2026-11-19 HTTP/1.0" 200 232 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:47 +0000] "GET /api/v1/files/c6917738-d936-4778-ae6d-29d919416a8f/inspection-reference/ HTTP/1.0" 200 275 "-" "curl/8.18.0"
+127.0.0.1 - - [13/Nov/2026:19:35:47 +0000] "GET /api/v1/files/c6917738-d936-4778-ae6d-29d919416a8f/inspection-download/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+[2026-11-13 21:35:47 +0200] [570931] [INFO] Handling signal: term
+[2026-11-13 19:35:47 +0000] [570937] [INFO] Worker exiting (pid: 570937)
+[2026-11-13 19:35:47 +0000] [570939] [INFO] Worker exiting (pid: 570939)
+[2026-11-13 19:35:47 +0000] [570938] [INFO] Worker exiting (pid: 570938)
+[2026-11-13 21:35:48 +0200] [570931] [INFO] Shutting down: Master

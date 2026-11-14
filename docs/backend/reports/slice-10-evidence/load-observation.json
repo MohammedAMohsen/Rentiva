@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-13T19:11:01Z",
+  "logical_cpus": 8,
+  "load_average_1_5_15min": [
+    22.716796875,
+    16.5234375,
+    11.86962890625
+  ],
+  "note": "Single observation after the independent slice08 worker PostgreSQL connection timeout; it does not by itself establish causation."
+}

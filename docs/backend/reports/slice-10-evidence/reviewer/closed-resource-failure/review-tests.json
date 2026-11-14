@@ -1,0 +1,16 @@
+{
+  "database": "rentiva_review10_585bcd6aa212",
+  "test_database": "test_rentiva_review10_585bcd6aa212",
+  "command": [
+    "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+    "manage.py",
+    "test",
+    "apps.support.tests_review.SupportIndependentReviewTests.test_closed_foreign_conversation_is_hidden_on_every_write_route",
+    "--noinput",
+    "--verbosity",
+    "2"
+  ],
+  "exit_code": 1,
+  "seconds": 10.772,
+  "disposable_database_removed": true
+}

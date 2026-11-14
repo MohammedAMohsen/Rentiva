@@ -54,6 +54,9 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
     catalog_image = purpose == FileObject.Purpose.CATALOG_IMAGE
     transfer_proof = purpose == FileObject.Purpose.TRANSFER_PROOF
     inspection_photo = purpose == FileObject.Purpose.INSPECTION_PHOTO
+    support_image = purpose == FileObject.Purpose.SUPPORT_IMAGE
+    if support_image and not settings.ISOLATED_SUPPORT:
+        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     if catalog_image and not has_grant(owner, "catalog.manage"):
         raise PermissionDenied("This action requires an explicit staff grant.")
     if transfer_proof and not settings.ISOLATED_TOPUPS:
@@ -64,12 +67,14 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
         raise PermissionDenied("This action requires an explicit staff grant.")
     if inspection_photo != (booking_id is not None):
         raise ValidationError({"booking_id": ["Provide the booking for an inspection photo."]})
-    evidence = transfer_proof or inspection_photo
+    evidence = transfer_proof or inspection_photo or support_image
     directory = "catalog-derivatives" if catalog_image else "avatars"
     if transfer_proof:
         directory = "transfer-proofs"
     if inspection_photo:
         directory = "inspection-photos"
+    if support_image:
+        directory = "support-images"
     limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
     if upload.size > limit:
         raise UploadTooLarge()
@@ -124,6 +129,7 @@ def process_file(file_id):
     storage = private_storage()
     evidence = item.purpose in (
         FileObject.Purpose.TRANSFER_PROOF, FileObject.Purpose.INSPECTION_PHOTO,
+        FileObject.Purpose.SUPPORT_IMAGE,
     )
     limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
     try:
@@ -344,6 +350,10 @@ def verified_image_response(item, *, filename):
 
 @transaction.atomic
 def cleanup_file(file_id):
+    if FileObject.objects.filter(pk=file_id, purpose=FileObject.Purpose.SUPPORT_IMAGE).exists():
+        from apps.support.retention import cleanup_support_file
+
+        return cleanup_support_file(file_id)
     # Inspection evidence shares the booking lock with attachment and review.
     from apps.rentals.inspection_photos import cleanup_inspection_photo
 

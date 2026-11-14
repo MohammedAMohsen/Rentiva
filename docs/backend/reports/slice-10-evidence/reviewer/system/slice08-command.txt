@@ -1,0 +1,48 @@
+{
+  "result": "passed",
+  "checks": 65,
+  "benchmarks": 0,
+  "evidence": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system/slice08.json"
+}
+ERROR 2026-11-13 18:28:27,175 celery.backends.redis Connection to Redis lost: Retry (0/20) now.
+ERROR 2026-11-13 18:28:27,177 celery.backends.redis Connection to Redis lost: Retry (1/20) in 1.00 second.
+ERROR 2026-11-13 18:28:28,179 celery.backends.redis Connection to Redis lost: Retry (2/20) in 1.00 second.
+ERROR 2026-11-13 18:28:29,181 celery.backends.redis Connection to Redis lost: Retry (3/20) in 1.00 second.
+ERROR 2026-11-13 18:28:30,183 celery.backends.redis Connection to Redis lost: Retry (4/20) in 1.00 second.
+ERROR 2026-11-13 18:28:31,187 celery.backends.redis Connection to Redis lost: Retry (5/20) in 1.00 second.
+ERROR 2026-11-13 18:28:32,189 celery.backends.redis Connection to Redis lost: Retry (6/20) in 1.00 second.
+ERROR 2026-11-13 18:28:33,192 celery.backends.redis Connection to Redis lost: Retry (7/20) in 1.00 second.
+ERROR 2026-11-13 18:28:34,194 celery.backends.redis Connection to Redis lost: Retry (8/20) in 1.00 second.
+ERROR 2026-11-13 18:28:35,196 celery.backends.redis Connection to Redis lost: Retry (9/20) in 1.00 second.
+ERROR 2026-11-13 18:28:36,200 celery.backends.redis Connection to Redis lost: Retry (10/20) in 1.00 second.
+ERROR 2026-11-13 18:28:37,204 celery.backends.redis Connection to Redis lost: Retry (11/20) in 1.00 second.
+ERROR 2026-11-13 18:28:38,206 celery.backends.redis Connection to Redis lost: Retry (12/20) in 1.00 second.
+ERROR 2026-11-13 18:28:39,208 celery.backends.redis Connection to Redis lost: Retry (13/20) in 1.00 second.
+ERROR 2026-11-13 18:28:40,210 celery.backends.redis Connection to Redis lost: Retry (14/20) in 1.00 second.
+ERROR 2026-11-13 18:28:41,212 celery.backends.redis Connection to Redis lost: Retry (15/20) in 1.00 second.
+ERROR 2026-11-13 18:28:42,215 celery.backends.redis Connection to Redis lost: Retry (16/20) in 1.00 second.
+ERROR 2026-11-13 18:28:43,219 celery.backends.redis Connection to Redis lost: Retry (17/20) in 1.00 second.
+ERROR 2026-11-13 18:28:44,222 celery.backends.redis Connection to Redis lost: Retry (18/20) in 1.00 second.
+ERROR 2026-11-13 18:28:45,225 celery.backends.redis Connection to Redis lost: Retry (19/20) in 1.00 second.
+CRITICAL 2026-11-13 18:28:46,228 celery.backends.asynchronous 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+Exception ignored while calling deallocator <function AsyncResult.__del__ at 0x7eb64e918a90>:
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/result.py", line 419, in __del__
+    self.backend.remove_pending_result(self)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 285, in remove_pending_result
+    self.on_result_fulfilled(result)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 293, in on_result_fulfilled
+    self.result_consumer.cancel_for(result.id)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/redis.py", line 171, in cancel_for
+    with self.reconnect_on_error():
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 355, in reconnect_on_error
+    raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+RuntimeError: 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+

@@ -1751,6 +1751,247 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedTagList'
           description: ''
+  /api/v1/conversations/:
+    get:
+      operationId: conversations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - conversations
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedConversationList'
+          description: ''
+    post:
+      operationId: conversations_create
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConversationCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConversationCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConversationCreateRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
+  /api/v1/conversations/{conversation_id}/:
+    get:
+      operationId: conversations_retrieve
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
+  /api/v1/conversations/{conversation_id}/messages/:
+    get:
+      operationId: conversations_messages_retrieve
+      parameters:
+      - in: query
+        name: after
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: before
+        schema:
+          type: string
+          format: uuid
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagePage'
+          description: ''
+    post:
+      operationId: conversations_messages_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/conversations/{conversation_id}/messages/{message_id}/:
+    get:
+      operationId: support_message_retrieve
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: message_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/conversations/{conversation_id}/receipts/:
+    post:
+      operationId: conversations_receipts_create
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReceiptRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReceiptRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptResult'
+          description: ''
+  /api/v1/conversations/{conversation_id}/state/:
+    post:
+      operationId: conversations_state_create
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
   /api/v1/files/:
     post:
       operationId: files_create
@@ -1953,6 +2194,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{notification_id}/read/:
+    post:
+      operationId: notifications_read_create
+      parameters:
+      - in: path
+        name: notification_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NotificationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NotificationRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
           description: ''
   /api/v1/operating-status/:
     get:
@@ -3671,6 +3945,172 @@ paths:
               schema:
                 $ref: '#/components/schemas/Tag'
           description: ''
+  /api/v1/staff/conversations/:
+    get:
+      operationId: staff_conversations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQueueList'
+          description: ''
+  /api/v1/staff/conversations/{conversation_id}/assign/:
+    post:
+      operationId: staff_conversations_assign_create
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportAssignmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupportAssignmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupportAssignmentRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Queue'
+          description: ''
+  /api/v1/staff/conversations/{conversation_id}/notes/:
+    get:
+      operationId: staff_conversations_notes_retrieve
+      parameters:
+      - in: query
+        name: after
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: before
+        schema:
+          type: string
+          format: uuid
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagePage'
+          description: ''
+    post:
+      operationId: staff_conversations_notes_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/staff/conversations/{conversation_id}/preservation/:
+    post:
+      operationId: staff_conversations_preservation_create
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreservationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PreservationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PreservationRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
   /api/v1/staff/emergency-closures/:
     post:
       operationId: staff_emergency_closures_create
@@ -4806,6 +5246,113 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Block'
+          description: ''
+  /api/v1/support/attachments/{file_id}/:
+    get:
+      operationId: support_attachments_retrieve
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - support
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogPreview'
+          description: ''
+  /api/v1/support/attachments/{file_id}/download/:
+    get:
+      operationId: support_attachments_download_retrieve
+      parameters:
+      - in: header
+        name: X-File-Reference
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - support
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/support/hours/:
+    get:
+      operationId: support_hours_retrieve
+      tags:
+      - support
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hours'
+          description: ''
+  /api/v1/support/preferences/:
+    get:
+      operationId: support_preferences_retrieve
+      tags:
+      - support
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preference'
+          description: ''
+    put:
+      operationId: support_preferences_update
+      tags:
+      - support
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreferenceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PreferenceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PreferenceRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preference'
           description: ''
   /api/v1/topups/:
     get:
@@ -6425,6 +6972,71 @@ components:
       - booking_id
       - difference
       - revision
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/ConversationStateEnum'
+          readOnly: true
+        booking_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        booking_state:
+          type: string
+          readOnly: true
+          nullable: true
+        topup_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        topup_state:
+          type: string
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - booking_id
+      - booking_state
+      - created_at
+      - id
+      - state
+      - topup_id
+      - topup_state
+      - updated_at
+    ConversationCreateRequest:
+      type: object
+      properties:
+        booking_id:
+          type: string
+          format: uuid
+        topup_id:
+          type: string
+          format: uuid
+    ConversationStateEnum:
+      enum:
+      - open
+      - waiting_customer
+      - closed
+      type: string
+      description: |-
+        * `open` - Open
+        * `waiting_customer` - Waiting
+        * `closed` - Closed
     CopiedBooking:
       type: object
       properties:
@@ -6867,6 +7479,36 @@ components:
       - cache
       - database
       - status
+    Hours:
+      type: object
+      properties:
+        configured:
+          type: boolean
+        open:
+          type: boolean
+        next_opening:
+          type: string
+          format: date-time
+          nullable: true
+        timezone:
+          type: string
+        weekdays:
+          type: array
+          items:
+            type: integer
+        opens:
+          type: string
+        closes:
+          type: string
+        holidays:
+          type: array
+          items:
+            type: string
+            format: date
+      required:
+      - configured
+      - next_opening
+      - open
     Independent:
       type: object
       properties:
@@ -7264,6 +7906,58 @@ components:
       - merge_id
       - period
       - revision
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        body:
+          type: string
+        from_staff:
+          type: boolean
+        important:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        shown_at:
+          type: string
+          format: date-time
+          nullable: true
+        files:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - files
+      - from_staff
+      - id
+      - important
+      - shown_at
+    MessagePage:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        after:
+          type: string
+          format: uuid
+        before:
+          type: string
+          format: uuid
+        has_more:
+          type: boolean
+      required:
+      - after
+      - before
+      - has_more
+      - results
     ModelImageWriteRequest:
       type: object
       properties:
@@ -7357,6 +8051,35 @@ components:
           type: integer
         kind:
           type: string
+        resource_id:
+          type: string
+          format: uuid
+        occurrence_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - kind
+      - occurrence_id
+      - read_at
+      - resource_id
+    NotificationRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        kind:
+          type: string
+          minLength: 1
         resource_id:
           type: string
           format: uuid
@@ -7742,6 +8465,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Category'
+    PaginatedConversationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conversation'
     PaginatedCustomUserList:
       type: object
       required:
@@ -7857,6 +8603,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PriceVersion'
+    PaginatedQueueList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Queue'
     PaginatedQuoteSummaryList:
       type: object
       required:
@@ -8514,6 +9283,20 @@ components:
       - id
       - published_at
       - terms
+    Preference:
+      type: object
+      properties:
+        email_enabled:
+          type: boolean
+      required:
+      - email_enabled
+    PreferenceRequest:
+      type: object
+      properties:
+        email_enabled:
+          type: boolean
+      required:
+      - email_enabled
     PreferredLanguageEnum:
       enum:
       - ar
@@ -8536,6 +9319,18 @@ components:
       required:
       - assignments
       - revision
+    PreservationRequest:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - enabled
+      - reason
     Price:
       type: object
       properties:
@@ -8913,12 +9708,33 @@ components:
       - catalog_image
       - transfer_proof
       - inspection_photo
+      - support_image
       type: string
       description: |-
         * `avatar` - Avatar
         * `catalog_image` - Catalog Image
         * `transfer_proof` - Transfer Proof
         * `inspection_photo` - Inspection Photo
+        * `support_image` - Support Image
+    Queue:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        state:
+          type: string
+        assigned_to_id:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - assigned_to_id
+      - created_at
+      - id
+      - state
     Quote:
       type: object
       properties:
@@ -9028,6 +9844,24 @@ components:
       - quote_id
       - rent_minor
       - revision
+    ReceiptRequest:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+      required:
+      - messages
+    ReceiptResult:
+      type: object
+      properties:
+        acknowledged:
+          type: integer
+      required:
+      - acknowledged
     Refund:
       type: object
       properties:
@@ -9702,6 +10536,24 @@ components:
       required:
       - labels
       - slug
+    SendMessageRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        files:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 3
+        important:
+          type: boolean
+          default: false
+      required:
+      - body
     SetPasswordRetype:
       type: object
       properties:
@@ -10661,6 +11513,30 @@ components:
       - state
       - submitted_reference
       - verified_minor
+    StateRequest:
+      type: object
+      properties:
+        state:
+          $ref: '#/components/schemas/StateStateEnum'
+      required:
+      - state
+    StateStateEnum:
+      enum:
+      - open
+      - closed
+      type: string
+      description: |-
+        * `open` - open
+        * `closed` - closed
+    SupportAssignmentRequest:
+      type: object
+      properties:
+        agent_id:
+          type: integer
+          minimum: 1
+          nullable: true
+      required:
+      - agent_id
     Tag:
       type: object
       properties:

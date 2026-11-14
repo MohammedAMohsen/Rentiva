@@ -1,0 +1,16 @@
+{
+  "database": "rentiva_review10_9ce0c98593d4",
+  "test_database": "test_rentiva_review10_9ce0c98593d4",
+  "command": [
+    "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+    "manage.py",
+    "test",
+    "apps.support.tests_review.SupportIndependentReviewTests.test_linked_file_metadata_rechecks_scope_but_unlinked_upload_stays_owned",
+    "--noinput",
+    "--verbosity",
+    "2"
+  ],
+  "exit_code": 1,
+  "seconds": 10.33,
+  "disposable_database_removed": true
+}

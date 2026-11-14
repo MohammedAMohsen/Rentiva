@@ -1,0 +1,86 @@
+Creating test database for alias 'default' ('test_rentiva_review10_6d7abe42efe6')...
+Found 8 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: corsheaders, django_cleanup, django_extensions, django_filters, django_redis, djoser, drf_spectacular, messages, postgres, rest_framework, rest_framework_simplejwt, sitemaps, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, files, notifications, rentals, sessions, support, token_blacklist, wallet
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying files.0001_initial... OK
+  Applying accounts.0002_consistency_bio_and_ordering... OK
+  Applying accounts.0003_pending_email_expiry_and_bio_limit... OK
+  Applying accounts.0004_user_is_banned... OK
+  Applying accounts.0005_email_case_insensitive... OK
+  Applying accounts.0006_pending_email_not_unique... OK
+  Applying accounts.0007_remove_profile_avatar_remove_profile_bio_and_more... OK
+  Applying accounts.0008_profile_avatar_file_operatingversion_staffaccess_and_more... OK
+  Applying accounts.0009_initialize_access_and_operating_state... OK
+  Applying accounts.0010_policyversion_operatingversion_policy... OK
+  Applying accounts.0011_user_closed_at... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying files.0002_alter_fileobject_source_key_and_more... OK
+  Applying catalog.0001_initial... OK
+  Applying catalog.0002_equipmentmodel_requires_pickup_id... OK
+  Applying files.0003_alter_fileobject_state... OK
+  Applying notifications.0001_initial... OK
+  Applying notifications.0002_remove_event_unique_resource_event_and_more... OK
+  Applying wallet.0001_initial... OK
+  Applying rentals.0001_initial... OK
+  Applying rentals.0002_capacity_foundation... OK
+  Applying rentals.0003_carts_and_quotes... OK
+  Applying rentals.0004_booking_confirmation... OK
+  Applying wallet.0002_fundallocation_segment_alter_ledgerentry_kind... OK
+  Applying wallet.0003_alter_ledgerentry_actor_alter_ledgerentry_kind... OK
+  Applying rentals.0005_bookingchange_booking_no_show_at_and_more... OK
+  Applying rentals.0006_emergencyclosure_inspection_inspectionphoto_and_more... OK
+  Applying rentals.0007_inspection_unit_condition_version_and_more... OK
+  Applying sessions.0001_initial... OK
+  Applying wallet.0004_dispute_alter_ledgerentry_kind_settlementcase_and_more... OK
+  Applying wallet.0005_alter_ledgerentry_kind_fundingpayee_and_more... OK
+  Applying wallet.0006_refunddestination_available... OK
+  Applying support.0001_initial... OK
+  Applying token_blacklist.0001_initial... OK
+  Applying token_blacklist.0002_outstandingtoken_jti_hex... OK
+  Applying token_blacklist.0003_auto_20171017_2007... OK
+  Applying token_blacklist.0004_auto_20171017_2013... OK
+  Applying token_blacklist.0005_remove_outstandingtoken_jti... OK
+  Applying token_blacklist.0006_auto_20171017_2113... OK
+  Applying token_blacklist.0007_auto_20171017_2214... OK
+  Applying token_blacklist.0008_migrate_to_bigautofield... OK
+  Applying token_blacklist.0010_fix_migrate_to_bigautofield... OK
+  Applying token_blacklist.0011_linearizes_history... OK
+  Applying token_blacklist.0012_alter_outstandingtoken_user... OK
+  Applying token_blacklist.0013_alter_blacklistedtoken_options_and_more...test_cleanup_rechecks_correction_after_waiting_for_wallet (apps.support.tests_review.SupportIndependentReviewTests.test_cleanup_rechecks_correction_after_waiting_for_wallet) ... ok
+test_cleanup_waits_for_committed_reopen (apps.support.tests_review.SupportIndependentReviewTests.test_cleanup_waits_for_committed_reopen) ... ok
+test_closed_customer_still_allows_assignment_responsibility_to_be_resolved (apps.support.tests_review.SupportIndependentReviewTests.test_closed_customer_still_allows_assignment_responsibility_to_be_resolved) ... ok
+test_correction_remainder_preserves_linked_support_evidence (apps.support.tests_review.SupportIndependentReviewTests.test_correction_remainder_preserves_linked_support_evidence) ... ok
+test_reassignment_winning_lock_prevents_stale_display_receipt (apps.support.tests_review.SupportIndependentReviewTests.test_reassignment_winning_lock_prevents_stale_display_receipt) ... ok
+test_revoked_agent_with_assignment_cannot_close_and_destroy_responsibility (apps.support.tests_review.SupportIndependentReviewTests.test_revoked_agent_with_assignment_cannot_close_and_destroy_responsibility) ... ok
+test_system_cleanup_still_purges_expired_files_for_banned_owner (apps.support.tests_review.SupportIndependentReviewTests.test_system_cleanup_still_purges_expired_files_for_banned_owner) ... ok
+test_topup_context_uses_public_uuid_and_hides_financial_details (apps.support.tests_review.SupportIndependentReviewTests.test_topup_context_uses_public_uuid_and_hides_financial_details) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.811s
+
+OK
+Destroying test database for alias 'default' ('test_rentiva_review10_6d7abe42efe6')...
+ OK
+System check identified no issues (0 silenced).

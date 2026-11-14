@@ -1,3 +1,4 @@
+from django.db import transaction
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, status
 from rest_framework.parsers import FormParser, MultiPartParser
@@ -46,8 +47,29 @@ class FileDetailView(generics.RetrieveAPIView):
         return queryset
 
     def retrieve(self, request, *args, **kwargs):
-        response = super().retrieve(request, *args, **kwargs)
-        if response.data["state"] == FileObject.State.REJECTED:
+        item = self.get_object()
+        if item.purpose == FileObject.Purpose.SUPPORT_IMAGE:
+            from apps.support.access import lock_conversation
+            from apps.support.models import Attachment
+
+            with transaction.atomic():
+                attachment = (
+                    Attachment.objects.filter(file=item)
+                    .values("message__conversation_id", "message__internal")
+                    .first()
+                )
+                if attachment:
+                    # Linked metadata requires current conversation access.
+                    lock_conversation(
+                        request.user,
+                        attachment["message__conversation_id"],
+                        internal=attachment["message__internal"],
+                        read_only=True,
+                    )
+                response = Response(self.get_serializer(item).data)
+        else:
+            response = Response(self.get_serializer(item).data)
+        if item.state == FileObject.State.REJECTED:
             response.status_code = 422
         return response
 
@@ -83,5 +105,7 @@ class CatalogPreviewView(generics.GenericAPIView):
     )
     def get(self, request, file_id, **kwargs):
         return open_catalog_preview(
-            request.user, file_id, request.headers.get("X-File-Reference", ""),
+            request.user,
+            file_id,
+            request.headers.get("X-File-Reference", ""),
         )

@@ -1,0 +1,28 @@
+[
+  {
+    "slice": 1,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice01.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-final/slice01.json"
+    ],
+    "exit_code": 1,
+    "seconds": 72.926,
+    "changed_source": []
+  },
+  {
+    "slice": 2,
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "scripts/verify_slice02.py",
+      "--functional-only",
+      "--output",
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/system-final/slice02.json"
+    ],
+    "exit_code": 0,
+    "seconds": 108.532,
+    "changed_source": []
+  }
+]

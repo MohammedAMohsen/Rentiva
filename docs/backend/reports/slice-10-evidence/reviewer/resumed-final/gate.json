@@ -1,0 +1,197 @@
+{
+  "database": "rentiva_review10_resume_021b8871e5",
+  "test_database": "test_rentiva_review10_resume_021b8871e5",
+  "results": [
+    {
+      "check": "compile",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "compilemessages",
+        "--ignore=.venv"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 3.116,
+      "log": "compile.txt"
+    },
+    {
+      "check": "ruff",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 0.042,
+      "log": "ruff.txt"
+    },
+    {
+      "check": "migrations",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 5.308,
+      "log": "migrations.txt"
+    },
+    {
+      "check": "openapi",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "spectacular",
+        "--validate",
+        "--fail-on-warn",
+        "--file",
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-10-evidence/reviewer/resumed-final/openapi.yaml"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 8.216,
+      "log": "openapi.txt"
+    },
+    {
+      "check": "tests-default",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5",
+        "AXES_ENABLED": "False"
+      },
+      "exit_code": 0,
+      "seconds": 340.774,
+      "log": "tests-default.txt"
+    },
+    {
+      "check": "tests-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "test",
+        "--noinput"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 290.497,
+      "log": "tests-axes.txt"
+    },
+    {
+      "check": "deploy",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5",
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "False"
+      },
+      "exit_code": 0,
+      "seconds": 2.497,
+      "log": "deploy.txt"
+    },
+    {
+      "check": "deploy-axes",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "manage.py",
+        "check",
+        "--deploy",
+        "--fail-level",
+        "ERROR"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5",
+        "DEBUG": "False",
+        "ALLOWED_HOSTS": "example.com",
+        "AXES_ENABLED": "True"
+      },
+      "exit_code": 0,
+      "seconds": 2.726,
+      "log": "deploy-axes.txt"
+    },
+    {
+      "check": "pip-check",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 0.901,
+      "log": "pip-check.txt"
+    },
+    {
+      "check": "audit",
+      "command": [
+        "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/pip-audit",
+        "--strict",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/tmp/rentiva-review10-resume-audit-cache",
+        "--progress-spinner",
+        "off",
+        "--timeout",
+        "60"
+      ],
+      "environment": {
+        "DB_NAME": "rentiva_review10_resume_021b8871e5"
+      },
+      "exit_code": 0,
+      "seconds": 29.581,
+      "log": "audit.txt"
+    }
+  ],
+  "started_at_utc": "2026-11-14T10:37:21.779055+00:00",
+  "status": "passed",
+  "setup": {
+    "check": "setup-migrate",
+    "command": [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "manage.py",
+      "migrate",
+      "--noinput"
+    ],
+    "environment": {
+      "DB_NAME": "rentiva_review10_resume_021b8871e5"
+    },
+    "exit_code": 0,
+    "seconds": 45.543,
+    "log": "setup-migrate.txt"
+  },
+  "disposable_database_removed": true,
+  "changed_source_files": [],
+  "finished_at_utc": "2026-11-14T10:49:31.368788+00:00"
+}

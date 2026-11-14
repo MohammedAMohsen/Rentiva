@@ -27,7 +27,7 @@ def has_grant(user, grant):
     return StaffAccess.objects.filter(user=user, grants__contains=[grant]).exists()
 
 
-def lock_access(actor, grant=None, *, targets=(), owners=()):
+def lock_access(actor, grant=None, *, targets=(), owners=(), allow_closed_owners=False):
     """Hold current identity/grants until the caller's transaction commits."""
     if not connection.in_atomic_block:
         raise TransactionManagementError("Lock access inside transaction.atomic().")
@@ -48,7 +48,10 @@ def lock_access(actor, grant=None, *, targets=(), owners=()):
     current = User.objects.get(pk=actor.pk)
     if not current.is_active or current.is_banned or current.closed_at:
         raise PermissionDenied("This account cannot perform this action.")
-    if User.objects.filter(pk__in=owners, closed_at__isnull=False).exists():
+    if (
+        not allow_closed_owners
+        and User.objects.filter(pk__in=owners, closed_at__isnull=False).exists()
+    ):
         raise PermissionDenied("This customer account is closed.")
     access = StaffAccess.objects.filter(user=current).first()
     if grant and (access is None or grant not in access.grants):
