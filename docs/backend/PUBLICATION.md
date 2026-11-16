@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-14. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-16. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -196,8 +196,21 @@ rechecked as private; live main remains unchanged during implementation.
 Both final ten-command gates passed with 519 tests per mode, and independent
 §6.4 review passed with all 15 findings closed. The local runtime passed 118 checks
 and 12 performance targets; independent runtime passed 138 (including 20 support)
-and 12 targets. The reviewed source remains unchanged. No slice-11 commit/push
-has occurred at this checkpoint; the scoped publication and CI verification follow.
-The four saved handoff edits will be included with the first successful slice
-publication; no standalone preparation commit is made. No deployment, provider
+and 12 targets. The reviewed source remains unchanged. Code checkpoint `ffd0d3a3988cbba06090e54df6d72e1bd7ffeba2` was committed and
+pushed normally to the existing private main. The live ref and committed tree
+match all60 reviewed source hashes. [Preflight](reports/slice-11-evidence/publication-preflight.json)
+and [source check](reports/slice-11-evidence/committed-source-check.json) preserve
+the scoped verification. [CI43889880717](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43889880717)
+passed on this exact source: both519-test modes, strict audit/schema and all11
+isolated HTTP/worker/scanner journeys (799 executed checks; slice11 contributes106
+functional checks, with performance measured separately locally/independently).
+[Run/step evidence](reports/slice-11-evidence/github-code-ci.json),
+[actual test/runtime summary](reports/slice-11-evidence/github-code-ci-summary.json)
+and sanitized full job output preserve the result.
+
+The following documentation-only closing commit records publication/CI and changes
+none of the60 reviewed source files. Its own closing status is verified against
+the live remote ref and GitHub Actions; use current main/Actions rather than a
+self-referential documentation SHA. Stop before12 for owner review.
+The four saved handoff edits are included in this first scoped slice commit; no standalone preparation commit is made. No deployment, provider
 activation, service installation or commercial opening.

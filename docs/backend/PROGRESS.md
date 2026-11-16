@@ -13,9 +13,14 @@ approved handoff edits were reverified unchanged after the owner resumed the tas
 
 The [report](reports/slice-11.md), [independent review](reviews/slice-11-review-1.md)
 and [source manifest](reports/slice-11-evidence/final-source-sha256.json) are ready.
-Remaining: scoped private-main commit/push, remote-ref and completed-CI verification,
-then publication metadata and a clean handoff. No slice-11 publication is claimed
-before that verification. Stop before 12 for owner review; no deployment, live
+Code checkpoint `ffd0d3a3988cbba06090e54df6d72e1bd7ffeba2` was pushed normally
+to private main; live remote ref and all60 reviewed source files match.
+[CI43889880717](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43889880717)
+passed on that exact code checkpoint: both519-test modes, strict audit/schema and
+all11 isolated runtime journeys (799 executed checks). Publication evidence is in
+[PUBLICATION.md](PUBLICATION.md#slice-11-current-session). The following closing
+metadata commit records those results without changing the reviewed source; its
+remote ref/CI and the final clean worktree are verified before delivery. Stop before 12 for owner review; no deployment, live
 provider, service installation or commercial opening.
 
 ### Historical preparation checkpoint
