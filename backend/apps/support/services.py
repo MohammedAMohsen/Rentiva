@@ -3,6 +3,7 @@ import json
 from datetime import timedelta
 
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import NotFound, ValidationError
@@ -135,11 +136,13 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
             kind="support.reply", resource_ref=conversation.pk, occurrence_ref=message.pk
         )
         notice = Notification.objects.create(event=event, recipient_id=conversation.owner_id)
-        Delivery.objects.create(
+        delivery = Delivery.objects.create(
             notification=notice,
             channel="email",
             due_at=message.created_at + (timedelta(0) if important else timedelta(minutes=15)),
         )
+        from apps.notifications.dispatch import wake_delivery
+        transaction.on_commit(lambda: wake_delivery(delivery.pk))
     audit(
         actor,
         "support.note" if internal else "support.reply",
@@ -194,44 +197,44 @@ def update_preference(actor, enabled):
     return preference
 
 
-def eligible_support_email(delivery, *, now=None):
-    """Slice 11 must recheck this immediately before optional channel dispatch."""
-    now = now or timezone.now()
-    notice = delivery.notification
-    if delivery.state != "pending" or delivery.due_at > now or notice.event.kind != "support.reply":
-        return False
-    owner = User.objects.get(pk=notice.recipient_id)
-    if not owner.is_active or owner.is_banned or owner.closed_at:
-        return False
-    if not SupportPreference.objects.filter(owner=owner, email_enabled=True).exists():
-        return False
-    return (
-        Message.objects.filter(
-            pk=notice.event.occurrence_ref,
-            conversation__owner=owner,
-            internal=False,
-            from_staff=True,
-        )
-        .exclude(receipts__viewer=owner)
-        .exists()
+def eligible_support_deliveries(deliveries, *, now=None):
+    displayed = MessageReceipt.objects.filter(
+        message_id=OuterRef("pk"),
+        viewer_id=OuterRef("conversation__owner_id"),
     )
+    unseen = Message.objects.filter(
+        pk=OuterRef("notification__event__occurrence_ref"),
+        conversation__owner_id=OuterRef("notification__recipient_id"),
+        internal=False,
+        from_staff=True,
+    ).filter(~Exists(displayed))
+    return (
+        deliveries.filter(
+            notification__event__kind="support.reply",
+            due_at__lte=now or timezone.now(),
+            notification__recipient__is_active=True,
+            notification__recipient__is_banned=False,
+            notification__recipient__closed_at__isnull=True,
+            notification__recipient__supportpreference__email_enabled=True,
+        )
+        .exclude(state__in=["accepted", "suppressed"])
+        .filter(Exists(unseen))
+    )
+
+
+def eligible_support_email(delivery, *, now=None):
+    """Dispatch and grouping use the actual display receipt, never notice.read_at."""
+    return eligible_support_deliveries(Delivery.objects.filter(pk=delivery.pk), now=now).exists()
 
 
 def pending_support_email_groups(owner, *, now=None):
-    deliveries = (
-        Delivery.objects.filter(
-            notification__recipient=owner,
-            notification__event__kind="support.reply",
-            state="pending",
-            due_at__lte=now or timezone.now(),
-        )
-        .select_related("notification__event")
-        .order_by("due_at", "pk")
-    )
+    deliveries = eligible_support_deliveries(
+        Delivery.objects.filter(notification__recipient=owner, state="pending"),
+        now=now,
+    ).order_by("due_at", "pk")
     groups = {}
-    for delivery in deliveries:
-        if eligible_support_email(delivery, now=now):
-            groups.setdefault(str(delivery.notification.event.resource_ref), []).append(delivery.pk)
+    for reference, identifier in deliveries.values_list("notification__event__resource_ref", "pk"):
+        groups.setdefault(str(reference), []).append(identifier)
     return groups
 
 

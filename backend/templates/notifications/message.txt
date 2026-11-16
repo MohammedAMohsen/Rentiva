@@ -1,0 +1,8 @@
+{{ site_name }}
+
+{{ body }}
+{% if schedule %}
+{{ schedule }}
+{% endif %}
+{{ notice }}
+{{ link }}

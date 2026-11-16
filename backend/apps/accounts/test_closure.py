@@ -141,7 +141,7 @@ class AccountClosureTests(TestCase):
 
         record_result("synthetic.test", uuid4(), self.owner.pk)
         self.assertEqual(self.close().status_code, 204)
-        with patch("apps.accounts.tasks._send") as send:
+        with patch("apps.notifications.channels.get_connection") as send:
             for task in (
                 send_activation_email,
                 send_password_changed_email,

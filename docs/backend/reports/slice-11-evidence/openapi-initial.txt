@@ -1,0 +1,10 @@
+/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/support/serializers.py:92: Warning [PreferenceView > PreferenceSerializer]: Encountered 2 components with identical names "Preference" and different identities <class 'apps.support.serializers.PreferenceSerializer'> and <class 'apps.notifications.serializers.PreferenceSerializer'>. This will very likely result in an incorrect schema. Try renaming one.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "state". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "State843Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "channel". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Channel982Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "channel". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Channel4aaEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+
+Schema generation summary:
+Warnings: 5 (4 unique)
+Errors:   0 (0 unique)
+
+SchemaGenerationError: Failing as requested due to warnings

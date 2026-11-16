@@ -199,3 +199,27 @@ site notification and optional-email intent atomically; full channel dispatch is
 `ISOLATED_SUPPORT=True` enables approved image limits and public support hours.
 Production support hours/retention remain unconfigured. See the [local guide](docs/backend/SLICE-10-LOCAL.md)
 and [report](docs/backend/reports/slice-10.md).
+
+## Stage 05 slice 11 — delivery recovery and reminders
+
+`GET /api/v1/notifications/unread/` returns the caller's unread count; site reads
+remain independent of actual support display. `/notifications/preferences/`
+reads/patches the same audited optional support-email preference. Service/security
+mail does not inherit that opt-out. `notifications.review` alone permits the
+paginated `/staff/deliveries/`, status/detail/match/audit routes; it grants no
+support text, recipient addresses or financial proof.
+
+Delivery attempts, leases, retry clocks and unknown-result evidence live in
+PostgreSQL. `python manage.py scan_deliveries` recovers missed enqueue/queue work
+independently of Beat/Redis. Started unknown attempts require same-attempt matching,
+never a blind resend. Revision-aware pickup/return/objection reminders follow
+approved isolated S11-D1–D4 without changing domain or financial deadlines.
+Existing account mail now persists its intent in the account mutation transaction;
+security links are checked for current context/expiry before sending. Both language
+parts use the bundled approved PNG logo and authorized resource links.
+
+New domain channel sending is default-disabled (`ISOLATED_NOTIFICATIONS=False`);
+only approved local backends/fake are available in the isolated environment.
+Account security retains its existing backend configuration. No live provider,
+Push, service installation or deployment is performed. See the
+[local exercise and 20 Postman requests](docs/backend/SLICE-11-LOCAL.md).

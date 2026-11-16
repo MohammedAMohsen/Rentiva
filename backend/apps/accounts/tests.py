@@ -603,6 +603,8 @@ class EmailRenderingTests(TestCase):
 
     def test_the_activation_mail_is_sent_as_both_parts(self):
         from apps.accounts.tasks import send_activation_email
+        self.user.is_active = False
+        self.user.save(update_fields=["is_active"])
         send_activation_email(self.user.pk)
         sent = mail.outbox[-1]
         self.assertEqual(sent.to, ["reader@example.com"])

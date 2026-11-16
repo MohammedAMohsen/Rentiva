@@ -1,0 +1,10 @@
+Using existing test database for alias 'default'...
+...ERROR 2026-11-16 09:41:46,925 django.request Internal Server Error: /api/v1/auth/users/set-new-password/
+.....
+----------------------------------------------------------------------
+Ran 8 tests in 0.821s
+
+OK
+Preserving test database for alias 'default'...
+Found 8 test(s).
+System check identified no issues (0 silenced).

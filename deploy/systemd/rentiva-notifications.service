@@ -1,0 +1,15 @@
+# Preparation only. Installation/enabling belongs to launch stage 07.
+[Unit]
+Description=Recover Rentiva notification delivery intents from PostgreSQL
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=rentiva
+Group=rentiva
+WorkingDirectory=/srv/rentiva/app/backend
+ExecStart=/srv/rentiva/app/backend/.venv/bin/python manage.py scan_deliveries
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/rentiva

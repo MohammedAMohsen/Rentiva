@@ -1,0 +1,6 @@
+{
+  "focused_test_database": "test_rentiva_slice11_dev",
+  "removed": true,
+  "forced": false,
+  "note": "Only the database created for this slice focused test runs was removed."
+}

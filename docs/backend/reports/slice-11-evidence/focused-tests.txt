@@ -1,0 +1,12 @@
+Using existing test database for alias 'default'...
+...............................ERROR 2026-11-16 08:22:56,530 django.request Internal Server Error: /api/v1/auth/users/set_password/
+.ERROR 2026-11-16 08:22:56,541 django.request Internal Server Error: /api/v1/auth/users/reset_password_confirm/
+..ERROR 2026-11-16 08:22:56,590 django.request Internal Server Error: /api/v1/auth/users/
+..
+----------------------------------------------------------------------
+Ran 36 tests in 3.381s
+
+OK
+Preserving test database for alias 'default'...
+Found 36 test(s).
+System check identified no issues (0 silenced).

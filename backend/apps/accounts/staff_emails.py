@@ -17,6 +17,7 @@ def invitation_message(invitation, reference):
         body = translation.gettext("Sign in with the invited email, then accept this invitation.")
         context = {
             "site_name": settings.SITE_NAME,
+            "logo_url": settings.NOTIFICATION_LOGO_URL,
             "body": body,
             "reference": reference,
             "invitation_link": link,

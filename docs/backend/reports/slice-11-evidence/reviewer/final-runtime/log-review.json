@@ -1,0 +1,117 @@
+{
+  "command.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-nginx-error.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-redis-recovered.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-runserver.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {
+      "200": 3
+    },
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-web.txt": {
+    "exception_classes": {
+      "redis.exceptions.ConnectionError": 25,
+      "django_redis.exceptions.ConnectionInterrupted": 25,
+      "ConnectionRefusedError": 22,
+      "RuntimeError": 1
+    },
+    "error_headers": [
+      "ERROR 2026-11-16 09:57:46,159 django_redis.cache Exception ignored",
+      "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)",
+      "ERROR 2026-11-16 09:57:46,164 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:46,170 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:46,172 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:46,174 config.health Health check failed for cache",
+      "ERROR 2026-11-16 09:57:46,175 django.request Service Unavailable: /api/health/",
+      "ERROR 2026-11-16 09:57:46,181 django_redis.cache Exception ignored",
+      "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)",
+      "ERROR 2026-11-16 09:57:46,186 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:46,188 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:46,190 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,353 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,356 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,359 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,362 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,415 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,418 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,421 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,423 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,465 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,467 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,469 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,471 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,555 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,557 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,560 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:57:48,562 django_redis.cache Exception ignored",
+      "ERROR 2026-11-16 09:58:36,235 django_redis.cache Exception ignored",
+      "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)"
+    ],
+    "http_status_counts": {
+      "200": 1463,
+      "404": 2,
+      "400": 3,
+      "403": 2,
+      "409": 1,
+      "401": 1,
+      "503": 1,
+      "201": 2
+    },
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-worker-recovered-1.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-worker-recovered-2.txt": {
+    "exception_classes": {},
+    "error_headers": [],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "runtime-worker.txt": {
+    "exception_classes": {
+      "redis.exceptions.ConnectionError": 2,
+      "ConnectionRefusedError": 1
+    },
+    "error_headers": [
+      "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)",
+      "[2026-11-16 09:57:46,126: ERROR/MainProcess] consumer: Cannot connect to redis://:**@127.0.0.1:39059/2: Error 111 connecting to 127.0.0.1:39059. Connection refused..",
+      "[2026-11-16 09:57:48,129: ERROR/MainProcess] consumer: Cannot connect to redis://:**@127.0.0.1:39059/2: Error 111 connecting to 127.0.0.1:39059. Connection refused.."
+    ],
+    "http_status_counts": {},
+    "python_finalizer_errors": 0,
+    "unexpected_task_errors": 0
+  },
+  "conclusion": {
+    "classification": "Redis disconnect/refused/cache errors occur during the deliberate isolated shutdown and stale-connection recovery; generic fake unknown-result warnings are deliberate setup. No unrelated exception class, HTTP500/429, Python finalizer error or unexpected task error found.",
+    "scanner_timeouts": 0,
+    "nginx_error_bytes": 0
+  }
+}

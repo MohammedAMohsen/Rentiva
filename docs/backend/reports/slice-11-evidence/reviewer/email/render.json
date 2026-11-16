@@ -1,0 +1,19 @@
+{
+  "preview_only": "Real templates; local approved PNG embedded instead of hosted HTTPS URL; synthetic link fixture, no security token.",
+  "cases": [
+    {
+      "language": "ar",
+      "files": [
+        "service-ar.html",
+        "activation-ar.html"
+      ]
+    },
+    {
+      "language": "en",
+      "files": [
+        "service-en.html",
+        "activation-en.html"
+      ]
+    }
+  ]
+}

@@ -299,8 +299,158 @@ boundaries. Its historical preparation stop was superseded by the owner start in
 
 - Complete `notifications`: `DeliveryAttempt`, leases/retry/reconciliation, account unread/read APIs, service/security versus optional channel preferences, translated text/HTML templates and revision-aware pickup/return/claim reminders. Provide a PostgreSQL scanning management command and unactivated timer/service templates independent of Redis. Keep base Beat jobs; never give the scanner financial action authority.
 - Routes: `/notifications/`, `/read/`, own channel preferences and narrowly authorized delivery-review actions. Use local mail/provider fakes first. Push remains opt-in/conditional; no VAPID package or subscription channel is enabled without its own card and approval.
-- Dependencies: 04–10, reviewed O-04 timing/O-05 channel choices. Rules §8.2/5/7/8, Q-04. Finish: isolation; A11 lost enqueue and lost queued task, duplicate deliveries, worker stopping after attempt/acceptance, known failure versus unknown acceptance and no blind resend; canceled old reminders after extension/S2; support mail suppression based on current preference/read state; security/service notices cannot be suppressed as marketing. **A16 also requires a real isolated Redis/broker/worker outage exercise with Nginx present**: healthy ready/degraded health, authorized booking/topup committed, pending delivery then recovery without repeated financial effect. Local eager tests are not this evidence; do not close A16 without the separate exercise. Never stop a shared/production Redis service for a test.
+- Dependencies: 04–10 and the approved isolated S11-D1–D4 policies below. Rules §8.2/5/7/8, Q-04. Finish: isolation; A11 lost enqueue and lost queued task, duplicate deliveries, worker stopping after attempt/acceptance, known failure versus unknown acceptance and no blind resend; canceled old reminders after extension/S2; support mail suppression based on current preference/read state; security/service notices cannot be suppressed as marketing. **A16 also requires a real isolated Redis/broker/worker outage exercise with Nginx present**: healthy ready/degraded health, authorized booking/topup committed, pending delivery then recovery without repeated financial effect. Local eager tests are not this evidence; do not close A16 without the separate exercise. Never stop a shared/production Redis service for a test.
 - Read: `07`, `08`, `09`, `14`, ADR-002/007. New concept: independent PostgreSQL scanner and unknown-acceptance reconciliation, card in report 10. New packages/providers require exact versions/licenses/budgets before use. Implementer + independent reviewer for outage/recovery and report evidence. Postman plus local worker/scanner exercise; system service installation/deployment remains 07.
+
+### Slice 11 decisions approved on 2026-11-14
+
+Execution authorized 2026-11-16. The historical preparation stop below is
+superseded by the owner's current start instruction. The implementer owns all
+production edits; one fresh independent reviewer performs the complete §6.4
+review, its own gate and isolated outage/recovery exercise. No periodic full-system
+review is due until after 12. Acceptance proceeds through: (1) account/review
+isolation and durable attempts, (2) domain/security eligibility and revision-aware
+reminders, (3) real worker/scanner/proxy failure exercises and measured reads,
+(4) complete local/independent gates, documentation and scoped publication.
+Main risks are ambiguous acceptance, stale workers and changing domain/access
+state; PostgreSQL owns attempts and every send rechecks eligibility. Existing
+account/financial/domain behavior and base Beat jobs must remain intact.
+
+The owner explicitly approved **S11-D1, S11-D2, S11-D3 and S11-D4 in their detailed
+plan wording for the isolated environment only**. Source: the owner's instruction
+beginning “أعتمد S11-D1 وS11-D2 وS11-D3 وS11-D4 بالصيغ التفصيلية المسجلة في
+الخطة، للإعداد المعزول فقط.” The complete approved policy is recorded below;
+do not ask for the same approval again. Material new changes still need an owner
+decision before dependent implementation.
+
+The owner requested recording approval, preparing the new-session handoff,
+preserving the four local documentation updates for the **first successful
+slice 11 publication**, and stopping before implementation. Closing main `539bb00`
+and its successful CI were reverified. Approval is not a start instruction.
+Do not create a slice-11 start snapshot or write implementation/tests/migrations
+until the owner starts 11 in a new session. No standalone handoff commit/push.
+See [the handoff](PROGRESS.md#slice-11-handoff) and
+[approval record](ARCHITECTURE-CHANGES.md#2026-11-14--isolated-slice-11-policies-approved-and-handoff-prepared).
+
+Existing decisions remain binding: Arabic fallback with the account's English
+preference; Asia/Gaza for displayed/local calendar times and UTC instants; S10-D3
+support hours; S10-D4 site notice at commit and ordinary 15-minute/important
+immediate optional-email eligibility; independent message-display receipts;
+ADR-007 durable intent and no blind resend of an unknown result. Production
+settings, live providers and the remaining assistant/storage budget choices stay
+with their owning slices/stage 07.
+
+**Approved S11-D1 — reminder schedule and usefulness (O-04).**
+
+| Reminder | Approved isolated schedule | Eligibility |
+|---|---|---|
+| Pickup | Once, 24 actual hours before the saved pickup-window start | Current confirmed/preparing revision, before the pickup window starts and without handover/cancellation/no-show/company-inability cancellation |
+| Return | 24 actual hours and 2 actual hours before the saved due instant | Handed-over units still with the customer, grouped by the relevant booking/revision/due time; exclude returned units |
+| Settlement objection deadline | Once at 09:00 Asia/Gaza on the saved last objection date | Current published revision with no decision or current-revision objection; before its saved exclusive deadline |
+
+Use the saved/current domain schedule, not new catalog or calendar settings.
+Reminders have their own schedule independent of support/business opening hours;
+do not shift a reminder across a closed day. Display absolute date/time and the
+saved pickup window/due date. These are notification timings, not a change to
+no-show, grace, objection, inspection or financial-decision policy.
+
+At confirmation, handover or a successful schedule revision, create only future
+reminder instants; the immediate confirmation/change/handover notice supplies the
+current dates. A short booking does not receive a burst of backdated reminders.
+If a previously scheduled reminder was delayed by an outage, send it only while
+the action is still useful; when both return stages are due, keep only the latest
+eligible stage. Suppress pre-pickup reminders at the saved window start and
+pre-return reminders at the due instant. Existing late/no-show/domain outcomes
+remain separate immediate notices, without repeated periodic late emails.
+
+Cancel obsolete pending reminders on cancellation, handover/return, amendment,
+extension or a superseding settlement revision, as appropriate. Recheck current
+revision, outstanding units, actual display/preferences where relevant, closed
+identity and expiry immediately before dispatch. An already-started unknown
+attempt keeps its evidence and matching obligation even when its reminder becomes
+obsolete; suppression does not prove that the provider never accepted it.
+
+**Approved S11-D2 — isolated channels and content (O-04/O-05).**
+
+Keep account notifications and role-scoped work queues in PostgreSQL. Exercise
+email locally only: Django's existing locmem backend for unit tests, and a private
+file mailbox plus a controllable local provider fake for the real worker/proxy/
+scanner exercise. The fake must preserve acceptance independently of the app's
+attempt-result transaction and model acceptance with a lost response, known
+pre-acceptance failure, permanent rejection, and unavailable reconciliation.
+The ordinary file backend alone does not prove those failure scenarios.
+
+Use existing Django/Celery/PostgreSQL tools; no new package, provider account,
+credentials, external SMTP connection or paid service is approved. Push remains
+deferred, including VAPID/subscriptions; no SMS/WhatsApp integration is added.
+AI/storage provider budgets remain 12/stage 07; the external-service spend for this
+isolated exercise is zero.
+
+Use Arabic fallback and the current account language, with text/HTML and the
+approved brand. Service/security messages do not inherit optional-support or
+marketing opt-outs. Support email retains S10-D4's current preference/display
+checks and conversation grouping, without a new numeric grouping window. Recheck
+closed accounts and security-token validity. Mail opens an authorized resource
+and omits transfer proof, full financial destinations, support text and attachments.
+Test mailbox contents use synthetic data, stay private/outside Git, and disappear
+with their disposable environment. Do not enable public mail routes or install
+timer/services during this slice's test preparation.
+
+**Approved S11-D3 — bounded retry and recovery (O-05).**
+
+For a proven temporary failure before acceptance, allow six channel attempts in
+total: the initial attempt and five retries after gaps of 1 minute, 5 minutes,
+15 minutes, 1 hour and 6 hours from the previous failed attempt. Use fixed gaps
+for this isolated deterministic policy; they are not SMTP-provider defaults.
+Stop earlier when the reminder/action/token expires or becomes ineligible.
+A proven permanent rejection, or exhaustion of six attempts, becomes a visible
+needs-review result; retain the intent/attempt history rather than deleting it.
+Do not automatically retry arbitrary exceptions/timeouts or unknown results.
+
+Own the retry clock and count in PostgreSQL. Duplicate Celery tasks or scans do
+not reset the count or create another send. Broker/queue failures before a channel
+attempt do not consume that channel budget. Approved initial isolated operating
+values: independent scan every 60 seconds, batch 100, queue lease 120 seconds,
+send-attempt lease 60 seconds, channel I/O timeout 10 seconds. These apply only
+to delivery; do not change global task limits or existing domain scanners.
+A queue lease may be reclaimed only before sending starts. Expiry after sending
+starts leads to unknown/reconciliation, never automatic resending. The scanner
+does not perform booking, refund, settlement or money actions. Timer/service
+templates remain unactivated; run the test scanner as a disposable local process.
+
+**Approved S11-D4 — unknown acceptance and review authority (O-05).**
+
+Keep a stable logical-delivery idempotency key bound to its immutable message,
+recipient and channel, plus numbered attempts/provider references. Provider
+acceptance is not proof of arrival in the recipient's inbox. A lost response or
+worker death after an attempt starts is unknown, including lease expiry.
+Neither a stable SMTP Message-ID nor absence of a local result proves deduplication.
+
+Query the same attempt/key where the channel supports authoritative matching:
+accepted means record acceptance without resending; definitive non-acceptance may
+return to bounded retry if still eligible; inconclusive/no matching capability
+stays needs-review. Not-found alone or elapsed time is not definitive proof of
+non-acceptance. A provider-supported idempotent replay is allowed only under its
+verified contract and unchanged payload/key; exercise both capable and incapable
+fake-channel cases. No automatic blind resend after unknown acceptance.
+
+Manual matching/retry requires a separate delivery-review grant, current access,
+a reason and an outcome-evidence reference, and an audit trail. It grants neither
+support-content nor financial-proof access; staff/admin status is insufficient.
+Manual retry requires definitive non-acceptance and a resolved old attempt, not
+permission to gamble on a duplicate. Recheck that the resource/message remains
+eligible; matching an obsolete attempt records its truth without reviving the
+old reminder. Retain minimal intent/attempt/reconciliation/audit metadata for the
+isolated database's lifetime; do not put message bodies, attachments or security
+tokens in attempt/audit logs. Production retention/provider contracts stay open.
+
+Technical references checked for the current pinned tool family:
+[Django 6.0 test/file mail backends](https://docs.djangoproject.com/en/6.0/topics/email/#email-backends),
+[Celery task idempotence/retry](https://docs.celeryq.dev/en/v5.6.3/userguide/tasks.html),
+and [SMTP acceptance/timeout ambiguity, RFC 5321 §4.5.3.2.6](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.2.6).
+All numeric schedules/limits above are owner-approved isolated settings, not claims that
+these sources mandate them. Acceptance still requires the existing 11 A11/A16
+protocol, complete gate and independent review after authorized implementation.
 
 ### 12 — Read-only assistant and measured search quality
 
@@ -373,8 +523,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-07). |
 | 08 | [`0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`](slice-08-start.json); clean local and live remote main | Complete and published 2026-11-12 at `b6b19d4`, accepted by the owner on 2026-11-13. Full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-08). |
 | 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
-| 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). Stop before 11 for owner review. |
-| 11–14 | Record separately before each authorized slice | Not started |
+| 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
+| 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete locally; independent review passed, all 15 findings closed. Both gates:519 tests per mode. Local runtime118 checks/12 measurements; independent138/12. Ready for authorized private-main publication and CI verification; stop before 12. |
+| 12–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -403,10 +554,10 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | First-slice file policy | Keep accepted image types/10 MiB/50M pixels/512 px. Approved initial values (2026-11-08): 5-minute application download references and a 24-hour quarantine/unlinked-avatar grace interval. Reject non-image purposes until their own policy is reviewed. Never delete retained evidence through the avatar cleanup path. | Resolved for 01; no production evidence-retention duration is inferred |
 | First-slice access values | Approved initial values (2026-11-08): 24-hour single-use staff invitations bound to email, and file upload scope `10/min` alongside existing limits. Retain existing auth throttles/JWT lifetimes; tighten only with measured cause. | Resolved and implemented in 01 |
 | O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
-| O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved), [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) and S09-D2/D3 remain approved. [S10-D1/D2](#slice-10-decisions-approved-on-2026-11-13) settle isolated support image limits, retention and account-closure minimization. Production evidence/retention and PDF inspection remain open. | Identified isolated 10 evidence prerequisites resolved; authorized implementation is under final verification |
+| O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved), [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) and S09-D2/D3 remain approved. [S10-D1/D2](#slice-10-decisions-approved-on-2026-11-13) settle isolated support image limits, retention and account-closure minimization. Production evidence/retention and PDF inspection remain open. | Isolated 10 evidence work complete and accepted; production/PDF choices remain open |
 | Financial channel scope | Synthetic transfer identity/manual matching remain approved for 04. S09-D1 settles verified original-payee destinations and fresh consent for isolated 09, approved on 2026-11-13. Live institution and channel-specific requirements remain open. | Isolated 09 policy prerequisite resolved; live matching/refunds remain separate |
-| O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) approve isolated support hours and ordinary 15-minute/important immediate optional-email intent. Arabic fallback with English/account preference stays approved. Pickup/return and other reminder timings remain with 11; production support schedules remain open. | Isolated 10 support schedule prerequisite resolved; remaining 11 timing decisions stay open |
-| O-05 | Use local mail/AI/storage fakes; review providers, costs, quotas and retention before integration. Push is conditional. | 11–12 live integration; 07 launch provisioning |
+| O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) and Arabic fallback/account language remain approved. [Approved S11-D1/D2](#slice-11-decisions-approved-on-2026-11-14) settle isolated pickup/return/claim timings and channel preferences; production schedules remain open. | Identified isolated 11 timing prerequisites resolved; new-session start instruction still required |
+| O-05 | [Approved S11-D2/D3/D4](#slice-11-decisions-approved-on-2026-11-14) settle isolated mail/fake channels, bounded retry and unknown-acceptance matching. AI/storage/live providers, budgets and Push keep their owning decisions. | Identified isolated 11 channel/recovery prerequisites resolved; 12/stage 07 choices remain open |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
 
 The owner approved the `10/min` per-account confirmation scope for slice 05. The `5/min` assistant proposal remains for its owning slice. Preserve independent Nginx controls. A local fixture value is not a commercial policy. Missing/incomplete commercial configuration must fail closed throughout.

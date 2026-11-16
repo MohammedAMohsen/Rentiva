@@ -199,3 +199,17 @@ intent commit together. Notification reads remain separate. Shared identity lock
 permits explicitly read-only access to preserved closed account history; new content
 continues to reject closed customers. Active support assignments prevent staff closure
 until reassigned/unassigned. No new dependency or delivery dispatcher.
+
+## Stage 05 slice 11
+
+Complete the existing event/inbox/delivery foundation with numbered attempts,
+fenced queue/send leases, PostgreSQL retry clocks, independent scanner recovery
+and same-attempt reconciliation. Add owner unread/preferences and a separate
+metadata-only review grant/audit. Group due support replies with current display
+and preference checks; schedule useful saved-revision pickup/return/objection
+reminders and one immediate notice per new late-unit issue. Security mail persists
+with its account mutation, retains stable token timestamps and is checked before
+dispatch; closure minimizes its protected address snapshot. Text/HTML use ar/en
+and the unchanged bundled approved logo. Local provider evidence survives worker
+exit independently of the app result. No new package or live provider; systemd
+examples stay uninstalled and commercial gates remain closed by default.

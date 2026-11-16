@@ -1,0 +1,6 @@
+{
+  "generated_equals_contract": true,
+  "read_has_request_body": false,
+  "notification_fields_read_only": true,
+  "historical_migration_diff": []
+}

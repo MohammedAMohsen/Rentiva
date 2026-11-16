@@ -13,94 +13,47 @@ from datetime import timedelta
 
 from celery import shared_task
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
 from django.utils import timezone
 
-from .emails import (
-    activation_message,
-    change_email_message,
-    email_change_requested_message,
-    password_changed_message,
-    reset_password_message,
-    subject_for,
-)
 from .models import User
 from .staff_tasks import resume_staff_invitations, send_staff_invitation  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
-MAIL_TASK = {
-    "autoretry_for": (Exception,),
-    # A deleted account is not a transient failure: retrying holds a worker
-    # and reports the same non-problem to Sentry three times.
-    "dont_autoretry_for": (User.DoesNotExist,),
-    "retry_backoff": 10,  # 10s, then 20s, then 40s
-    "retry_kwargs": {"max_retries": 3},
-    "retry_jitter": True,
-}
+def deliver_account_message(user_id, kind, **values):
+    from apps.notifications.dispatch import dispatch_delivery
+    from apps.notifications.security import record_security
+
+    delivery = record_security(user_id, kind, enqueue=False, **values)
+    if delivery:
+        dispatch_delivery(delivery.pk)
 
 
-def _send(subject, to, text, html):
-    """Text as the body, HTML as an alternative — a client picks one."""
-    message = EmailMultiAlternatives(subject, text, settings.DEFAULT_FROM_EMAIL, [to])
-    message.attach_alternative(html, "text/html")
-    message.send(fail_silently=False)
-
-
-@shared_task(**MAIL_TASK)
+@shared_task
 def send_activation_email(user_id):
-    user = User.objects.get(pk=user_id)
-    if user.closed_at:
-        return
-    _send(subject_for(user, "activation"), user.email, *activation_message(user))
+    deliver_account_message(user_id, "activation")
 
 
-@shared_task(**MAIL_TASK)
+@shared_task
 def send_reset_password_email(user_id):
-    user = User.objects.get(pk=user_id)
-    if user.closed_at:
-        return
-    _send(subject_for(user, "reset_password"), user.email, *reset_password_message(user))
+    deliver_account_message(user_id, "reset_password")
 
 
-@shared_task(**MAIL_TASK)
+@shared_task
 def send_password_changed_email(user_id):
-    user = User.objects.get(pk=user_id)
-    if user.closed_at:
-        return
-    _send(subject_for(user, "password_changed"), user.email, *password_changed_message(user))
+    deliver_account_message(user_id, "password_changed")
 
 
-@shared_task(**MAIL_TASK)
+@shared_task
 def send_email_change_notice(user_id, old_email, new_email):
-    """Warn the old address that a change was requested.
-
-    `old_email` is passed in, not read from the row: the change may already
-    be confirmed by the time a worker runs this, and `user.email` would then
-    send the warning to whoever asked for the change.
-    """
-    user = User.objects.get(pk=user_id)
-    if user.closed_at:
-        return
-    _send(
-        subject_for(user, "email_change_requested"),
-        old_email,
-        *email_change_requested_message(user, new_email),
+    deliver_account_message(
+        user_id, "email_change_requested", old_email=old_email, new_email=new_email,
     )
 
 
-@shared_task(**MAIL_TASK)
+@shared_task
 def send_change_email(user_id):
-    user = User.objects.get(pk=user_id)
-    if user.closed_at:
-        return
-    if not user.pending_email:
-        # Confirmed or cancelled while this job sat in the queue. No address
-        # left to write to, and sending to None raises.
-        logger.info("Email change for user %s was already resolved; nothing to send.", user_id)
-        return
-    # Sent to the new address: proving control of it is the entire point.
-    _send(subject_for(user, "change_email"), user.pending_email, *change_email_message(user))
+    deliver_account_message(user_id, "change_email")
 
 
 @shared_task

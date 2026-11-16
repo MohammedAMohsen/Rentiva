@@ -2206,18 +2206,6 @@ paths:
         required: true
       tags:
       - notifications
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/NotificationRequest'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/NotificationRequest'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/NotificationRequest'
-        required: true
       security:
       - bearerAuth: []
       - jwtAuth: []
@@ -2227,6 +2215,61 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/preferences/:
+    get:
+      operationId: notifications_preferences_retrieve
+      tags:
+      - notifications
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreference'
+          description: ''
+    patch:
+      operationId: notifications_preferences_partial_update
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationPreferenceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationPreferenceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationPreferenceRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreference'
+          description: ''
+  /api/v1/notifications/unread/:
+    get:
+      operationId: notifications_unread_retrieve
+      tags:
+      - notifications
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unread'
           description: ''
   /api/v1/operating-status/:
     get:
@@ -4111,6 +4154,124 @@ paths:
               schema:
                 $ref: '#/components/schemas/Conversation'
           description: ''
+  /api/v1/staff/deliveries/:
+    get:
+      operationId: staff_deliveries_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeliveryList'
+          description: ''
+  /api/v1/staff/deliveries/{delivery_id}/:
+    get:
+      operationId: staff_deliveries_retrieve
+      parameters:
+      - in: path
+        name: delivery_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryDetail'
+          description: ''
+  /api/v1/staff/deliveries/{delivery_id}/match/:
+    post:
+      operationId: staff_deliveries_match_create
+      parameters:
+      - in: path
+        name: delivery_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+          description: ''
+  /api/v1/staff/deliveries/{delivery_id}/matches/:
+    get:
+      operationId: staff_deliveries_matches_list
+      parameters:
+      - in: path
+        name: delivery_id
+        schema:
+          type: integer
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReconciliationList'
+          description: ''
+  /api/v1/staff/deliveries/status/:
+    get:
+      operationId: staff_deliveries_status_retrieve
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryStatus'
+          description: ''
   /api/v1/staff/emergency-closures/:
     post:
       operationId: staff_emergency_closures_create
@@ -5773,6 +5934,58 @@ components:
       - condition
       - slot_id
       - unit_id
+    Attempt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        number:
+          type: integer
+          readOnly: true
+        outcome:
+          allOf:
+          - $ref: '#/components/schemas/AttemptOutcomeEnum'
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+        lease_until:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        provider_ref:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - lease_until
+      - number
+      - outcome
+      - provider_ref
+      - resolved_at
+      - started_at
+    AttemptOutcomeEnum:
+      enum:
+      - started
+      - accepted
+      - temporary
+      - permanent
+      - unknown
+      type: string
+      description: |-
+        * `started` - Started
+        * `accepted` - Accepted
+        * `temporary` - Temporary
+        * `permanent` - Permanent
+        * `unknown` - Unknown
     AvailabilityEnum:
       enum:
       - available
@@ -6857,14 +7070,6 @@ components:
       - new_rent_minor
       - rent_refund_minor
       - wallet_credit_minor
-    ChannelEnum:
-      enum:
-      - cart
-      - phone
-      type: string
-      description: |-
-        * `cart` - cart
-        * `phone` - phone
     ClaimLineInputKindEnum:
       enum:
       - damaged
@@ -7274,6 +7479,173 @@ components:
       - expected_revision
       - rationale
       - resolved_disputes
+    Delivery:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        logical_key:
+          type: string
+          format: uuid
+          readOnly: true
+        channel:
+          allOf:
+          - $ref: '#/components/schemas/DeliveryChannel'
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/DeliveryState'
+          readOnly: true
+        outcome:
+          type: string
+          readOnly: true
+        due_at:
+          type: string
+          format: date-time
+          readOnly: true
+        available_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        lease_until:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        attempts:
+          type: integer
+          readOnly: true
+        accepted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        grouped_into_id:
+          type: integer
+          readOnly: true
+          nullable: true
+      required:
+      - accepted_at
+      - attempts
+      - available_at
+      - channel
+      - due_at
+      - grouped_into_id
+      - id
+      - lease_until
+      - logical_key
+      - outcome
+      - state
+    DeliveryChannel:
+      enum:
+      - email
+      type: string
+      description: '* `email` - Email'
+    DeliveryDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        logical_key:
+          type: string
+          format: uuid
+          readOnly: true
+        channel:
+          allOf:
+          - $ref: '#/components/schemas/DeliveryChannel'
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/DeliveryState'
+          readOnly: true
+        outcome:
+          type: string
+          readOnly: true
+        due_at:
+          type: string
+          format: date-time
+          readOnly: true
+        available_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        lease_until:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        attempts:
+          type: integer
+          readOnly: true
+        accepted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        grouped_into_id:
+          type: integer
+          readOnly: true
+          nullable: true
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attempt'
+          readOnly: true
+      required:
+      - accepted_at
+      - attempts
+      - available_at
+      - channel
+      - due_at
+      - grouped_into_id
+      - history
+      - id
+      - lease_until
+      - logical_key
+      - outcome
+      - state
+    DeliveryState:
+      enum:
+      - pending
+      - queued
+      - sending
+      - accepted
+      - unknown
+      - needs_review
+      - suppressed
+      - grouped
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `queued` - Queued
+        * `sending` - Sending
+        * `accepted` - Accepted
+        * `unknown` - Unknown
+        * `needs_review` - Needs Review
+        * `suppressed` - Suppressed
+        * `grouped` - Grouped
+    DeliveryStatus:
+      type: object
+      properties:
+        pending:
+          type: integer
+        unknown:
+          type: integer
+        needs_review:
+          type: integer
+        oldest_due_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - needs_review
+      - oldest_due_at
+      - pending
+      - unknown
     Dispute:
       type: object
       properties:
@@ -7422,6 +7794,7 @@ components:
       - support.assign
       - finance
       - finance.export
+      - notifications.review
       type: string
       description: |-
         * `team.manage` - team.manage
@@ -7434,6 +7807,7 @@ components:
         * `support.assign` - support.assign
         * `finance` - finance
         * `finance.export` - finance.export
+        * `notifications.review` - notifications.review
     GrantsRequest:
       type: object
       properties:
@@ -7826,6 +8200,37 @@ components:
           minLength: 1
       required:
       - email
+    MatchOutcomeEnum:
+      enum:
+      - accepted
+      - temporary
+      - permanent
+      type: string
+      description: |-
+        * `accepted` - accepted
+        * `temporary` - temporary
+        * `permanent` - permanent
+    MatchRequest:
+      type: object
+      properties:
+        attempt_id:
+          type: string
+          format: uuid
+        outcome:
+          $ref: '#/components/schemas/MatchOutcomeEnum'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+        evidence:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9_./:-]{1,128}$
+      required:
+      - attempt_id
+      - evidence
+      - outcome
+      - reason
     MatchTransferRequest:
       type: object
       properties:
@@ -8049,21 +8454,27 @@ components:
       properties:
         id:
           type: integer
+          readOnly: true
         kind:
           type: string
+          readOnly: true
         resource_id:
           type: string
           format: uuid
+          readOnly: true
         occurrence_id:
           type: string
           format: uuid
+          readOnly: true
           nullable: true
         created_at:
           type: string
           format: date-time
+          readOnly: true
         read_at:
           type: string
           format: date-time
+          readOnly: true
           nullable: true
       required:
       - created_at
@@ -8072,35 +8483,13 @@ components:
       - occurrence_id
       - read_at
       - resource_id
-    NotificationRequest:
+    NotificationPreference:
       type: object
       properties:
-        id:
-          type: integer
-        kind:
-          type: string
-          minLength: 1
-        resource_id:
-          type: string
-          format: uuid
-        occurrence_id:
-          type: string
-          format: uuid
-          nullable: true
-        created_at:
-          type: string
-          format: date-time
-        read_at:
-          type: string
-          format: date-time
-          nullable: true
+        support_email:
+          type: boolean
       required:
-      - created_at
-      - id
-      - kind
-      - occurrence_id
-      - read_at
-      - resource_id
+      - support_email
     Operating:
       type: object
       properties:
@@ -8511,6 +8900,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CustomUser'
+    PaginatedDeliveryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Delivery'
     PaginatedInvitationList:
       type: object
       required:
@@ -8649,6 +9061,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/QuoteSummary'
+    PaginatedReconciliationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reconciliation'
     PaginatedRefundList:
       type: object
       required:
@@ -9092,6 +9527,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AccessoryRequest'
+    PatchedNotificationPreferenceRequest:
+      type: object
+      properties:
+        support_email:
+          type: boolean
     PatchedPrivateProfileRequest:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -9744,7 +10184,7 @@ components:
         revision:
           type: integer
         channel:
-          $ref: '#/components/schemas/ChannelEnum'
+          $ref: '#/components/schemas/QuoteChannel'
         created_at:
           type: string
           format: date-time
@@ -9776,6 +10216,14 @@ components:
       - quote_id
       - rent_minor
       - revision
+    QuoteChannel:
+      enum:
+      - cart
+      - phone
+      type: string
+      description: |-
+        * `cart` - cart
+        * `phone` - phone
     QuoteConflict:
       type: object
       properties:
@@ -9815,7 +10263,7 @@ components:
         revision:
           type: integer
         channel:
-          $ref: '#/components/schemas/ChannelEnum'
+          $ref: '#/components/schemas/QuoteChannel'
         created_at:
           type: string
           format: date-time
@@ -9862,6 +10310,36 @@ components:
           type: integer
       required:
       - acknowledged
+    Reconciliation:
+      type: object
+      properties:
+        actor_id:
+          type: integer
+          readOnly: true
+          nullable: true
+        source:
+          type: string
+          readOnly: true
+        outcome:
+          type: string
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        evidence:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor_id
+      - created_at
+      - evidence
+      - outcome
+      - reason
+      - source
     Refund:
       type: object
       properties:
@@ -11857,6 +12335,13 @@ components:
       required:
       - asset_no
       - model
+    Unread:
+      type: object
+      properties:
+        unread:
+          type: integer
+      required:
+      - unread
     UploadRequest:
       type: object
       properties:

@@ -217,9 +217,15 @@ def update_unit_issue(allocation_id, kind):
             return
     else:
         return
-    OperationalIssue.objects.get_or_create(
+    issue, created = OperationalIssue.objects.get_or_create(
         allocation=allocation,
         kind=kind,
         closed_at=None,
         defaults={"booking": booking, "opened_at": now},
     )
+    if created and kind == OperationalIssue.Kind.LATE:
+        from uuid import NAMESPACE_URL, uuid5
+        record_result(
+            "booking.late", booking.pk, booking.customer_id,
+            occurrence_ref=uuid5(NAMESPACE_URL, f"rentiva:operational-issue:{issue.pk}"),
+        )

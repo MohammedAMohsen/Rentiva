@@ -348,6 +348,9 @@ SPECTACULAR_SETTINGS = {
     'COMPONENT_SPLIT_REQUEST': True,
     'ENUM_NAME_OVERRIDES': {
         'BookingState': 'apps.rentals.models.Booking.State',
+        'DeliveryState': 'apps.notifications.models.Delivery.State',
+        'DeliveryChannel': 'apps.notifications.models.Delivery.Channel',
+        'QuoteChannel': ['cart', 'phone'],
         'RefundState': 'apps.wallet.models.RefundRequest.State',
         'TopUpState': 'apps.wallet.models.TopUpRequest.State',
         'PrivateFileState': 'apps.files.models.FileObject.State',
@@ -643,3 +646,13 @@ SUPPORT_HOURS = {
     "timezone": "Asia/Gaza", "weekdays": [6, 0, 1, 2, 3],
     "opens": "09:00", "closes": "18:00", "holidays": ["2026-11-18"],
 }
+
+ISOLATED_NOTIFICATIONS = env_bool("ISOLATED_NOTIFICATIONS")
+NOTIFICATION_FAKE_ROOT = os.getenv("NOTIFICATION_FAKE_ROOT", "")
+if NOTIFICATION_FAKE_ROOT and not ISOLATED_NOTIFICATIONS:
+    raise ImproperlyConfigured("NOTIFICATION_FAKE_ROOT requires ISOLATED_NOTIFICATIONS.")
+NOTIFICATION_LOGO_URL = os.getenv(
+    "NOTIFICATION_LOGO_URL", f"https://{DOMAIN}/static/brand/rentiva-logo-light.png",
+)
+if NOTIFICATION_LOGO_URL and not NOTIFICATION_LOGO_URL.startswith("https://"):
+    raise ImproperlyConfigured("NOTIFICATION_LOGO_URL must use HTTPS.")

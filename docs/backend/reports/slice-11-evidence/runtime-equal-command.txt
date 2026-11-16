@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice11.py", line 637, in <module>
+    run(
+    ~~~^
+        args.output.resolve(),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        scenario_name="slice11",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 569, in run
+    catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice11.py", line 579, in scenario
+    verify_worker_death(owner, check, report, start)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice11.py", line 382, in verify_worker_death
+    scanner(report)
+    ~~~~~~~^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice11.py", line 42, in scanner
+    result = subprocess.run(
+        [sys.executable, "manage.py", "scan_deliveries"],
+    ...<3 lines>...
+        timeout=45,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python', 'manage.py', 'scan_deliveries']' timed out after 45 seconds

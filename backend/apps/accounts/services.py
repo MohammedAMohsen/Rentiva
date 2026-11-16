@@ -7,7 +7,6 @@ from django.utils.text import slugify
 from rest_framework import serializers
 
 from .models import User
-from .tasks import send_change_email, send_email_change_notice
 from .validators.user import RESERVED_USERNAMES
 
 NUMBERED_USERNAME_ATTEMPTS = 5
@@ -71,6 +70,7 @@ def create_user_with_unique_username(email, create=None, **fields):
     raise IntegrityError(f"Could not allocate a username for {email!r}.")
 
 
+@transaction.atomic
 def change_user_email(user, pending_email):
     """Park the new address, then send two emails.
 
@@ -78,16 +78,18 @@ def change_user_email(user, pending_email):
     opened. To the OLD address: a warning. A borrowed session can confirm an
     address of its own, but it cannot stop the owner being told.
     """
+    user = User.objects.select_for_update().get(pk=user.pk)
+    from .access import lock_access
+    lock_access(user)
     old_email = user.email
     user.pending_email = pending_email
     user.pending_email_set_at = timezone.now()
     user.save(update_fields=["pending_email", "pending_email_set_at"])
     # Queued only once the row is committed: a worker must not read a stale
     # row, and a broker outage must not 500 a request that already wrote.
-    transaction.on_commit(lambda: send_change_email.delay(user.pk))
-    transaction.on_commit(
-        lambda: send_email_change_notice.delay(user.pk, old_email, pending_email)
-    )
+    from apps.notifications.security import record_security
+    record_security(user.pk, "change_email")
+    record_security(user.pk, "email_change_requested", old_email=old_email, new_email=pending_email)
 
 
 def revoke_all_tokens(user):

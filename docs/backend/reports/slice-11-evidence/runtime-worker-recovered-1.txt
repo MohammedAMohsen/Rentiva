@@ -1,0 +1,16 @@
+ 
+ -------------- celery@Albasha v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Linux-7.0.0-43-generic-x86_64-with-glibc2.43 2026-11-16 08:43:32
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         config:0x766dbe703380
+- ** ---------- .> transport:   redis://:**@127.0.0.1:59599/2
+- ** ---------- .> results:     redis://127.0.0.1:59599/3
+- *** --- * --- .> concurrency: 8 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> rentiva_slice01_lab exchange=rentiva_slice01_lab(direct) key=rentiva_slice01_lab
+                
+

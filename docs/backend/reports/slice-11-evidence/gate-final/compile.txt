@@ -1,0 +1,1 @@
+File “/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/locale/ar/LC_MESSAGES/django.po” is already compiled and up to date.

@@ -17,6 +17,7 @@ GRANTS = (
     "support.assign",
     "finance",
     "finance.export",
+    "notifications.review",
 )
 MANAGER_GRANTS = ("team.manage", "settings.manage", "catalog.manage", "reports.view")
 

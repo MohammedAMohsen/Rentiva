@@ -231,3 +231,20 @@ with 2026-11-18 closed. `SUPPORT_HOURS` is independent of rental configuration.
 Support images: static JPEG/PNG/WebP,5 MiB/20,000,000 pixels, three per message.
 Orphan/rejected expiry24 hours; linked retention30 days after latest closure/review,
 with reopen/financial/documented holds. Actual channel dispatch belongs to11.
+
+### Isolated notifications (slice 11)
+
+| Setting | Default | Use |
+|---|---|---|
+| `ISOLATED_NOTIFICATIONS` | `False` | Enables approved local domain-channel dispatch and reminders. Existing account security uses its configured backend and durable intents. |
+| `NOTIFICATION_FAKE_ROOT` | Empty | Private, disposable provider SQLite/0600 mailbox outside Git; requires the isolated switch. Never a public mail route. |
+| `NOTIFICATION_LOGO_URL` | `https://DOMAIN/static/brand/rentiva-logo-light.png` | HTTPS URL for the unchanged bundled approved 03A PNG. Hosting belongs to stage 07. |
+
+Delivery: six attempts total after proven temporary non-acceptance; gaps
+60/300/900/3600/21600 seconds. Scanner every60 seconds, selections100; queue lease120
+seconds, attempt lease60 seconds, channel timeout10 seconds. Broker publishing has
+scoped one-second connect/I/O timeouts and no publish retry. These do not alter
+existing global Celery limits or domain scanners. Unknown results need matching;
+not-found/elapsed time is insufficient. Minimal attempt/review history lasts for
+the isolated database; protected account snapshots are minimized at closure.
+Production contracts/retention/live providers remain unconfigured. No new package.

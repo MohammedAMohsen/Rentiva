@@ -7,6 +7,7 @@
 A view decides who and what; how belongs in services.py.
 """
 
+from django.db import transaction
 from django.middleware.csrf import get_token
 from djoser.views import UserViewSet
 from drf_spectacular.utils import (
@@ -29,9 +30,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.rentals.cart import link_guest_cart
 from apps.rentals.cart_cookie import clear_cart_cookie, read_cart_cookie
 
+from .access import lock_access
 from .closure import close_account, closure_blockers
 from .google_auth import get_or_create_user_from_google, verify_google_token
-from .models import Profile
+from .models import Profile, User
 from .serializers import (
     ChangeEmailSerializer,
     ConfirmEmailChangeSerializer,
@@ -85,6 +87,7 @@ class CustomUserViewSet(UserViewSet):
         # Staff maintenance belongs to Admin/scoped 05 endpoints, not a directory.
         return super().get_queryset().filter(pk=getattr(self.request.user, "pk", None))
 
+    @transaction.atomic
     def create(self, request, *args, **kwargs):
         guest_token = read_cart_cookie(request)
         if guest_token:
@@ -93,6 +96,37 @@ class CustomUserViewSet(UserViewSet):
         if guest_token and response.status_code == status.HTTP_201_CREATED:
             clear_cart_cookie(response)
         return response
+
+    @transaction.atomic
+    def update(self, request, *args, **kwargs):
+        request.user = User.objects.select_for_update().get(pk=request.user.pk)
+        lock_access(request.user)
+        return super().update(request, *args, **kwargs)
+
+    @action(detail=False, methods=["POST"])
+    @transaction.atomic
+    def activation(self, request, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        User.objects.select_for_update().get(pk=serializer.user.pk)
+        return super().activation(request, **kwargs)
+
+    @action(detail=False, methods=["POST"])
+    @transaction.atomic
+    def set_password(self, request, **kwargs):
+        # Revalidate current-password proof after waiting for any identity change.
+        request.user = User.objects.select_for_update().get(pk=request.user.pk)
+        lock_access(request.user)
+        return super().set_password(request, **kwargs)
+
+    @action(detail=False, methods=["POST"])
+    @transaction.atomic
+    def reset_password_confirm(self, request, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        User.objects.select_for_update().get(pk=serializer.user.pk)
+        # Djoser validates the token again using the locked, current row.
+        return super().reset_password_confirm(request, **kwargs)
 
     @extend_schema(responses={
         204: OpenApiResponse(description="Account closed and sessions revoked."),
@@ -139,8 +173,11 @@ class CustomUserViewSet(UserViewSet):
         return super().get_throttles()
 
     @action(detail=False, methods=["POST"], url_path="change-email")
+    @transaction.atomic
     def change_email(self, request, **kwargs):
         """Ask to change address. Nothing changes until the link is opened."""
+        request.user = User.objects.select_for_update().get(pk=request.user.pk)
+        lock_access(request.user)
         serializer = ChangeEmailSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         change_user_email(request.user, serializer.validated_data["email"])
@@ -155,7 +192,12 @@ class CustomUserViewSet(UserViewSet):
         permission_classes=[],
         url_path="confirm-email-change",
     )
+    @transaction.atomic
     def confirm_email_change(self, request, **kwargs):
+        serializer = ConfirmEmailChangeSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        User.objects.select_for_update().get(pk=serializer.validated_data["user"].pk)
+        # A pending-address/token change may have won while this request waited.
         serializer = ConfirmEmailChangeSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         confirm_user_email(serializer.validated_data["user"])
@@ -167,6 +209,7 @@ class CustomUserViewSet(UserViewSet):
         url_path="set-new-password",
         url_name="set-new-password",
     )
+    @transaction.atomic
     def set_new_password(self, request, **kwargs):
         """Give a password to an account that has none (a Google signup).
 
@@ -174,6 +217,8 @@ class CustomUserViewSet(UserViewSet):
         changing it must go through set_password, which asks for the current
         one. Without it a stolen token could lock the owner out.
         """
+        request.user = User.objects.select_for_update().get(pk=request.user.pk)
+        lock_access(request.user)
         if request.user.has_usable_password():
             return Response(
                 {"detail": "Password is already set. Use change password instead.",
@@ -184,6 +229,8 @@ class CustomUserViewSet(UserViewSet):
         serializer.is_valid(raise_exception=True)
         request.user.set_password(serializer.validated_data["new_password"])
         request.user.save(update_fields=["password"])
+        from apps.notifications.security import record_security
+        record_security(request.user.pk, "password_changed")
         return Response({"detail": "Password has been set successfully."})
 
     @extend_schema(request=serializers.Serializer, responses={205: OpenApiResponse(

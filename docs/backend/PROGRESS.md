@@ -1,8 +1,42 @@
 # Stage 05 progress
 
-Updated 2026-11-14.
+Updated 2026-11-16.
 
 ## Checkpoint
+
+Slice 11 is complete locally and independently reviewed **passed** under the
+approved isolated S11-D1–D4. Both ten-command gates passed with 519 tests per mode
+(two inherited default Axes skips only). The final local runtime passed 118 checks
+and 12 performance targets; the independent runtime passed 138 (118 baseline +20
+support) and 12 targets. All15 findings are closed. Source hashes 60/60 and the four
+approved handoff edits were reverified unchanged after the owner resumed the task.
+
+The [report](reports/slice-11.md), [independent review](reviews/slice-11-review-1.md)
+and [source manifest](reports/slice-11-evidence/final-source-sha256.json) are ready.
+Remaining: scoped private-main commit/push, remote-ref and completed-CI verification,
+then publication metadata and a clean handoff. No slice-11 publication is claimed
+before that verification. Stop before 12 for owner review; no deployment, live
+provider, service installation or commercial opening.
+
+### Historical preparation checkpoint
+
+The owner accepted closure of slice 10 and explicitly approved the detailed
+[isolated S11-D1–D4 policies](BUILD-PLAN.md#slice-11-decisions-approved-on-2026-11-14)
+on 2026-11-14. Their [approval record](ARCHITECTURE-CHANGES.md#2026-11-14--isolated-slice-11-policies-approved-and-handoff-prepared)
+and [new-session handoff](#slice-11-handoff) are ready. No identified isolated
+policy prerequisite remains unresolved; do not request these approvals again.
+Implementation requires the owner's new-session start instruction.
+
+Preparation began from clean local/live main
+`539bb00e08d1f66a5062aae5cf32af4f6a186f17`; the live ref and
+[successful closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43588273369)
+were reverified. Only BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md and
+PUBLICATION.md are changed locally, unstaged/uncommitted. Preserve them and include
+them in the first successful slice 11 publication as explicitly instructed.
+No standalone handoff commit/push. No 11 start snapshot, implementation,
+migration, test run, provider activation or deployment has been made. Stop here.
+
+### Slice 10 closure evidence
 
 Slice 10 started 2026-11-13 under the owner's explicit instruction and approved
 S10-D1–D4. [Start snapshot](slice-10-start.json) preserves HEAD/live main `559bb86`,
@@ -85,6 +119,87 @@ The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md
 Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`, equal to `origin/main` and the live remote main ref at that checkpoint. The initial completed slice was local/uncommitted under the earlier Git restriction. The owner's follow-up on 2026-11-08 authorizes publication now and automatically after every successful stage 05 slice. Code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` was pushed and passed GitHub CI; see [PUBLICATION.md](PUBLICATION.md) for immutable evidence and the following metadata-commit convention. Stage 04 documents remain the historical handoff. No deployment or live-provider activation ran.
 
 The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The [final slice gate](reports/slice-01-evidence/gate-accepted-final-results.json) passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. [Resumed runtime](reports/slice-01-evidence/runtime-resumed.json) passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the [slice report](reports/slice-01.md) for complete evidence and current review status.
+
+## Slice 11 handoff
+
+- **Accepted checkpoint:** the owner accepted 10. Code `2a8e756`, closing metadata
+  `539bb00`, both published with successful CI. The [10 report](reports/slice-10.md),
+  [independent review](reviews/slice-10-review-2.md) and
+  [post-10 system review](reviews/system-after-slice-10-review.md) passed. Baseline:
+  460 tests in each mode, two inherited default Axes skips only; ten-command local
+  and independent gates; 693 runtime checks across 01–10 and ten final support
+  performance measurements. All twelve findings are closed. Do not restart 10 or
+  repeat its completed periodic review; the next scheduled full reviews are after
+  12 and after 13 before 14. This handoff is not evidence that 11 passed.
+- **Approved policy:** read [S11-D1–D4 in full](BUILD-PLAN.md#slice-11-decisions-approved-on-2026-11-14)
+  and the approval record, not this summary alone. Pickup once at −24 actual hours;
+  return at −24/−2 hours after handover for outstanding units; objection reminder
+  at 09:00 Asia/Gaza on the saved final objection date. No backdated bursts;
+  cancel obsolete revisions and suppress expired actions. Existing S10-D3/D4 and
+  source/closure/privacy policies remain binding.
+- **Channel/recovery summary:** local account notices, locmem unit mail, private
+  file mailbox and a controllable provider fake whose acceptance survives loss of
+  the app's result transaction. No new package/account/live SMTP/paid service;
+  Push remains deferred. Six send attempts maximum for proven temporary
+  non-acceptance, with gaps of 1, 5 and 15 minutes, then 1 and 6 hours after the
+  previous failure.
+  Scan every 60 seconds, batch 100, queue lease 120 seconds, send lease 60 seconds,
+  I/O timeout 10 seconds, scoped to delivery. Queue loss before sending does not
+  consume send attempts. Unknown acceptance requires matching, not a timeout-based
+  resend; not-found alone is insufficient. A distinct review grant, reason,
+  evidence and audit are required. Retain minimal metadata for the isolated DB
+  lifetime, without message bodies/tokens/attachments in attempt/audit logs.
+- **Light restart/reading:** Backend prompt §11 at
+  `/home/mohammed/MyFiles/Rentiva/05-backend/BACKEND-PROMPT.md`; this file,
+  BUILD-PLAN.md, ARCHITECTURE-CHANGES.md, README and CODE-STYLE.md. Under the
+  read-only reference `03-architecture/output/`, read `07-states-and-concurrency.md`,
+  `08-support.md`, `09-notifications.md`, `14-infrastructure.md`, ADR-002 and
+  ADR-007; use ADR-005 for private-resource boundaries. Read the 10 report/reviews
+  and its scanner/unknown-acceptance concept card before choosing implementation.
+- **Existing source/target:** extend `backend/apps/notifications/` Event,
+  Notification and pending Delivery, rather than replacing the foundation or
+  historical identifiers. Read its models/services/views, `support/services.py`
+  eligibility/grouping, current account mail/closure/access paths, rental revision/
+  handover/return/extension tasks and settlement revision/deadline paths. Complete
+  planned attempts, leases, dispatch/reconciliation, preferences, translated
+  templates and revision-aware reminders. Keep the base Beat jobs. The independent
+  PostgreSQL scanner and its unactivated timer/service templates have no financial
+  action authority. Exact APIs, migrations and tool versions belong in the actual
+  implementation report/OpenAPI/Postman; no new dependency is approved here.
+- **Acceptance:** full inherited gate in both Axes modes, meaningful new tests and
+  current source coverage. A11 must cover lost post-commit enqueue, lost queued
+  task, duplicate worker/scanner, death before/after acceptance, bounded known
+  failures, unknown/matching/no-matching, stale lease/late result and current
+  review authority with two-account/grant isolation. Use real PostgreSQL races.
+  Recheck message display, optional preference, closed identity and security-token
+  validity; optional opt-outs cannot mute service/security notices. Test short
+  booking, partial return, amendment/extension, overdue recovery and S1→S2 reminder
+  invalidation without changing financial deadlines or repeating effects.
+- **Runtime/review/delivery:** exercise documented Postman requests via actual HTTP,
+  runserver, Nginx/Gunicorn, real Redis/Celery and the independent scanner, with
+  the synthetic local mailbox/provider. Preserve full sanitized logs and actual
+  counts/query measurements/p95 results. A16 requires a real isolated broker/worker
+  outage with Nginx: ready stays healthy, dependency health degrades, authorized
+  booking/topup and inbox intent commit, then recover delivery without repeated
+  money/booking effects. Eager tests alone do not prove it. Never stop shared Redis
+  or foreign-project processes. Obtain an independent complete §6.4 pass; reviewers
+  do not write production code. Successful 11 publication follows the standing
+  private-main scoped commit/push, remote-ref and completed-CI verification, then
+  stops before 12 for owner review.
+- **Next-session Git boundary:** the current four documentation edits are expected
+  owner-authorized work. Preserve all of them and include them with the first
+  successful 11 publication; no standalone preparation commit/push. At the actual
+  authorized start, recheck Git/live main/closing CI and capture the scoped start
+  snapshot/diff including these edits. Do not create `slice-11-start.json` now.
+  The 33-file slice-10 source manifest remains unchanged during this preparation.
+  No implementation/test/migration/API contract or environment configuration has
+  changed and no test suite was rerun for this documentation-only handoff.
+- **Remaining decisions/boundary:** identified isolated O-04/O-05 prerequisites for
+  11 are approved. Production schedules/provider contracts/retention and AI/storage
+  budgets remain with 12/stage 07 as applicable. Raise material new decisions before
+  dependent code; do not ask again for S11-D1–D4. No deployment, service installation,
+  live channel, Push activation or commercial opening. **Stop before 11; await the
+  owner's start instruction in a new session.**
 
 ## Slice 10 handoff
 
@@ -189,7 +304,7 @@ Historical preparation on 2026-11-13, before the owner's subsequent explicit sta
 | Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
 | Settlements, disputes and independent remainder | Complete and published in 08 at `b6b19d4`; full local gate, independent review, local/independent runtime and GitHub CI passed. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
 | External refunds/reconciliation/final closure | Implemented in 09 under isolated S09-D1/D2/D3: source-backed preview/holds, frozen attempts/matching, financial reports/export and password-protected closure/minimization. Final gate/review/publication recorded in the report. Production O-02 remains open. |
-| Support/receipts/internal notes | Implemented in 10 under isolated S10-D1–D4; final gate/reviews/publication pending. |
+| Support/receipts/internal notes | Complete and published in 10 under isolated S10-D1–D4; both gates/reviews and CI passed. Accepted by the owner on 2026-11-14. |
 | Durable notifications/channels/recovery | 04 commits top-up result, inbox and pending email intent together. Booking reuses them in 05. Dispatch and recovery follow in 11. |
 | Assistant | Not started; 12 |
 | Portal/report/language/cache-contract completion | Not started; distributed reads then 13 |
@@ -197,7 +312,7 @@ Historical preparation on 2026-11-13, before the owner's subsequent explicit sta
 
 ## Governing rules
 
-The current rule/test map is in the [third periodic system review](#third-periodic-system-review-after-slice-09). Earlier periodic reviews below retain their historical scope. Full reviews remain due after 10, after 12, and after 13 before 14.
+The current rule/test map is in the [full-system review after slice 10](#full-system-review-after-slice-10), which passed. Earlier reviews retain their historical scope. The next full reviews remain due after 12 and after 13 before 14.
 
 ## Decisions, blockers and next action
 
@@ -396,3 +511,22 @@ Remaining order: 11 delivery/reminder/recovery, 12 assistant,
 13 portal/language/cache contract, 14 full journey/handoff, then separately authorized
 frontend 06 and launch 07. Production evidence/support schedules, remaining reminder
 values and providers retain their owning decisions.
+
+## Slice 11 verification
+
+- A11: durable result/intent, lost post-commit signal and queued task, duplicate
+  worker/scanner, six bounded attempts for proven rejection, unknown/matching and
+  worker exit before/after independent acceptance. PostgreSQL fencing and current
+  authority/privacy have real lock races and unchanged source evidence.
+- A16: real isolated Redis outage with Nginx, ready200/health503, committed booking
+  and top-up credit, then notification recovery without repeated financial effect.
+- Account/security and support: atomic mutation/intent, revalidated proofs, closure
+  snapshot minimization, current optional preference/display, grouped mail and
+  private links. Both gates retain all prior financial/capacity/access regressions.
+- Reminders: saved revision/future instants, partial return, extension, S1→S2 and
+  objection invalidation, useful outage catch-up and one late-issue notice. No
+  notification scanner changes domain deadlines or performs financial actions.
+
+Remaining order is 12 assistant,13 portal/language/cache contract,14 complete
+journey and Backend handoff; full system reviews after 12 and after 13 before 14.
+Frontend 06 and launch 07 remain separately authorized stages; A17 belongs to07.

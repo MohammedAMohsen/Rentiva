@@ -68,3 +68,30 @@ msgstr "دعوة للانضمام إلى فريق Rentiva"
 
 msgid "Sign in with the invited email, then accept this invitation."
 msgstr "سجّل الدخول بالبريد المدعو، ثم اقبل هذه الدعوة."
+
+msgid "Rentiva account update"
+msgstr "تحديث حساب Rentiva"
+
+msgid "An update is available in your Rentiva account."
+msgstr "يوجد تحديث متاح في حسابك على Rentiva."
+
+msgid "Unread support replies are available in your account."
+msgstr "توجد ردود دعم غير معروضة في حسابك."
+
+msgid "Your equipment pickup window is approaching."
+msgstr "يقترب موعد استلام معداتك."
+
+msgid "Your outstanding equipment is due for return tomorrow."
+msgstr "يحين غدًا موعد إرجاع المعدات التي ما زالت لديك."
+
+msgid "Your outstanding equipment is due for return soon."
+msgstr "يقترب موعد إرجاع المعدات التي ما زالت لديك."
+
+msgid "Today is the saved last date to object to this settlement revision."
+msgstr "اليوم هو آخر يوم محفوظ للاعتراض على هذا الإصدار من التسوية."
+
+msgid "Open your account"
+msgstr "افتح حسابك"
+
+msgid "Sign in to view the authorized details."
+msgstr "سجّل الدخول للاطلاع على التفاصيل المسموح لك بها."

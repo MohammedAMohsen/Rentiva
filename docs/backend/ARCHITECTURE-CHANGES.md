@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-13. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-16. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -137,3 +137,58 @@ reviews. No new policy prerequisite was found before coding. Documented preserva
 release records a new review time; assignment may be resolved after customer closure,
 and assigned staff can read protected history without creating new content. These
 implement the approved retention/access contract. Channel dispatch/recovery remains 11.
+
+## 2026-11-14 — slice 10 accepted; slice 11 policy review only
+
+The owner explicitly accepted closure of 10, then requested recommendations for
+the remaining isolated O-04/O-05 reminder, channel, retry and unknown-result
+matching choices. The owner instructed preparing the new-session handoff **after
+approval**, and stopping before implementing 11. The then-proposed
+[S11-D1–D4](BUILD-PLAN.md#slice-11-decisions-approved-on-2026-11-14) were unapproved
+at that checkpoint; the following entry records the subsequent owner approval.
+Existing S10-D3/D4 and ADR-007 remain binding. No new package,
+live provider, deployment or commercial-opening decision has been adopted.
+
+## 2026-11-14 — isolated slice 11 policies approved and handoff prepared
+
+The owner explicitly approved **S11-D1, S11-D2, S11-D3 and S11-D4 in their
+detailed plan wording for the isolated environment only**. Source: the instruction
+beginning “أعتمد S11-D1 وS11-D2 وS11-D3 وS11-D4 بالصيغ التفصيلية المسجلة في
+الخطة، للإعداد المعزول فقط.” The [full approved wording](BUILD-PLAN.md#slice-11-decisions-approved-on-2026-11-14)
+is normative; the summary below does not extend it.
+
+| Decision | Approved isolated policy |
+|---|---|
+| S11-D1 — reminders | Pickup at −24 actual hours; return at −24/−2 hours after handover for outstanding units; objection reminder at 09:00 Asia/Gaza on the saved last objection date. Saved/current revision, useful catch-up only, no backdated bursts; invalidate superseded/cancelled/expired reminders without changing domain or financial deadlines. |
+| S11-D2 — channels | Account notices plus local unit/file mail and a controllable provider fake with independent acceptance evidence. Arabic fallback/current language, service/security independent of optional opt-outs, existing support display/preference checks. No new package, paid/live channel, provider account or Push. |
+| S11-D3 — retry/recovery | Six total attempts for proven temporary pre-acceptance failure; retry gaps of 1, 5 and 15 minutes, then 1 and 6 hours. Independent scan 60 seconds/batch 100; queue lease 120 seconds, send lease 60 seconds, I/O timeout 10 seconds, scoped to delivery. Permanent/exhausted failures need review; started unknown attempts never automatically resend. |
+| S11-D4 — matching/review | Stable immutable logical-send key, authoritative same-attempt matching, accepted distinct from inbox delivery, no blind unknown resend and no not-found/time-expiry proof. Separate review grant, reason/evidence/audit; minimal metadata for the isolated DB lifetime and no body/token/attachment in attempt/audit logs. |
+
+The owner requested recording this approval and preparing the
+[new-session handoff](PROGRESS.md#slice-11-handoff), preserving all four local
+documentation updates for the **first successful slice 11 publication**, then
+stopping before implementation. Do not request these approvals again; new material
+policy changes still need an owner decision. The policies resolve the identified
+isolated O-04/O-05 prerequisites, not production/provider/AI/storage choices.
+No standalone handoff commit/push, implementation baseline, code, migration or
+test run is authorized by this preparation. Start 11 only on the owner's new-session
+instruction; standing independent-review and successful-slice publication rules
+remain unchanged. No provider activation, service installation or deployment.
+
+## 2026-11-16 — slice 11 authorized implementation under S11-D1–D4
+
+The owner explicitly started slice 11 after the §11 light restart and instructed
+preserving the four local approved handoff edits. The existing Event/Notification/
+Delivery identities are retained. Attempts, queue fencing, PostgreSQL retry clocks,
+reconciliation and revision-aware reminders implement the approved isolated policies.
+The separate `notifications.review` grant is the S11-D4 review boundary; it grants
+no support content, financial evidence or recipient-address access. No new package,
+provider, Push, production retention or financial/domain deadline policy is adopted.
+
+Security intents now commit with account mutations. Existing password/token/ban
+guards are revalidated after identity locks; a shared identity lock orders security
+snapshot creation against closure minimization. These close demonstrated atomicity,
+stale-proof and privacy races rather than changing the accepted account policies.
+The approved PNG is bundled unchanged for the shared ar/en email wrapper; HTTPS
+hosting and service/timer installation remain stage 07. Full gates and independent
+review remain required before publication; no deployment/commercial opening occurs.

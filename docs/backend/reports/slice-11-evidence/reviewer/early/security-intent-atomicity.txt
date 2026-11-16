@@ -1,0 +1,165 @@
+Creating test database for alias 'default' ('test_rentiva_review11_early_a719a')...
+Found 3 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: corsheaders, django_cleanup, django_extensions, django_filters, django_redis, djoser, drf_spectacular, messages, postgres, rest_framework, rest_framework_simplejwt, sitemaps, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, files, notifications, rentals, sessions, support, token_blacklist, wallet
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying files.0001_initial... OK
+  Applying accounts.0002_consistency_bio_and_ordering... OK
+  Applying accounts.0003_pending_email_expiry_and_bio_limit... OK
+  Applying accounts.0004_user_is_banned... OK
+  Applying accounts.0005_email_case_insensitive... OK
+  Applying accounts.0006_pending_email_not_unique... OK
+  Applying accounts.0007_remove_profile_avatar_remove_profile_bio_and_more... OK
+  Applying accounts.0008_profile_avatar_file_operatingversion_staffaccess_and_more... OK
+  Applying accounts.0009_initialize_access_and_operating_state... OK
+  Applying accounts.0010_policyversion_operatingversion_policy... OK
+  Applying accounts.0011_user_closed_at... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying files.0002_alter_fileobject_source_key_and_more... OK
+  Applying catalog.0001_initial... OK
+  Applying catalog.0002_equipmentmodel_requires_pickup_id... OK
+  Applying files.0003_alter_fileobject_state... OK
+  Applying wallet.0001_initial... OK
+  Applying rentals.0001_initial... OK
+  Applying rentals.0002_capacity_foundation... OK
+  Applying rentals.0003_carts_and_quotes... OK
+  Applying rentals.0004_booking_confirmation... OK
+  Applying wallet.0002_fundallocation_segment_alter_ledgerentry_kind... OK
+  Applying wallet.0003_alter_ledgerentry_actor_alter_ledgerentry_kind... OK
+  Applying rentals.0005_bookingchange_booking_no_show_at_and_more... OK
+  Applying rentals.0006_emergencyclosure_inspection_inspectionphoto_and_more... OK
+  Applying rentals.0007_inspection_unit_condition_version_and_more... OK
+  Applying wallet.0004_dispute_alter_ledgerentry_kind_settlementcase_and_more... OK
+  Applying wallet.0005_alter_ledgerentry_kind_fundingpayee_and_more... OK
+  Applying wallet.0006_refunddestination_available... OK
+  Applying notifications.0001_initial... OK
+  Applying notifications.0002_remove_event_unique_resource_event_and_more... OK
+  Applying notifications.0003_deliveryattempt_deliveryreconciliation_reminder_and_more... OK
+  Applying notifications.0004_securitymessage... OK
+  Applying sessions.0001_initial... OK
+  Applying support.0001_initial... OK
+  Applying token_blacklist.0001_initial... OK
+  Applying token_blacklist.0002_outstandingtoken_jti_hex... OK
+  Applying token_blacklist.0003_auto_20171017_2007... OK
+  Applying token_blacklist.0004_auto_20171017_2013... OK
+  Applying token_blacklist.0005_remove_outstandingtoken_jti... OK
+  Applying token_blacklist.0006_auto_20171017_2113... OK
+  Applying token_blacklist.0007_auto_20171017_2214... OK
+  Applying token_blacklist.0008_migrate_to_bigautofield... OK
+  Applying token_blacklist.0010_fix_migrate_to_bigautofield... OK
+  Applying token_blacklist.0011_linearizes_history... OK
+  Applying token_blacklist.0012_alter_outstandingtoken_user... OK
+  Applying token_blacklist.0013_alter_blacklistedtoken_options_and_more...Destroying test database for alias 'default' ('test_rentiva_review11_early_a719a')...
+ OK
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/__init__.py", line 437, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/commands/test.py", line 24, in run_from_argv
+    super().run_from_argv(argv)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/base.py", line 420, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/base.py", line 464, in execute
+    output = self.handle(*args, **options)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/commands/test.py", line 63, in handle
+    failures = test_runner.run_tests(test_labels)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/test/runner.py", line 1133, in run_tests
+    self.run_checks(databases)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/test/runner.py", line 1055, in run_checks
+    call_command("check", verbosity=self.verbosity, databases=databases)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/__init__.py", line 195, in call_command
+    return command.execute(*args, **defaults)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/base.py", line 464, in execute
+    output = self.handle(*args, **options)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/commands/check.py", line 81, in handle
+    self.check(
+    ~~~~~~~~~~^
+        app_configs=app_configs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        databases=options["databases"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/base.py", line 496, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/checks/registry.py", line 89, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/checks/urls.py", line 16, in check_url_config
+    return check_resolver(resolver)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/checks/urls.py", line 26, in check_resolver
+    return check_method()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 541, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 729, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/usr/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/urls.py", line 35, in <module>
+    from apps.accounts.views import (
+    ...<4 lines>...
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/views.py", line 53, in <module>
+    class CustomUserViewSet(UserViewSet):
+    ...<170 lines>...
+            return response
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/views.py", line 88, in CustomUserViewSet
+    @transaction.atomic
+     ^^^^^^^^^^^
+NameError: name 'transaction' is not defined

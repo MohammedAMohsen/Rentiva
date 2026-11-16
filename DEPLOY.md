@@ -313,3 +313,14 @@ code — a class of problem no human review catches.
 
 Turn on the first item in [SCALING.md](SCALING.md) — Sentry. Without it you
 will not know about a 500 until a user complains.
+
+### Notification scanner preparation (stage 05 slice 11)
+
+`deploy/systemd/rentiva-notifications.service` and `.timer` are unactivated
+preparation files. The command `python manage.py scan_deliveries` reads PostgreSQL
+without requiring Redis first; queue failure leaves durable pending work. It has
+no booking/refund/settlement/financial action authority. Existing Beat jobs remain.
+Stage 07 owns service installation, live-provider configuration, retention and
+operational monitoring. Do not enable these examples as part of a local test.
+The disposable [slice-11 exercise](docs/backend/SLICE-11-LOCAL.md) verifies the actual
+broker/worker/proxy recovery separately from deployment/restore acceptance A17.

@@ -1,0 +1,32 @@
+Using existing test database for alias 'default'...
+..................................ERROR 2026-11-16 08:46:40,552 django.request Internal Server Error: /api/v1/auth/users/set_password/
+.ERROR 2026-11-16 08:46:40,564 django.request Internal Server Error: /api/v1/auth/users/reset_password_confirm/
+..ERROR 2026-11-16 08:46:40,613 django.request Internal Server Error: /api/v1/auth/users/
+....................E........................................ss.................................................................................................................................../home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/support/serializers.py: Warning [PreferenceView > PreferenceSerializer]: Encountered 2 components with identical names "Preference" and different identities <class 'apps.support.serializers.PreferenceSerializer'> and <class 'apps.notifications.serializers.PreferenceSerializer'>. This will very likely result in an incorrect schema. Try renaming one.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "state". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "State843Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "channel". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Channel4aaEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "channel". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Channel982Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+................
+======================================================================
+ERROR: test_pending_delivery_does_not_block_and_closed_mail_tasks_send_nothing (apps.accounts.test_closure.AccountClosureTests.test_pending_delivery_does_not_block_and_closed_mail_tasks_send_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/test_closure.py", line 144, in test_pending_delivery_does_not_block_and_closed_mail_tasks_send_nothing
+    with patch("apps.accounts.tasks._send") as send:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'apps.accounts.tasks' from '/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tasks.py'> does not have the attribute '_send'
+
+----------------------------------------------------------------------
+Ran 247 tests in 15.467s
+
+FAILED (errors=1, skipped=2)
+Preserving test database for alias 'default'...
+Found 247 test(s).
+System check identified no issues (0 silenced).

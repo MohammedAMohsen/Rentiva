@@ -30,20 +30,22 @@ PAGE_TOKEN_GENERATORS = {
 }
 
 
-def build_user_token(user, page=None):
+def build_user_token(user, page=None, *, timestamp=None):
     """The (uid, token) pair that identifies a user in a one-time link."""
     generator = PAGE_TOKEN_GENERATORS.get(page) or PasswordResetTokenGenerator()
     uid = urlsafe_base64_encode(force_bytes(user.pk))
-    return uid, generator.make_token(user)
+    token = (generator.make_token(user) if timestamp is None else
+             generator._make_token_with_timestamp(user, timestamp, generator.secret))
+    return uid, token
 
 
-def build_link(user, page):
+def build_link(user, page, *, token_timestamp=None):
     """A one-time link to a page on the front end.
 
     `page` is a key of settings.FRONTEND_PATHS — the same dict djoser reads,
     so each page has one definition rather than two that can drift apart.
     """
-    uid, token = build_user_token(user, page)
+    uid, token = build_user_token(user, page, timestamp=token_timestamp)
     path = settings.FRONTEND_PATHS[page].format(uid=uid, token=token)
     return f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}/{path}"
 
@@ -68,10 +70,10 @@ def subject_for(user, kind):
         return gettext(SUBJECTS[kind])
 
 
-def _render(user, template, *, body, button="", page=None, **extra):
+def _render(user, template, *, body, button="", page=None, token_timestamp=None, **extra):
     locale = language_for(user)
     with translation.override(locale):
-        link = build_link(user, page) if page else ""
+        link = build_link(user, page, token_timestamp=token_timestamp) if page else ""
         body = gettext(body).format(site=settings.SITE_NAME, **extra)
         button = gettext(button) if button else ""
         notice = gettext("This is an automatic account notice from {site}.").format(
@@ -83,6 +85,7 @@ def _render(user, template, *, body, button="", page=None, **extra):
             f"emails/{template}.html",
             {
                 "site_name": settings.SITE_NAME,
+                "logo_url": settings.NOTIFICATION_LOGO_URL,
                 "link": link,
                 "button": button,
                 "body": body,
@@ -95,11 +98,12 @@ def _render(user, template, *, body, button="", page=None, **extra):
         return text, html
 
 
-def activation_message(user):
+def activation_message(user, *, token_timestamp=None):
     return _render(
         user,
         "activation",
         page="activate",
+        token_timestamp=token_timestamp,
         button=gettext_noop("Activate my account"),
         body=gettext_noop(
             "An account was created for this address on {site}. Open the link below to confirm it."
@@ -107,11 +111,12 @@ def activation_message(user):
     )
 
 
-def reset_password_message(user):
+def reset_password_message(user, *, token_timestamp=None):
     return _render(
         user,
         "reset_password",
         page="reset_password",
+        token_timestamp=token_timestamp,
         button=gettext_noop("Set a new password"),
         body=gettext_noop(
             "A password reset was requested for your {site} account. "
@@ -147,11 +152,12 @@ def email_change_requested_message(user, new_email):
     )
 
 
-def change_email_message(user):
+def change_email_message(user, *, token_timestamp=None):
     return _render(
         user,
         "change_email",
         page="confirm_email",
+        token_timestamp=token_timestamp,
         button=gettext_noop("Confirm this address"),
         body=gettext_noop(
             "You asked to change the address on your {site} account "
