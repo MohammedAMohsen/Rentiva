@@ -206,6 +206,8 @@ class CatalogTests(TestCase):
             ("camEra-7", ["camera-7", "camera-70"]),
             ("كَامِيرا ٧ ALPHA", ["camera-7"]),
             ("alpha vii", ["camera-7"]),
+            ("AlphaVII", ["camera-7"]),
+            ("AX7", ["camera-7", "camera-70"]),
             ("canon photography missing", []),
         ):
             with self.subTest(term=term):

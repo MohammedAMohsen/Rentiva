@@ -1,0 +1,4 @@
+Independent complete slice 12 reviewer: /root/s12_independent_review
+Protocol: Backend §6.4, literal instructions at /tmp/rentiva-s12-review-protocol.md
+Starting HEAD: 9b655fa8f5b48467ffb494d6c3f219f2fa6508c6
+Production edits: none. Git publication: none. Provider calls: none.

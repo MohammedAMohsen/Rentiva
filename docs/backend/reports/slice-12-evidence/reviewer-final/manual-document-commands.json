@@ -1,0 +1,52 @@
+{
+  "reviewer": "/root/s12_review_final",
+  "scope": "R12-04 exact documented create/migrate/seed/drop commands; local disposable only",
+  "checks": [
+    {
+      "check": "create guard rejects ordinary database name",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "drop guard rejects ordinary database name",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "exact CREATE bash block",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "documented migrate",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "documented seed_catalog",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "exact DROP bash block",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "database": "rentiva_s12_manual_ef8c0660d8c0",
+  "fixture_counts": {
+    "catalog_equipmentmodel": 300,
+    "rentals_unit": 1500,
+    "catalog_sector": 3,
+    "catalog_category": 7
+  },
+  "disposable_database_removed": true,
+  "result": "passed",
+  "documented_bash_block_sha256": [
+    "e051d7939874e0fc85fa4dfb7e688b6c309cf9eed152ca848cb6326925b817a4",
+    "d55f5029be7bb0f898e981dce06ae5d7a0109da5fe65e8be310d0c37a84889da",
+    "bbdfa4fab0978fae991f1ce70c2ff7d752ff3edf992a951a36dcde274583cfb5"
+  ],
+  "final_guide_sha256": "7576138ae4a8b787dcf427e0ad48ff23da6b3df1e8f3771ae8be1f8b92bc978e",
+  "followup_sequence_review": "Read final instructions to stop the temporary Django/worker after account setup, retain the same DB/Redis, seed/publish calendar, restart Django/worker, and avoid duplicate Redis. Bash blocks unchanged."
+}

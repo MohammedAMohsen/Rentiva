@@ -1,0 +1,6 @@
+{
+  "changed": [
+    "docs/backend/SLICE-12-LOCAL.md"
+  ],
+  "reason": "Manual server/Postman preparation documentation completed during gate; all ten commands exit0, but original all-source stability guard correctly rejected closure. Repeat final gate on stable source/docs; retain this attempt as not_passed."
+}

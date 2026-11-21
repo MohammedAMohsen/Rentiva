@@ -1,0 +1,34 @@
+[2026-11-17 10:17:28 +0200] [1101596] [INFO] Starting gunicorn 26.2.0
+[2026-11-17 10:17:28 +0200] [1101596] [INFO] Listening at: http://127.0.0.1:47697 (1101596)
+[2026-11-17 10:17:28 +0200] [1101596] [INFO] Using worker: sync
+[2026-11-17 10:17:28 +0200] [1101602] [INFO] Booting worker with pid: 1101602
+[2026-11-17 10:17:28 +0200] [1101603] [INFO] Booting worker with pid: 1101603
+[2026-11-17 10:17:28 +0200] [1101604] [INFO] Booting worker with pid: 1101604
+[2026-11-17 10:17:28 +0200] [1101596] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [17/Nov/2026:08:17:29 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:08:17:29 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "POST /api/v1/staff/settlements/ HTTP/1.0" 201 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/ HTTP/1.0" 200 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "POST /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "POST /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/revise/ HTTP/1.0" 201 1868 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "POST /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/decide/ HTTP/1.0" 409 81 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/revisions/f5f373c4-b2cc-4aa6-9ec2-db9d5d8ce38d/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/revisions/f5f373c4-b2cc-4aa6-9ec2-db9d5d8ce38d/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "POST /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:31 +0000] "GET /api/v1/settlements/operations/slice08-publish-s2/?action=publish HTTP/1.0" 200 174 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "POST /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/decide/ HTTP/1.0" 409 79 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/files/2175887a-ac34-4234-af53-40cff6fe5f4e/inspection-reference/ HTTP/1.0" 200 275 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/files/2175887a-ac34-4234-af53-40cff6fe5f4e/inspection-download/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/files/2175887a-ac34-4234-af53-40cff6fe5f4e/inspection-reference/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "POST /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "POST /api/v1/staff/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/settlements/5522f1d9-8916-4eb0-b7d8-33550f80ea6a/ HTTP/1.0" 200 3224 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:08:17:32 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+[2026-11-17 10:17:32 +0200] [1101596] [INFO] Handling signal: term
+[2026-11-17 08:17:32 +0000] [1101603] [INFO] Worker exiting (pid: 1101603)
+[2026-11-17 08:17:32 +0000] [1101602] [INFO] Worker exiting (pid: 1101602)
+[2026-11-17 08:17:32 +0000] [1101604] [INFO] Worker exiting (pid: 1101604)
+[2026-11-17 10:17:33 +0200] [1101596] [INFO] Shutting down: Master

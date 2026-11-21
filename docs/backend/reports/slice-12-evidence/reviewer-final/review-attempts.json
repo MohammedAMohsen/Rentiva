@@ -1,0 +1,20 @@
+{
+  "non_product_failures": [
+    {
+      "step": "Initial sandbox gate/evaluation PostgreSQL access",
+      "reason": "Unix socket connection refused by sandbox; retried with approved local escalation. No test success claimed for the denied attempt."
+    },
+    {
+      "step": "Manual HTTP signup attempts",
+      "reason": "Synthetic last_name Review0 rejected by existing letters-only name validation. First attempt retained in manual-runtime-attempt-1.json; same invalid input repeated before runner correction. Final manual run succeeded with last_name Review."
+    },
+    {
+      "step": "Runner correction shell invocation",
+      "reason": "Unqualified python executable absent. Corrected with project backend/.venv/bin/python; no product code changed."
+    },
+    {
+      "step": "Manual verifier token warning",
+      "reason": "The verifier retained pre-activation User instances while the DB was active. HTTP activation and password login succeeded; generated JWT subsequently authenticated by the server. Replay script refreshes instances after activation to suppress this stale-fixture warning."
+    }
+  ]
+}

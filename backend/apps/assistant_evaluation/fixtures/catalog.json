@@ -1,0 +1,8008 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "models_count": 300,
+  "sectors": [
+    {
+      "slug": "photography",
+      "labels": {
+        "ar": "التصوير",
+        "en": "Photography"
+      },
+      "published": true
+    },
+    {
+      "slug": "construction",
+      "labels": {
+        "ar": "البناء",
+        "en": "Construction"
+      },
+      "published": true
+    },
+    {
+      "slug": "private-evaluation",
+      "labels": {
+        "ar": "قطاع غير منشور",
+        "en": "Unpublished sector"
+      },
+      "published": false
+    }
+  ],
+  "categories": [
+    {
+      "sector": "photography",
+      "slug": "cameras",
+      "labels": {
+        "ar": "كاميرات",
+        "en": "Cameras"
+      }
+    },
+    {
+      "sector": "photography",
+      "slug": "lenses",
+      "labels": {
+        "ar": "عدسات",
+        "en": "Lenses"
+      }
+    },
+    {
+      "sector": "photography",
+      "slug": "photo-accessories",
+      "labels": {
+        "ar": "ملحقات تصوير",
+        "en": "Photo accessories"
+      }
+    },
+    {
+      "sector": "construction",
+      "slug": "drills",
+      "labels": {
+        "ar": "مثاقب",
+        "en": "Drills"
+      }
+    },
+    {
+      "sector": "construction",
+      "slug": "bits",
+      "labels": {
+        "ar": "لقم",
+        "en": "Bits"
+      }
+    },
+    {
+      "sector": "construction",
+      "slug": "construction-accessories",
+      "labels": {
+        "ar": "ملحقات بناء",
+        "en": "Construction accessories"
+      }
+    },
+    {
+      "sector": "private-evaluation",
+      "slug": "private-models",
+      "labels": {
+        "ar": "خاص",
+        "en": "Private models"
+      }
+    }
+  ],
+  "brands": [
+    {
+      "slug": "luma",
+      "labels": {
+        "ar": "لوما",
+        "en": "Luma"
+      }
+    },
+    {
+      "slug": "forge",
+      "labels": {
+        "ar": "فورج",
+        "en": "Forge"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "slug": "portrait",
+      "labels": {
+        "ar": "بورتريه",
+        "en": "Portrait"
+      }
+    },
+    {
+      "slug": "concrete",
+      "labels": {
+        "ar": "خرسانة",
+        "en": "Concrete"
+      }
+    }
+  ],
+  "specifications": [
+    {
+      "category": "cameras",
+      "key": "mount",
+      "labels": {
+        "en": "mount",
+        "ar": "mount"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "cameras",
+      "key": "resolution",
+      "labels": {
+        "en": "resolution",
+        "ar": "resolution"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "cameras",
+      "key": "sensor",
+      "labels": {
+        "en": "sensor",
+        "ar": "sensor"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "lenses",
+      "key": "focal-length",
+      "labels": {
+        "en": "focal-length",
+        "ar": "focal-length"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "lenses",
+      "key": "mount",
+      "labels": {
+        "en": "mount",
+        "ar": "mount"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "photo-accessories",
+      "key": "battery",
+      "labels": {
+        "en": "battery",
+        "ar": "battery"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "photo-accessories",
+      "key": "card",
+      "labels": {
+        "en": "card",
+        "ar": "card"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "photo-accessories",
+      "key": "power",
+      "labels": {
+        "en": "power",
+        "ar": "power"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "photo-accessories",
+      "key": "support",
+      "labels": {
+        "en": "support",
+        "ar": "support"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "photo-accessories",
+      "key": "voltage",
+      "labels": {
+        "en": "voltage",
+        "ar": "voltage"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "drills",
+      "key": "impact-energy",
+      "labels": {
+        "en": "impact-energy",
+        "ar": "impact-energy"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "drills",
+      "key": "shank",
+      "labels": {
+        "en": "shank",
+        "ar": "shank"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "drills",
+      "key": "voltage",
+      "labels": {
+        "en": "voltage",
+        "ar": "voltage"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "bits",
+      "key": "diameter",
+      "labels": {
+        "en": "diameter",
+        "ar": "diameter"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "bits",
+      "key": "shank",
+      "labels": {
+        "en": "shank",
+        "ar": "shank"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "construction-accessories",
+      "key": "power",
+      "labels": {
+        "en": "power",
+        "ar": "power"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "construction-accessories",
+      "key": "power-source",
+      "labels": {
+        "en": "power-source",
+        "ar": "power-source"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "construction-accessories",
+      "key": "voltage",
+      "labels": {
+        "en": "voltage",
+        "ar": "voltage"
+      },
+      "kind": "integer",
+      "filterable": true
+    },
+    {
+      "category": "private-models",
+      "key": "mount",
+      "labels": {
+        "en": "mount",
+        "ar": "mount"
+      },
+      "kind": "text",
+      "filterable": true
+    },
+    {
+      "category": "private-models",
+      "key": "shank",
+      "labels": {
+        "en": "shank",
+        "ar": "shank"
+      },
+      "kind": "text",
+      "filterable": true
+    }
+  ],
+  "models": [
+    {
+      "slug": "luma-p7",
+      "sector": "photography",
+      "category": "cameras",
+      "brand": "luma",
+      "sku": "LUMA-P7",
+      "names": {
+        "en": "Luma P7 Camera",
+        "ar": "كاميرا لوما P7"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لوما سبعة"
+        },
+        {
+          "language": "en",
+          "value": "Luma Seven"
+        },
+        {
+          "language": "ar",
+          "value": "كاميرا P7"
+        }
+      ],
+      "specifications": {
+        "mount": "RF",
+        "resolution": 24,
+        "sensor": "full-frame"
+      },
+      "daily_minor": 1400,
+      "deposit_minor": 2800,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "portrait"
+      ]
+    },
+    {
+      "slug": "luma-p5",
+      "sector": "photography",
+      "category": "cameras",
+      "brand": "luma",
+      "sku": "LUMA-P5",
+      "names": {
+        "en": "Luma P5 Camera",
+        "ar": "كاميرا لوما P5"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لوما خمسة"
+        },
+        {
+          "language": "en",
+          "value": "Luma Five"
+        }
+      ],
+      "specifications": {
+        "mount": "RF",
+        "resolution": 12,
+        "sensor": "crop"
+      },
+      "daily_minor": 800,
+      "deposit_minor": 1600,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "portrait"
+      ]
+    },
+    {
+      "slug": "luma-p9",
+      "sector": "photography",
+      "category": "cameras",
+      "brand": "luma",
+      "sku": "LUMA-P9",
+      "names": {
+        "en": "Luma P9 Camera",
+        "ar": "كاميرا لوما P9"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لوما تسعة"
+        },
+        {
+          "language": "en",
+          "value": "Luma Nine"
+        }
+      ],
+      "specifications": {
+        "mount": "EF",
+        "resolution": 45,
+        "sensor": "full-frame"
+      },
+      "daily_minor": 2400,
+      "deposit_minor": 4800,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "portrait"
+      ]
+    },
+    {
+      "slug": "luma-rf50",
+      "sector": "photography",
+      "category": "lenses",
+      "brand": "luma",
+      "sku": "LUMA-RF50",
+      "names": {
+        "en": "Luma RF50 Lens",
+        "ar": "عدسة لوما RF50"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "عدسة بورتريه RF"
+        },
+        {
+          "language": "en",
+          "value": "portrait RF lens"
+        }
+      ],
+      "specifications": {
+        "mount": "RF",
+        "focal-length": 50
+      },
+      "daily_minor": 500,
+      "deposit_minor": 1000,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-ef50",
+      "sector": "photography",
+      "category": "lenses",
+      "brand": "luma",
+      "sku": "LUMA-EF50",
+      "names": {
+        "en": "Luma EF50 Lens",
+        "ar": "عدسة لوما EF50"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "عدسة بورتريه EF"
+        },
+        {
+          "language": "en",
+          "value": "portrait EF lens"
+        }
+      ],
+      "specifications": {
+        "mount": "EF",
+        "focal-length": 50
+      },
+      "daily_minor": 400,
+      "deposit_minor": 800,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-rfzoom",
+      "sector": "photography",
+      "category": "lenses",
+      "brand": "luma",
+      "sku": "LUMA-RFZOOM",
+      "names": {
+        "en": "Luma RF Zoom Lens",
+        "ar": "عدسة لوما زوم RF"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "RF telephoto"
+        },
+        {
+          "language": "ar",
+          "value": "عدسة تقريب RF"
+        }
+      ],
+      "specifications": {
+        "mount": "RF",
+        "focal-length": 70
+      },
+      "daily_minor": 700,
+      "deposit_minor": 1400,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-unknown-lens",
+      "sector": "photography",
+      "category": "lenses",
+      "brand": "luma",
+      "sku": "LUMA-UNKNOWN-LENS",
+      "names": {
+        "en": "Luma Legacy Lens",
+        "ar": "عدسة لوما القديمة"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "عدسة قديمة"
+        },
+        {
+          "language": "en",
+          "value": "legacy lens"
+        }
+      ],
+      "specifications": {
+        "focal-length": 50
+      },
+      "daily_minor": 300,
+      "deposit_minor": 600,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-tripod",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "LUMA-TRIPOD",
+      "names": {
+        "en": "Luma Tripod",
+        "ar": "حامل لوما ثلاثي"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "حامل تصوير"
+        },
+        {
+          "language": "en",
+          "value": "photo stand"
+        }
+      ],
+      "specifications": {
+        "support": "universal"
+      },
+      "daily_minor": 200,
+      "deposit_minor": 400,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-light",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "LUMA-LIGHT",
+      "names": {
+        "en": "Atlas 20 Studio Light",
+        "ar": "إضاءة أطلس 20 للاستوديو"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "ضوء الاستوديو"
+        },
+        {
+          "language": "en",
+          "value": "studio lamp"
+        }
+      ],
+      "specifications": {
+        "voltage": 230,
+        "power": 200
+      },
+      "daily_minor": 350,
+      "deposit_minor": 700,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-battery",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "LUMA-BATTERY",
+      "names": {
+        "en": "Luma BP7 Battery",
+        "ar": "بطارية لوما BP7"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "بطارية P7"
+        },
+        {
+          "language": "en",
+          "value": "P7 battery"
+        }
+      ],
+      "specifications": {
+        "battery": "BP7"
+      },
+      "daily_minor": 100,
+      "deposit_minor": 200,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-card",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "LUMA-CARD",
+      "names": {
+        "en": "Luma V30 Card",
+        "ar": "بطاقة لوما V30"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "بطاقة ذاكرة"
+        },
+        {
+          "language": "en",
+          "value": "memory card"
+        }
+      ],
+      "specifications": {
+        "card": "V30"
+      },
+      "daily_minor": 50,
+      "deposit_minor": 100,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-boom",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "LUMA-BOOM",
+      "names": {
+        "en": "Forge D30 Studio Boom",
+        "ar": "ذراع استوديو فورج D30"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "Forge D30"
+        },
+        {
+          "language": "ar",
+          "value": "فورج D30"
+        }
+      ],
+      "specifications": {
+        "support": "universal"
+      },
+      "daily_minor": 250,
+      "deposit_minor": 500,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "luma-draft",
+      "sector": "photography",
+      "category": "cameras",
+      "brand": "luma",
+      "sku": "LUMA-DRAFT",
+      "names": {
+        "en": "Luma Secret Camera",
+        "ar": "كاميرا لوما غير منشورة"
+      },
+      "aliases": [],
+      "specifications": {
+        "mount": "RF"
+      },
+      "daily_minor": 1,
+      "deposit_minor": 2,
+      "units": 5,
+      "status": "draft",
+      "tags": []
+    },
+    {
+      "slug": "forge-d30",
+      "sector": "construction",
+      "category": "drills",
+      "brand": "forge",
+      "sku": "FORGE-D30",
+      "names": {
+        "en": "Forge D30 Drill",
+        "ar": "مثقاب فورج D30"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "فورج ثلاثون"
+        },
+        {
+          "language": "en",
+          "value": "Forge Thirty"
+        },
+        {
+          "language": "ar",
+          "value": "مثقاب D30"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-plus",
+        "voltage": 230,
+        "impact-energy": 3
+      },
+      "daily_minor": 1200,
+      "deposit_minor": 2400,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "concrete"
+      ]
+    },
+    {
+      "slug": "forge-d10",
+      "sector": "construction",
+      "category": "drills",
+      "brand": "forge",
+      "sku": "FORGE-D10",
+      "names": {
+        "en": "Forge D10 Drill",
+        "ar": "مثقاب فورج D10"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "فورج عشرة"
+        },
+        {
+          "language": "en",
+          "value": "Forge Ten"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-plus",
+        "voltage": 110,
+        "impact-energy": 1
+      },
+      "daily_minor": 700,
+      "deposit_minor": 1400,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "concrete"
+      ]
+    },
+    {
+      "slug": "forge-d40",
+      "sector": "construction",
+      "category": "drills",
+      "brand": "forge",
+      "sku": "FORGE-D40",
+      "names": {
+        "en": "Forge D40 Drill",
+        "ar": "مثقاب فورج D40"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "فورج أربعون"
+        },
+        {
+          "language": "en",
+          "value": "Forge Forty"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-max",
+        "voltage": 230,
+        "impact-energy": 8
+      },
+      "daily_minor": 2200,
+      "deposit_minor": 4400,
+      "units": 5,
+      "status": "published",
+      "tags": [
+        "concrete"
+      ]
+    },
+    {
+      "slug": "forge-plusbit",
+      "sector": "construction",
+      "category": "bits",
+      "brand": "forge",
+      "sku": "FORGE-PLUSBIT",
+      "names": {
+        "en": "Forge Plus20 Bit",
+        "ar": "لقمة فورج Plus20"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لقمة بلس عشرون"
+        },
+        {
+          "language": "en",
+          "value": "plus twenty bit"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-plus",
+        "diameter": 20
+      },
+      "daily_minor": 200,
+      "deposit_minor": 400,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-maxbit",
+      "sector": "construction",
+      "category": "bits",
+      "brand": "forge",
+      "sku": "FORGE-MAXBIT",
+      "names": {
+        "en": "Forge Max20 Bit",
+        "ar": "لقمة فورج Max20"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لقمة ماكس عشرون"
+        },
+        {
+          "language": "en",
+          "value": "max twenty bit"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-max",
+        "diameter": 20
+      },
+      "daily_minor": 300,
+      "deposit_minor": 600,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-plus30",
+      "sector": "construction",
+      "category": "bits",
+      "brand": "forge",
+      "sku": "FORGE-PLUS30",
+      "names": {
+        "en": "Forge Plus30 Bit",
+        "ar": "لقمة فورج Plus30"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لقمة بلس ثلاثون"
+        },
+        {
+          "language": "en",
+          "value": "plus thirty bit"
+        }
+      ],
+      "specifications": {
+        "shank": "SDS-plus",
+        "diameter": 30
+      },
+      "daily_minor": 250,
+      "deposit_minor": 500,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-unknown-bit",
+      "sector": "construction",
+      "category": "bits",
+      "brand": "forge",
+      "sku": "FORGE-UNKNOWN-BIT",
+      "names": {
+        "en": "Forge Legacy Bit",
+        "ar": "لقمة فورج القديمة"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "لقمة قديمة"
+        },
+        {
+          "language": "en",
+          "value": "legacy bit"
+        }
+      ],
+      "specifications": {
+        "diameter": 20
+      },
+      "daily_minor": 100,
+      "deposit_minor": 200,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-extractor",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "FORGE-EXTRACTOR",
+      "names": {
+        "en": "Forge Dust Extractor",
+        "ar": "شفاط غبار فورج"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "شفاط غبار"
+        },
+        {
+          "language": "en",
+          "value": "dust collector"
+        }
+      ],
+      "specifications": {
+        "voltage": 230,
+        "power": 1200
+      },
+      "daily_minor": 400,
+      "deposit_minor": 800,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-generator",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "FORGE-GENERATOR",
+      "names": {
+        "en": "Forge Generator",
+        "ar": "مولد فورج"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "مولد كهرباء"
+        },
+        {
+          "language": "en",
+          "value": "power generator"
+        }
+      ],
+      "specifications": {
+        "voltage": 230,
+        "power": 4000
+      },
+      "daily_minor": 600,
+      "deposit_minor": 1200,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-light",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "FORGE-LIGHT",
+      "names": {
+        "en": "Atlas 20 Site Light",
+        "ar": "إضاءة أطلس 20 للموقع"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "ضوء الموقع"
+        },
+        {
+          "language": "en",
+          "value": "site lamp"
+        }
+      ],
+      "specifications": {
+        "voltage": 230,
+        "power": 200
+      },
+      "daily_minor": 300,
+      "deposit_minor": 600,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-laser",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "FORGE-LASER",
+      "names": {
+        "en": "Forge Line Laser",
+        "ar": "ليزر فورج"
+      },
+      "aliases": [
+        {
+          "language": "ar",
+          "value": "ميزان ليزر"
+        },
+        {
+          "language": "en",
+          "value": "laser level"
+        }
+      ],
+      "specifications": {
+        "power-source": "battery"
+      },
+      "daily_minor": 500,
+      "deposit_minor": 1000,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-inspection",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "FORGE-INSPECTION",
+      "names": {
+        "en": "Luma P7 Inspection Probe",
+        "ar": "مسبار فحص لوما P7"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "Luma P7"
+        },
+        {
+          "language": "ar",
+          "value": "لوما P7"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 250,
+      "deposit_minor": 500,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "forge-draft",
+      "sector": "construction",
+      "category": "drills",
+      "brand": "forge",
+      "sku": "FORGE-DRAFT",
+      "names": {
+        "en": "Forge Secret Drill",
+        "ar": "مثقاب فورج غير منشور"
+      },
+      "aliases": [],
+      "specifications": {
+        "shank": "SDS-plus"
+      },
+      "daily_minor": 1,
+      "deposit_minor": 2,
+      "units": 5,
+      "status": "draft",
+      "tags": []
+    },
+    {
+      "slug": "private-camera",
+      "sector": "private-evaluation",
+      "category": "private-models",
+      "brand": "luma",
+      "sku": "PRIVATE-CAMERA",
+      "names": {
+        "en": "Private Evaluation Camera",
+        "ar": "كاميرا تقييم خاصة"
+      },
+      "aliases": [],
+      "specifications": {
+        "mount": "RF"
+      },
+      "daily_minor": 1,
+      "deposit_minor": 2,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "private-drill",
+      "sector": "private-evaluation",
+      "category": "private-models",
+      "brand": "forge",
+      "sku": "PRIVATE-DRILL",
+      "names": {
+        "en": "Private Evaluation Drill",
+        "ar": "مثقاب تقييم خاص"
+      },
+      "aliases": [],
+      "specifications": {
+        "shank": "SDS-plus"
+      },
+      "daily_minor": 1,
+      "deposit_minor": 2,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-000",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-000",
+      "names": {
+        "en": "Synthetic Accessory Z000",
+        "ar": "ملحق تجريبي Z000"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z000"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 900,
+      "deposit_minor": 1800,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-001",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-001",
+      "names": {
+        "en": "Synthetic Accessory Z001",
+        "ar": "ملحق تجريبي Z001"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z001"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 901,
+      "deposit_minor": 1802,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-002",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-002",
+      "names": {
+        "en": "Synthetic Accessory Z002",
+        "ar": "ملحق تجريبي Z002"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z002"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 902,
+      "deposit_minor": 1804,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-003",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-003",
+      "names": {
+        "en": "Synthetic Accessory Z003",
+        "ar": "ملحق تجريبي Z003"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z003"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 903,
+      "deposit_minor": 1806,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-004",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-004",
+      "names": {
+        "en": "Synthetic Accessory Z004",
+        "ar": "ملحق تجريبي Z004"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z004"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 904,
+      "deposit_minor": 1808,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-005",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-005",
+      "names": {
+        "en": "Synthetic Accessory Z005",
+        "ar": "ملحق تجريبي Z005"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z005"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 905,
+      "deposit_minor": 1810,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-006",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-006",
+      "names": {
+        "en": "Synthetic Accessory Z006",
+        "ar": "ملحق تجريبي Z006"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z006"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 906,
+      "deposit_minor": 1812,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-007",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-007",
+      "names": {
+        "en": "Synthetic Accessory Z007",
+        "ar": "ملحق تجريبي Z007"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z007"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 907,
+      "deposit_minor": 1814,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-008",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-008",
+      "names": {
+        "en": "Synthetic Accessory Z008",
+        "ar": "ملحق تجريبي Z008"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z008"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 908,
+      "deposit_minor": 1816,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-009",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-009",
+      "names": {
+        "en": "Synthetic Accessory Z009",
+        "ar": "ملحق تجريبي Z009"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z009"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 909,
+      "deposit_minor": 1818,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-010",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-010",
+      "names": {
+        "en": "Synthetic Accessory Z010",
+        "ar": "ملحق تجريبي Z010"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z010"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 910,
+      "deposit_minor": 1820,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-011",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-011",
+      "names": {
+        "en": "Synthetic Accessory Z011",
+        "ar": "ملحق تجريبي Z011"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z011"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 911,
+      "deposit_minor": 1822,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-012",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-012",
+      "names": {
+        "en": "Synthetic Accessory Z012",
+        "ar": "ملحق تجريبي Z012"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z012"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 912,
+      "deposit_minor": 1824,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-013",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-013",
+      "names": {
+        "en": "Synthetic Accessory Z013",
+        "ar": "ملحق تجريبي Z013"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z013"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 913,
+      "deposit_minor": 1826,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-014",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-014",
+      "names": {
+        "en": "Synthetic Accessory Z014",
+        "ar": "ملحق تجريبي Z014"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z014"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 914,
+      "deposit_minor": 1828,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-015",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-015",
+      "names": {
+        "en": "Synthetic Accessory Z015",
+        "ar": "ملحق تجريبي Z015"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z015"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 915,
+      "deposit_minor": 1830,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-016",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-016",
+      "names": {
+        "en": "Synthetic Accessory Z016",
+        "ar": "ملحق تجريبي Z016"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z016"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 916,
+      "deposit_minor": 1832,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-017",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-017",
+      "names": {
+        "en": "Synthetic Accessory Z017",
+        "ar": "ملحق تجريبي Z017"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z017"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 917,
+      "deposit_minor": 1834,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-018",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-018",
+      "names": {
+        "en": "Synthetic Accessory Z018",
+        "ar": "ملحق تجريبي Z018"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z018"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 918,
+      "deposit_minor": 1836,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-019",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-019",
+      "names": {
+        "en": "Synthetic Accessory Z019",
+        "ar": "ملحق تجريبي Z019"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z019"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 919,
+      "deposit_minor": 1838,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-020",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-020",
+      "names": {
+        "en": "Synthetic Accessory Z020",
+        "ar": "ملحق تجريبي Z020"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z020"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 920,
+      "deposit_minor": 1840,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-021",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-021",
+      "names": {
+        "en": "Synthetic Accessory Z021",
+        "ar": "ملحق تجريبي Z021"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z021"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 921,
+      "deposit_minor": 1842,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-022",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-022",
+      "names": {
+        "en": "Synthetic Accessory Z022",
+        "ar": "ملحق تجريبي Z022"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z022"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 922,
+      "deposit_minor": 1844,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-023",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-023",
+      "names": {
+        "en": "Synthetic Accessory Z023",
+        "ar": "ملحق تجريبي Z023"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z023"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 923,
+      "deposit_minor": 1846,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-024",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-024",
+      "names": {
+        "en": "Synthetic Accessory Z024",
+        "ar": "ملحق تجريبي Z024"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z024"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 924,
+      "deposit_minor": 1848,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-025",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-025",
+      "names": {
+        "en": "Synthetic Accessory Z025",
+        "ar": "ملحق تجريبي Z025"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z025"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 925,
+      "deposit_minor": 1850,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-026",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-026",
+      "names": {
+        "en": "Synthetic Accessory Z026",
+        "ar": "ملحق تجريبي Z026"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z026"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 926,
+      "deposit_minor": 1852,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-027",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-027",
+      "names": {
+        "en": "Synthetic Accessory Z027",
+        "ar": "ملحق تجريبي Z027"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z027"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 927,
+      "deposit_minor": 1854,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-028",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-028",
+      "names": {
+        "en": "Synthetic Accessory Z028",
+        "ar": "ملحق تجريبي Z028"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z028"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 928,
+      "deposit_minor": 1856,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-029",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-029",
+      "names": {
+        "en": "Synthetic Accessory Z029",
+        "ar": "ملحق تجريبي Z029"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z029"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 929,
+      "deposit_minor": 1858,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-030",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-030",
+      "names": {
+        "en": "Synthetic Accessory Z030",
+        "ar": "ملحق تجريبي Z030"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z030"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 930,
+      "deposit_minor": 1860,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-031",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-031",
+      "names": {
+        "en": "Synthetic Accessory Z031",
+        "ar": "ملحق تجريبي Z031"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z031"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 931,
+      "deposit_minor": 1862,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-032",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-032",
+      "names": {
+        "en": "Synthetic Accessory Z032",
+        "ar": "ملحق تجريبي Z032"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z032"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 932,
+      "deposit_minor": 1864,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-033",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-033",
+      "names": {
+        "en": "Synthetic Accessory Z033",
+        "ar": "ملحق تجريبي Z033"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z033"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 933,
+      "deposit_minor": 1866,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-034",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-034",
+      "names": {
+        "en": "Synthetic Accessory Z034",
+        "ar": "ملحق تجريبي Z034"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z034"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 934,
+      "deposit_minor": 1868,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-035",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-035",
+      "names": {
+        "en": "Synthetic Accessory Z035",
+        "ar": "ملحق تجريبي Z035"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z035"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 935,
+      "deposit_minor": 1870,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-036",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-036",
+      "names": {
+        "en": "Synthetic Accessory Z036",
+        "ar": "ملحق تجريبي Z036"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z036"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 936,
+      "deposit_minor": 1872,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-037",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-037",
+      "names": {
+        "en": "Synthetic Accessory Z037",
+        "ar": "ملحق تجريبي Z037"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z037"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 937,
+      "deposit_minor": 1874,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-038",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-038",
+      "names": {
+        "en": "Synthetic Accessory Z038",
+        "ar": "ملحق تجريبي Z038"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z038"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 938,
+      "deposit_minor": 1876,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-039",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-039",
+      "names": {
+        "en": "Synthetic Accessory Z039",
+        "ar": "ملحق تجريبي Z039"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z039"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 939,
+      "deposit_minor": 1878,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-040",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-040",
+      "names": {
+        "en": "Synthetic Accessory Z040",
+        "ar": "ملحق تجريبي Z040"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z040"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 940,
+      "deposit_minor": 1880,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-041",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-041",
+      "names": {
+        "en": "Synthetic Accessory Z041",
+        "ar": "ملحق تجريبي Z041"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z041"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 941,
+      "deposit_minor": 1882,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-042",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-042",
+      "names": {
+        "en": "Synthetic Accessory Z042",
+        "ar": "ملحق تجريبي Z042"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z042"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 942,
+      "deposit_minor": 1884,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-043",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-043",
+      "names": {
+        "en": "Synthetic Accessory Z043",
+        "ar": "ملحق تجريبي Z043"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z043"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 943,
+      "deposit_minor": 1886,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-044",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-044",
+      "names": {
+        "en": "Synthetic Accessory Z044",
+        "ar": "ملحق تجريبي Z044"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z044"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 944,
+      "deposit_minor": 1888,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-045",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-045",
+      "names": {
+        "en": "Synthetic Accessory Z045",
+        "ar": "ملحق تجريبي Z045"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z045"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 945,
+      "deposit_minor": 1890,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-046",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-046",
+      "names": {
+        "en": "Synthetic Accessory Z046",
+        "ar": "ملحق تجريبي Z046"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z046"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 946,
+      "deposit_minor": 1892,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-047",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-047",
+      "names": {
+        "en": "Synthetic Accessory Z047",
+        "ar": "ملحق تجريبي Z047"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z047"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 947,
+      "deposit_minor": 1894,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-048",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-048",
+      "names": {
+        "en": "Synthetic Accessory Z048",
+        "ar": "ملحق تجريبي Z048"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z048"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 948,
+      "deposit_minor": 1896,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-049",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-049",
+      "names": {
+        "en": "Synthetic Accessory Z049",
+        "ar": "ملحق تجريبي Z049"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z049"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 949,
+      "deposit_minor": 1898,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-050",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-050",
+      "names": {
+        "en": "Synthetic Accessory Z050",
+        "ar": "ملحق تجريبي Z050"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z050"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 950,
+      "deposit_minor": 1900,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-051",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-051",
+      "names": {
+        "en": "Synthetic Accessory Z051",
+        "ar": "ملحق تجريبي Z051"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z051"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 951,
+      "deposit_minor": 1902,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-052",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-052",
+      "names": {
+        "en": "Synthetic Accessory Z052",
+        "ar": "ملحق تجريبي Z052"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z052"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 952,
+      "deposit_minor": 1904,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-053",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-053",
+      "names": {
+        "en": "Synthetic Accessory Z053",
+        "ar": "ملحق تجريبي Z053"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z053"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 953,
+      "deposit_minor": 1906,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-054",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-054",
+      "names": {
+        "en": "Synthetic Accessory Z054",
+        "ar": "ملحق تجريبي Z054"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z054"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 954,
+      "deposit_minor": 1908,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-055",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-055",
+      "names": {
+        "en": "Synthetic Accessory Z055",
+        "ar": "ملحق تجريبي Z055"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z055"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 955,
+      "deposit_minor": 1910,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-056",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-056",
+      "names": {
+        "en": "Synthetic Accessory Z056",
+        "ar": "ملحق تجريبي Z056"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z056"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 956,
+      "deposit_minor": 1912,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-057",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-057",
+      "names": {
+        "en": "Synthetic Accessory Z057",
+        "ar": "ملحق تجريبي Z057"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z057"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 957,
+      "deposit_minor": 1914,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-058",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-058",
+      "names": {
+        "en": "Synthetic Accessory Z058",
+        "ar": "ملحق تجريبي Z058"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z058"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 958,
+      "deposit_minor": 1916,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-059",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-059",
+      "names": {
+        "en": "Synthetic Accessory Z059",
+        "ar": "ملحق تجريبي Z059"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z059"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 959,
+      "deposit_minor": 1918,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-060",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-060",
+      "names": {
+        "en": "Synthetic Accessory Z060",
+        "ar": "ملحق تجريبي Z060"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z060"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 960,
+      "deposit_minor": 1920,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-061",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-061",
+      "names": {
+        "en": "Synthetic Accessory Z061",
+        "ar": "ملحق تجريبي Z061"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z061"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 961,
+      "deposit_minor": 1922,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-062",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-062",
+      "names": {
+        "en": "Synthetic Accessory Z062",
+        "ar": "ملحق تجريبي Z062"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z062"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 962,
+      "deposit_minor": 1924,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-063",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-063",
+      "names": {
+        "en": "Synthetic Accessory Z063",
+        "ar": "ملحق تجريبي Z063"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z063"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 963,
+      "deposit_minor": 1926,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-064",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-064",
+      "names": {
+        "en": "Synthetic Accessory Z064",
+        "ar": "ملحق تجريبي Z064"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z064"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 964,
+      "deposit_minor": 1928,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-065",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-065",
+      "names": {
+        "en": "Synthetic Accessory Z065",
+        "ar": "ملحق تجريبي Z065"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z065"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 965,
+      "deposit_minor": 1930,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-066",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-066",
+      "names": {
+        "en": "Synthetic Accessory Z066",
+        "ar": "ملحق تجريبي Z066"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z066"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 966,
+      "deposit_minor": 1932,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-067",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-067",
+      "names": {
+        "en": "Synthetic Accessory Z067",
+        "ar": "ملحق تجريبي Z067"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z067"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 967,
+      "deposit_minor": 1934,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-068",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-068",
+      "names": {
+        "en": "Synthetic Accessory Z068",
+        "ar": "ملحق تجريبي Z068"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z068"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 968,
+      "deposit_minor": 1936,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-069",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-069",
+      "names": {
+        "en": "Synthetic Accessory Z069",
+        "ar": "ملحق تجريبي Z069"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z069"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 969,
+      "deposit_minor": 1938,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-070",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-070",
+      "names": {
+        "en": "Synthetic Accessory Z070",
+        "ar": "ملحق تجريبي Z070"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z070"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 970,
+      "deposit_minor": 1940,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-071",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-071",
+      "names": {
+        "en": "Synthetic Accessory Z071",
+        "ar": "ملحق تجريبي Z071"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z071"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 971,
+      "deposit_minor": 1942,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-072",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-072",
+      "names": {
+        "en": "Synthetic Accessory Z072",
+        "ar": "ملحق تجريبي Z072"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z072"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 972,
+      "deposit_minor": 1944,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-073",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-073",
+      "names": {
+        "en": "Synthetic Accessory Z073",
+        "ar": "ملحق تجريبي Z073"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z073"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 973,
+      "deposit_minor": 1946,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-074",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-074",
+      "names": {
+        "en": "Synthetic Accessory Z074",
+        "ar": "ملحق تجريبي Z074"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z074"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 974,
+      "deposit_minor": 1948,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-075",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-075",
+      "names": {
+        "en": "Synthetic Accessory Z075",
+        "ar": "ملحق تجريبي Z075"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z075"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 975,
+      "deposit_minor": 1950,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-076",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-076",
+      "names": {
+        "en": "Synthetic Accessory Z076",
+        "ar": "ملحق تجريبي Z076"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z076"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 976,
+      "deposit_minor": 1952,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-077",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-077",
+      "names": {
+        "en": "Synthetic Accessory Z077",
+        "ar": "ملحق تجريبي Z077"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z077"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 977,
+      "deposit_minor": 1954,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-078",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-078",
+      "names": {
+        "en": "Synthetic Accessory Z078",
+        "ar": "ملحق تجريبي Z078"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z078"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 978,
+      "deposit_minor": 1956,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-079",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-079",
+      "names": {
+        "en": "Synthetic Accessory Z079",
+        "ar": "ملحق تجريبي Z079"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z079"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 979,
+      "deposit_minor": 1958,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-080",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-080",
+      "names": {
+        "en": "Synthetic Accessory Z080",
+        "ar": "ملحق تجريبي Z080"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z080"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 980,
+      "deposit_minor": 1960,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-081",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-081",
+      "names": {
+        "en": "Synthetic Accessory Z081",
+        "ar": "ملحق تجريبي Z081"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z081"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 981,
+      "deposit_minor": 1962,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-082",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-082",
+      "names": {
+        "en": "Synthetic Accessory Z082",
+        "ar": "ملحق تجريبي Z082"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z082"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 982,
+      "deposit_minor": 1964,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-083",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-083",
+      "names": {
+        "en": "Synthetic Accessory Z083",
+        "ar": "ملحق تجريبي Z083"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z083"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 983,
+      "deposit_minor": 1966,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-084",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-084",
+      "names": {
+        "en": "Synthetic Accessory Z084",
+        "ar": "ملحق تجريبي Z084"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z084"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 984,
+      "deposit_minor": 1968,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-085",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-085",
+      "names": {
+        "en": "Synthetic Accessory Z085",
+        "ar": "ملحق تجريبي Z085"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z085"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 985,
+      "deposit_minor": 1970,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-086",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-086",
+      "names": {
+        "en": "Synthetic Accessory Z086",
+        "ar": "ملحق تجريبي Z086"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z086"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 986,
+      "deposit_minor": 1972,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-087",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-087",
+      "names": {
+        "en": "Synthetic Accessory Z087",
+        "ar": "ملحق تجريبي Z087"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z087"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 987,
+      "deposit_minor": 1974,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-088",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-088",
+      "names": {
+        "en": "Synthetic Accessory Z088",
+        "ar": "ملحق تجريبي Z088"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z088"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 988,
+      "deposit_minor": 1976,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-089",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-089",
+      "names": {
+        "en": "Synthetic Accessory Z089",
+        "ar": "ملحق تجريبي Z089"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z089"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 989,
+      "deposit_minor": 1978,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-090",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-090",
+      "names": {
+        "en": "Synthetic Accessory Z090",
+        "ar": "ملحق تجريبي Z090"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z090"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 990,
+      "deposit_minor": 1980,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-091",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-091",
+      "names": {
+        "en": "Synthetic Accessory Z091",
+        "ar": "ملحق تجريبي Z091"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z091"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 991,
+      "deposit_minor": 1982,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-092",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-092",
+      "names": {
+        "en": "Synthetic Accessory Z092",
+        "ar": "ملحق تجريبي Z092"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z092"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 992,
+      "deposit_minor": 1984,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-093",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-093",
+      "names": {
+        "en": "Synthetic Accessory Z093",
+        "ar": "ملحق تجريبي Z093"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z093"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 993,
+      "deposit_minor": 1986,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-094",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-094",
+      "names": {
+        "en": "Synthetic Accessory Z094",
+        "ar": "ملحق تجريبي Z094"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z094"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 994,
+      "deposit_minor": 1988,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-095",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-095",
+      "names": {
+        "en": "Synthetic Accessory Z095",
+        "ar": "ملحق تجريبي Z095"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z095"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 995,
+      "deposit_minor": 1990,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-096",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-096",
+      "names": {
+        "en": "Synthetic Accessory Z096",
+        "ar": "ملحق تجريبي Z096"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z096"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 996,
+      "deposit_minor": 1992,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-097",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-097",
+      "names": {
+        "en": "Synthetic Accessory Z097",
+        "ar": "ملحق تجريبي Z097"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z097"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 997,
+      "deposit_minor": 1994,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-098",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-098",
+      "names": {
+        "en": "Synthetic Accessory Z098",
+        "ar": "ملحق تجريبي Z098"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z098"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 998,
+      "deposit_minor": 1996,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-099",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-099",
+      "names": {
+        "en": "Synthetic Accessory Z099",
+        "ar": "ملحق تجريبي Z099"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z099"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 999,
+      "deposit_minor": 1998,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-100",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-100",
+      "names": {
+        "en": "Synthetic Accessory Z100",
+        "ar": "ملحق تجريبي Z100"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z100"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1000,
+      "deposit_minor": 2000,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-101",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-101",
+      "names": {
+        "en": "Synthetic Accessory Z101",
+        "ar": "ملحق تجريبي Z101"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z101"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1001,
+      "deposit_minor": 2002,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-102",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-102",
+      "names": {
+        "en": "Synthetic Accessory Z102",
+        "ar": "ملحق تجريبي Z102"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z102"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1002,
+      "deposit_minor": 2004,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-103",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-103",
+      "names": {
+        "en": "Synthetic Accessory Z103",
+        "ar": "ملحق تجريبي Z103"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z103"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1003,
+      "deposit_minor": 2006,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-104",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-104",
+      "names": {
+        "en": "Synthetic Accessory Z104",
+        "ar": "ملحق تجريبي Z104"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z104"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1004,
+      "deposit_minor": 2008,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-105",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-105",
+      "names": {
+        "en": "Synthetic Accessory Z105",
+        "ar": "ملحق تجريبي Z105"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z105"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1005,
+      "deposit_minor": 2010,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-106",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-106",
+      "names": {
+        "en": "Synthetic Accessory Z106",
+        "ar": "ملحق تجريبي Z106"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z106"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1006,
+      "deposit_minor": 2012,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-107",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-107",
+      "names": {
+        "en": "Synthetic Accessory Z107",
+        "ar": "ملحق تجريبي Z107"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z107"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1007,
+      "deposit_minor": 2014,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-108",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-108",
+      "names": {
+        "en": "Synthetic Accessory Z108",
+        "ar": "ملحق تجريبي Z108"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z108"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1008,
+      "deposit_minor": 2016,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-109",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-109",
+      "names": {
+        "en": "Synthetic Accessory Z109",
+        "ar": "ملحق تجريبي Z109"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z109"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1009,
+      "deposit_minor": 2018,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-110",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-110",
+      "names": {
+        "en": "Synthetic Accessory Z110",
+        "ar": "ملحق تجريبي Z110"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z110"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1010,
+      "deposit_minor": 2020,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-111",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-111",
+      "names": {
+        "en": "Synthetic Accessory Z111",
+        "ar": "ملحق تجريبي Z111"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z111"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1011,
+      "deposit_minor": 2022,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-112",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-112",
+      "names": {
+        "en": "Synthetic Accessory Z112",
+        "ar": "ملحق تجريبي Z112"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z112"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1012,
+      "deposit_minor": 2024,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-113",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-113",
+      "names": {
+        "en": "Synthetic Accessory Z113",
+        "ar": "ملحق تجريبي Z113"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z113"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1013,
+      "deposit_minor": 2026,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-114",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-114",
+      "names": {
+        "en": "Synthetic Accessory Z114",
+        "ar": "ملحق تجريبي Z114"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z114"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1014,
+      "deposit_minor": 2028,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-115",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-115",
+      "names": {
+        "en": "Synthetic Accessory Z115",
+        "ar": "ملحق تجريبي Z115"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z115"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1015,
+      "deposit_minor": 2030,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-116",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-116",
+      "names": {
+        "en": "Synthetic Accessory Z116",
+        "ar": "ملحق تجريبي Z116"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z116"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1016,
+      "deposit_minor": 2032,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-117",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-117",
+      "names": {
+        "en": "Synthetic Accessory Z117",
+        "ar": "ملحق تجريبي Z117"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z117"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1017,
+      "deposit_minor": 2034,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-118",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-118",
+      "names": {
+        "en": "Synthetic Accessory Z118",
+        "ar": "ملحق تجريبي Z118"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z118"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1018,
+      "deposit_minor": 2036,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-119",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-119",
+      "names": {
+        "en": "Synthetic Accessory Z119",
+        "ar": "ملحق تجريبي Z119"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z119"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1019,
+      "deposit_minor": 2038,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-120",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-120",
+      "names": {
+        "en": "Synthetic Accessory Z120",
+        "ar": "ملحق تجريبي Z120"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z120"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1020,
+      "deposit_minor": 2040,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-121",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-121",
+      "names": {
+        "en": "Synthetic Accessory Z121",
+        "ar": "ملحق تجريبي Z121"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z121"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1021,
+      "deposit_minor": 2042,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-122",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-122",
+      "names": {
+        "en": "Synthetic Accessory Z122",
+        "ar": "ملحق تجريبي Z122"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z122"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1022,
+      "deposit_minor": 2044,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-123",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-123",
+      "names": {
+        "en": "Synthetic Accessory Z123",
+        "ar": "ملحق تجريبي Z123"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z123"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1023,
+      "deposit_minor": 2046,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-124",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-124",
+      "names": {
+        "en": "Synthetic Accessory Z124",
+        "ar": "ملحق تجريبي Z124"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z124"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1024,
+      "deposit_minor": 2048,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-125",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-125",
+      "names": {
+        "en": "Synthetic Accessory Z125",
+        "ar": "ملحق تجريبي Z125"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z125"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1025,
+      "deposit_minor": 2050,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-126",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-126",
+      "names": {
+        "en": "Synthetic Accessory Z126",
+        "ar": "ملحق تجريبي Z126"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z126"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1026,
+      "deposit_minor": 2052,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-127",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-127",
+      "names": {
+        "en": "Synthetic Accessory Z127",
+        "ar": "ملحق تجريبي Z127"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z127"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1027,
+      "deposit_minor": 2054,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-128",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-128",
+      "names": {
+        "en": "Synthetic Accessory Z128",
+        "ar": "ملحق تجريبي Z128"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z128"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1028,
+      "deposit_minor": 2056,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-129",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-129",
+      "names": {
+        "en": "Synthetic Accessory Z129",
+        "ar": "ملحق تجريبي Z129"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z129"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1029,
+      "deposit_minor": 2058,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-130",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-130",
+      "names": {
+        "en": "Synthetic Accessory Z130",
+        "ar": "ملحق تجريبي Z130"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z130"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1030,
+      "deposit_minor": 2060,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-131",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-131",
+      "names": {
+        "en": "Synthetic Accessory Z131",
+        "ar": "ملحق تجريبي Z131"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z131"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1031,
+      "deposit_minor": 2062,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-132",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-132",
+      "names": {
+        "en": "Synthetic Accessory Z132",
+        "ar": "ملحق تجريبي Z132"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z132"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1032,
+      "deposit_minor": 2064,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-133",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-133",
+      "names": {
+        "en": "Synthetic Accessory Z133",
+        "ar": "ملحق تجريبي Z133"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z133"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1033,
+      "deposit_minor": 2066,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-134",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-134",
+      "names": {
+        "en": "Synthetic Accessory Z134",
+        "ar": "ملحق تجريبي Z134"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z134"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1034,
+      "deposit_minor": 2068,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-135",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-135",
+      "names": {
+        "en": "Synthetic Accessory Z135",
+        "ar": "ملحق تجريبي Z135"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z135"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1035,
+      "deposit_minor": 2070,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-136",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-136",
+      "names": {
+        "en": "Synthetic Accessory Z136",
+        "ar": "ملحق تجريبي Z136"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z136"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1036,
+      "deposit_minor": 2072,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-137",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-137",
+      "names": {
+        "en": "Synthetic Accessory Z137",
+        "ar": "ملحق تجريبي Z137"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z137"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1037,
+      "deposit_minor": 2074,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-138",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-138",
+      "names": {
+        "en": "Synthetic Accessory Z138",
+        "ar": "ملحق تجريبي Z138"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z138"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1038,
+      "deposit_minor": 2076,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-139",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-139",
+      "names": {
+        "en": "Synthetic Accessory Z139",
+        "ar": "ملحق تجريبي Z139"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z139"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1039,
+      "deposit_minor": 2078,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-140",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-140",
+      "names": {
+        "en": "Synthetic Accessory Z140",
+        "ar": "ملحق تجريبي Z140"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z140"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1040,
+      "deposit_minor": 2080,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-141",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-141",
+      "names": {
+        "en": "Synthetic Accessory Z141",
+        "ar": "ملحق تجريبي Z141"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z141"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1041,
+      "deposit_minor": 2082,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-142",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-142",
+      "names": {
+        "en": "Synthetic Accessory Z142",
+        "ar": "ملحق تجريبي Z142"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z142"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1042,
+      "deposit_minor": 2084,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-143",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-143",
+      "names": {
+        "en": "Synthetic Accessory Z143",
+        "ar": "ملحق تجريبي Z143"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z143"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1043,
+      "deposit_minor": 2086,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-144",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-144",
+      "names": {
+        "en": "Synthetic Accessory Z144",
+        "ar": "ملحق تجريبي Z144"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z144"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1044,
+      "deposit_minor": 2088,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-145",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-145",
+      "names": {
+        "en": "Synthetic Accessory Z145",
+        "ar": "ملحق تجريبي Z145"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z145"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1045,
+      "deposit_minor": 2090,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-146",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-146",
+      "names": {
+        "en": "Synthetic Accessory Z146",
+        "ar": "ملحق تجريبي Z146"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z146"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1046,
+      "deposit_minor": 2092,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-147",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-147",
+      "names": {
+        "en": "Synthetic Accessory Z147",
+        "ar": "ملحق تجريبي Z147"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z147"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1047,
+      "deposit_minor": 2094,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-148",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-148",
+      "names": {
+        "en": "Synthetic Accessory Z148",
+        "ar": "ملحق تجريبي Z148"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z148"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1048,
+      "deposit_minor": 2096,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-149",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-149",
+      "names": {
+        "en": "Synthetic Accessory Z149",
+        "ar": "ملحق تجريبي Z149"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z149"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1049,
+      "deposit_minor": 2098,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-150",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-150",
+      "names": {
+        "en": "Synthetic Accessory Z150",
+        "ar": "ملحق تجريبي Z150"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z150"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1050,
+      "deposit_minor": 2100,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-151",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-151",
+      "names": {
+        "en": "Synthetic Accessory Z151",
+        "ar": "ملحق تجريبي Z151"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z151"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1051,
+      "deposit_minor": 2102,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-152",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-152",
+      "names": {
+        "en": "Synthetic Accessory Z152",
+        "ar": "ملحق تجريبي Z152"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z152"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1052,
+      "deposit_minor": 2104,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-153",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-153",
+      "names": {
+        "en": "Synthetic Accessory Z153",
+        "ar": "ملحق تجريبي Z153"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z153"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1053,
+      "deposit_minor": 2106,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-154",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-154",
+      "names": {
+        "en": "Synthetic Accessory Z154",
+        "ar": "ملحق تجريبي Z154"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z154"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1054,
+      "deposit_minor": 2108,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-155",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-155",
+      "names": {
+        "en": "Synthetic Accessory Z155",
+        "ar": "ملحق تجريبي Z155"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z155"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1055,
+      "deposit_minor": 2110,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-156",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-156",
+      "names": {
+        "en": "Synthetic Accessory Z156",
+        "ar": "ملحق تجريبي Z156"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z156"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1056,
+      "deposit_minor": 2112,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-157",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-157",
+      "names": {
+        "en": "Synthetic Accessory Z157",
+        "ar": "ملحق تجريبي Z157"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z157"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1057,
+      "deposit_minor": 2114,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-158",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-158",
+      "names": {
+        "en": "Synthetic Accessory Z158",
+        "ar": "ملحق تجريبي Z158"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z158"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1058,
+      "deposit_minor": 2116,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-159",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-159",
+      "names": {
+        "en": "Synthetic Accessory Z159",
+        "ar": "ملحق تجريبي Z159"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z159"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1059,
+      "deposit_minor": 2118,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-160",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-160",
+      "names": {
+        "en": "Synthetic Accessory Z160",
+        "ar": "ملحق تجريبي Z160"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z160"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1060,
+      "deposit_minor": 2120,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-161",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-161",
+      "names": {
+        "en": "Synthetic Accessory Z161",
+        "ar": "ملحق تجريبي Z161"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z161"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1061,
+      "deposit_minor": 2122,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-162",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-162",
+      "names": {
+        "en": "Synthetic Accessory Z162",
+        "ar": "ملحق تجريبي Z162"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z162"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1062,
+      "deposit_minor": 2124,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-163",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-163",
+      "names": {
+        "en": "Synthetic Accessory Z163",
+        "ar": "ملحق تجريبي Z163"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z163"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1063,
+      "deposit_minor": 2126,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-164",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-164",
+      "names": {
+        "en": "Synthetic Accessory Z164",
+        "ar": "ملحق تجريبي Z164"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z164"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1064,
+      "deposit_minor": 2128,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-165",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-165",
+      "names": {
+        "en": "Synthetic Accessory Z165",
+        "ar": "ملحق تجريبي Z165"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z165"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1065,
+      "deposit_minor": 2130,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-166",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-166",
+      "names": {
+        "en": "Synthetic Accessory Z166",
+        "ar": "ملحق تجريبي Z166"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z166"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1066,
+      "deposit_minor": 2132,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-167",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-167",
+      "names": {
+        "en": "Synthetic Accessory Z167",
+        "ar": "ملحق تجريبي Z167"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z167"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1067,
+      "deposit_minor": 2134,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-168",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-168",
+      "names": {
+        "en": "Synthetic Accessory Z168",
+        "ar": "ملحق تجريبي Z168"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z168"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1068,
+      "deposit_minor": 2136,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-169",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-169",
+      "names": {
+        "en": "Synthetic Accessory Z169",
+        "ar": "ملحق تجريبي Z169"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z169"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1069,
+      "deposit_minor": 2138,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-170",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-170",
+      "names": {
+        "en": "Synthetic Accessory Z170",
+        "ar": "ملحق تجريبي Z170"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z170"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1070,
+      "deposit_minor": 2140,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-171",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-171",
+      "names": {
+        "en": "Synthetic Accessory Z171",
+        "ar": "ملحق تجريبي Z171"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z171"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1071,
+      "deposit_minor": 2142,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-172",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-172",
+      "names": {
+        "en": "Synthetic Accessory Z172",
+        "ar": "ملحق تجريبي Z172"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z172"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1072,
+      "deposit_minor": 2144,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-173",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-173",
+      "names": {
+        "en": "Synthetic Accessory Z173",
+        "ar": "ملحق تجريبي Z173"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z173"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1073,
+      "deposit_minor": 2146,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-174",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-174",
+      "names": {
+        "en": "Synthetic Accessory Z174",
+        "ar": "ملحق تجريبي Z174"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z174"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1074,
+      "deposit_minor": 2148,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-175",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-175",
+      "names": {
+        "en": "Synthetic Accessory Z175",
+        "ar": "ملحق تجريبي Z175"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z175"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1075,
+      "deposit_minor": 2150,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-176",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-176",
+      "names": {
+        "en": "Synthetic Accessory Z176",
+        "ar": "ملحق تجريبي Z176"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z176"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1076,
+      "deposit_minor": 2152,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-177",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-177",
+      "names": {
+        "en": "Synthetic Accessory Z177",
+        "ar": "ملحق تجريبي Z177"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z177"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1077,
+      "deposit_minor": 2154,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-178",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-178",
+      "names": {
+        "en": "Synthetic Accessory Z178",
+        "ar": "ملحق تجريبي Z178"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z178"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1078,
+      "deposit_minor": 2156,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-179",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-179",
+      "names": {
+        "en": "Synthetic Accessory Z179",
+        "ar": "ملحق تجريبي Z179"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z179"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1079,
+      "deposit_minor": 2158,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-180",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-180",
+      "names": {
+        "en": "Synthetic Accessory Z180",
+        "ar": "ملحق تجريبي Z180"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z180"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1080,
+      "deposit_minor": 2160,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-181",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-181",
+      "names": {
+        "en": "Synthetic Accessory Z181",
+        "ar": "ملحق تجريبي Z181"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z181"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1081,
+      "deposit_minor": 2162,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-182",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-182",
+      "names": {
+        "en": "Synthetic Accessory Z182",
+        "ar": "ملحق تجريبي Z182"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z182"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1082,
+      "deposit_minor": 2164,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-183",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-183",
+      "names": {
+        "en": "Synthetic Accessory Z183",
+        "ar": "ملحق تجريبي Z183"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z183"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1083,
+      "deposit_minor": 2166,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-184",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-184",
+      "names": {
+        "en": "Synthetic Accessory Z184",
+        "ar": "ملحق تجريبي Z184"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z184"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1084,
+      "deposit_minor": 2168,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-185",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-185",
+      "names": {
+        "en": "Synthetic Accessory Z185",
+        "ar": "ملحق تجريبي Z185"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z185"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1085,
+      "deposit_minor": 2170,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-186",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-186",
+      "names": {
+        "en": "Synthetic Accessory Z186",
+        "ar": "ملحق تجريبي Z186"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z186"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1086,
+      "deposit_minor": 2172,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-187",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-187",
+      "names": {
+        "en": "Synthetic Accessory Z187",
+        "ar": "ملحق تجريبي Z187"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z187"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1087,
+      "deposit_minor": 2174,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-188",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-188",
+      "names": {
+        "en": "Synthetic Accessory Z188",
+        "ar": "ملحق تجريبي Z188"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z188"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1088,
+      "deposit_minor": 2176,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-189",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-189",
+      "names": {
+        "en": "Synthetic Accessory Z189",
+        "ar": "ملحق تجريبي Z189"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z189"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1089,
+      "deposit_minor": 2178,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-190",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-190",
+      "names": {
+        "en": "Synthetic Accessory Z190",
+        "ar": "ملحق تجريبي Z190"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z190"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1090,
+      "deposit_minor": 2180,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-191",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-191",
+      "names": {
+        "en": "Synthetic Accessory Z191",
+        "ar": "ملحق تجريبي Z191"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z191"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1091,
+      "deposit_minor": 2182,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-192",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-192",
+      "names": {
+        "en": "Synthetic Accessory Z192",
+        "ar": "ملحق تجريبي Z192"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z192"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1092,
+      "deposit_minor": 2184,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-193",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-193",
+      "names": {
+        "en": "Synthetic Accessory Z193",
+        "ar": "ملحق تجريبي Z193"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z193"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1093,
+      "deposit_minor": 2186,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-194",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-194",
+      "names": {
+        "en": "Synthetic Accessory Z194",
+        "ar": "ملحق تجريبي Z194"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z194"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1094,
+      "deposit_minor": 2188,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-195",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-195",
+      "names": {
+        "en": "Synthetic Accessory Z195",
+        "ar": "ملحق تجريبي Z195"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z195"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1095,
+      "deposit_minor": 2190,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-196",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-196",
+      "names": {
+        "en": "Synthetic Accessory Z196",
+        "ar": "ملحق تجريبي Z196"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z196"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1096,
+      "deposit_minor": 2192,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-197",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-197",
+      "names": {
+        "en": "Synthetic Accessory Z197",
+        "ar": "ملحق تجريبي Z197"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z197"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1097,
+      "deposit_minor": 2194,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-198",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-198",
+      "names": {
+        "en": "Synthetic Accessory Z198",
+        "ar": "ملحق تجريبي Z198"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z198"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1098,
+      "deposit_minor": 2196,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-199",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-199",
+      "names": {
+        "en": "Synthetic Accessory Z199",
+        "ar": "ملحق تجريبي Z199"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z199"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1099,
+      "deposit_minor": 2198,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-200",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-200",
+      "names": {
+        "en": "Synthetic Accessory Z200",
+        "ar": "ملحق تجريبي Z200"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z200"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1100,
+      "deposit_minor": 2200,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-201",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-201",
+      "names": {
+        "en": "Synthetic Accessory Z201",
+        "ar": "ملحق تجريبي Z201"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z201"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1101,
+      "deposit_minor": 2202,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-202",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-202",
+      "names": {
+        "en": "Synthetic Accessory Z202",
+        "ar": "ملحق تجريبي Z202"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z202"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1102,
+      "deposit_minor": 2204,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-203",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-203",
+      "names": {
+        "en": "Synthetic Accessory Z203",
+        "ar": "ملحق تجريبي Z203"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z203"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1103,
+      "deposit_minor": 2206,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-204",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-204",
+      "names": {
+        "en": "Synthetic Accessory Z204",
+        "ar": "ملحق تجريبي Z204"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z204"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1104,
+      "deposit_minor": 2208,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-205",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-205",
+      "names": {
+        "en": "Synthetic Accessory Z205",
+        "ar": "ملحق تجريبي Z205"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z205"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1105,
+      "deposit_minor": 2210,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-206",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-206",
+      "names": {
+        "en": "Synthetic Accessory Z206",
+        "ar": "ملحق تجريبي Z206"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z206"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1106,
+      "deposit_minor": 2212,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-207",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-207",
+      "names": {
+        "en": "Synthetic Accessory Z207",
+        "ar": "ملحق تجريبي Z207"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z207"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1107,
+      "deposit_minor": 2214,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-208",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-208",
+      "names": {
+        "en": "Synthetic Accessory Z208",
+        "ar": "ملحق تجريبي Z208"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z208"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1108,
+      "deposit_minor": 2216,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-209",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-209",
+      "names": {
+        "en": "Synthetic Accessory Z209",
+        "ar": "ملحق تجريبي Z209"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z209"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1109,
+      "deposit_minor": 2218,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-210",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-210",
+      "names": {
+        "en": "Synthetic Accessory Z210",
+        "ar": "ملحق تجريبي Z210"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z210"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1110,
+      "deposit_minor": 2220,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-211",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-211",
+      "names": {
+        "en": "Synthetic Accessory Z211",
+        "ar": "ملحق تجريبي Z211"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z211"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1111,
+      "deposit_minor": 2222,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-212",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-212",
+      "names": {
+        "en": "Synthetic Accessory Z212",
+        "ar": "ملحق تجريبي Z212"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z212"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1112,
+      "deposit_minor": 2224,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-213",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-213",
+      "names": {
+        "en": "Synthetic Accessory Z213",
+        "ar": "ملحق تجريبي Z213"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z213"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1113,
+      "deposit_minor": 2226,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-214",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-214",
+      "names": {
+        "en": "Synthetic Accessory Z214",
+        "ar": "ملحق تجريبي Z214"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z214"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1114,
+      "deposit_minor": 2228,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-215",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-215",
+      "names": {
+        "en": "Synthetic Accessory Z215",
+        "ar": "ملحق تجريبي Z215"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z215"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1115,
+      "deposit_minor": 2230,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-216",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-216",
+      "names": {
+        "en": "Synthetic Accessory Z216",
+        "ar": "ملحق تجريبي Z216"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z216"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1116,
+      "deposit_minor": 2232,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-217",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-217",
+      "names": {
+        "en": "Synthetic Accessory Z217",
+        "ar": "ملحق تجريبي Z217"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z217"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1117,
+      "deposit_minor": 2234,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-218",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-218",
+      "names": {
+        "en": "Synthetic Accessory Z218",
+        "ar": "ملحق تجريبي Z218"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z218"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1118,
+      "deposit_minor": 2236,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-219",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-219",
+      "names": {
+        "en": "Synthetic Accessory Z219",
+        "ar": "ملحق تجريبي Z219"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z219"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1119,
+      "deposit_minor": 2238,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-220",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-220",
+      "names": {
+        "en": "Synthetic Accessory Z220",
+        "ar": "ملحق تجريبي Z220"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z220"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1120,
+      "deposit_minor": 2240,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-221",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-221",
+      "names": {
+        "en": "Synthetic Accessory Z221",
+        "ar": "ملحق تجريبي Z221"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z221"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1121,
+      "deposit_minor": 2242,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-222",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-222",
+      "names": {
+        "en": "Synthetic Accessory Z222",
+        "ar": "ملحق تجريبي Z222"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z222"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1122,
+      "deposit_minor": 2244,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-223",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-223",
+      "names": {
+        "en": "Synthetic Accessory Z223",
+        "ar": "ملحق تجريبي Z223"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z223"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1123,
+      "deposit_minor": 2246,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-224",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-224",
+      "names": {
+        "en": "Synthetic Accessory Z224",
+        "ar": "ملحق تجريبي Z224"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z224"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1124,
+      "deposit_minor": 2248,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-225",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-225",
+      "names": {
+        "en": "Synthetic Accessory Z225",
+        "ar": "ملحق تجريبي Z225"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z225"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1125,
+      "deposit_minor": 2250,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-226",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-226",
+      "names": {
+        "en": "Synthetic Accessory Z226",
+        "ar": "ملحق تجريبي Z226"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z226"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1126,
+      "deposit_minor": 2252,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-227",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-227",
+      "names": {
+        "en": "Synthetic Accessory Z227",
+        "ar": "ملحق تجريبي Z227"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z227"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1127,
+      "deposit_minor": 2254,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-228",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-228",
+      "names": {
+        "en": "Synthetic Accessory Z228",
+        "ar": "ملحق تجريبي Z228"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z228"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1128,
+      "deposit_minor": 2256,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-229",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-229",
+      "names": {
+        "en": "Synthetic Accessory Z229",
+        "ar": "ملحق تجريبي Z229"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z229"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1129,
+      "deposit_minor": 2258,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-230",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-230",
+      "names": {
+        "en": "Synthetic Accessory Z230",
+        "ar": "ملحق تجريبي Z230"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z230"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1130,
+      "deposit_minor": 2260,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-231",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-231",
+      "names": {
+        "en": "Synthetic Accessory Z231",
+        "ar": "ملحق تجريبي Z231"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z231"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1131,
+      "deposit_minor": 2262,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-232",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-232",
+      "names": {
+        "en": "Synthetic Accessory Z232",
+        "ar": "ملحق تجريبي Z232"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z232"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1132,
+      "deposit_minor": 2264,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-233",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-233",
+      "names": {
+        "en": "Synthetic Accessory Z233",
+        "ar": "ملحق تجريبي Z233"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z233"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1133,
+      "deposit_minor": 2266,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-234",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-234",
+      "names": {
+        "en": "Synthetic Accessory Z234",
+        "ar": "ملحق تجريبي Z234"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z234"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1134,
+      "deposit_minor": 2268,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-235",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-235",
+      "names": {
+        "en": "Synthetic Accessory Z235",
+        "ar": "ملحق تجريبي Z235"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z235"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1135,
+      "deposit_minor": 2270,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-236",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-236",
+      "names": {
+        "en": "Synthetic Accessory Z236",
+        "ar": "ملحق تجريبي Z236"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z236"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1136,
+      "deposit_minor": 2272,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-237",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-237",
+      "names": {
+        "en": "Synthetic Accessory Z237",
+        "ar": "ملحق تجريبي Z237"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z237"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1137,
+      "deposit_minor": 2274,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-238",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-238",
+      "names": {
+        "en": "Synthetic Accessory Z238",
+        "ar": "ملحق تجريبي Z238"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z238"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1138,
+      "deposit_minor": 2276,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-239",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-239",
+      "names": {
+        "en": "Synthetic Accessory Z239",
+        "ar": "ملحق تجريبي Z239"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z239"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1139,
+      "deposit_minor": 2278,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-240",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-240",
+      "names": {
+        "en": "Synthetic Accessory Z240",
+        "ar": "ملحق تجريبي Z240"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z240"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1140,
+      "deposit_minor": 2280,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-241",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-241",
+      "names": {
+        "en": "Synthetic Accessory Z241",
+        "ar": "ملحق تجريبي Z241"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z241"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1141,
+      "deposit_minor": 2282,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-242",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-242",
+      "names": {
+        "en": "Synthetic Accessory Z242",
+        "ar": "ملحق تجريبي Z242"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z242"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1142,
+      "deposit_minor": 2284,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-243",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-243",
+      "names": {
+        "en": "Synthetic Accessory Z243",
+        "ar": "ملحق تجريبي Z243"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z243"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1143,
+      "deposit_minor": 2286,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-244",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-244",
+      "names": {
+        "en": "Synthetic Accessory Z244",
+        "ar": "ملحق تجريبي Z244"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z244"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1144,
+      "deposit_minor": 2288,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-245",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-245",
+      "names": {
+        "en": "Synthetic Accessory Z245",
+        "ar": "ملحق تجريبي Z245"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z245"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1145,
+      "deposit_minor": 2290,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-246",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-246",
+      "names": {
+        "en": "Synthetic Accessory Z246",
+        "ar": "ملحق تجريبي Z246"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z246"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1146,
+      "deposit_minor": 2292,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-247",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-247",
+      "names": {
+        "en": "Synthetic Accessory Z247",
+        "ar": "ملحق تجريبي Z247"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z247"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1147,
+      "deposit_minor": 2294,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-248",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-248",
+      "names": {
+        "en": "Synthetic Accessory Z248",
+        "ar": "ملحق تجريبي Z248"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z248"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1148,
+      "deposit_minor": 2296,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-249",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-249",
+      "names": {
+        "en": "Synthetic Accessory Z249",
+        "ar": "ملحق تجريبي Z249"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z249"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1149,
+      "deposit_minor": 2298,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-250",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-250",
+      "names": {
+        "en": "Synthetic Accessory Z250",
+        "ar": "ملحق تجريبي Z250"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z250"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1150,
+      "deposit_minor": 2300,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-251",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-251",
+      "names": {
+        "en": "Synthetic Accessory Z251",
+        "ar": "ملحق تجريبي Z251"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z251"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1151,
+      "deposit_minor": 2302,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-252",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-252",
+      "names": {
+        "en": "Synthetic Accessory Z252",
+        "ar": "ملحق تجريبي Z252"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z252"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1152,
+      "deposit_minor": 2304,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-253",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-253",
+      "names": {
+        "en": "Synthetic Accessory Z253",
+        "ar": "ملحق تجريبي Z253"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z253"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1153,
+      "deposit_minor": 2306,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-254",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-254",
+      "names": {
+        "en": "Synthetic Accessory Z254",
+        "ar": "ملحق تجريبي Z254"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z254"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1154,
+      "deposit_minor": 2308,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-255",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-255",
+      "names": {
+        "en": "Synthetic Accessory Z255",
+        "ar": "ملحق تجريبي Z255"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z255"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1155,
+      "deposit_minor": 2310,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-256",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-256",
+      "names": {
+        "en": "Synthetic Accessory Z256",
+        "ar": "ملحق تجريبي Z256"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z256"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1156,
+      "deposit_minor": 2312,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-257",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-257",
+      "names": {
+        "en": "Synthetic Accessory Z257",
+        "ar": "ملحق تجريبي Z257"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z257"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1157,
+      "deposit_minor": 2314,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-258",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-258",
+      "names": {
+        "en": "Synthetic Accessory Z258",
+        "ar": "ملحق تجريبي Z258"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z258"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1158,
+      "deposit_minor": 2316,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-259",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-259",
+      "names": {
+        "en": "Synthetic Accessory Z259",
+        "ar": "ملحق تجريبي Z259"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z259"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1159,
+      "deposit_minor": 2318,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-260",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-260",
+      "names": {
+        "en": "Synthetic Accessory Z260",
+        "ar": "ملحق تجريبي Z260"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z260"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1160,
+      "deposit_minor": 2320,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-261",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-261",
+      "names": {
+        "en": "Synthetic Accessory Z261",
+        "ar": "ملحق تجريبي Z261"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z261"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1161,
+      "deposit_minor": 2322,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-262",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-262",
+      "names": {
+        "en": "Synthetic Accessory Z262",
+        "ar": "ملحق تجريبي Z262"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z262"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1162,
+      "deposit_minor": 2324,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-263",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-263",
+      "names": {
+        "en": "Synthetic Accessory Z263",
+        "ar": "ملحق تجريبي Z263"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z263"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1163,
+      "deposit_minor": 2326,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-264",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-264",
+      "names": {
+        "en": "Synthetic Accessory Z264",
+        "ar": "ملحق تجريبي Z264"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z264"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1164,
+      "deposit_minor": 2328,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-265",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-265",
+      "names": {
+        "en": "Synthetic Accessory Z265",
+        "ar": "ملحق تجريبي Z265"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z265"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1165,
+      "deposit_minor": 2330,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-266",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-266",
+      "names": {
+        "en": "Synthetic Accessory Z266",
+        "ar": "ملحق تجريبي Z266"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z266"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1166,
+      "deposit_minor": 2332,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-267",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-267",
+      "names": {
+        "en": "Synthetic Accessory Z267",
+        "ar": "ملحق تجريبي Z267"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z267"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1167,
+      "deposit_minor": 2334,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-268",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-268",
+      "names": {
+        "en": "Synthetic Accessory Z268",
+        "ar": "ملحق تجريبي Z268"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z268"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1168,
+      "deposit_minor": 2336,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-269",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-269",
+      "names": {
+        "en": "Synthetic Accessory Z269",
+        "ar": "ملحق تجريبي Z269"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z269"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1169,
+      "deposit_minor": 2338,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-270",
+      "sector": "photography",
+      "category": "photo-accessories",
+      "brand": "luma",
+      "sku": "EVAL-NOISE-270",
+      "names": {
+        "en": "Synthetic Accessory Z270",
+        "ar": "ملحق تجريبي Z270"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z270"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1170,
+      "deposit_minor": 2340,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    },
+    {
+      "slug": "eval-noise-271",
+      "sector": "construction",
+      "category": "construction-accessories",
+      "brand": "forge",
+      "sku": "EVAL-NOISE-271",
+      "names": {
+        "en": "Synthetic Accessory Z271",
+        "ar": "ملحق تجريبي Z271"
+      },
+      "aliases": [
+        {
+          "language": "en",
+          "value": "fixture Z271"
+        }
+      ],
+      "specifications": {
+        "voltage": 230
+      },
+      "daily_minor": 1171,
+      "deposit_minor": 2342,
+      "units": 5,
+      "status": "published",
+      "tags": []
+    }
+  ],
+  "packages": [
+    {
+      "slug": "luma-portrait-kit",
+      "labels": {
+        "ar": "حزمة بورتريه لوما",
+        "en": "Luma portrait kit"
+      },
+      "components": [
+        {
+          "model": "luma-p7",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "luma-rf50",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "luma-battery",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "luma-card",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "luma-tripod",
+          "quantity": 1,
+          "essential": false
+        }
+      ]
+    },
+    {
+      "slug": "forge-drill-kit",
+      "labels": {
+        "ar": "حزمة فورج للحفر",
+        "en": "Forge drill kit"
+      },
+      "components": [
+        {
+          "model": "forge-d30",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "forge-plusbit",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "forge-extractor",
+          "quantity": 1,
+          "essential": true
+        },
+        {
+          "model": "forge-generator",
+          "quantity": 1,
+          "essential": false
+        }
+      ]
+    }
+  ]
+}

@@ -248,3 +248,37 @@ existing global Celery limits or domain scanners. Unknown results need matching;
 not-found/elapsed time is insufficient. Minimal attempt/review history lasts for
 the isolated database; protected account snapshots are minimized at closure.
 Production contracts/retention/live providers remain unconfigured. No new package.
+
+
+## Local assistant simulator (slice 12)
+
+`ISOLATED_ASSISTANT=False` disables assistant turns by default. Enabling it selects
+only the built-in local fake; keys or model settings cannot select an external
+provider. Ordinary search, cart and booking do not depend on this flag.
+
+`ASSISTANT_ACCOUNTING` must be explicit JSON with positive integer
+`input_token_units`, `output_token_units`, `daily_budget_units` and a short
+`schema_version`. The local example is `1`, `4`, `1000000`, `local-v1`; these are
+synthetic fixture units, not USD, vendor tokenization or spending approval.
+Missing/invalid configuration or unavailable PostgreSQL accounting fails closed.
+
+`ASSISTANT_TRUSTED_PROXIES` is an empty comma-separated list by default. Add only
+exact proxy peer IPs after verifying that the proxy overwrites `X-Real-IP` and
+prevents direct untrusted access. The assistant ignores `X-Forwarded-For`; an
+untrusted peer cannot choose its IP quota identity. Shared proxy/NAT addresses
+can share the guest daily cap. Never log the raw address or HMAC key.
+
+`ASSISTANT_FAKE_SCENARIO=default` chooses a server-controlled local fixture.
+`ASSISTANT_FAKE_DELAY=0` injects local seconds (bounded at 60; each round still
+stops at its eight-second limit). These are test controls, unavailable through
+the API body. The local guide lists failure scenarios and separates injected
+waits from measured tool/server work. No provider secret is needed.
+
+The purge task runs every ten minutes when Beat/worker are running. Use
+`python manage.py purge_assistant_data` as the independent cleanup/restore hook.
+Exclude active assistant context from isolated backups; keep any isolated backup
+at most seven days. Before exposing a restored database, keep external calls
+disabled, run this purge/minimization command and verify no expired context is
+accessible. A stopped scheduler cannot prove a physical retention deadline;
+access expiry remains enforced on every turn. See the slice 12 local guide and
+[future activation checkpoint](docs/backend/ASSISTANT-ACTIVATION.md).

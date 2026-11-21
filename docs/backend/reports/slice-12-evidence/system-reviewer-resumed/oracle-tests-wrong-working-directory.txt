@@ -1,0 +1,15 @@
+E
+======================================================================
+ERROR: apps (unittest.loader._FailedTest.apps)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: apps
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'apps'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

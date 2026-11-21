@@ -1,0 +1,166 @@
+Creating test database for alias 'default'...
+...........................................................ss.........................................................................................................................................ERROR 2026-11-17 08:09:34,225 django.request Service Unavailable: /api/v1/assistant/suggestions/
+.......ERROR 2026-11-17 08:09:35,040 django.request Service Unavailable: /api/v1/assistant/suggestions/
+....................ERROR 2026-11-17 08:09:37,607 django.request Service Unavailable: /api/v1/catalog/images/710ecbd8-448f-4975-91d7-50f82279ea5c/
+....................ERROR 2026-11-17 08:09:40,245 django.request Service Unavailable: /api/v1/files/0d0f9a19-033b-4f09-9fff-259d5b600fef/download/
+..................................ERROR 2026-11-17 08:09:43,224 django.request Internal Server Error: /api/v1/auth/users/set-new-password/
+..................ERROR 2026-11-17 08:09:44,635 django.request Internal Server Error: /api/v1/auth/users/set_password/
+.ERROR 2026-11-17 08:09:44,645 django.request Internal Server Error: /api/v1/auth/users/reset_password_confirm/
+..ERROR 2026-11-17 08:09:44,665 django.request Internal Server Error: /api/v1/auth/users/
+..........................................................................................................ERROR 2026-11-17 08:10:01,563 django.request Service Unavailable: /api/v1/staff/topups/6a8d1fbb-2524-4cd6-84b9-fd46d4da1668/approve/
+ERROR 2026-11-17 08:10:01,580 django.request Service Unavailable: /api/v1/topups/6a8d1fbb-2524-4cd6-84b9-fd46d4da1668/proof/
+................................ERROR 2026-11-17 08:10:05,971 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-17 08:10:05,973 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-17 08:10:05,975 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-17 08:10:05,989 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-17 08:10:06,002 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-17 08:10:06,052 django.request Service Unavailable: /api/ready/
+.......................................ERROR 2026-11-17 08:10:14,439 django.request Service Unavailable: /api/v1/files/
+.........................................................................................EE............
+======================================================================
+ERROR: test_read_only_database_session_is_not_ready (config.tests.ReadOnlyDatabaseReadinessTests.test_read_only_database_session_is_not_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/postgresql/base.py", line 333, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py", line 122, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "test_rentiva_db" does not exist
+DETAIL:  It seems to have just been dropped or renamed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/tests.py", line 79, in test_read_only_database_session_is_not_ready
+    with connection.cursor() as cursor:
+         ~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 296, in _cursor
+    self.ensure_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/test/testcases.py", line 303, in patched_ensure_connection
+    real_ensure_connection(self, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 278, in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/postgresql/base.py", line 333, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py", line 122, in connect
+    raise last_ex.with_traceback(None)
+django.db.utils.OperationalError: connection failed: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "test_rentiva_db" does not exist
+DETAIL:  It seems to have just been dropped or renamed.
+
+======================================================================
+ERROR: test_read_only_database_session_is_not_ready (config.tests.ReadOnlyDatabaseReadinessTests.test_read_only_database_session_is_not_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/postgresql/base.py", line 333, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py", line 122, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "test_rentiva_db" does not exist
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/__init__.py", line 195, in call_command
+    return command.execute(*args, **defaults)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/base.py", line 464, in execute
+    output = self.handle(*args, **options)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/commands/flush.py", line 52, in handle
+    sql_list = sql_flush(
+        self.style,
+    ...<2 lines>...
+        allow_cascade=allow_cascade,
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/management/sql.py", line 11, in sql_flush
+    tables = connection.introspection.django_table_names(
+        only_existing=True, include_views=False
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/introspection.py", line 113, in django_table_names
+    existing_tables = set(self.table_names(include_views=include_views))
+                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/introspection.py", line 59, in table_names
+    with self.connection.cursor() as cursor:
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 296, in _cursor
+    self.ensure_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/test/testcases.py", line 303, in patched_ensure_connection
+    real_ensure_connection(self, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 278, in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/postgresql/base.py", line 333, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py", line 122, in connect
+    raise last_ex.with_traceback(None)
+django.db.utils.OperationalError: connection failed: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "test_rentiva_db" does not exist
+
+----------------------------------------------------------------------
+Ran 587 tests in 82.607s
+
+FAILED (errors=2, skipped=2)
+Destroying test database for alias 'default'...
+Found 587 test(s).
+System check identified no issues (0 silenced).

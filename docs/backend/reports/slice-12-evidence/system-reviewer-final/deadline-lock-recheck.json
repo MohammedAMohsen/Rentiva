@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/s12_system_final",
+  "at": "2026-11-21T08:19:27.030888+00:00",
+  "database": "rentiva_system_checks_5022e78a1722",
+  "lock": "raw independent psycopg transaction; AccountingLock row1 held beyond default20s",
+  "outcome": {
+    "code": "assistant_unavailable",
+    "elapsed_seconds": 20.003
+  },
+  "effects": {
+    "sessions": 0,
+    "turns": 0,
+    "quota_rows": 0,
+    "daily_budgets": 0
+  },
+  "result": "passed"
+}

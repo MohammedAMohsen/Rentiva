@@ -1,0 +1,8 @@
+{
+  "backend/apps/assistant_evaluation/fixtures/blind-rubric.json": "158607791e22aecb3309dc01f8cc2471a74ef94e9b44c446d53bf4bba4ab3992",
+  "backend/apps/assistant_evaluation/fixtures/cases.json": "c32502dec252448ddc7ec73db7e73fba0977c5f36e37db2122e80a3891dd8e05",
+  "backend/apps/assistant_evaluation/fixtures/catalog.json": "62595676261c4a79e1a1cd94aaefc2b103724ce53cea3501612281f9a4dfeb70",
+  "backend/apps/assistant_evaluation/fixtures/criteria.json": "4154067c3357b3758e2d0253de1a4779496dc316b6e27f4b61c57607b14f303e",
+  "backend/apps/assistant_evaluation/fixtures/invalid-manifest.json": "7fedba15bfad6fbe417f720e8b770ee52d9bd0f7b1759840338de81f1a4b570a",
+  "backend/apps/assistant_evaluation/fixtures/manifest.json": "c37a9074d1dd28aa812819535c6e80532544c49624d7784b90dc19188fae63d7"
+}

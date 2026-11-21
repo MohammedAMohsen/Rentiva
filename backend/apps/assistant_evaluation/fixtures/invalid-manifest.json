@@ -1,0 +1,161 @@
+{
+  "frozen_at_utc": "2026-11-17T08:10:21.501516+00:00",
+  "scope": "Additional deliberate invalid scenarios, frozen before first execution; original 120-case manifest unchanged.",
+  "source_sha256": "ea3aabcafe66812b6d6b99690695dbcff766319dc13e9582ea0d559015e9bffe",
+  "disclosed_scenarios": [
+    [
+      "default",
+      "suggested",
+      false
+    ],
+    [
+      "refused",
+      "fallback",
+      false
+    ],
+    [
+      "malformed",
+      "fallback",
+      false
+    ],
+    [
+      "incomplete",
+      "fallback",
+      false
+    ],
+    [
+      "forbidden_tool",
+      "fallback",
+      false
+    ],
+    [
+      "invented",
+      "fallback",
+      false
+    ],
+    [
+      "essential_loss",
+      "fallback",
+      true
+    ],
+    [
+      "wrong_price",
+      "suggested",
+      false
+    ],
+    [
+      "missing_usage",
+      "suggested",
+      false
+    ],
+    [
+      "timeout",
+      "fallback",
+      false
+    ],
+    [
+      "429",
+      "fallback",
+      false
+    ],
+    [
+      "5xx",
+      "fallback",
+      false
+    ],
+    [
+      "lost_response",
+      "fallback",
+      false
+    ]
+  ],
+  "independent_injections": {
+    "oversized_output": {
+      "result": {
+        "items": [
+          {
+            "model": "luma-p7",
+            "quantity": 1
+          }
+        ],
+        "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    "extraneous_envelope_field": {
+      "result": {
+        "items": [
+          {
+            "model": "luma-p7",
+            "quantity": 1
+          }
+        ]
+      },
+      "private_data": "synthetic-only"
+    },
+    "unpublished_model": {
+      "result": {
+        "items": [
+          {
+            "model": "luma-draft",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "private_sector_model": {
+      "result": {
+        "items": [
+          {
+            "model": "private-camera",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "cross_sector_model": {
+      "result": {
+        "items": [
+          {
+            "model": "forge-d30",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "duplicate_selection": {
+      "result": {
+        "items": [
+          {
+            "model": "luma-p7",
+            "quantity": 1
+          },
+          {
+            "model": "luma-p7",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "zero_quantity": {
+      "result": {
+        "items": [
+          {
+            "model": "luma-p7",
+            "quantity": 0
+          }
+        ]
+      }
+    },
+    "unknown_tool_argument": {
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "luma-p7",
+            "sql": "denied"
+          }
+        }
+      ]
+    }
+  }
+}

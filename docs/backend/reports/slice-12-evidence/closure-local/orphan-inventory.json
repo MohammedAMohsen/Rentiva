@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-21",
+  "databases": [
+    {
+      "database": "rentiva_s12_gate_3cdcd0a35b",
+      "active_connections": 0,
+      "migration_apps": [
+        "accounts",
+        "admin",
+        "assistant",
+        "auth",
+        "catalog",
+        "contenttypes",
+        "files",
+        "notifications",
+        "rentals",
+        "sessions",
+        "silk",
+        "support",
+        "token_blacklist",
+        "wallet"
+      ],
+      "assistant_sessions": 0,
+      "action": "removed exact confirmed inactive task test database"
+    },
+    {
+      "database": "test_rentiva_s12_gate_3cdcd0a35b",
+      "active_connections": 0,
+      "migration_apps": [
+        "accounts",
+        "admin",
+        "assistant",
+        "auth",
+        "axes",
+        "catalog",
+        "contenttypes",
+        "files",
+        "notifications",
+        "rentals",
+        "sessions",
+        "support",
+        "token_blacklist",
+        "wallet"
+      ],
+      "assistant_sessions": 0,
+      "action": "removed exact confirmed inactive task test database"
+    },
+    {
+      "database": "test_rentiva_s12_accounting",
+      "active_connections": 0,
+      "migration_apps": [
+        "accounts",
+        "admin",
+        "assistant",
+        "auth",
+        "catalog",
+        "contenttypes",
+        "files",
+        "notifications",
+        "rentals",
+        "sessions",
+        "support",
+        "token_blacklist",
+        "wallet"
+      ],
+      "assistant_sessions": 0,
+      "action": "removed exact confirmed inactive task test database"
+    },
+    {
+      "database": "rentiva_slice12_8fbbe66b68cb",
+      "active_connections": 0,
+      "migration_apps": [
+        "accounts",
+        "admin",
+        "assistant",
+        "auth",
+        "catalog",
+        "contenttypes",
+        "files",
+        "notifications",
+        "rentals",
+        "sessions",
+        "silk",
+        "support",
+        "token_blacklist",
+        "wallet"
+      ],
+      "assistant_sessions": 25,
+      "action": "removed exact confirmed inactive task test database",
+      "session_dates": [
+        "2026-11-17T10:27:47.955487+02:00",
+        "2026-11-17T10:28:01.896083+02:00"
+      ]
+    }
+  ],
+  "normal_development_database_untouched": true,
+  "no_connection_terminated": true
+}

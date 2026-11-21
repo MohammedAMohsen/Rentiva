@@ -1,0 +1,106 @@
+{
+  "gate_status": "passed",
+  "started_at_utc": "2026-11-21T08:23:43.354612+00:00",
+  "finished_at_utc": "2026-11-21T08:26:39.904032+00:00",
+  "fixture": {
+    "customers": 500,
+    "models": 300,
+    "units": 1500,
+    "booking_history": 5000,
+    "large_wallet_ledger_entries": 20000,
+    "support_conversations": 100,
+    "support_messages": 10000,
+    "notification_events": 1000,
+    "packages": 30,
+    "categories": 30,
+    "sectors": 3,
+    "published_sectors": 2,
+    "frozen_evaluation_packages": 2
+  },
+  "benchmarks": [
+    {
+      "route": "direct_search",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 62.76,
+      "p95_ms": 85.24,
+      "target_p95_ms": 400
+    },
+    {
+      "route": "direct_search",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 155.67,
+      "p95_ms": 202.7,
+      "target_p95_ms": 400
+    },
+    {
+      "route": "availability",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 65.75,
+      "p95_ms": 85.08,
+      "target_p95_ms": 800
+    },
+    {
+      "route": "availability",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 181.11,
+      "p95_ms": 236.19,
+      "target_p95_ms": 800
+    },
+    {
+      "route": "booking_during_two_slow_fake_calls",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 195.41,
+      "p95_ms": 266.53,
+      "target_p95_ms": 1000,
+      "injected_fake_delay_seconds_per_round": 6,
+      "all_warmups_and_samples_overlap_two_in_flight_calls": true,
+      "verified_unchanged_worker_leases": 120,
+      "slow_fake_turns": 8,
+      "maximum_slow_turns_per_worker": 6
+    }
+  ],
+  "postman_requests": 18,
+  "tool_queries_before_history_growth": {
+    "search": 1,
+    "estimate": 10
+  },
+  "tool_queries_after_history_growth": {
+    "search": 1,
+    "estimate": 10
+  },
+  "simulated_timeout_elapsed_seconds": 8.226,
+  "scope": "Local fake only; zero external provider calls or spending.",
+  "disposable_database_removed": true,
+  "hardware": {
+    "logical_cpus": 8,
+    "machine": "x86_64"
+  },
+  "load_average_start": [
+    2.02490234375,
+    4.2255859375,
+    3.24609375
+  ],
+  "load_average_end": [
+    1.1376953125,
+    2.880859375,
+    2.89501953125
+  ],
+  "checks": 360,
+  "failed_checks": [],
+  "runtime_source_files": 287,
+  "sources_equal": true,
+  "quiet_window_confirmed_by": [
+    "/root",
+    "/root/s12_review_final"
+  ]
+}

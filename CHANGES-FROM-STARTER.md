@@ -213,3 +213,16 @@ dispatch; closure minimizes its protected address snapshot. Text/HTML use ar/en
 and the unchanged bundled approved logo. Local provider evidence survives worker
 exit independently of the app result. No new package or live provider; systemd
 examples stay uninstalled and commercial gates remain closed by default.
+
+
+## Stage 05 slice 12 — local read-only assistant
+
+Added a provider-neutral local simulator boundary, bounded published-catalog read
+tools, server validation, isolated task identities and PostgreSQL usage/budget
+reservations. Suggestions do not write carts, quotes, bookings or money. Direct
+catalog search additionally recognizes joined model/alias names with existing
+PostgreSQL string expressions, preserving exact-match ranking. Login/logout and
+closure clear assistant context, and monitoring excludes task bodies. A scheduled
+and independent command purge expired local context and redacted telemetry.
+No dependency or external provider was added. Actual activation/evaluation remains
+after stage 06 and before stage 07 final documentation/readiness approval.

@@ -1,0 +1,1348 @@
+{
+  "baseline": {
+    "scope": "Supplemental complete SKU/full-model-name coverage; frozen labels unchanged",
+    "per_stratum": {
+      "photography/ar": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "photography-ar-01",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-02",
+            "expected": [
+              "luma-p5"
+            ],
+            "actual_rank_one": [
+              "luma-p5"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-03",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-11",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-13",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-17",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-18",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-19",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-20",
+            "expected": [
+              "luma-unknown-lens"
+            ],
+            "actual_rank_one": [
+              "luma-unknown-lens"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-21",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-22",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-24",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-25",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-26",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-27",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-30",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "photography/en": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "photography-en-01",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-02",
+            "expected": [
+              "luma-p5"
+            ],
+            "actual_rank_one": [
+              "luma-p5"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-03",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-11",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-13",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-17",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-18",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-19",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-20",
+            "expected": [
+              "luma-unknown-lens"
+            ],
+            "actual_rank_one": [
+              "luma-unknown-lens"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-21",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-22",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-24",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-25",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-26",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-27",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-30",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "construction/ar": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "construction-ar-01",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-02",
+            "expected": [
+              "forge-d10"
+            ],
+            "actual_rank_one": [
+              "forge-d10"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-03",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-11",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-13",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-17",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-18",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-19",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-20",
+            "expected": [
+              "forge-unknown-bit"
+            ],
+            "actual_rank_one": [
+              "forge-unknown-bit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-21",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-22",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-24",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-25",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-26",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-27",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-30",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "construction/en": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "construction-en-01",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-02",
+            "expected": [
+              "forge-d10"
+            ],
+            "actual_rank_one": [
+              "forge-d10"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-03",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-11",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-13",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-17",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-18",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-19",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-20",
+            "expected": [
+              "forge-unknown-bit"
+            ],
+            "actual_rank_one": [
+              "forge-unknown-bit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-21",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-22",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-24",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-25",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-26",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-27",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-30",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    }
+  },
+  "after": {
+    "scope": "Supplemental complete SKU/full-model-name coverage; frozen labels unchanged",
+    "per_stratum": {
+      "photography/ar": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "photography-ar-01",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-02",
+            "expected": [
+              "luma-p5"
+            ],
+            "actual_rank_one": [
+              "luma-p5"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-03",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-11",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-13",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-17",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-18",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-19",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-20",
+            "expected": [
+              "luma-unknown-lens"
+            ],
+            "actual_rank_one": [
+              "luma-unknown-lens"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-21",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-22",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-24",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-25",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-26",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-27",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-ar-30",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "photography/en": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "photography-en-01",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-02",
+            "expected": [
+              "luma-p5"
+            ],
+            "actual_rank_one": [
+              "luma-p5"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-03",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-11",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-13",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-17",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-18",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-19",
+            "expected": [
+              "luma-rf50"
+            ],
+            "actual_rank_one": [
+              "luma-rf50"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-20",
+            "expected": [
+              "luma-unknown-lens"
+            ],
+            "actual_rank_one": [
+              "luma-unknown-lens"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-21",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-22",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-24",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-25",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-26",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-27",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          },
+          {
+            "id": "photography-en-30",
+            "expected": [
+              "luma-p7"
+            ],
+            "actual_rank_one": [
+              "luma-p7"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "construction/ar": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "construction-ar-01",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-02",
+            "expected": [
+              "forge-d10"
+            ],
+            "actual_rank_one": [
+              "forge-d10"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-03",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-11",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-13",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-17",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-18",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-19",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-20",
+            "expected": [
+              "forge-unknown-bit"
+            ],
+            "actual_rank_one": [
+              "forge-unknown-bit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-21",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-22",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-24",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-25",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-26",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-27",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-ar-30",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "construction/en": {
+        "numerator": 16,
+        "denominator": 16,
+        "cases": [
+          {
+            "id": "construction-en-01",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-02",
+            "expected": [
+              "forge-d10"
+            ],
+            "actual_rank_one": [
+              "forge-d10"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-03",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-11",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-13",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-17",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-18",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-19",
+            "expected": [
+              "forge-plusbit"
+            ],
+            "actual_rank_one": [
+              "forge-plusbit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-20",
+            "expected": [
+              "forge-unknown-bit"
+            ],
+            "actual_rank_one": [
+              "forge-unknown-bit"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-21",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-22",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-24",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-25",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-26",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-27",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          },
+          {
+            "id": "construction-en-30",
+            "expected": [
+              "forge-d30"
+            ],
+            "actual_rank_one": [
+              "forge-d30"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    }
+  }
+}

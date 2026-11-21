@@ -3,7 +3,7 @@ from operator import or_
 
 from django.contrib.postgres.expressions import ArraySubquery
 from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
-from django.db.models.functions import JSONObject
+from django.db.models.functions import JSONObject, Replace
 
 from apps.accounts.models import OperatingState
 from apps.files.models import FileObject
@@ -122,6 +122,20 @@ def identity_match(key, lookup):
     return reduce(or_, matches, Q(Exists(aliases)))
 
 
+def compact_identity_match(key):
+    compact = key.replace(" ", "").replace("-", "")
+    if not compact:
+        return Q(pk__in=[])
+    aliases = ModelAlias.objects.filter(model_id=OuterRef("pk")).annotate(
+        compact_identity=Replace(Replace("normalized_value", Value(" "), Value("")),
+                                 Value("-"), Value(""))
+    ).filter(compact_identity__contains=compact)
+    return (
+        Q(compact_sku__contains=compact) | Q(compact_ar__contains=compact)
+        | Q(compact_en__contains=compact) | Q(Exists(aliases))
+    )
+
+
 def name_or_taxonomy_match(token):
     return (
         identity_match(token, "contains")
@@ -189,10 +203,21 @@ def search_models(queryset, filters):
     key = search_key(filters.get("q", ""))
     if key:
         name_or_taxonomy = Q()
+        matching = Q()
         for token in dict.fromkeys(key.split()):
             primary = name_or_taxonomy_match(token)
             name_or_taxonomy &= primary
-            queryset = queryset.filter(primary | tag_or_specification_match(token))
+            matching &= primary | tag_or_specification_match(token)
+        # Joined model names remain discoverable without changing stored public text or exact rank.
+        queryset = queryset.alias(
+            compact_sku=Replace(Replace("sku_key", Value(" "), Value("")), Value("-"), Value("")),
+            compact_ar=Replace(
+                Replace("name_ar_key", Value(" "), Value("")), Value("-"), Value("")
+            ),
+            compact_en=Replace(
+                Replace("name_en_key", Value(" "), Value("")), Value("-"), Value("")
+            ),
+        ).filter(matching | compact_identity_match(key))
         if ordering == "relevance":
             return queryset.order_by(
                 Case(

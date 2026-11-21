@@ -192,3 +192,94 @@ stale-proof and privacy races rather than changing the accepted account policies
 The approved PNG is bundled unchanged for the shared ar/en email wrapper; HTTPS
 hosting and service/timer installation remain stage 07. Full gates and independent
 review remain required before publication; no deployment/commercial opening occurs.
+
+## 2026-11-16 — slice 11 accepted; assistant policy proposals only
+
+The owner explicitly said “أعتمد إغلاق الشريحة 11.” and requested recommendations
+on the assistant's provider/integration, limits/cost, transmitted data/retention,
+quality criteria, fake-versus-provider verification and dependencies. The owner
+requested preparing the new-session handoff **after approval**, then stopping
+before implementing 12. Closing main `9b655fa` and its successful CI were verified
+at delivery; slice 11's reviewed implementation remains unchanged.
+
+[The earlier S12-D1–D5 proposals, subsequently amended below](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
+were pending at that checkpoint: a local fake and bounded REST adapter with OpenAI Luna as
+an external candidate; atomic isolated budgets; minimized short-lived task data;
+stratified, held-out quality evaluation; and an explicit paid-synthetic-trial
+decision. At that pre-approval checkpoint no new policy had been approved.
+ADR-008's read-only scope and ordinary explicit cart application stayed approved.
+The following approval amends the proposals without adopting a named provider,
+paid trial, provider-account change, production data policy or deployment.
+
+## 2026-11-16 — local-only slice 12 decisions approved and handoff prepared
+
+The owner explicitly approved S12-D1–D5 **with an amended local-fake-only scope**.
+Source: “أعتمد مقترحات S12-D1 إلى S12-D5 مع تعديل نطاقها ليكون التنفيذ
+والاختبار بالمحاكي المحلي فقط حاليًا.” The owner also stated that the external
+trial and USD 10 budget are not approved and that every external-provider
+connection or paid use needs independent later approval. The [full amended plan](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
+is normative; this summary does not restore any earlier proposal.
+
+| Decision | Approved local scope |
+|---|---|
+| S12-D1 — integration | Provider-neutral adapter/contracts and deterministic controllable fake; read-only allowlisted tools and current server validation. No selected model/provider/settings/prices, live client or key-based auto-activation. Ordinary explicit customer cart application remains. |
+| S12-D2 — limits | Approved guest/account/session/concurrency/token/deadline limits, atomic PostgreSQL counters and simulated cost reservations in synthetic fixture units. No external spend; neither USD2/day nor USD10 is an allowance. Real tariffs/tokenization/billing are deferred. |
+| S12-D3 — privacy | Minimal local structured context, no raw transcript/private business data, 30-minute idle/two-hour absolute expiry and purge within one hour; immediate end/logout/closure cleanup; quota keys≤48h and redacted telemetry30 days with minimization/backup safeguards. No accepted external retention terms or customer-data egress. |
+| S12-D4 — evaluation | 120 synthetic photography/construction ×ar/en cases,40 development/80 held out; actual direct-search ranking and local safety/validation/controlled outcomes. Distinguish these from untested real model language understanding, useful suggestions, repeatability, latency and cost. Future semantic evaluation remains a separate gate. |
+| S12-D5 — boundaries | Local/CI/real isolated application runtime with the fake only. No external trial, paid/free provider smoke test, key request/use or provider-account change. No new package/SDK/framework/tokenizer/eval service/extension; any later addition and provider access need their own card/approval. |
+
+The owner requested fixing the accepted closure of11, recording these amended
+decisions and preparing the [12 handoff](PROGRESS.md#slice-12-handoff), preserving
+all local updates for the **first successful slice12 publication**, then stopping
+before implementation. The five local files are BUILD-PLAN.md, PROGRESS.md,
+ARCHITECTURE-CHANGES.md, PUBLICATION.md and the post-closure local tool card in
+reports/slice-11.md. No standalone handoff commit/push or implementation baseline
+is created. Start12 only on the new-session instruction; no identified local
+policy prerequisite remains unresolved and these approvals need no repetition.
+Standing independent review, full-system review after12 and successful-slice
+publication/remote/CI verification remain required. No code, migration, provider
+activation, service installation, deployment or commercial opening occurs here.
+
+## 2026-11-16 — real assistant activation scheduled after frontend
+
+The owner explicitly approved real-assistant activation after completion of
+06-frontend and before final documentation and deployment-readiness approval in
+07-launch, to test it from the actual website. Source: the instruction beginning
+“أعتمد موعد تفعيل المساعد الحقيقي بعد اكتمال مرحلة 06-frontend”. The
+[scheduled checkpoint and requirements](BUILD-PLAN.md#real-assistant-activation-checkpoint-after-stage-06)
+are normative and carried in the [slice12 handoff](PROGRESS.md#slice-12-handoff).
+
+Local12 prepares the provider-neutral integration boundary and documentation of
+future activation/configuration/data/usage/fallback/testing requirements. It stays
+fake-only. At the later checkpoint, select provider/model/settings and approve
+cost/access, implement the actual connection, run integration and browser tests,
+obtain the owner's website review, close findings and update final documentation
+before07 readiness approval/website publication. Carry the gate through Backend14 and
+06's handoff into07; local fake success does not discharge it.
+
+No vendor/model/pricing, API key, external connection, spending limit or new
+dependency is approved now. S12-D1–D5 and the saved five-file handoff/publication
+boundary remain unchanged. This preparation does not start12 or modify either
+read-only reference-stage prompt.
+
+
+## 2026-11-17 — slice12 local implementation and resumed verification
+
+The owner explicitly started12 and resumed it after the usage-limit interruption.
+Implementation follows amended S12-D1–D5; no new product policy, dependency,
+provider/model/tariff or external data access is approved. The five saved handoff
+edits are preserved in the starting snapshot and scoped publication.
+
+Independent verification identified accounting lock waits outside the full turn
+deadline and an incomplete benchmark taxonomy. The implementation now starts
+one absolute20-second deadline before admission/shared-device cleanup, bounds
+SQL/tool/finalization work by the remaining time and retains tighter rental SQL
+budgets. Runtime-only synthetic categories are completed to30 without touching
+the frozen evaluation oracle/catalog. CI adds12 runtime and the independent local
+evaluation. These repair the approved acceptance criteria; they do not relax them.
+
+The required real-provider checkpoint remains after06 completion and before07
+final documentation/readiness approval. [ASSISTANT-ACTIVATION.md](ASSISTANT-ACTIVATION.md)
+records the replaceable contract, future configuration placeholders, data/usage/
+error/recovery requirements and unexecuted real-provider/browser/human-review
+matrix. Local12 acceptance cannot close that later gate or authorize spending.

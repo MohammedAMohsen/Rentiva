@@ -1,0 +1,13 @@
+[
+  {
+    "check": "bootstrap/deadline rechecks",
+    "result": "reviewer harness error before assertions",
+    "reason": "UserManager.create_user requires username; isolated database dropped in finally",
+    "repair": "Supply synthetic username; no production changes"
+  },
+  {
+    "check": "harness edit",
+    "result": "editor did not execute",
+    "reason": "python command absent; use installed backend/.venv/bin/python"
+  }
+]

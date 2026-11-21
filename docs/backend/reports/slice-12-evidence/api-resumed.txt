@@ -1,0 +1,11 @@
+Creating test database for alias 'default'...
+ERROR 2026-11-17 17:05:54,011 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........ERROR 2026-11-17 17:05:55,371 django.request Service Unavailable: /api/v1/assistant/suggestions/
+.....................
+----------------------------------------------------------------------
+Ran 29 tests in 8.077s
+
+OK
+Destroying test database for alias 'default'...
+Found 29 test(s).
+System check identified no issues (0 silenced).

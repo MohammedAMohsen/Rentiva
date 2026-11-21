@@ -1,0 +1,38 @@
+[2026-11-21 10:13:45 +0200] [18101] [INFO] Starting gunicorn 26.2.0
+[2026-11-21 10:13:45 +0200] [18101] [INFO] Listening at: http://127.0.0.1:35057 (18101)
+[2026-11-21 10:13:45 +0200] [18101] [INFO] Using worker: sync
+[2026-11-21 10:13:45 +0200] [18107] [INFO] Booting worker with pid: 18107
+[2026-11-21 10:13:45 +0200] [18109] [INFO] Booting worker with pid: 18109
+[2026-11-21 10:13:45 +0200] [18110] [INFO] Booting worker with pid: 18110
+[2026-11-21 10:13:45 +0200] [18101] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [21/Nov/2026:08:13:47 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:48 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:48 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:49 +0000] "GET /api/v1/operating-status/ HTTP/1.0" 200 72 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:51 +0000] "POST /api/v1/auth/users/ HTTP/1.0" 201 69 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:51 +0000] "POST /api/v1/auth/users/activation/ HTTP/1.0" 204 0 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:51 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:52 +0000] "POST /api/v1/auth/jwt/create/ HTTP/1.0" 200 314 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:52 +0000] "GET /api/v1/profile/me/ HTTP/1.0" 200 90 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:52 +0000] "GET /api/v1/profile/me/ HTTP/1.0" 200 90 "-" "curl/8.18.0"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "GET /api/v1/staff/team/ HTTP/1.0" 200 1233 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "POST /api/v1/staff/team/invitations/ HTTP/1.0" 201 249 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "POST /api/v1/staff/team/invitations/accept/ HTTP/1.0" 200 112 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "GET /api/v1/staff/team/ HTTP/1.0" 200 1232 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "PUT /api/v1/staff/team/501/grants/ HTTP/1.0" 200 99 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "GET /api/v1/staff/team/ HTTP/1.0" 403 106 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "POST /api/v1/files/ HTTP/1.0" 202 199 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/ HTTP/1.0" 200 199 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/ HTTP/1.0" 200 197 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:53 +0000] "PATCH /api/v1/profile/me/ HTTP/1.0" 200 411 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "GET /api/v1/profile/me/ HTTP/1.0" 200 411 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/download/ HTTP/1.0" 200 0 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/ HTTP/1.0" 404 50 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/download/ HTTP/1.0" 404 50 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "PATCH /api/v1/profile/me/ HTTP/1.0" 200 90 "-" "Python-urllib/3.14"
+127.0.0.1 - - [21/Nov/2026:08:13:54 +0000] "GET /api/v1/files/c98003e2-7a51-4b11-aa51-433b4c3499f6/download/ HTTP/1.0" 404 50 "-" "Python-urllib/3.14"
+[2026-11-21 10:13:55 +0200] [18101] [INFO] Handling signal: term
+[2026-11-21 08:13:55 +0000] [18107] [INFO] Worker exiting (pid: 18107)
+[2026-11-21 08:13:55 +0000] [18110] [INFO] Worker exiting (pid: 18110)
+[2026-11-21 08:13:55 +0000] [18109] [INFO] Worker exiting (pid: 18109)
+[2026-11-21 10:13:56 +0200] [18101] [INFO] Shutting down: Master

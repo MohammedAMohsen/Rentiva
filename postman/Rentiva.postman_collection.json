@@ -20015,6 +20015,1234 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 12 — Local assistant review and explicit cart application",
+      "description": "Locally contract-tested deterministic fake. No provider, live key, paid use or external trial. Copy session_id from request02; guest CSRF/cookie variables from request12. Quotas persist when a task ends. Use future dates in the approved isolated calendar.",
+      "item": [
+        {
+          "name": "01 Direct search remains available",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=LUMA-P7",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=LUMA-P7",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "02 Request a local suggestion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"mode\": \"local_fake\",\n  \"status\": \"suggested\",\n  \"code\": \"review_selection\",\n  \"requires_explicit_cart_request\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 Review the same owned task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"suggested\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 Refuse another account session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_other_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_other_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"fallback\",\n  \"code\": \"assistant_session_expired\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 Apply only through an explicit cart request",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/cart/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"luma-p7\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/cart/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"luma-p7\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 Review the ordinary cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/cart/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/cart/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revision\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 End the task and clear context",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/sessions/end/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/sessions/end/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"ended\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 Refuse an ended task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"session_id\": \"{{assistant_session_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "409",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"fallback\",\n  \"code\": \"assistant_session_expired\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09 Clarify missing owned specifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"owned\": [\n    {\n      \"specifications\": {}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"owned\": [\n    {\n      \"specifications\": {}\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"clarification\",\n  \"compatibility\": \"unknown\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10 Reject a known specification mismatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"owned\": [\n    {\n      \"specifications\": {\n        \"mount\": \"EF\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"owned\": [\n    {\n      \"specifications\": {\n        \"mount\": \"EF\"\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"no_fit\",\n  \"compatibility\": \"incompatible\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11 Guest mutation requires CSRF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "12 Bootstrap guest CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/csrf/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/auth/csrf/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "13 Guest suggestion with independent cookie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{assistant_guest_cookies}}"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{assistant_csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Cookie",
+                    "value": "{{assistant_guest_cookies}}"
+                  },
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{assistant_csrf}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"mode\": \"local_fake\",\n  \"status\": \"suggested\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14 Unknown public search has no invented result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{assistant_guest_cookies}}"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{assistant_csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"nonexistent-synthetic-model\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Cookie",
+                    "value": "{{assistant_guest_cookies}}"
+                  },
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{assistant_csrf}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"nonexistent-synthetic-model\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"no_fit\",\n  \"items\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "15 Refuse private fields in task input",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"wallet\": \"forbidden synthetic field\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"wallet\": \"forbidden synthetic field\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "16 Ordinary dated availability remains available",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/luma-p7/?start_date={{assistant_day}}&end_date={{assistant_day}}",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/luma-p7/?start_date={{assistant_day}}&end_date={{assistant_day}}",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"slug\": \"luma-p7\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "17 A low budget keeps essential package components",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_other_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"package\": \"luma-portrait-kit\",\n  \"budget_minor\": 1,\n  \"currency\": \"USD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_other_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"package\": \"luma-portrait-kit\",\n  \"budget_minor\": 1,\n  \"currency\": \"USD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"no_fit\",\n  \"code\": \"budget_insufficient\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "18 Private unpublished package is rejected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/assistant/suggestions/",
+            "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_other_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"package\": \"private-nonexistent-kit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected local result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/assistant/suggestions/",
+                "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_other_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"task\": \"Synthetic camera rental\",\n  \"query\": \"LUMA-P7\",\n  \"language\": \"en\",\n  \"start_date\": \"{{assistant_day}}\",\n  \"end_date\": \"{{assistant_day}}\",\n  \"package\": \"private-nonexistent-kit\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"fallback\",\n  \"code\": \"validation_failed\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

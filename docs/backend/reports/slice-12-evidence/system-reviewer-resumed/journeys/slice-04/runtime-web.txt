@@ -1,0 +1,579 @@
+[2026-11-17 19:21:10 +0200] [24875] [INFO] Starting gunicorn 26.2.0
+[2026-11-17 19:21:10 +0200] [24875] [INFO] Listening at: http://127.0.0.1:47675 (24875)
+[2026-11-17 19:21:10 +0200] [24875] [INFO] Using worker: sync
+[2026-11-17 19:21:10 +0200] [24882] [INFO] Booting worker with pid: 24882
+[2026-11-17 19:21:10 +0200] [24886] [INFO] Booting worker with pid: 24886
+[2026-11-17 19:21:10 +0200] [24887] [INFO] Booting worker with pid: 24887
+[2026-11-17 19:21:10 +0200] [24875] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [17/Nov/2026:17:21:12 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:17:21:12 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:17:21:12 +0000] "GET /api/v1/wallet/ HTTP/1.0" 200 70 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "POST /api/v1/files/ HTTP/1.0" 202 207 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/files/1d522f6f-f9c5-4e09-9c71-f4126c58a4d0/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/files/1d522f6f-f9c5-4e09-9c71-f4126c58a4d0/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/files/1d522f6f-f9c5-4e09-9c71-f4126c58a4d0/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "POST /api/v1/topups/ HTTP/1.0" 409 91 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "POST /api/v1/topups/ HTTP/1.0" 201 256 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "POST /api/v1/topups/ HTTP/1.0" 200 256 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/topups/b2da2318-b228-4608-be9a-b51d95a06d00/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/topups/ HTTP/1.0" 200 308 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:13 +0000] "GET /api/v1/staff/topups/?state=submitted HTTP/1.0" 200 308 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/topups/b2da2318-b228-4608-be9a-b51d95a06d00/ HTTP/1.0" 200 598 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/topups/b2da2318-b228-4608-be9a-b51d95a06d00/proof/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/ HTTP/1.0" 200 679 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/topups/b2da2318-b228-4608-be9a-b51d95a06d00/proof/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/topups/b2da2318-b228-4608-be9a-b51d95a06d00/proof/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/match/ HTTP/1.0" 200 981 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/approve/ HTTP/1.0" 409 97 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/match/ HTTP/1.0" 200 1021 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/approve/ HTTP/1.0" 200 1050 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/approve/ HTTP/1.0" 200 1050 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "GET /api/v1/wallet/ledger/ HTTP/1.0" 200 223 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:14 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/correct/ HTTP/1.0" 200 1080 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/v1/wallet/ HTTP/1.0" 200 70 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/files/ HTTP/1.0" 202 207 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/v1/files/ed106195-164e-481d-b598-011c7d650fa3/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/v1/files/ed106195-164e-481d-b598-011c7d650fa3/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/v1/files/ed106195-164e-481d-b598-011c7d650fa3/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/topups/ HTTP/1.0" 201 254 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/staff/topups/49dc5ead-0cbb-4740-b1cf-4e06e003a029/reject/ HTTP/1.0" 200 732 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/v1/topups/49dc5ead-0cbb-4740-b1cf-4e06e003a029/ HTTP/1.0" 200 651 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/staff/topups/b2da2318-b228-4608-be9a-b51d95a06d00/approve/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+ERROR 2026-11-17 17:21:15,735 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 360, in get
+    value = client.get(key)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 3194, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 820, in _execute_command
+    result = conn.retry.call_with_retry(
+        lambda: self._send_command_parse_response(
+    ...<3 lines>...
+        with_failure_count=True,
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 821, in <lambda>
+    lambda: self._send_command_parse_response(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        conn, command_name, *args, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 764, in _send_command_parse_response
+    return self.parse_response(conn, command_name, **options)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 864, in parse_response
+    response = connection.read_response()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1372, in read_response
+    response = self._parser.read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/_parsers/hiredis.py", line 172, in read_response
+    self.read_from_socket(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/_parsers/hiredis.py", line 132, in read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 124, in _get
+    return self.client.get(key, default=default, version=version, client=client)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 362, in get
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Connection closed by server.
+ERROR 2026-11-17 17:21:15,744 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 276, in set
+    return bool(client.set(nkey, nvalue, nx=nx, px=timeout, xx=xx))
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 523, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 4315, in set
+    return self.execute_command("SET", *pieces, **options)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 106, in set
+    return self.client.set(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 286, in set
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+ERROR 2026-11-17 17:21:15,748 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 360, in get
+    value = client.get(key)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 3194, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 124, in _get
+    return self.client.get(key, default=default, version=version, client=client)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 362, in get
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+ERROR 2026-11-17 17:21:15,752 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 276, in set
+    return bool(client.set(nkey, nvalue, nx=nx, px=timeout, xx=xx))
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 523, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 4315, in set
+    return self.execute_command("SET", *pieces, **options)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 106, in set
+    return self.client.set(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 286, in set
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/staff/topups/3cf1b1be-0088-4f92-9d1e-01cfd70ea470/approve/ HTTP/1.0" 200 1008 "-" "Python-urllib/3.14"
+ERROR 2026-11-17 17:21:15,816 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 360, in get
+    value = client.get(key)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 3194, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 124, in _get
+    return self.client.get(key, default=default, version=version, client=client)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 362, in get
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+ERROR 2026-11-17 17:21:15,819 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 276, in set
+    return bool(client.set(nkey, nvalue, nx=nx, px=timeout, xx=xx))
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 523, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 4315, in set
+    return self.execute_command("SET", *pieces, **options)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 106, in set
+    return self.client.set(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 286, in set
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+ERROR 2026-11-17 17:21:15,823 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 360, in get
+    value = client.get(key)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 3194, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 124, in _get
+    return self.client.get(key, default=default, version=version, client=client)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 362, in get
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+ERROR 2026-11-17 17:21:15,827 django_redis.cache Exception ignored
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1034, in connect_check_health
+    sock = self._connect()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1582, in _connect
+    raise err
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1566, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 276, in set
+    return bool(client.set(nkey, nvalue, nx=nx, px=timeout, xx=xx))
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 523, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/commands/core.py", line 4315, in set
+    return self.execute_command("SET", *pieces, **options)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 798, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/client.py", line 804, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+    return func(*args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3163, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1007, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1008, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1056, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 48, in _decorator
+    return method(self, *args, **kwargs)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/cache.py", line 106, in set
+    return self.client.set(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django_redis/client/default.py", line 286, in set
+    raise ConnectionInterrupted(connection=client) from e
+django_redis.exceptions.ConnectionInterrupted: Redis ConnectionError: Error 111 connecting to 127.0.0.1:56025. Connection refused.
+127.0.0.1 - - [17/Nov/2026:17:21:15 +0000] "POST /api/v1/staff/topups/3cf1b1be-0088-4f92-9d1e-01cfd70ea470/approve/ HTTP/1.0" 200 1008 "-" "Python-urllib/3.14"
+[2026-11-17 19:21:16 +0200] [24875] [INFO] Handling signal: term
+[2026-11-17 17:21:16 +0000] [24887] [INFO] Worker exiting (pid: 24887)
+[2026-11-17 17:21:16 +0000] [24882] [INFO] Worker exiting (pid: 24882)
+[2026-11-17 17:21:16 +0000] [24886] [INFO] Worker exiting (pid: 24886)
+[2026-11-17 19:21:17 +0200] [24875] [INFO] Shutting down: Master

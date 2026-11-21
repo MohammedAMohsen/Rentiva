@@ -141,6 +141,13 @@ class CustomUserViewSet(UserViewSet):
         response = Response(status=status.HTTP_204_NO_CONTENT)
         clear_refresh_cookie(response)
         clear_cart_cookie(response)
+        from apps.assistant.identity import clear_guest_cookie, resolve_guest_principal
+        from apps.assistant.retention import clear_guest
+
+        guest = resolve_guest_principal(request)
+        if guest:
+            clear_guest(guest)
+        clear_guest_cookie(response)
         return response
 
     @extend_schema(responses=inline_serializer(name="AccountClosureReview", fields={
@@ -237,19 +244,30 @@ class CustomUserViewSet(UserViewSet):
         description="Owned refresh session revoked and cookie cleared."
     )})
     @action(detail=False, methods=["POST"], url_path="logout")
+    @transaction.atomic
     def logout(self, request, **kwargs):
         enforce_csrf(request)
+        User.objects.select_for_update(no_key=True).get(pk=request.user.pk)
         serializer = LogoutSerializer(
             data={"refresh": read_refresh_cookie(request)}, context={"request": request}
         )
         serializer.is_valid(raise_exception=True)
         serializer.save()
+        from apps.assistant.retention import clear_account
+        clear_account(request.user)
         # 205 — "your state is stale, reset it".
         response = Response(
             {"detail": "Successfully logged out."}, status=status.HTTP_205_RESET_CONTENT
         )
         clear_refresh_cookie(response)
         clear_cart_cookie(response)
+        from apps.assistant.identity import clear_guest_cookie, resolve_guest_principal
+        from apps.assistant.retention import clear_guest
+
+        guest = resolve_guest_principal(request)
+        if guest:
+            clear_guest(guest)
+        clear_guest_cookie(response)
         return response
 
 

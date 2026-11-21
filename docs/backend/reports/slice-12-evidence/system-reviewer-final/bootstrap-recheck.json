@@ -1,0 +1,26 @@
+{
+  "command": "manage.py bootstrap_manager --email <synthetic-manager-email>",
+  "database": "rentiva_system_checks_5022e78a1722",
+  "attempts": [
+    {
+      "call": 1,
+      "exit_code": 0,
+      "elapsed_seconds": 2.286,
+      "stdout": "Initial manager granted to account 1; audit recorded."
+    },
+    {
+      "call": 2,
+      "exit_code": 1,
+      "elapsed_seconds": 2.385,
+      "stdout": "CommandError: Initial manager could not be granted; check account/state."
+    }
+  ],
+  "bootstrap_audits": 1,
+  "grants": [
+    "team.manage",
+    "settings.manage",
+    "catalog.manage",
+    "reports.view"
+  ],
+  "result": "passed"
+}

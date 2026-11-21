@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/s12_independent_review",
+  "database": "rentiva_review12_deadline_52dd8a7461",
+  "scope": "local isolated PostgreSQL lock-wait deadline; no external calls",
+  "request_still_waiting_after_21_seconds": true,
+  "request": {
+    "status": "accepted",
+    "turn_id": "ea449b79-436b-4342-ae0e-b896c63f197f",
+    "lease_remaining_seconds": 20.0,
+    "elapsed_seconds": 21.089
+  },
+  "disposable_database_removed": true
+}

@@ -29,6 +29,15 @@ class PrivateMonitoringTests(SimpleTestCase):
         self.assertFalse(options["send_default_pii"])
         self.assertFalse(options["include_local_variables"])
         self.assertEqual(options["max_request_body_size"], "never")
+        assistant = {
+            "request": {
+                "url": "https://local/api/v1/assistant/suggestions/",
+                "data": "private-task",
+            },
+            "exception": {"values": [{"type": "ValueError", "value": "private-task"}]},
+            "extra": {"body": "private-task"},
+        }
+        self.assertNotIn("private-task", repr(options["before_send"](assistant, {})))
         event = {
             "request": {
                 "headers": {"X-File-Reference": "private-header", "Authorization": "private-token"},

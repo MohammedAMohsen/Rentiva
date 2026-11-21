@@ -188,6 +188,8 @@ def close_account(actor, current_password):
         error.detail["blockers"] = blockers
         raise error
     now = timezone.now()
+    from apps.assistant.retention import clear_account
+    clear_account(owner, unlink=True)
     minimize_closed_account(owner, now)
     AuditEvent.objects.create(
         actor=owner,

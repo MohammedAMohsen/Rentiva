@@ -1,8 +1,119 @@
 # Stage 05 progress
 
-Updated 2026-11-16.
+Updated 2026-11-21.
 
-## Checkpoint
+## Current checkpoint — slice12 passed locally, publication pending, 2026-11-21
+
+The owner resumed the safe pause with “أكمل الشريحة12 من نقطة التوقف”.
+Implementation and the required independent slice and periodic01–12 reviews
+are complete locally. Both verdicts are **PASS**, with four distinct errors and
+two quality findings fixed and independently verified; none remain open.
+No production source changed during closure:301 gate hashes and the saved
+handoff patch match. The final seal covers315 source/config/contract files.
+
+- Implementer and both independent ten-command gates passed:605 tests per Axes
+  mode, two inherited default skips only. Strict schema/audit and all checks passed.
+- Periodic reviewer passed903/903 functional checks across01–12. Slice12's
+  implementer journey passed104 checks; both independent measured runtimes
+  passed360 checks and5 performance targets each, with30 categories.
+- System p95 search85.24/202.70ms, availability85.08/236.19ms (C1/C5), booking
+  during two slow fake calls266.53ms. Slice reviewer:91.94/209.88,98.45/193.46,
+  booking315.19ms;120/120 overlapping lease checks, query counts1/10 stable.
+- Frozen local evaluation passed7/7 acceptance:108/120 outcomes,76/80 held out.
+  These deterministic fixtures do not establish real-model quality.
+- Both reviewers verified runserver/Celery/18 Postman requests:68 checks each.
+  System continuation independently executed the exact manual CREATE/migrate/
+  seed/DROP guide and rejected the normal DB. Its injected HTTP lock refused
+  at20.034s without writes. Temporary DBs/processes/Redis were removed.
+- Interrupted/failed attempts remain explicitly preserved, never counted as pass.
+  The normal development DB is untouched.
+
+Remaining: scoped commit/push to existing private main, verify actual GitHub CI,
+record publication in the closing documentation commit and verify its CI, then
+stop before13 for owner review. No12 commit/push yet; baseline remains9b655fa.
+The first publication includes all five saved handoff edits without a preparation
+commit. Completed source gates need no repetition for status-only Markdown.
+
+Report: [slice12](reports/slice-12.md); final independent
+[slice review4](reviews/slice-12-review-4.md) and
+[periodic review](reviews/system-after-slice-12-review.md).
+Evidence: `reports/slice-12-evidence/closure-local/`, `reviewer-final/`,
+`reviewer-closure-audit.json`, `system-reviewer-final/`, `system-reviewer-closure/`.
+S12-D1–D5 remain local-only: no provider/SDK/key/spend or deployment.
+Real integration and website testing remain after06 completion and before07
+final documentation/readiness, after later provider/model/cost approval.
+
+## Product trace after local12 — both reviews passed
+
+This is the latest implementation map; older matrices below are dated historical
+checkpoints. Final gates and both independent review verdicts are complete; remote publication/CI evidence is pending.
+
+| Product area | Current owning slice and remaining boundary |
+|---|---|
+| Accounts, private optional avatar, staff grants, isolated closure | 01/09 implemented; browser avatar/fallback/cache lifecycle stays06. |
+| Published multi-sector catalog, direct search, comparison and packages | 02/03 implemented;12 adds joined-name matching and measured frozen search coverage. Public content completion stays13. |
+| Guest/account cart, reviewed quotes, customer/phone confirmation | 03/05 implemented; suggestions apply only through the same explicit customer cart API. |
+| Wallet, source-backed funding/corrections, refunds and reconciliation | 04–09 implemented locally; no live financial channel or commercial opening is implied. |
+| Booking changes, cancellation/no-show, operations and returns | 05–07 implemented with immutable revisions, source effects and physical-unit checks. |
+| Settlements, disputes and uncovered remainder | 08–09 implemented under isolated approved policy; human decisions remain required. |
+| Assigned support, private attachments, polling and actual-display receipts | 10 implemented; internal notes remain invisible to customers. |
+| Inbox/preferences, durable delivery attempts, reminders and independent recovery | 11 implemented; local fake channels only, real channels/operations remain later decisions. |
+| Assistant tools, quotas/accounting/privacy, validation and fallback | 12 implemented and independently reviewed locally; remote publication/CI pending. Frozen local fixtures do not prove real model language/quality/billing/retention. |
+| Complete portal/report/content/language/frontend cache contract | Partial through12; completion13 remains unstarted. |
+| Full integrated backend journey and stage06 handoff | 14 remains unstarted after13 and the required periodic review. |
+| Actual frontend/browser/PWA and launch/recovery | 06/07 unexecuted here; A17 belongs07. Real assistant integration is after06/before07 final documentation/readiness, separately approved. |
+
+| Governing rule / acceptance | Current evidence owners |
+|---|---|
+| Capacity and atomic effects (A1–A4) | rentals booking/capacity/operations/concurrency tests and isolated booking journeys; no assistant write tool. |
+| Source-backed money and saved agreements (A5–A8/A14) | wallet/refund/settlement and rental revision tests; all previous journeys remain regression gates. |
+| Isolation (A9) | per-resource tests across accounts/files/rentals/wallet/support/notifications plus assistant two-account/guest/shared-device tests. |
+| Server decision / assistant independence (A10) | assistant tests and frozen independent oracle: IDs/specifications/essential components/current price/capacity, failures and no domain mutation; ordinary booking under slow local fake. |
+| Committed notices, real-view receipts and recovery (A11/A12/A16) | support receipt tests, notifications dispatch/reminder tests and real Redis/worker/scanner journeys10/11. |
+| Isolated testing and commercial gate (A13/A15) | default-off isolated flags and existing server commercial-gate tests/journeys. No provider/deployment is part of local12. |
+| Deployment readiness/recovery (A17) | explicitly unexecuted stage07 obligation. |
+
+Remaining order is13, the periodic review after13/before14, then14/06/07. There
+is no identified new owner policy decision for local12; its confirmed deadline
+and benchmark/CI findings are implementation/verification repairs, not changed
+S12-D1–D5 criteria. The real-provider gate stays open.
+
+## Historical preparation checkpoint — before the authorized start
+
+The owner **accepted closure of slice 11 on 2026-11-16** and approved the amended
+[S12-D1–D5](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
+for **local-fake implementation and testing only**. The external trial and USD 10
+budget were expressly not approved; no external-provider connection or paid use
+is authorized, including a free/synthetic smoke test. Provider/model/settings/
+prices remain for later evaluation and independent approval. Local usage limits,
+privacy and evaluation cases are approved; do not ask for these decisions again.
+The [approval record](ARCHITECTURE-CHANGES.md#2026-11-16--local-only-slice-12-decisions-approved-and-handoff-prepared)
+and [slice 12 handoff](#slice-12-handoff) are ready. Stop before implementation;
+wait for the owner's new-session start instruction.
+
+The owner also approved the [real-assistant activation checkpoint](BUILD-PLAN.md#real-assistant-activation-checkpoint-after-stage-06):
+after completing06-frontend and before final documentation/readiness approval in
+07-launch. Slice12 must prepare the replaceable adapter interface and activation
+requirements; provider/model/settings/prices/access/cost approval, real integration,
+tests and the owner's website review happen at that later checkpoint. No current
+external trial or budget is authorized by scheduling it.
+
+Preparation changes only BUILD-PLAN.md, PROGRESS.md, ARCHITECTURE-CHANGES.md,
+PUBLICATION.md and the post-closure local tool card in reports/slice-11.md.
+Preserve all five local unstaged/uncommitted edits and include them in the
+**first successful slice 12 publication** under the standing gate/review/CI
+workflow; no standalone handoff commit/push. HEAD remains closing main `9b655fa`.
+No 12 start snapshot, code, migration, API contract, environment configuration,
+package installation, test suite, provider call or deployment has been made.
+
+Preparation verification on 2026-11-16: `git diff --check` passed, all new local
+link targets/anchors resolved, and all60 reviewed source hashes remained equal
+to the slice11 manifest. Only the five expected documentation files differ;
+the index is empty and no12 start JSON exists. Live main and closing CI were
+rechecked at `9b655fa`/success. No application test suite was rerun for this
+documentation-only handoff.
+
+### Accepted slice 11 closure evidence
 
 Slice 11 is complete locally and independently reviewed **passed** under the
 approved isolated S11-D1–D4. Both ten-command gates passed with 519 tests per mode
@@ -20,7 +131,11 @@ passed on that exact code checkpoint: both519-test modes, strict audit/schema an
 all11 isolated runtime journeys (799 executed checks). Publication evidence is in
 [PUBLICATION.md](PUBLICATION.md#slice-11-current-session). The following closing
 metadata commit records those results without changing the reviewed source; its
-remote ref/CI and the final clean worktree are verified before delivery. Stop before 12 for owner review; no deployment, live
+SHA is `9b655fa8f5b48467ffb494d6c3f219f2fa6508c6`;
+[closing CI43891984632](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43891984632)
+passed on that SHA. The remote ref and clean worktree were verified before the
+owner accepted closure. Stop before 12 pending policy approval and a new-session
+start instruction; no deployment, live
 provider, service installation or commercial opening.
 
 ### Historical preparation checkpoint
@@ -124,6 +239,114 @@ The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md
 Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`, equal to `origin/main` and the live remote main ref at that checkpoint. The initial completed slice was local/uncommitted under the earlier Git restriction. The owner's follow-up on 2026-11-08 authorizes publication now and automatically after every successful stage 05 slice. Code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` was pushed and passed GitHub CI; see [PUBLICATION.md](PUBLICATION.md) for immutable evidence and the following metadata-commit convention. Stage 04 documents remain the historical handoff. No deployment or live-provider activation ran.
 
 The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The [final slice gate](reports/slice-01-evidence/gate-accepted-final-results.json) passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. [Resumed runtime](reports/slice-01-evidence/runtime-resumed.json) passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the [slice report](reports/slice-01.md) for complete evidence and current review status.
+
+## Slice 12 handoff
+
+- **Accepted checkpoint:** the owner accepted 11 on 2026-11-16. Code `ffd0d3a`
+  and closing documentation `9b655fa` are published; closing
+  [CI43891984632](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43891984632)
+  succeeded. The [11 report](reports/slice-11.md) and
+  [independent review](reviews/slice-11-review-1.md) passed; all 15 findings are
+  closed. Baseline: 519 tests/mode (two inherited default Axes skips only), both
+  ten-command gates, local runtime118/12 measurements and independent138/12;
+  code CI passed all 11 journeys (799 executed checks). The 60-file source
+  manifest remains unchanged by this preparation. Do not restart 11 or repeat
+  its completed reviews; a periodic full-system review is due **after 12**, then
+  after13/before14. This handoff does not claim 12 has been implemented or passed.
+- **Approved scope:** read the full amended
+  [S12-D1–D5](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
+  and approval record, not this summary alone. Build a provider-neutral adapter,
+  deterministic controllable fake, read-only catalog/compatibility/price/
+  availability tools and isolated task sessions. Route:
+  `/api/v1/assistant/suggestions/`; existing catalog/cart/quote/booking routes
+  remain independent. Only the customer's explicit ordinary cart request applies
+  a suggestion. No financial/support/private-evidence tools or invented safety
+  advice. Missing compatibility facts require clarification, not confirmed fit.
+- **Limits/privacy:** guest3/min and10/day plus20/day per short-lived HMAC IP
+  key; account5/min and50/day; one in-flight turn/principal and two globally;
+  session30-minute idle/two-hour absolute/10-turn maximum; two fake rounds/four
+  read tools per turn;8,000 input/1,500 output tokens per simulated round and
+  40,000/8,000 per session. Turn deadline20s, simulated-round limit8s within it,
+  no automatic retries. Use atomic PostgreSQL counters and synthetic budget units,
+  with conservative reservations for missing/unknown fake usage. No USD tariff
+  or external spending allowance. Minimal structured task context only, no raw
+  transcript; purge expired context within one hour and clear on end/logout/
+  closure. Guest/IP keys≤48h, redacted telemetry30 days; closure removes identity
+  associations. Preserve the full plan's backup/restore/minimization safeguards.
+- **Local-only boundary:** no external connection, key request/use, provider
+  account/configuration change, paid/free trial, chosen model, vendor settings or
+  prices. The old named candidate and USD2/day/USD10 proposals are not approved.
+  A future provider is a replaceable integration boundary only; even an existing
+  key cannot enable external mode. No new dependency is approved. SDK/framework/
+  tokenizer/eval service/`pg_trgm` additions need an exact card and separate
+  approval. Measure PostgreSQL ranking/aliases before proposing an extension.
+- **Activation preparation and later checkpoint:** during local12, deliver the
+  adapter contracts/replacement interface and activation requirements in the
+  slice's local/API documentation and report: future configuration/secret
+  placeholders, tool/data permissions, quota/usage/error contracts, fallback and
+  disable/recovery behavior, and the untested provider/browser matrix. No live
+  implementation is claimed by this preparation. The owner scheduled real
+  activation **after06-frontend completion, before07-launch final documentation
+  and readiness approval**. At that point select/approve provider, model/settings
+  and cost, implement the integration, run real-provider/browser tests and obtain
+  the owner's review from the actual website. Close findings and update final
+  documents before website readiness/publication. Carry this required checkpoint through
+  Backend14 and06's handoff into07; local12 acceptance cannot close it. Full
+  requirements are in the [approved checkpoint](BUILD-PLAN.md#real-assistant-activation-checkpoint-after-stage-06).
+- **Light restart/reading:** use Backend §11 at
+  `/home/mohammed/MyFiles/Rentiva/05-backend/BACKEND-PROMPT.md`: this progress,
+  BUILD-PLAN.md and the current reading set, ARCHITECTURE-CHANGES.md, README,
+  CODE-STYLE.md, report11/review and its amended local tool card. The common reading
+  set remains `01-idea/`, the accepted account review and architecture
+  `02-access-and-security.md`, `03-data-model.md`, `13-frontend-contract.md`,
+  `16-traceability.md`. Slice-specific reference reads:
+  `06-rental-and-availability.md`, `12-search-ai-i18n-pwa.md`,
+  `14-infrastructure.md` and `adr/ADR-008-search-and-assistant.md` under the
+  read-only `/home/mohammed/MyFiles/Rentiva/03-architecture/output/`.
+  No periodic full reread is due at this start; perform the full scheduled review
+  after completing12.
+- **Source starting points:** `backend/apps/catalog/queries.py`/`validation.py`
+  for normalized published search/ranking, aliases/specifications/accessory and
+  essential-package data in its models/services; `rentals/availability.py`,
+  `quotes.py` and `cart.py` for current date/price/capacity and explicit customer
+  application. Assistant read tools must not create a cart/quote or mutate money
+  as a side effect of estimation. Read account authentication/logout/closure and
+  guest-cart isolation before adding task identity/cleanup. Existing grants,
+  commercial gates, quote expiry/revisions and confirmation locks remain binding.
+  Inspect current URLs/settings/OpenAPI and CI/scripts rather than assuming an
+  assistant already exists; exact implementation APIs/migrations belong in12.
+- **Local acceptance and evidence:** anonymous/two-customer/shared-device tests;
+  fabricated/private/unpublished IDs, untrusted task/catalog text, missing/wrong
+  specifications, essential-component loss, wrong prices and stale capacity;
+  concurrent quota/session resets, fake token/cost reservations and unknown usage;
+  simulated refusal/incomplete output/429/5xx/timeout/accounting outage; ordinary
+  booking under slow/failed fake calls. Freeze120 cases (photography/construction
+  ×ar/en,30 each),40 development/80 held out; use independent expected outcomes.
+  Measure actual PostgreSQL direct-search ranking and local query/p95 targets;
+  label fixture success, fake usage/cost and injected delays explicitly. Do not
+  describe these as evidence of real model language comprehension, useful
+  suggestions, latency, cost or provider retention. Keep those gates visibly
+  untested for the future separately approved provider stage.
+- **Runtime/review/publication:** after the actual start, run the full current
+  ten-command gate in both Axes modes with at least the inherited519 tests plus
+  meaningful additions, strict schema/audit and the appropriate real isolated
+  server/proxy/Postman/runtime journeys. Preserve the11 delivery/worker/scanner
+  and A16 recovery regression checks; do not use a live channel. Reviewers are
+  independently authorized across sessions and do not edit production code.
+  Obtain a complete §6.4 slice pass and the distinct full-system review due after12.
+  Then publish scoped code/tests/docs/evidence and these five saved handoff edits
+  to existing private main, verify remote and completed CI, deliver and stop
+  before13. No automatic provider activation or deployment.
+- **Git/start boundary:** current local/last verified live main is
+  `9b655fa8f5b48467ffb494d6c3f219f2fa6508c6`, with successful closing CI.
+  These five documentation edits are expected authorized work, not a dirty-source
+  defect; do not discard or separately commit them. At the actual authorized
+  start recheck Git/live main/CI and preserve the scoped handoff patch in the
+  normal slice-start evidence. Create `slice-12-start.json` only immediately
+  before authorized implementation, not during this preparation. No identified
+  local policy blocker remains; raise any new material decision before dependent
+  code. External selection/activation is deferred and does not block the local
+  slice. Stop here until the new-session instruction.
 
 ## Slice 11 handoff
 
@@ -535,3 +758,8 @@ values and providers retain their owning decisions.
 Remaining order is 12 assistant,13 portal/language/cache contract,14 complete
 journey and Backend handoff; full system reviews after 12 and after 13 before 14.
 Frontend 06 and launch 07 remain separately authorized stages; A17 belongs to07.
+The owner-approved real-assistant checkpoint is after06 completion and before07
+final documentation/readiness approval: provider/model/cost approval, actual
+integration/evaluation and the owner's website review remain required then.
+Slice12 prepares its adapter/activation documentation locally and leaves these
+external gates explicitly unexecuted for the06/07 handoff.

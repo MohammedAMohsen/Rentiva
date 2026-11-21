@@ -214,3 +214,37 @@ the live remote ref and GitHub Actions; use current main/Actions rather than a
 self-referential documentation SHA. Stop before12 for owner review.
 The four saved handoff edits are included in this first scoped slice commit; no standalone preparation commit is made. No deployment, provider
 activation, service installation or commercial opening.
+
+## Slice 11 owner acceptance and slice 12 policy review — 2026-11-16
+
+The owner accepted slice 11 after the documentation-only closing commit
+`9b655fa8f5b48467ffb494d6c3f219f2fa6508c6` matched live main and
+[closing CI43891984632](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43891984632)
+completed successfully. Git was clean at delivery; the 60 reviewed source hashes
+were unchanged. This acceptance does not start 12.
+
+The owner subsequently approved the amended
+[local-only S12-D1–D5](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
+and requested the [new-session handoff](PROGRESS.md#slice-12-handoff), then an
+explicit stop before implementation. The external trial/USD10 budget is not
+approved; model/provider/settings/prices remain open and every external-provider
+connection or paid use needs independent later approval. No local policy blocker
+remains for the fake-only slice.
+
+The owner instructed preserving all five local documentation edits (BUILD-PLAN.md,
+PROGRESS.md, ARCHITECTURE-CHANGES.md, PUBLICATION.md, reports/slice-11.md) and
+including them in the **first successful slice12 publication** under the standing
+full-gate, independent/periodic-review, scoped commit/push and completed-CI
+procedure. These edits remain unstaged/uncommitted; no standalone handoff
+commit/push, implementation baseline, code, test suite, provider call or deployment
+occurs here. The actual authorized start must recheck local/live main and closing
+CI, preserve the scoped handoff diff and only then create the slice12 start snapshot.
+
+The owner subsequently scheduled the [real-assistant activation checkpoint](BUILD-PLAN.md#real-assistant-activation-checkpoint-after-stage-06)
+after06-frontend completion and before07-launch final documentation/readiness
+approval. Local12 prepares the replaceable interface and activation requirements;
+provider/model/cost approval, actual integration/testing and the owner's website
+review remain future work at that checkpoint, before website publication. This does not
+authorize current provider access/spending or a separate preparation commit.
+Include this schedule with the same five saved local documents in the first
+successful12 publication.

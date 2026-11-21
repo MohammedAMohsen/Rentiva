@@ -66,6 +66,7 @@ api_patterns = [
     path("", include("apps.wallet.urls")),
     path("", include("apps.notifications.urls")),
     path("", include("apps.support.urls")),
+    path("", include("apps.assistant.urls")),
     # path("", include("apps.<yourapp>.urls")),
 ]
 

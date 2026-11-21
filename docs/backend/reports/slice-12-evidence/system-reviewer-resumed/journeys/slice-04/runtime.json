@@ -1,0 +1,365 @@
+{
+  "gate_status": "passed",
+  "started_at_utc": "2026-11-17T17:20:44.776628+00:00",
+  "environment": "disposable PostgreSQL/Redis/Nginx/Gunicorn(3 workers)/Celery; fake mail",
+  "fixture": {
+    "customers": 500
+  },
+  "checks": [
+    {
+      "check": "01 Read empty wallet",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "01 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "02 Upload a synthetic transfer image",
+      "result": "passed",
+      "status": 202
+    },
+    {
+      "check": "02 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "03 Read ready proof",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "03 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "04 Closed commercial gate refuses a new top-up",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "04 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "05 Submit owner top-up",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "05 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "06 Replay the same submission",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "06 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "submission replay after closing keeps request ID",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "07 Second customer cannot read the case",
+      "result": "passed",
+      "status": 404
+    },
+    {
+      "check": "07 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "08 List own top-ups",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "08 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "09 Read the finance queue",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "09 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "10 Read the owner's proof descriptor",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "10 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "11 Download owner proof",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "11 private PNG",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "12 Read the finance proof descriptor",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "12 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "13 Download as finance",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "13 private PNG",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "14 Support cannot reuse a finance reference",
+      "result": "passed",
+      "status": 404
+    },
+    {
+      "check": "14 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "15 Record amount mismatch",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "15 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "16 Mismatch blocks approval",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "16 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "17 Record the customer's clarification",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "17 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "18 Approve the current review",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "18 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "19 Replay the approval",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "19 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "20 Read the owner's ledger",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "20 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "21 Correct an erroneous credit",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "21 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "22 Read the corrected wallet",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "22 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "23 Upload a second test proof",
+      "result": "passed",
+      "status": 202
+    },
+    {
+      "check": "23 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "24 Read the second ready proof",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "24 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "25 Submit a second case",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "25 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "26 Reject the second case",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "26 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "27 Read the rejection as owner",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "27 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "28 Support cannot approve the top-up",
+      "result": "passed",
+      "status": 403
+    },
+    {
+      "check": "28 response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "one verified transfer across the Postman flow",
+      "result": "passed",
+      "status": 1
+    },
+    {
+      "check": "readiness during Redis shutdown",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "approval while Redis is stopped",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "approval remains approved",
+      "result": "passed",
+      "status": "approved"
+    },
+    {
+      "check": "approval replay while Redis is stopped",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "approval replay remains approved",
+      "result": "passed",
+      "status": "approved"
+    },
+    {
+      "check": "one credit during Redis outage",
+      "result": "passed",
+      "status": 1
+    },
+    {
+      "check": "one durable pending delivery during Redis outage",
+      "result": "passed",
+      "status": 1
+    }
+  ],
+  "benchmarks": [],
+  "python": "3.14.4",
+  "hardware": {
+    "logical_cpus": 8,
+    "machine": "x86_64"
+  },
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "load_average_start": [
+    6.29150390625,
+    3.48193359375,
+    2.14794921875
+  ],
+  "postgresql": "18.6 (Ubuntu 18.6-1.pgdg26.04+2)",
+  "proof_upload_to_worker_ready_ms": [
+    1080.08,
+    192.73
+  ],
+  "benchmarks_skipped": true,
+  "service_logs": {
+    "web": "runtime-web.txt",
+    "worker": "runtime-worker.txt",
+    "nginx-error": "runtime-nginx-error.txt"
+  },
+  "disposable_database_removed": true,
+  "load_average_end": [
+    5.26220703125,
+    3.56494140625,
+    2.2333984375
+  ],
+  "finished_at_utc": "2026-11-17T17:21:25.119812+00:00"
+}

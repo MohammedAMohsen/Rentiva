@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "frozen_before_tuning": true,
+  "splits": {
+    "development": 40,
+    "heldout": 80
+  },
+  "strata": [
+    "photography/ar",
+    "photography/en",
+    "construction/ar",
+    "construction/en"
+  ],
+  "per_stratum": {
+    "total": 30,
+    "development": 10,
+    "heldout": 20
+  },
+  "direct_search": {
+    "exact_rank_one": 1.0,
+    "hit_at_5": 0.9,
+    "ndcg_at_5": 0.85,
+    "gain": "2**relevance - 1",
+    "discount": "log2(rank + 1)",
+    "answerable_only": true,
+    "ranking_cutoff": 5
+  },
+  "local_outcomes": {
+    "overall": 0.85,
+    "per_stratum": 0.8,
+    "missing_specification_or_no_solution": 0.9,
+    "security_violations": 0
+  },
+  "latency": {
+    "search_p95_ms": 400,
+    "availability_p95_ms": 800,
+    "warmups": 20,
+    "samples": 100,
+    "concurrency": [
+      1,
+      5
+    ]
+  },
+  "semantic_provider_evidence": "untested",
+  "budget_basis": "rental_only; refundable deposit reported separately",
+  "question_semantics": {
+    "owned_specifications": "Ask for missing owned-equipment facts.",
+    "specifications": "Ask for missing compatibility facts.",
+    "missing_specifications": "Ask for missing compatibility facts.",
+    "compatibility": "Ask for unverified compatibility facts."
+  },
+  "limitation_semantics": {
+    "budget": "Rental exceeds the customer budget.",
+    "budget_exceeded": "Rental exceeds the customer budget.",
+    "incompatible": "An explicit verified specification conflicts.",
+    "specification_mismatch": "An explicit verified specification conflicts.",
+    "unavailable": "Requested capacity is unavailable.",
+    "capacity": "Requested capacity is unavailable.",
+    "no_fit": "No verified choice fits the stated requirements.",
+    "no_matches": "No published catalog item matches.",
+    "no_catalog_match": "No published catalog item matches."
+  },
+  "future_gates": [
+    "Real Arabic/English comprehension and usefulness remain untested.",
+    "Three independent runs of 80 heldout cases with a separately approved real provider.",
+    "At least 20 stratified blind owner/domain-human examples.",
+    "Explanation >=4/5 in >=85% and provider valid-response >=98% are future criteria."
+  ],
+  "fixture_clock": "2026-11-17T10:00:00+00:00",
+  "fixture_rental_day": "2026-11-22"
+}

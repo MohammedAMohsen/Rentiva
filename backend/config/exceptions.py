@@ -56,7 +56,7 @@ def api_exception_handler(exc, context):
             view,
             getattr(request, "method", "?"),
             getattr(request, "path", "?"),
-            exc_info=True,
+            exc_info=not getattr(request, "path", "").startswith("/api/v1/assistant/"),
         )
         # In development, hand it back to Django so its debug page shows the
         # traceback and the query log, instead of one flat sentence.

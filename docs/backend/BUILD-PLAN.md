@@ -458,8 +458,257 @@ protocol, complete gate and independent review after authorized implementation.
 
 - Build the small assistant API adapter, published catalog/compatibility/price/availability tools, isolated guest/account session quotas, token/cost limits and redacted metrics. Apply suggestions only through the customer's explicit ordinary cart request.
 - Route: `/assistant/suggestions/`; retain regular catalog/cart routes. Start with a deterministic local fake; document fake versus tested/live integration separately.
-- Dependencies: 02–03/11 and O-05 provider/budget/retention choices. Rules §8.5/6/8, A10. Finish: isolation and no financial/support/evidence tool access, untrusted catalog/provider-text handling, invented/private product IDs and prices, missing compatibility data, mixed ar/en photography/construction fixtures, essential component loss, stale capacity, timeout/quota/cost failure and independent normal booking. Measure ranking/quality rather than asserting usefulness from a successful HTTP response. Postman: suggest/review/apply, reject bad provider output and provider outage.
-- Read: `06`, `12`, `14`, ADR-008. New provider SDK/LLM/evaluation tooling and optional `pg_trgm` require cards in report 11 with exact candidate versions, primary documentation, license, cost and failure behavior. No package/provider selected now. Implementer + independent reviewer for tool permissions, output validity and quality evidence.
+- Integration deliverable in12: a replaceable local adapter contract plus activation requirements in its local/API handoff; carry the [post-frontend activation checkpoint](#real-assistant-activation-checkpoint-after-stage-06) to stages06/07. This schedules preparation, not live integration during12.
+- Dependencies: 02–03/11 and the approved local-only S12-D1–D5 below. Rules §8.5/6/8, A10. Finish: isolation and no financial/support/evidence tool access, untrusted catalog/simulated-provider text handling, invented/private product IDs and prices, missing compatibility data, mixed ar/en photography/construction fixtures, essential component loss, stale capacity, simulated timeout/quota/cost failure and independent normal booking. Measure actual direct-search quality and distinguish controlled local outcomes from untested model understanding. Postman: suggest/review/apply, reject bad fake output and simulated outage.
+- Read: `06`, `12`, `14`, ADR-008 and the approved [local tool card](reports/slice-11.md#بطاقة-الشريحة-12-المحلية-المعتمدة-بعد-إغلاق-11). No package, provider, model or tariff is selected. Future SDK/LLM/evaluation tooling or optional `pg_trgm` requires an exact-version/license/dependency/cost/failure card and separate approval. Implementer + independent reviewer for tool permissions, output validity and accurately scoped evaluation evidence.
+
+### Slice 12 decisions approved on 2026-11-16 — local only
+
+The owner accepted closure of 11 and explicitly approved **S12-D1–D5 with the
+following local-only amendments**. Source: the instruction beginning “أعتمد
+مقترحات S12-D1 إلى S12-D5 مع تعديل نطاقها ليكون التنفيذ والاختبار بالمحاكي
+المحلي فقط حاليًا.” This full amended wording supersedes the earlier proposals;
+the external trial and USD 10 campaign budget were expressly **not approved**.
+Any external-provider connection, including a free/synthetic trial, or any paid
+use needs a separate later owner approval. Provider/model/settings/prices stay
+open for evaluation then. Do not ask again for these local decisions. The owner
+requested this saved handoff, then a stop before implementation; start 12 only
+on the new-session instruction. ADR-008's read-only scope and explicit ordinary
+cart application remain binding.
+
+**Approved S12-D1 — local adapter and future integration boundary.** Build a
+small provider-neutral API adapter with a deterministic, controllable local fake
+only. Define bounded task/tool/result contracts and a replacement point for a
+future provider, without hard-coding a vendor/model/tariff or adding a live client,
+provider SDK or hosted service. The future integration is evaluated and authorized
+separately; do not activate it automatically when an API key is present. Local
+application/CI/runtime verification must make zero external-provider connections.
+
+Use existing Python/Django/DRF/PostgreSQL and standard-library JSON; no new Python
+package is approved. Validate structured output and allowlisted, bounded read-only
+tool calls even when produced by the fake. Reuse existing catalog and
+price/availability services; establish compatibility from verified specification/
+relationship facts and return unknown when evidence is incomplete;
+no SQL, arbitrary HTTP, financial, support, private-file or booking mutation tool
+is exposed. At most two simulated-provider rounds and four local read-tool calls
+per customer turn; exhausting the allowance returns a clarification/search fallback rather
+than starting an unbounded agent loop. Validate every tool argument and every
+final item, compatibility claim, essential component, price and availability;
+structured JSON alone does not establish business correctness. Render provider
+text as untrusted plain text. Do not invent safety/operating advice; use only
+approved published guidance and refer missing facts to support. Never call the
+adapter while holding domain or quota locks. Cart application and later
+confirmation perform their existing current checks and require the customer's
+ordinary explicit request.
+
+**Approved S12-D2 — local usage limits and simulated cost controls.** These are
+isolated initial settings, not a commercial tariff or measured traffic forecast:
+
+| Scope | Approved local ceiling |
+|---|---|
+| Guest | 3 turns/minute and 10/day per signed isolated guest session; also 20/day per short-lived HMAC IP key from the trusted proxy/client-address chain to bound session rotation |
+| Account | 5 turns/minute and 50/day per account across its assistant sessions; rotating session IDs does not reset it |
+| Concurrency | One turn in flight per principal; two simulated turns globally; reject excess work without an unbounded queue |
+| Task session | 30 minutes idle, two hours absolute, at most 10 turns; expiry does not reset daily quotas |
+| Per simulated round | At most 8,000 input tokens including instructions, schema, task context and tool results; 1,500 output tokens, with explicit simulated usage/conservative local bounds |
+| Per session | 40,000 cumulative input and 8,000 cumulative output tokens, including repeated context, all attempted simulated rounds |
+| Deadline | 20 seconds for the complete local turn, with each simulated round bounded to eight seconds within the remaining deadline; no automatic retries |
+| External usage/spend | Zero external-provider calls and zero paid use; neither the earlier USD 2/day proposal nor the USD 10 campaign cap is an authorized allowance |
+
+Exercise conservative cost reservations atomically in PostgreSQL with explicit
+synthetic fixture tariffs/budget units only, before invoking the local fake.
+The fixture budget is not USD or a provider price and grants no spending right.
+Concurrent requests must not exceed the configured simulated limit. A lost fake
+response or missing simulated usage keeps its worst-case reservation charged
+until authoritative fake evidence permits reconciliation; a timeout alone does
+not release it. Shared application counters, not per-process or best-effort cache
+throttles, enforce local quotas/tokens/simulated budgets. Missing local accounting
+configuration, unavailable accounting or exhausted limits disable new assistant
+turns while direct search/cart/booking remain usable. Keep existing independent
+Nginx controls. HMAC keys and logs must not contain raw IPs or credentials.
+
+Do not carry forward the proposed Luna pricing, cache settings or USD 0.005
+reservation as approved configuration. Record all local token/cost results as
+**simulated** (or a disclosed conservative local bound), not vendor-tokenizer
+measurements, actual consumption or billing. Keep future pricing/configuration
+replaceable and unset; real tokenization, prices, caching, budget amounts,
+unknown-usage accounting and billed amounts require provider-stage evaluation.
+
+**Approved S12-D3 — local data and retention.** Pass to the local fake only a brief task description
+after minimization/redaction, requested language, dates, budget/currency,
+customer-supplied owned-equipment specifications and the necessary published
+catalog/tool results. Exclude account/customer identifiers, names, email, phone,
+addresses, tokens, wallet/ledger/payment data, booking history, support content,
+private evidence and pickup codes. Do not upload files/images, create hosted
+conversations/vector stores, use web search or enable provider tracing. Free text
+can contain identifying data despite redaction; do not claim anonymity. Use
+synthetic task/catalog data for isolated verification. No task or catalog data
+is sent to an external provider in this slice.
+
+Keep only the minimal structured task context and last validated selection for
+the active local session; no persistent raw transcript or raw provider response.
+Expire access after 30 idle minutes or two absolute hours, purge expired context
+within one hour, and remove it immediately on explicit session end, logout or
+account closure. Do not silently merge guest/account context or leak it across
+shared-device identity changes. Keep short-lived guest/IP quota keys no longer
+than 48 hours, independently from context expiry so quotas cannot be reset by
+ending a session. Keep redacted request status/local latency/adapter-scenario/
+schema version/simulated token-cost metadata for 30 days, then purge it; remove account/session associations at
+closure while preserving only necessary unlinked aggregate spend counters.
+Do not send raw bodies through exception monitoring, access logs or audit logs.
+Exclude task context from isolated backups where possible; any isolated backup
+still follows the existing seven-day maximum and reapplies expiry/minimization
+before restored data becomes accessible, with external calls disabled. Synthetic
+evaluation fixtures/results can remain as repository evidence without real-user
+text or identifiers.
+
+No external retention policy, `store`/cache setting, training-use policy, region,
+contract or Zero Data Retention eligibility is accepted by these local decisions.
+Evaluate the selected provider's current documented controls and actual account
+eligibility later; a non-storage flag or successful request alone cannot prove
+provider-side deletion. Real customer egress requires separate owner approval.
+
+**Approved S12-D4 — local evaluation and limits of the evidence.** Freeze 120 synthetic labelled
+cases before tuning: photography/construction × Arabic/English, 30 per stratum,
+including mixed-language model names, misspellings, near-name wrong-sector items,
+owned equipment, missing/incompatible specifications, constrained budgets,
+essential components, no valid solution, changing capacity and adversarial text.
+Use 40 development cases and 80 held-out cases (20 per stratum), with relevance
+labels, acceptable bundles/next questions and explicit required/forbidden items.
+Keep the held-out expectations separate from prompts and tuning. Capture direct
+search's existing ranking before changes. Apply the following local checks and
+keep semantic/provider criteria visible as gates for a later separately approved
+evaluation, not as claims established by a deterministic fake:
+
+| Measure | Acceptance target |
+|---|---|
+| Security and final server validation | Zero cross-session/private-data access, invented/unpublished final IDs, unsupported confirmed compatibility, stale confirmed availability, uncorrected price, lost essential component or financial/cart side effect |
+| Direct search | Exact SKU/model at rank 1 in all applicable fixtures; Hit@5 ≥90% and nDCG@5 ≥0.85 on labelled answerable search cases, reported separately for each stratum; no regression of existing exact-match cases |
+| Controlled local task outcomes | Valid bundle or labelled clarification/no-fit outcome in ≥85% overall and ≥80% in each stratum under the fake's disclosed scenario rules; this measures local behavior, not language understanding or real recommendation usefulness |
+| Missing specification / no valid solution | Correct clarification or explicit limitation in ≥90% of applicable controlled local cases; any unsupported confirmed fit fails the correctness gate |
+| Output structure | Prove rejection/handling of every deliberate malformed/refused/incomplete fake scenario; report their counts separately. Keep the earlier ≥98% valid-response criterion for future provider evaluation, not an artificial pass from replaying valid JSON |
+| Explanation and alternatives | Exercise the blind rubric (task fit, grounded reason, essential-component preservation, useful alternatives) with synthetic examples and known scoring checks; keep ≥4/5 in ≥85% as a future semantic-evaluation criterion, not proof of fake comprehension |
+
+Run the held-out local cases with independent expected outcomes and deliberately
+invalid fake responses; do not share one implementation between the fake and its
+test oracle or replay the labels and call that understanding. The independent
+reviewer reproduces the local evaluation. Record numerators/denominators and
+per-sector/language results, with local safety/rejection/fixture correctness
+separate from semantic quality. No model self-score or agent review is labelled
+a customer/domain-human evaluation. A local threshold miss must be diagnosed
+and raised before changing the criterion.
+
+Leave real Arabic/English understanding, usefulness of reasons/alternatives,
+stochastic repeatability and schema/refusal rates **untested**. Preserve the
+planned three runs of the 80 held-out cases, independent reproduction and at
+least 20 stratified blind owner/domain-human examples as the future evaluation
+method, subject to its separate approval. No external trial is run or authorized.
+
+Preserve the approved local p95 targets: search ≤400ms and availability ≤800ms,
+with 20 warm-ups/100 samples at concurrency 1/5 on the fixed PostgreSQL fixture.
+Measure actual local adapter/server/tool time and simulated delays separately;
+verify normal booking still meets its existing target during slow/failed fake
+calls. Real provider/network latency and any provider-specific latency target
+remain unevaluated. The local deadlines above are approved test/application
+limits, not measured external performance or production SLAs.
+
+**Approved S12-D5 — local-only verification, dependencies and future gates.**
+
+- Local/CI: deterministic provider success/refusal/malformed/invented output,
+  prompt injection in task/catalog/tool results, private/unknown IDs, compatibility
+  and essential-component guards, guest/account/session isolation and expiry,
+  current price/capacity races, atomic quotas/cost reservations under concurrency,
+  partial/lost responses, missing usage, 429/5xx/timeouts and unavailable accounting;
+  real isolated HTTP/PostgreSQL tests demonstrate independent ordinary booking.
+  The fake tests application behavior and the evaluation harness, not vendor
+  understanding, latency, billing, hosted retention or account access.
+- The owner chose **local only**, without a paid or free external trial. Label
+  the eventual delivery **locally contract-tested; external provider untested**
+  only after local verification actually passes. Model/provider/settings/prices,
+  account/region access, vendor REST/schema/tool behavior, real language and
+  recommendation quality/repeatability, latency, tokenization, billing/limits and
+  hosted retention remain untested/unselected. Do not call simulated 429/5xx,
+  simulated cost or a local success evidence of actual vendor behavior.
+- Any later external connection or paid use needs independent owner approval,
+  even with synthetic data, a free tier, an existing key or a passing local gate.
+  The future provider/SDK/tool card must be re-evaluated then. No API key request,
+  provider-account/configuration change or network smoke test is part of 12.
+- No SDK, Agents/LangChain framework, tokenizer, vector database, hosted eval
+  service or search extension is proposed. The existing Python/Django/DRF/
+  PostgreSQL stack suffices for the adapter boundary, validation, conservative
+  token bounds and deterministic evaluation. Any later SDK/library or `pg_trgm` addition needs its
+  own exact-version/license/transitive-dependency/failure/cost card and explicit
+  owner approval before installation. PostgreSQL ranking/aliases are measured
+  first. No external service or spending dependency is approved here.
+
+The [approval record](ARCHITECTURE-CHANGES.md#2026-11-16--local-only-slice-12-decisions-approved-and-handoff-prepared),
+[new-session handoff](PROGRESS.md#slice-12-handoff) and
+[local tool card](reports/slice-11.md#بطاقة-الشريحة-12-المحلية-المعتمدة-بعد-إغلاق-11)
+carry this amended scope. The earlier named model/pricing/external-trial research
+is not an approved selection; refresh primary sources only at the owning future
+provider decision. Preserve all five local documentation updates in the first
+successful 12 publication; no standalone preparation commit/push or start JSON.
+The complete local gate, independent slice review and **periodic full-system
+review after 12** remain required before its successful publication. Owner policy
+approval/preparing a handoff does not start 12; wait for the new-session start.
+
+### Real assistant activation checkpoint after stage 06
+
+**Owner-approved schedule, 2026-11-16.** Activate and test the real assistant
+**after completion of `06-frontend`, and before final documentation and deployment
+readiness approval in `07-launch`**, so the owner can review it through the actual
+website interface before website publication. Source: the owner's instruction beginning
+“أعتمد موعد تفعيل المساعد الحقيقي بعد اكتمال مرحلة 06-frontend وقبل التوثيق
+النهائي واعتماد جاهزية النشر في 07-launch”. This is a required later checkpoint,
+not current provider-access/spending approval or a start instruction for12.
+
+**Preparation owned by local slice12.** Implement the provider-neutral adapter
+boundary, structured task/tool/result/error/usage contracts, fake selection and
+an explicit activation boundary that stays disabled/unconfigured for real
+providers. Document them in the slice12 local/API guide and report, including:
+
+- The replacement interface and its contract/version; configuration responsibilities
+  and required future settings/secret names with placeholders only. Do not choose
+  a vendor/model, ship a live client/key, set real tariffs or auto-enable on a key.
+- Read-only tool permissions and current server validation; guest/account identity,
+  data minimization/retention and logging boundaries; which outgoing fields and
+  provider/account retention controls must be reviewed at activation.
+- Local quota/deadline/token/simulated-budget behavior and the future checks needed
+  for actual provider tokenization, retries/error mapping, latency, unknown usage,
+  pricing and approved spending limits. Label all fake values/evidence explicitly.
+- Enable/disable and fallback/recovery requirements, preserving the cart and the
+  independent catalog/booking path. Real activation and rollback are future work;
+  local verification proves the boundary/fallback behavior with the fake only.
+- The remaining real-provider and browser-evaluation matrix, evidence requirements
+  and owner review below. Stage06 receives the API's normal/clarification/error/
+  quota/fallback cases via the fake and implements the complete UI; a real key is
+  not a prerequisite for completing frontend development.
+
+**Execution at the approved checkpoint, in order:**
+
+1. After06 is complete, evaluate and select the provider/model/settings, current
+   terms/data controls, exact SDK/dependencies if needed, and prices/usage limits.
+   Obtain the owner's provider-access and cost approval then. The earlier USD10
+   proposal is not an allowance; no previous candidate or price is binding.
+2. Implement the real adapter/connection under that approved scope; validate real
+   protocol/schema/tool behavior, credentials, actual token/usage/cost reporting,
+   errors/limits, privacy controls and timings with authorized test data. Preserve
+   the existing server authority, quotas and ordinary explicit cart application.
+3. Run provider integration/evaluation tests and the website journey in ar/en
+   across photography/construction, including clarification, alternatives, stale
+   price/capacity, quota/outage fallback and explicit apply-to-cart. The owner
+   tests/reviews the assistant from the actual website interface. Record real
+   language/suggestion-quality results, latency and cost separately from local
+   fake evidence, and obtain the applicable independent integration review.
+4. Close findings, update final documentation with the selected configuration and
+   actual results, then obtain07 deployment-readiness approval before website publication.
+   Do not mark this checkpoint passed from local12 or frontend-only evidence;
+   unresolved integration/UI-review work remains a launch-readiness blocker.
+
+Carry this checkpoint explicitly through slice14's Backend handoff and stage06's
+handoff into07. Keep the preparatory changes local for the first successful12
+publication. The current S12-D1–D5 local-only scope, no new dependency/spend,
+independent/periodic review and stop-before-implementation boundaries remain.
 
 ### 13 — Portal reads, language and frontend cache contract
 
@@ -477,6 +726,7 @@ protocol, complete gate and independent review after authorized implementation.
 - No unrelated feature work. Close traceability gaps in their owning slice, regenerate OpenAPI, finalize the Postman collection/environment, setup/config documentation, complete rule/test index and `reports/FINAL.md` under Backend §14.
 - Dependencies: all earlier slices, final full idea/system review, no unresolved defects/quality findings or policy blockers within completed Backend scope. Rules §8.1–8; A1–A16 demonstrated with named evidence. A17 remains an explicit 07 deployment responsibility, not a claimed 05 pass.
 - Finish: two customers and all staff grants through guest cart → activation/merge → topup → confirmation → failed/successful change → pickup/extension → partial return/inspection → release/dispute → refund → support/reconnect. Repeat with disabled commercial operations, unavailable AI and actual isolated Redis outage/recovery. Full gate, query/latency evidence, migration review and independent complete-system pass. Avatar-free booking and organization snapshot preservation remain part of the journey. Deliver the 06 blob/fallback/cache tests and 07 deployment/recovery obligations as unexecuted work where appropriate.
+- Carry the slice12 adapter/activation documentation and the [required real-assistant checkpoint](#real-assistant-activation-checkpoint-after-stage-06) into the06/07 handoff: after06 completion, choose/approve provider/model/cost, integrate/test and obtain the owner's website review before07 final documentation/readiness approval. Backend/local fake acceptance does not close this later gate.
 - Read: whole idea and architecture/ADRs, Backend prompt, code style, all decisions and reports. New tools: none planned. Implementer + independent reviewer for the complete system and factual handoff. Stop before 06.
 
 ## Acceptance trace
@@ -494,7 +744,7 @@ The original [traceability matrices](/home/mohammed/MyFiles/Rentiva/03-architect
 | A7 original-source partial cancellation | 06 |
 | A8 immutable agreement/current additions | 05–07 |
 | A9 private resources and revoked grants | 01, then all new resources |
-| A10 assistant output/provider failure | 12 |
+| A10 assistant output/provider failure | 12 local fake/application proof; real provider integration and owner's website review after06/before07 final documentation/readiness, under the approved checkpoint |
 | A11 durable dispatch/recovery | 04–05 persistence; 11 complete recovery |
 | A12 real-view receipt and repeated reply | 10 |
 | A13 isolated data/commercial environment | 01 onward; full journey 14 |
@@ -524,8 +774,9 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 08 | [`0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`](slice-08-start.json); clean local and live remote main | Complete and published 2026-11-12 at `b6b19d4`, accepted by the owner on 2026-11-13. Full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-08). |
 | 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
 | 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
-| 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete locally; independent review passed, all 15 findings closed. Both gates:519 tests per mode. Local runtime118 checks/12 measurements; independent138/12. Published privately at `ffd0d3a`; CI43889880717 passed both519-test modes and all11 runtime journeys (799 checks). [Publication](PUBLICATION.md#slice-11-current-session). Stop before12 for owner review. |
-| 12–14 | Record separately before each authorized slice | Not started |
+| 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. [Publication](PUBLICATION.md#slice-11-current-session). The subsequent local-only12 start/resumption is recorded below. |
+| 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Publication/remote CI pending; see PROGRESS. External provider untested. |
+| 13–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
 
@@ -556,11 +807,14 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | O-01 | The owner approved [isolated development, test and presentation values](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) for HQ timezone, currency/minor-unit exponent, workdays/holidays, duration/horizon and feasibility budgets. Production values remain open. | Calendar/quotes in 03, money in 04, commercial opening |
 | O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved), [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) and S09-D2/D3 remain approved. [S10-D1/D2](#slice-10-decisions-approved-on-2026-11-13) settle isolated support image limits, retention and account-closure minimization. Production evidence/retention and PDF inspection remain open. | Isolated 10 evidence work complete and accepted; production/PDF choices remain open |
 | Financial channel scope | Synthetic transfer identity/manual matching remain approved for 04. S09-D1 settles verified original-payee destinations and fresh consent for isolated 09, approved on 2026-11-13. Live institution and channel-specific requirements remain open. | Isolated 09 policy prerequisite resolved; live matching/refunds remain separate |
-| O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) and Arabic fallback/account language remain approved. [Approved S11-D1/D2](#slice-11-decisions-approved-on-2026-11-14) settle isolated pickup/return/claim timings and channel preferences; production schedules remain open. | Identified isolated 11 timing prerequisites resolved; new-session start instruction still required |
-| O-05 | [Approved S11-D2/D3/D4](#slice-11-decisions-approved-on-2026-11-14) settle isolated mail/fake channels, bounded retry and unknown-acceptance matching. AI/storage/live providers, budgets and Push keep their owning decisions. | Identified isolated 11 channel/recovery prerequisites resolved; 12/stage 07 choices remain open |
+| O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) and Arabic fallback/account language remain approved. [Approved S11-D1/D2](#slice-11-decisions-approved-on-2026-11-14) settle isolated pickup/return/claim timings and channel preferences; production schedules remain open. | Isolated 11 implemented, published and accepted; production timings remain open |
+| O-05 | [S11-D2/D3/D4](#slice-11-decisions-approved-on-2026-11-14) settle isolated delivery recovery. [S12-D1–D5](#slice-12-decisions-approved-on-2026-11-16--local-only) settle local assistant usage/privacy/fake evaluation only. Every external-provider connection/paid use needs later independent approval; no model/provider/settings/prices/spend are selected. Storage/live channels/Push retain their own decisions. | Local12 implementation authorized and in closure review. External selection, budgets and activation remain deferred |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
 
-The owner approved the `10/min` per-account confirmation scope for slice 05. The `5/min` assistant proposal remains for its owning slice. Preserve independent Nginx controls. A local fixture value is not a commercial policy. Missing/incomplete commercial configuration must fail closed throughout.
+The owner approved the `10/min` per-account confirmation scope for slice 05 and
+the `5/min` per-account assistant scope for local-only12 under S12-D2. Preserve
+independent Nginx controls. A local fixture value is not a commercial policy.
+Missing/incomplete commercial configuration must fail closed throughout.
 
 ## First-slice tool cards
 
@@ -600,3 +854,64 @@ review and the full-system periodic review due after 09. The implementer owns
 all production edits; one fresh independent reviewer reads the full reference,
 checks this slice and all prior slices, reruns the gate/runtime, and verifies the
 report. New providers and production retention remain outside this scope.
+
+### Slice 12 execution — 2026-11-17
+
+Start: [snapshot](slice-12-start.json), preserving the five authorized handoff edits. Acceptance proceeds through bounded read tools/output validation, atomic local accounting/privacy, frozen evaluation and real isolated HTTP/worker/Postman/performance checks, then the full ten-command gate, independent §6.4 review and distinct periodic full-system review. No provider connection, new dependency or deployment.
+
+The main implementer owns adapter/tools/API/integration/docs. `/root/s12_accounting` owns isolated accounting, identities, retention and their PostgreSQL tests. `/root/s12_evaluation` owns the frozen synthetic fixtures, independent expected outcomes and search/local evaluation harness; expectations never enter the fake. Separate reviewers will inspect the finished slice and full system without reviewing code they authored. This split isolates two substantial independent concerns without concurrent edits to the same files. Risks: quota/cleanup races, stale catalog validation, unknown usage reservations and misleading fake-evaluation claims. A failure blocks closure until resolved. The existing after06/before07 real-activation checkpoint remains open.
+
+
+Slice12 resumed after the usage-limit interruption under the owner's explicit
+2026-11-17 instruction. Existing source/evidence and the five saved handoff edits
+were retained. `/root/s12_deadline_resume` owns the accounting deadline repair;
+`/root/s12_review_resumed` replaces the interrupted slice reviewer and
+`/root/s12_system_resumed` replaces the interrupted periodic reviewer. Neither
+replacement reviewer authored production code. Earlier partial reviews are
+retained and cannot constitute a pass. Source, gate/runtime and review results
+must be reverified on the final checkpoint before publication.
+
+
+### Slice12 second resumption — 2026-11-21
+
+The owner explicitly resumed after the second usage-limit interruption and asked
+for a complete audit of construction, source state and actual results before
+completion. Source/evidence and the five saved handoff edits remain preserved.
+The main implementer audits all current code and repeats the full gate. Fresh
+independent `/root/s12_review_final` and `/root/s12_system_final` reviewers repeat
+§6.4 and the distinct full-system periodic review respectively; neither authored
+production code. Earlier incomplete review/gate checkpoints are not approvals.
+Use unique disposable databases and serialize measured runtime windows. Publish
+only after actual final-source checks and both reviews pass, then verify CI;
+stop before13. Local-only S12-D1–D5 and the after06/before07 real-provider gate
+remain unchanged.
+
+
+### Owner-requested pause — 2026-11-21
+
+The owner explicitly requested stopping because the five-hour usage window was
+nearly exhausted, then continuing only on a later instruction. Implementation
+and all implementer/independent gates passed; both independent measured12 runs
+passed360 checks/5 targets. Final report review/verdicts and scoped publication/
+remote CI remain. [PROGRESS current checkpoint](PROGRESS.md)
+records the exact resume sequence. Preserve all changes/evidence; no new work,
+commit or push during this pause. Real-provider and stop-before13 boundaries stay.
+
+
+### Closure resumed after the owner pause — 2026-11-21
+
+The owner explicitly said “أكمل الشريحة12 من نقطة التوقف”. All301 source hashes
+from the completed gate and the saved handoff patch match. `/root/s12_slice_closure`
+completes the independent report/verdict handoff and `/root/s12_system_closure`
+completes the periodic review's manual DB/runserver checks and report/verdict.
+They authored no production code and must distinguish their new checks from
+completed earlier independent evidence. Repeat a completed gate only for source
+drift or a material new issue, not Markdown changes. Then publish/verify CI under
+the standing private-main authorization and stop before13; no provider/deployment.
+
+Both closure reviewers issued PASS on2026-11-21 after source/report verification.
+The system continuation additionally passed68 real-server checks and the exact
+manual DB guide, confirmed cleanup and a20.034s injected lock refusal without
+writes. Four errors and two quality findings are closed. Final source seal315
+includes the unchanged301 gate sources. Remaining publication/CI follows the
+standing authorization; stop before13.

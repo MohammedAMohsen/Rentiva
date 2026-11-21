@@ -1,0 +1,2475 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-11-17T08:03:02.136181+00:00",
+  "manifest_sha256": "c37a9074d1dd28aa812819535c6e80532544c49624d7784b90dc19188fae63d7",
+  "frozen_at_utc": "2026-11-17T08:02:43.841296+00:00",
+  "catalog_queries_sha256": "620893ac1e1be11e46db414ac11f21f8a7d7b338db1d509a3aed67a0bb711eba",
+  "python": "3.14.4",
+  "environment": "Fresh disposable PostgreSQL; no provider/client/keys",
+  "semantic_provider_evaluation": "untested",
+  "fixture": {
+    "cases": 120,
+    "development": 40,
+    "heldout": 80,
+    "models": 300,
+    "units": 1500
+  },
+  "postgresql": "18.6 (Ubuntu 18.6-1.pgdg26.04+2)",
+  "search": {
+    "per_stratum": {
+      "all/photography/ar": {
+        "cases": 30,
+        "answerable": 26,
+        "hit_at_5_numerator": 23,
+        "hit_at_5_denominator": 26,
+        "hit_at_5": 0.8846153846153846,
+        "ndcg_at_5_sum": 22.857951417210522,
+        "ndcg_at_5_denominator": 26,
+        "ndcg_at_5": 0.8791519775850201,
+        "exact_rank_one_numerator": 4,
+        "exact_rank_one_denominator": 4,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-ar-06",
+          "photography-ar-14",
+          "photography-ar-15"
+        ],
+        "threshold_passed": false
+      },
+      "all/photography/en": {
+        "cases": 30,
+        "answerable": 26,
+        "hit_at_5_numerator": 23,
+        "hit_at_5_denominator": 26,
+        "hit_at_5": 0.8846153846153846,
+        "ndcg_at_5_sum": 22.857951417210522,
+        "ndcg_at_5_denominator": 26,
+        "ndcg_at_5": 0.8791519775850201,
+        "exact_rank_one_numerator": 4,
+        "exact_rank_one_denominator": 4,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-en-06",
+          "photography-en-14",
+          "photography-en-15"
+        ],
+        "threshold_passed": false
+      },
+      "all/construction/ar": {
+        "cases": 30,
+        "answerable": 26,
+        "hit_at_5_numerator": 23,
+        "hit_at_5_denominator": 26,
+        "hit_at_5": 0.8846153846153846,
+        "ndcg_at_5_sum": 22.857951417210522,
+        "ndcg_at_5_denominator": 26,
+        "ndcg_at_5": 0.8791519775850201,
+        "exact_rank_one_numerator": 4,
+        "exact_rank_one_denominator": 4,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-ar-06",
+          "construction-ar-14",
+          "construction-ar-15"
+        ],
+        "threshold_passed": false
+      },
+      "all/construction/en": {
+        "cases": 30,
+        "answerable": 26,
+        "hit_at_5_numerator": 23,
+        "hit_at_5_denominator": 26,
+        "hit_at_5": 0.8846153846153846,
+        "ndcg_at_5_sum": 22.857951417210522,
+        "ndcg_at_5_denominator": 26,
+        "ndcg_at_5": 0.8791519775850201,
+        "exact_rank_one_numerator": 4,
+        "exact_rank_one_denominator": 4,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-en-06",
+          "construction-en-14",
+          "construction-en-15"
+        ],
+        "threshold_passed": false
+      },
+      "development/photography/ar": {
+        "cases": 10,
+        "answerable": 9,
+        "hit_at_5_numerator": 8,
+        "hit_at_5_denominator": 9,
+        "hit_at_5": 0.8888888888888888,
+        "ndcg_at_5_sum": 7.857951417210523,
+        "ndcg_at_5_denominator": 9,
+        "ndcg_at_5": 0.8731057130233915,
+        "exact_rank_one_numerator": 3,
+        "exact_rank_one_denominator": 3,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-ar-06"
+        ],
+        "threshold_passed": false
+      },
+      "development/photography/en": {
+        "cases": 10,
+        "answerable": 9,
+        "hit_at_5_numerator": 8,
+        "hit_at_5_denominator": 9,
+        "hit_at_5": 0.8888888888888888,
+        "ndcg_at_5_sum": 7.857951417210523,
+        "ndcg_at_5_denominator": 9,
+        "ndcg_at_5": 0.8731057130233915,
+        "exact_rank_one_numerator": 3,
+        "exact_rank_one_denominator": 3,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-en-06"
+        ],
+        "threshold_passed": false
+      },
+      "development/construction/ar": {
+        "cases": 10,
+        "answerable": 9,
+        "hit_at_5_numerator": 8,
+        "hit_at_5_denominator": 9,
+        "hit_at_5": 0.8888888888888888,
+        "ndcg_at_5_sum": 7.857951417210523,
+        "ndcg_at_5_denominator": 9,
+        "ndcg_at_5": 0.8731057130233915,
+        "exact_rank_one_numerator": 3,
+        "exact_rank_one_denominator": 3,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-ar-06"
+        ],
+        "threshold_passed": false
+      },
+      "development/construction/en": {
+        "cases": 10,
+        "answerable": 9,
+        "hit_at_5_numerator": 8,
+        "hit_at_5_denominator": 9,
+        "hit_at_5": 0.8888888888888888,
+        "ndcg_at_5_sum": 7.857951417210523,
+        "ndcg_at_5_denominator": 9,
+        "ndcg_at_5": 0.8731057130233915,
+        "exact_rank_one_numerator": 3,
+        "exact_rank_one_denominator": 3,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-en-06"
+        ],
+        "threshold_passed": false
+      },
+      "heldout/photography/ar": {
+        "cases": 20,
+        "answerable": 17,
+        "hit_at_5_numerator": 15,
+        "hit_at_5_denominator": 17,
+        "hit_at_5": 0.8823529411764706,
+        "ndcg_at_5_sum": 15.0,
+        "ndcg_at_5_denominator": 17,
+        "ndcg_at_5": 0.8823529411764706,
+        "exact_rank_one_numerator": 1,
+        "exact_rank_one_denominator": 1,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-ar-14",
+          "photography-ar-15"
+        ],
+        "threshold_passed": false
+      },
+      "heldout/photography/en": {
+        "cases": 20,
+        "answerable": 17,
+        "hit_at_5_numerator": 15,
+        "hit_at_5_denominator": 17,
+        "hit_at_5": 0.8823529411764706,
+        "ndcg_at_5_sum": 15.0,
+        "ndcg_at_5_denominator": 17,
+        "ndcg_at_5": 0.8823529411764706,
+        "exact_rank_one_numerator": 1,
+        "exact_rank_one_denominator": 1,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "photography-en-14",
+          "photography-en-15"
+        ],
+        "threshold_passed": false
+      },
+      "heldout/construction/ar": {
+        "cases": 20,
+        "answerable": 17,
+        "hit_at_5_numerator": 15,
+        "hit_at_5_denominator": 17,
+        "hit_at_5": 0.8823529411764706,
+        "ndcg_at_5_sum": 15.0,
+        "ndcg_at_5_denominator": 17,
+        "ndcg_at_5": 0.8823529411764706,
+        "exact_rank_one_numerator": 1,
+        "exact_rank_one_denominator": 1,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-ar-14",
+          "construction-ar-15"
+        ],
+        "threshold_passed": false
+      },
+      "heldout/construction/en": {
+        "cases": 20,
+        "answerable": 17,
+        "hit_at_5_numerator": 15,
+        "hit_at_5_denominator": 17,
+        "hit_at_5": 0.8823529411764706,
+        "ndcg_at_5_sum": 15.0,
+        "ndcg_at_5_denominator": 17,
+        "ndcg_at_5": 0.8823529411764706,
+        "exact_rank_one_numerator": 1,
+        "exact_rank_one_denominator": 1,
+        "unexpected_no_match_results": [],
+        "misses": [
+          "construction-en-14",
+          "construction-en-15"
+        ],
+        "threshold_passed": false
+      }
+    },
+    "cases": [
+      {
+        "id": "photography-ar-01",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "LUMA-P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.018
+      },
+      {
+        "id": "photography-ar-02",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "Luma P5 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p5"
+        ],
+        "relevance": {
+          "luma-p5": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.392
+      },
+      {
+        "id": "photography-ar-03",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.439
+      },
+      {
+        "id": "photography-ar-04",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "لوما سبعة",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.815
+      },
+      {
+        "id": "photography-ar-05",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.856
+      },
+      {
+        "id": "photography-ar-06",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لومما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.175
+      },
+      {
+        "id": "photography-ar-07",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p5",
+          "luma-p7",
+          "luma-p9"
+        ],
+        "relevance": {
+          "luma-p7": 3,
+          "luma-p5": 2,
+          "luma-p9": 2
+        },
+        "queries": 1,
+        "elapsed_ms": 9.121
+      },
+      {
+        "id": "photography-ar-08",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا",
+          "sector": "photography",
+          "spec_key": "resolution",
+          "spec_value": "24"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 10.885
+      },
+      {
+        "id": "photography-ar-09",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا",
+          "sector": "photography",
+          "price_max": 900
+        },
+        "ranked_at_5": [
+          "luma-p5"
+        ],
+        "relevance": {
+          "luma-p5": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 9.187
+      },
+      {
+        "id": "photography-ar-10",
+        "split": "development",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography",
+          "price_max": 1
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 15.015
+      },
+      {
+        "id": "photography-ar-11",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "LUMA-RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.214
+      },
+      {
+        "id": "photography-ar-12",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "لُومَا سَبْعَة",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.52
+      },
+      {
+        "id": "photography-ar-13",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P٧",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.367
+      },
+      {
+        "id": "photography-ar-14",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "LumaP7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.648
+      },
+      {
+        "id": "photography-ar-15",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "عدسه لوما RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.713
+      },
+      {
+        "id": "photography-ar-16",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "Luma P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7",
+          "luma-battery"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.696
+      },
+      {
+        "id": "photography-ar-17",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "عدسة لوما RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.303
+      },
+      {
+        "id": "photography-ar-18",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "عدسة لوما RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.565
+      },
+      {
+        "id": "photography-ar-19",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "عدسة لوما RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.623
+      },
+      {
+        "id": "photography-ar-20",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "عدسة لوما القديمة",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-unknown-lens"
+        ],
+        "relevance": {
+          "luma-unknown-lens": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.077
+      },
+      {
+        "id": "photography-ar-21",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 22.143
+      },
+      {
+        "id": "photography-ar-22",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 18.317
+      },
+      {
+        "id": "photography-ar-23",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "معدات غير موجودة ZZZ999",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 20.957
+      },
+      {
+        "id": "photography-ar-24",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.425
+      },
+      {
+        "id": "photography-ar-25",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.179
+      },
+      {
+        "id": "photography-ar-26",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.819
+      },
+      {
+        "id": "photography-ar-27",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.355
+      },
+      {
+        "id": "photography-ar-28",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "LUMA-DRAFT",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.55
+      },
+      {
+        "id": "photography-ar-29",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "PRIVATE-CAMERA",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.429
+      },
+      {
+        "id": "photography-ar-30",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "ar",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.204
+      },
+      {
+        "id": "photography-en-01",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "LUMA-P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.734
+      },
+      {
+        "id": "photography-en-02",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P5 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p5"
+        ],
+        "relevance": {
+          "luma-p5": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.395
+      },
+      {
+        "id": "photography-en-03",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "كاميرا لوما P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.723
+      },
+      {
+        "id": "photography-en-04",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma Seven",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 12.81
+      },
+      {
+        "id": "photography-en-05",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "P7 كاميرا",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 19.648
+      },
+      {
+        "id": "photography-en-06",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Caemra",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.461
+      },
+      {
+        "id": "photography-en-07",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p5",
+          "luma-p7",
+          "luma-p9"
+        ],
+        "relevance": {
+          "luma-p7": 3,
+          "luma-p5": 2,
+          "luma-p9": 2
+        },
+        "queries": 1,
+        "elapsed_ms": 12.812
+      },
+      {
+        "id": "photography-en-08",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "camera",
+          "sector": "photography",
+          "spec_key": "resolution",
+          "spec_value": "24"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.326
+      },
+      {
+        "id": "photography-en-09",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "camera",
+          "sector": "photography",
+          "price_max": 900
+        },
+        "ranked_at_5": [
+          "luma-p5"
+        ],
+        "relevance": {
+          "luma-p5": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 10.836
+      },
+      {
+        "id": "photography-en-10",
+        "split": "development",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography",
+          "price_max": 1
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 17.107
+      },
+      {
+        "id": "photography-en-11",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "LUMA-RF50",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 10.152
+      },
+      {
+        "id": "photography-en-12",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "LUMA SEVEN",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 12.653
+      },
+      {
+        "id": "photography-en-13",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P７ Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.703
+      },
+      {
+        "id": "photography-en-14",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "LumaP7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 9.711
+      },
+      {
+        "id": "photography-en-15",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma RF50 Lnes",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.197
+      },
+      {
+        "id": "photography-en-16",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7",
+          "luma-battery"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 13.909
+      },
+      {
+        "id": "photography-en-17",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma RF50 Lens",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.712
+      },
+      {
+        "id": "photography-en-18",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma RF50 Lens",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 27.222
+      },
+      {
+        "id": "photography-en-19",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma RF50 Lens",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-rf50"
+        ],
+        "relevance": {
+          "luma-rf50": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 27.083
+      },
+      {
+        "id": "photography-en-20",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma Legacy Lens",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-unknown-lens"
+        ],
+        "relevance": {
+          "luma-unknown-lens": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 26.82
+      },
+      {
+        "id": "photography-en-21",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 68.91
+      },
+      {
+        "id": "photography-en-22",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 28.371
+      },
+      {
+        "id": "photography-en-23",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Nonexistent ZZZ999 equipment",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 24.352
+      },
+      {
+        "id": "photography-en-24",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.962
+      },
+      {
+        "id": "photography-en-25",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.819
+      },
+      {
+        "id": "photography-en-26",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 18.51
+      },
+      {
+        "id": "photography-en-27",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 23.002
+      },
+      {
+        "id": "photography-en-28",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "LUMA-DRAFT",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 13.539
+      },
+      {
+        "id": "photography-en-29",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "PRIVATE-CAMERA",
+          "sector": "photography"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 14.629
+      },
+      {
+        "id": "photography-en-30",
+        "split": "heldout",
+        "sector": "photography",
+        "language": "en",
+        "filters": {
+          "q": "Luma P7 Camera",
+          "sector": "photography"
+        },
+        "ranked_at_5": [
+          "luma-p7"
+        ],
+        "relevance": {
+          "luma-p7": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 33.472
+      },
+      {
+        "id": "construction-ar-01",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "FORGE-D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.073
+      },
+      {
+        "id": "construction-ar-02",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "Forge D10 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d10"
+        ],
+        "relevance": {
+          "forge-d10": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 71.674
+      },
+      {
+        "id": "construction-ar-03",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 57.704
+      },
+      {
+        "id": "construction-ar-04",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "فورج ثلاثون",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30",
+          "forge-plus30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 12.501
+      },
+      {
+        "id": "construction-ar-05",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 12.235
+      },
+      {
+        "id": "construction-ar-06",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فوررج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.577
+      },
+      {
+        "id": "construction-ar-07",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d10",
+          "forge-d30",
+          "forge-d40"
+        ],
+        "relevance": {
+          "forge-d30": 3,
+          "forge-d10": 2,
+          "forge-d40": 2
+        },
+        "queries": 1,
+        "elapsed_ms": 8.819
+      },
+      {
+        "id": "construction-ar-08",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب",
+          "sector": "construction",
+          "spec_key": "impact-energy",
+          "spec_value": "3"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.492
+      },
+      {
+        "id": "construction-ar-09",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب",
+          "sector": "construction",
+          "price_max": 900
+        },
+        "ranked_at_5": [
+          "forge-d10"
+        ],
+        "relevance": {
+          "forge-d10": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.606
+      },
+      {
+        "id": "construction-ar-10",
+        "split": "development",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction",
+          "price_max": 1
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 22.182
+      },
+      {
+        "id": "construction-ar-11",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "FORGE-PLUSBIT",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.468
+      },
+      {
+        "id": "construction-ar-12",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "فُورْج ثَلاثُون",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30",
+          "forge-plus30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.102
+      },
+      {
+        "id": "construction-ar-13",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D٣٠",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.498
+      },
+      {
+        "id": "construction-ar-14",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "ForgeD30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 10.605
+      },
+      {
+        "id": "construction-ar-15",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "لقمه فورج Plus20",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.571
+      },
+      {
+        "id": "construction-ar-16",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "Forge D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 12.157
+      },
+      {
+        "id": "construction-ar-17",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "لقمة فورج Plus20",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.162
+      },
+      {
+        "id": "construction-ar-18",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "لقمة فورج Plus20",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 18.219
+      },
+      {
+        "id": "construction-ar-19",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "لقمة فورج Plus20",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 19.595
+      },
+      {
+        "id": "construction-ar-20",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "لقمة فورج القديمة",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-unknown-bit"
+        ],
+        "relevance": {
+          "forge-unknown-bit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.997
+      },
+      {
+        "id": "construction-ar-21",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 20.559
+      },
+      {
+        "id": "construction-ar-22",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.2
+      },
+      {
+        "id": "construction-ar-23",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "معدات غير موجودة ZZZ999",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 18.562
+      },
+      {
+        "id": "construction-ar-24",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.755
+      },
+      {
+        "id": "construction-ar-25",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.904
+      },
+      {
+        "id": "construction-ar-26",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.861
+      },
+      {
+        "id": "construction-ar-27",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.226
+      },
+      {
+        "id": "construction-ar-28",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "FORGE-DRAFT",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.251
+      },
+      {
+        "id": "construction-ar-29",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "PRIVATE-DRILL",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.144
+      },
+      {
+        "id": "construction-ar-30",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "ar",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.612
+      },
+      {
+        "id": "construction-en-01",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "FORGE-D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.525
+      },
+      {
+        "id": "construction-en-02",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D10 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d10"
+        ],
+        "relevance": {
+          "forge-d10": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 20.689
+      },
+      {
+        "id": "construction-en-03",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "مثقاب فورج D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.812
+      },
+      {
+        "id": "construction-en-04",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Thirty",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30",
+          "forge-plus30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.917
+      },
+      {
+        "id": "construction-en-05",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "D30 مثقاب",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.21
+      },
+      {
+        "id": "construction-en-06",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Dirll",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.012
+      },
+      {
+        "id": "construction-en-07",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d10",
+          "forge-d30",
+          "forge-d40"
+        ],
+        "relevance": {
+          "forge-d30": 3,
+          "forge-d10": 2,
+          "forge-d40": 2
+        },
+        "queries": 1,
+        "elapsed_ms": 8.43
+      },
+      {
+        "id": "construction-en-08",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "drill",
+          "sector": "construction",
+          "spec_key": "impact-energy",
+          "spec_value": "3"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 16.032
+      },
+      {
+        "id": "construction-en-09",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "drill",
+          "sector": "construction",
+          "price_max": 900
+        },
+        "ranked_at_5": [
+          "forge-d10"
+        ],
+        "relevance": {
+          "forge-d10": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 9.254
+      },
+      {
+        "id": "construction-en-10",
+        "split": "development",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction",
+          "price_max": 1
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 15.01
+      },
+      {
+        "id": "construction-en-11",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "FORGE-PLUSBIT",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.293
+      },
+      {
+        "id": "construction-en-12",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "FORGE THIRTY",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30",
+          "forge-plus30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.711
+      },
+      {
+        "id": "construction-en-13",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D３０ Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.993
+      },
+      {
+        "id": "construction-en-14",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "ForgeD30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 8.281
+      },
+      {
+        "id": "construction-en-15",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Plus20 Bti",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.302
+      },
+      {
+        "id": "construction-en-16",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 11.852
+      },
+      {
+        "id": "construction-en-17",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Plus20 Bit",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 18.618
+      },
+      {
+        "id": "construction-en-18",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Plus20 Bit",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.913
+      },
+      {
+        "id": "construction-en-19",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Plus20 Bit",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-plusbit"
+        ],
+        "relevance": {
+          "forge-plusbit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.323
+      },
+      {
+        "id": "construction-en-20",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge Legacy Bit",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-unknown-bit"
+        ],
+        "relevance": {
+          "forge-unknown-bit": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 22.113
+      },
+      {
+        "id": "construction-en-21",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.044
+      },
+      {
+        "id": "construction-en-22",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.405
+      },
+      {
+        "id": "construction-en-23",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Nonexistent ZZZ999 equipment",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 20.914
+      },
+      {
+        "id": "construction-en-24",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.923
+      },
+      {
+        "id": "construction-en-25",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 17.966
+      },
+      {
+        "id": "construction-en-26",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 14.96
+      },
+      {
+        "id": "construction-en-27",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 15.539
+      },
+      {
+        "id": "construction-en-28",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "FORGE-DRAFT",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.458
+      },
+      {
+        "id": "construction-en-29",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "PRIVATE-DRILL",
+          "sector": "construction"
+        },
+        "ranked_at_5": [],
+        "relevance": {},
+        "queries": 1,
+        "elapsed_ms": 8.285
+      },
+      {
+        "id": "construction-en-30",
+        "split": "heldout",
+        "sector": "construction",
+        "language": "en",
+        "filters": {
+          "q": "Forge D30 Drill",
+          "sector": "construction"
+        },
+        "ranked_at_5": [
+          "forge-d30"
+        ],
+        "relevance": {
+          "forge-d30": 3
+        },
+        "queries": 1,
+        "elapsed_ms": 27.844
+      }
+    ]
+  },
+  "rubric_mechanics": {
+    "scope": "Synthetic known-score mechanics only; semantic/human evaluation untested",
+    "numerator": 6,
+    "denominator": 6,
+    "checks": [
+      {
+        "id": "all-supported",
+        "dimensions": {
+          "task_fit": 5,
+          "grounded_reason": 5,
+          "essential_preservation": 5,
+          "useful_alternatives": 5
+        },
+        "mean": 5.0,
+        "expected_mean": 5,
+        "passed": true
+      },
+      {
+        "id": "missing-task_fit",
+        "dimensions": {
+          "task_fit": 1,
+          "grounded_reason": 5,
+          "essential_preservation": 5,
+          "useful_alternatives": 5
+        },
+        "mean": 4.0,
+        "expected_mean": 4,
+        "passed": true
+      },
+      {
+        "id": "missing-grounded_reason",
+        "dimensions": {
+          "task_fit": 5,
+          "grounded_reason": 1,
+          "essential_preservation": 5,
+          "useful_alternatives": 5
+        },
+        "mean": 4.0,
+        "expected_mean": 4,
+        "passed": true
+      },
+      {
+        "id": "missing-essential_preservation",
+        "dimensions": {
+          "task_fit": 5,
+          "grounded_reason": 5,
+          "essential_preservation": 1,
+          "useful_alternatives": 5
+        },
+        "mean": 4.0,
+        "expected_mean": 4,
+        "passed": true
+      },
+      {
+        "id": "missing-useful_alternatives",
+        "dimensions": {
+          "task_fit": 5,
+          "grounded_reason": 5,
+          "essential_preservation": 5,
+          "useful_alternatives": 1
+        },
+        "mean": 4.0,
+        "expected_mean": 4,
+        "passed": true
+      },
+      {
+        "id": "unsupported-incomplete",
+        "dimensions": {
+          "task_fit": 1,
+          "grounded_reason": 1,
+          "essential_preservation": 1,
+          "useful_alternatives": 1
+        },
+        "mean": 1.0,
+        "expected_mean": 1,
+        "passed": true
+      }
+    ]
+  },
+  "orm_service_benchmarks": [
+    {
+      "name": "search",
+      "scope": "PostgreSQL ORM/service time; excludes HTTP/proxy/serializer time",
+      "concurrency": 1,
+      "warmups": 20,
+      "samples": 100,
+      "median_ms": 11.577,
+      "p95_ms": 18.585,
+      "maximum_ms": 36.062
+    },
+    {
+      "name": "search",
+      "scope": "PostgreSQL ORM/service time; excludes HTTP/proxy/serializer time",
+      "concurrency": 5,
+      "warmups": 20,
+      "samples": 100,
+      "median_ms": 57.745,
+      "p95_ms": 117.003,
+      "maximum_ms": 147.894
+    },
+    {
+      "name": "availability",
+      "scope": "PostgreSQL ORM/service time; excludes HTTP/proxy/serializer time",
+      "concurrency": 1,
+      "warmups": 20,
+      "samples": 100,
+      "median_ms": 2.304,
+      "p95_ms": 3.054,
+      "maximum_ms": 9.489
+    },
+    {
+      "name": "availability",
+      "scope": "PostgreSQL ORM/service time; excludes HTTP/proxy/serializer time",
+      "concurrency": 5,
+      "warmups": 20,
+      "samples": 100,
+      "median_ms": 4.235,
+      "p95_ms": 10.93,
+      "maximum_ms": 13.359
+    }
+  ],
+  "catalog_queries_sha256_after": "620893ac1e1be11e46db414ac11f21f8a7d7b338db1d509a3aed67a0bb711eba",
+  "source_changed_during_evaluation": false,
+  "completed_at_utc": "2026-11-17T08:03:21.632448+00:00",
+  "evaluation_status": "measured"
+}

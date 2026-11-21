@@ -1,0 +1,30 @@
+[2026-11-17 19:20:31 +0200] [24389] [INFO] Starting gunicorn 26.2.0
+[2026-11-17 19:20:31 +0200] [24389] [INFO] Listening at: http://127.0.0.1:45443 (24389)
+[2026-11-17 19:20:31 +0200] [24389] [INFO] Using worker: sync
+[2026-11-17 19:20:31 +0200] [24398] [INFO] Booting worker with pid: 24398
+[2026-11-17 19:20:31 +0200] [24399] [INFO] Booting worker with pid: 24399
+[2026-11-17 19:20:31 +0200] [24400] [INFO] Booting worker with pid: 24400
+[2026-11-17 19:20:32 +0200] [24389] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [17/Nov/2026:17:20:33 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:17:20:33 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [17/Nov/2026:17:20:35 +0000] "GET /api/v1/catalog/alpha-7/?start_date=2026-11-19&end_date=2026-11-19 HTTP/1.0" 200 443 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:35 +0000] "POST /api/v1/cart/quote/ HTTP/1.0" 401 89 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:35 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1431 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:35 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 403 59 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:35 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:36 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1522 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/auth/jwt/create/ HTTP/1.0" 200 312 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "GET /api/v1/cart/ HTTP/1.0" 200 1706 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 409 1799 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 200 2165 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 200 2165 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/cart/quote/ HTTP/1.0" 201 2147 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "GET /api/v1/quotes/f85def63-3c8f-4a53-a71b-75e3616dc1cc/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "GET /api/v1/quotes/f85def63-3c8f-4a53-a71b-75e3616dc1cc/ HTTP/1.0" 200 2147 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1435 "-" "curl/8.18.0"
+127.0.0.1 - - [17/Nov/2026:17:20:37 +0000] "POST /api/v1/cart/quote/ HTTP/1.0" 409 1224 "-" "curl/8.18.0"
+[2026-11-17 19:20:38 +0200] [24389] [INFO] Handling signal: term
+[2026-11-17 17:20:38 +0000] [24398] [INFO] Worker exiting (pid: 24398)
+[2026-11-17 17:20:38 +0000] [24399] [INFO] Worker exiting (pid: 24399)
+[2026-11-17 17:20:38 +0000] [24400] [INFO] Worker exiting (pid: 24400)
+[2026-11-17 19:20:39 +0200] [24389] [INFO] Shutting down: Master

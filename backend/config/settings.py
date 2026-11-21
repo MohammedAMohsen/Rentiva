@@ -123,7 +123,24 @@ INSTALLED_APPS = [
     'apps.wallet',
     'apps.notifications',
     'apps.support',
+    'apps.assistant',
 ]
+
+# This enables only the local contract simulator. No setting or key selects a live provider.
+ISOLATED_ASSISTANT = env_bool('ISOLATED_ASSISTANT')
+ASSISTANT_ACCOUNTING = None
+if ISOLATED_ASSISTANT:
+    import json
+    try:
+        ASSISTANT_ACCOUNTING = json.loads(os.getenv('ASSISTANT_ACCOUNTING', 'null'))
+    except (ValueError, TypeError):
+        ASSISTANT_ACCOUNTING = None
+ASSISTANT_TRUSTED_PROXIES = tuple(env_list('ASSISTANT_TRUSTED_PROXIES'))
+ASSISTANT_FAKE_SCENARIO = os.getenv('ASSISTANT_FAKE_SCENARIO', 'default')
+try:
+    ASSISTANT_FAKE_DELAY = min(60, max(0, float(os.getenv('ASSISTANT_FAKE_DELAY', '0'))))
+except ValueError:
+    ASSISTANT_FAKE_DELAY = 0
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -587,6 +604,8 @@ if SENTRY_DSN and not DEBUG and not TESTING:
     import sentry_sdk
     from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 
+    from apps.assistant.monitoring import scrub_assistant_event
+
     sentry_sdk.init(
         dsn=SENTRY_DSN,
         # Fraction of requests recorded for timing. 1.0 until traffic is real.
@@ -596,8 +615,10 @@ if SENTRY_DSN and not DEBUG and not TESTING:
         send_default_pii=False,
         include_local_variables=False,
         max_request_body_size='never',
+        before_send=scrub_assistant_event,
         event_scrubber=EventScrubber(
             denylist=[*DEFAULT_DENYLIST, REFRESH_COOKIE_NAME, GUEST_CART_COOKIE_NAME,
+                      'rentiva_assistant_guest',
                       'x-file-reference',
                       'download_reference', 'reference', 'storage_key', 'source_key'],
             recursive=True,
@@ -638,6 +659,11 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["refund_action"] = "20/min"
 
 CELERY_BEAT_SCHEDULE["scan-refund-attempts"] = {
     "task": "apps.wallet.tasks.scan_refund_attempts", "schedule": crontab(minute="*/5"),
+}
+
+CELERY_BEAT_SCHEDULE["purge-local-assistant-data"] = {
+    "task": "apps.assistant.tasks.purge_assistant_data",
+    "schedule": 600.0,
 }
 
 # Approved isolated support policy; production hours and evidence remain unconfigured.

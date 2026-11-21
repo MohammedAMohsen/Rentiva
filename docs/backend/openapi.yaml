@@ -4,6 +4,80 @@ info:
   version: 1.0.0
   description: Rentiva endpoints
 paths:
+  /api/v1/assistant/sessions/end/:
+    post:
+      operationId: assistant_sessions_end_create
+      tags:
+      - assistant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionEndRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SessionEndRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SessionEndRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnded'
+          description: ''
+  /api/v1/assistant/suggestions/:
+    post:
+      operationId: assistant_suggestions_create
+      tags:
+      - assistant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuggestionRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SuggestionRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SuggestionRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggestionResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggestionResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggestionResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggestionResponse'
+          description: ''
   /api/v1/auth/csrf/:
     get:
       operationId: auth_csrf_retrieve
@@ -8587,6 +8661,15 @@ components:
       - pickup_at
       - prepared_at
       - revision
+    OwnedEquipmentRequest:
+      type: object
+      properties:
+        specifications:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 80
     PackageComponent:
       type: object
       properties:
@@ -11032,6 +11115,21 @@ components:
           default: false
       required:
       - body
+    SessionEndRequest:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+      required:
+      - session_id
+    SessionEnded:
+      type: object
+      properties:
+        ended:
+          type: boolean
+      required:
+      - ended
     SetPasswordRetype:
       type: object
       properties:
@@ -12006,6 +12104,172 @@ components:
       description: |-
         * `open` - open
         * `closed` - closed
+    SuggestedItem:
+      type: object
+      properties:
+        model:
+          type: string
+        quantity:
+          type: integer
+        names: {}
+        daily_minor:
+          type: string
+          nullable: true
+        rent_minor:
+          type: string
+          nullable: true
+        deposit_minor:
+          type: string
+          nullable: true
+        price_version:
+          type: integer
+          nullable: true
+        availability:
+          type: string
+        compatibility:
+          type: string
+        reason:
+          type: string
+      required:
+      - availability
+      - compatibility
+      - daily_minor
+      - deposit_minor
+      - model
+      - names
+      - price_version
+      - quantity
+      - reason
+      - rent_minor
+    SuggestionRequestLanguageEnum:
+      enum:
+      - ar
+      - en
+      type: string
+      description: |-
+        * `ar` - ar
+        * `en` - en
+    SuggestionRequestRequest:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        task:
+          type: string
+          minLength: 1
+          maxLength: 600
+        query:
+          type: string
+          maxLength: 150
+        language:
+          allOf:
+          - $ref: '#/components/schemas/SuggestionRequestLanguageEnum'
+          default: ar
+        sector:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        package:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        budget_minor:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        currency:
+          type: string
+          minLength: 1
+          pattern: ^[A-Z]{3}$
+        owned:
+          type: array
+          items:
+            $ref: '#/components/schemas/OwnedEquipmentRequest'
+        required_specs:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 80
+      required:
+      - task
+    SuggestionResponse:
+      type: object
+      properties:
+        contract:
+          type: string
+        mode:
+          type: string
+        session_id:
+          type: string
+          format: uuid
+          nullable: true
+        status:
+          type: string
+        code:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SuggestedItem'
+        questions:
+          type: array
+          items:
+            type: string
+        limitations:
+          type: array
+          items:
+            type: string
+        compatibility:
+          type: string
+        availability:
+          type: string
+        rent_minor:
+          type: string
+          nullable: true
+        deposit_minor:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+        checked_at:
+          type: string
+          format: date-time
+          nullable: true
+        search_url:
+          type: string
+        apply_url:
+          type: string
+        requires_explicit_cart_request:
+          type: boolean
+      required:
+      - apply_url
+      - availability
+      - checked_at
+      - code
+      - compatibility
+      - contract
+      - currency
+      - deposit_minor
+      - items
+      - limitations
+      - mode
+      - questions
+      - rent_minor
+      - requires_explicit_cart_request
+      - search_url
+      - session_id
+      - status
     SupportAssignmentRequest:
       type: object
       properties:

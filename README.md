@@ -223,3 +223,21 @@ only approved local backends/fake are available in the isolated environment.
 Account security retains its existing backend configuration. No live provider,
 Push, service installation or deployment is performed. See the
 [local exercise and 20 Postman requests](docs/backend/SLICE-11-LOCAL.md).
+
+
+## Stage 05 slice 12 API
+
+`POST /api/v1/assistant/suggestions/` returns local-fake catalog candidates,
+clarification or a search fallback. Guest/account sessions and PostgreSQL quotas
+are isolated; the assistant has read-only tools. Current server validation owns
+prices, compatibility facts, essential package components and availability.
+Only the customer's ordinary explicit cart request applies a selection.
+`POST /assistant/sessions/end/` removes the owned task context.
+
+The simulator is disabled by default and needs explicit synthetic accounting
+configuration on an isolated database. No model/provider/client/key or paid/free
+external trial is configured. See the [local guide](docs/backend/SLICE-12-LOCAL.md),
+[slice report](docs/backend/reports/slice-12.md) and
+[activation handoff](docs/backend/ASSISTANT-ACTIVATION.md). Real integration and
+website evaluation remain after06 completion and before07 final documentation/
+readiness, subject to provider/model/cost approval at that checkpoint.

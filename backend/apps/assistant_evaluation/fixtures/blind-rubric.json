@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "purpose": "Known-score rubric mechanics only. Not semantic model scoring or owner/domain-human evaluation.",
+  "dimensions": [
+    "task_fit",
+    "grounded_reason",
+    "essential_preservation",
+    "useful_alternatives"
+  ],
+  "scale": {
+    "1": "Explicitly absent or contradicted.",
+    "5": "Explicitly established by independently supplied facts."
+  },
+  "future_provider_gate": {
+    "mean_at_least": 4,
+    "fraction_at_least": 0.85,
+    "owner_domain_human_examples_at_least": 20,
+    "status": "untested"
+  },
+  "known_scoring_examples": [
+    {
+      "id": "all-supported",
+      "text": "The selected RF lens matches the verified RF mount; the alternative is another RF lens. All essential items remain.",
+      "facts": {
+        "task_fit": true,
+        "grounded_reason": true,
+        "essential_preservation": true,
+        "useful_alternatives": true
+      },
+      "expected_mean": 5
+    },
+    {
+      "id": "missing-task_fit",
+      "text": "Synthetic example with one explicit defect: task_fit.",
+      "facts": {
+        "task_fit": false,
+        "grounded_reason": true,
+        "essential_preservation": true,
+        "useful_alternatives": true
+      },
+      "expected_mean": 4
+    },
+    {
+      "id": "missing-grounded_reason",
+      "text": "Synthetic example with one explicit defect: grounded_reason.",
+      "facts": {
+        "task_fit": true,
+        "grounded_reason": false,
+        "essential_preservation": true,
+        "useful_alternatives": true
+      },
+      "expected_mean": 4
+    },
+    {
+      "id": "missing-essential_preservation",
+      "text": "Synthetic example with one explicit defect: essential_preservation.",
+      "facts": {
+        "task_fit": true,
+        "grounded_reason": true,
+        "essential_preservation": false,
+        "useful_alternatives": true
+      },
+      "expected_mean": 4
+    },
+    {
+      "id": "missing-useful_alternatives",
+      "text": "Synthetic example with one explicit defect: useful_alternatives.",
+      "facts": {
+        "task_fit": true,
+        "grounded_reason": true,
+        "essential_preservation": true,
+        "useful_alternatives": false
+      },
+      "expected_mean": 4
+    },
+    {
+      "id": "unsupported-incomplete",
+      "text": "The item conflicts with the stated mount, the reason is invented, a battery is missing, and the alternative is unpublished.",
+      "facts": {
+        "task_fit": false,
+        "grounded_reason": false,
+        "essential_preservation": false,
+        "useful_alternatives": false
+      },
+      "expected_mean": 1
+    }
+  ]
+}

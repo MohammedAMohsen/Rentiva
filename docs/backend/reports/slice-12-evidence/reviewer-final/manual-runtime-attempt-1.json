@@ -1,0 +1,24 @@
+{
+  "reviewer": "/root/s12_review_final",
+  "database": "rentiva12_finalmanual_05cea20adcec",
+  "checks": [
+    {
+      "check": "manual migrate",
+      "result": "passed"
+    }
+  ],
+  "scope": "Fresh disposable local HTTP runserver + Redis/Celery; no provider",
+  "logs": {
+    "worker": {
+      "tracebacks": 0,
+      "lines": 18
+    },
+    "runserver": {
+      "tracebacks": 0,
+      "lines": 2
+    }
+  },
+  "disposable_database_removed": true,
+  "result": "review-runner-input-invalid",
+  "reason": "Synthetic signup last_name Review0 contains a digit and is rejected by the existing name validator; no product finding."
+}
