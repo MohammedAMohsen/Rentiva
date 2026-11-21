@@ -775,7 +775,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
 | 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
 | 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. [Publication](PUBLICATION.md#slice-11-current-session). The subsequent local-only12 start/resumption is recorded below. |
-| 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Publication/remote CI pending; see PROGRESS. External provider untested. |
+| 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Published code `c4cfb7b`; CI44913563470 passed605/mode,903 journeys and local evaluation. Documentation-only closing ref/CI checked at delivery; stop before13 for owner review. External provider untested. |
 | 13–14 | Record separately before each authorized slice | Not started |
 
 ## Performance targets and method
@@ -915,3 +915,12 @@ manual DB guide, confirmed cleanup and a20.034s injected lock refusal without
 writes. Four errors and two quality findings are closed. Final source seal315
 includes the unchanged301 gate sources. Remaining publication/CI follows the
 standing authorization; stop before13.
+
+### Slice12 reviewed publication — 2026-11-21
+
+Code `c4cfb7bd427b72194404350223c999bcc8858358` is on private main;
+CI44913563470 passed605 tests per mode,903 functional journey checks,10 oracle
+tests and the required local evaluation. All315 sealed sources match the
+committed tree. The five saved handoff edits are included. The documentation-only
+closing commit records actual publication results; verify its live ref and CI
+before delivery. Stop before13 for owner review. No provider or deployment.

@@ -248,3 +248,47 @@ review remain future work at that checkpoint, before website publication. This d
 authorize current provider access/spending or a separate preparation commit.
 Include this schedule with the same five saved local documents in the first
 successful12 publication.
+
+
+## Slice 12 current session
+
+The owner explicitly started and resumed12, including the latest resumption of
+its safe pause on2026-11-21. S12-D1–D5 remain local-only. The
+[start snapshot](slice-12-start.json) and unchanged
+[saved handoff patch](reports/slice-12-evidence/saved-handoff.patch) preserve the
+five approved initial documentation edits. These were included in the first
+scoped implementation commit; no standalone preparation commit was published.
+
+All three ten-command local gates passed605 tests per Axes mode. The independent
+[slice review4](reviews/slice-12-review-4.md) and
+[periodic01–12 review](reviews/system-after-slice-12-review.md) issued PASS;
+four distinct errors and two quality findings are fixed and independently
+verified, none remain open. Both measured independent runtimes passed360 checks
+and5 performance targets each. The periodic reviewer passed903 journey checks;
+its continuation additionally verified68 runserver/worker/Postman checks and the
+exact manual disposable DB guide, with cleanup and an injected20.034s lock
+refusal without writes. Interrupted/failed attempts remain explicit in evidence.
+
+Code `c4cfb7bd427b72194404350223c999bcc8858358` was committed and pushed normally
+to the existing private main. Remote ref and315/315 reviewed source hashes match,
+as recorded in the [final preflight](reports/slice-12-evidence/final-publication-preflight.json)
+and [committed source check](reports/slice-12-evidence/committed-source-check.json).
+[CI44913563470](https://github.com/MohammedAMohsen/Rentiva/actions/runs/44913563470)
+completed successfully on that exact SHA:605 tests/mode,903 executed functional
+checks across01–12 (104 in12),10 oracle tests, required frozen local evaluation,
+and all audit/lint/schema/migration/security checks.
+[Run/steps](reports/slice-12-evidence/github-code-ci.json),
+[actual result summary](reports/slice-12-evidence/github-code-ci-summary.json)
+and [sanitized job output](reports/slice-12-evidence/github-code-ci-log.txt)
+preserve the result. The inherited short synthetic CI key emits security.W009/
+PyJWT warnings; no production key or security-check waiver was introduced.
+
+The following documentation-only closing commit records these results and
+changes none of the315 sealed sources. Its own closing status is verified against
+the live remote ref and GitHub Actions before final delivery; use current
+main/Actions rather than a self-referential documentation SHA. Stop before13 for
+owner review. No deployment, live provider connection, spending or commercial
+opening. Real-provider integration and website testing are required after06
+completion and before07 final documentation/readiness/publication, following
+later provider/model/settings/cost approval; fake results do not establish those
+real-provider qualities. See [activation handoff](ASSISTANT-ACTIVATION.md).

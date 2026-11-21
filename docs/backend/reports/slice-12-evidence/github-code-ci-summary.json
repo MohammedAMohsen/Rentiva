@@ -1,0 +1,78 @@
+{
+  "head": "c4cfb7bd427b72194404350223c999bcc8858358",
+  "run": 44913563470,
+  "url": "https://github.com/MohammedAMohsen/Rentiva/actions/runs/44913563470",
+  "conclusion": "success",
+  "tests": [
+    [
+      "605",
+      "93.815"
+    ],
+    [
+      "605",
+      "95.333"
+    ],
+    [
+      "10",
+      "0.035"
+    ]
+  ],
+  "runtime": [
+    {
+      "slice": 1,
+      "checks": 25
+    },
+    {
+      "slice": 2,
+      "checks": 68
+    },
+    {
+      "slice": 3,
+      "checks": 39
+    },
+    {
+      "slice": 4,
+      "checks": 65
+    },
+    {
+      "slice": 5,
+      "checks": 76
+    },
+    {
+      "slice": 6,
+      "checks": 45
+    },
+    {
+      "slice": 7,
+      "checks": 64
+    },
+    {
+      "slice": 8,
+      "checks": 65
+    },
+    {
+      "slice": 9,
+      "checks": 153
+    },
+    {
+      "slice": 10,
+      "checks": 93
+    },
+    {
+      "slice": 11,
+      "checks": 106
+    },
+    {
+      "slice": 12,
+      "checks": 104
+    }
+  ],
+  "runtime_total": 903,
+  "evaluation_step_passed": true,
+  "log_sha256": "4c2c0c580f996573640b03d33853ce0739e4cc90a735469f96e9f5f614afcb46",
+  "redaction": "Credential environment values only; ANSI styling removed.",
+  "notable_inherited_ci_warnings": [
+    "security.W009 and PyJWT InsecureKeyLengthWarning refer to the existing deliberately synthetic short CI SECRET_KEY; no production key or security waiver was introduced.",
+    "PostgreSQL logs include expected constraint/statement-timeout tests and inherited pg_isready probes for absent root role; all application steps passed."
+  ]
+}

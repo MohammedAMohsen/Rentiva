@@ -2,7 +2,7 @@
 
 Updated 2026-11-21.
 
-## Current checkpoint — slice12 passed locally, publication pending, 2026-11-21
+## Current checkpoint — slice12 complete and published, 2026-11-21
 
 The owner resumed the safe pause with “أكمل الشريحة12 من نقطة التوقف”.
 Implementation and the required independent slice and periodic01–12 reviews
@@ -28,11 +28,16 @@ handoff patch match. The final seal covers315 source/config/contract files.
 - Interrupted/failed attempts remain explicitly preserved, never counted as pass.
   The normal development DB is untouched.
 
-Remaining: scoped commit/push to existing private main, verify actual GitHub CI,
-record publication in the closing documentation commit and verify its CI, then
-stop before13 for owner review. No12 commit/push yet; baseline remains9b655fa.
-The first publication includes all five saved handoff edits without a preparation
-commit. Completed source gates need no repetition for status-only Markdown.
+Code `c4cfb7bd427b72194404350223c999bcc8858358` was committed and pushed
+normally to private main; the remote ref and315 committed source hashes match.
+[CI44913563470](https://github.com/MohammedAMohsen/Rentiva/actions/runs/44913563470)
+passed605 tests per mode,903 journey checks,10 oracle tests and local evaluation,
+plus every schema/audit/security step. The five saved handoff edits are included
+in this first successful12 commit. [Publication](PUBLICATION.md#slice-12-current-session).
+The documentation-only closing commit records this result without changing315
+sealed sources; its own CI/live ref are checked before final delivery using
+current main/Actions. No source gate is repeated just for Markdown changes.
+Stop before13 for owner review; do not start the next slice automatically.
 
 Report: [slice12](reports/slice-12.md); final independent
 [slice review4](reviews/slice-12-review-4.md) and
@@ -46,7 +51,7 @@ final documentation/readiness, after later provider/model/cost approval.
 ## Product trace after local12 — both reviews passed
 
 This is the latest implementation map; older matrices below are dated historical
-checkpoints. Final gates and both independent review verdicts are complete; remote publication/CI evidence is pending.
+checkpoints. Final gates, both independent reviews and code publication/CI are complete; closing metadata is checked against live main/Actions at delivery.
 
 | Product area | Current owning slice and remaining boundary |
 |---|---|
@@ -58,7 +63,7 @@ checkpoints. Final gates and both independent review verdicts are complete; remo
 | Settlements, disputes and uncovered remainder | 08–09 implemented under isolated approved policy; human decisions remain required. |
 | Assigned support, private attachments, polling and actual-display receipts | 10 implemented; internal notes remain invisible to customers. |
 | Inbox/preferences, durable delivery attempts, reminders and independent recovery | 11 implemented; local fake channels only, real channels/operations remain later decisions. |
-| Assistant tools, quotas/accounting/privacy, validation and fallback | 12 implemented and independently reviewed locally; remote publication/CI pending. Frozen local fixtures do not prove real model language/quality/billing/retention. |
+| Assistant tools, quotas/accounting/privacy, validation and fallback | 12 implemented and independently reviewed locally; private main code CI passed. Frozen local fixtures do not prove real model language/quality/billing/retention. |
 | Complete portal/report/content/language/frontend cache contract | Partial through12; completion13 remains unstarted. |
 | Full integrated backend journey and stage06 handoff | 14 remains unstarted after13 and the required periodic review. |
 | Actual frontend/browser/PWA and launch/recovery | 06/07 unexecuted here; A17 belongs07. Real assistant integration is after06/before07 final documentation/readiness, separately approved. |
