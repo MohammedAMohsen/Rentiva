@@ -1,0 +1,15 @@
+Creating test database for alias 'default'...
+......................................ERROR 2026-11-23 07:32:43,057 django.request Service Unavailable: /api/v1/staff/reports/
+....................................ss...........................................................................................................................................................ERROR 2026-11-23 07:33:14,652 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........ERROR 2026-11-23 07:33:18,407 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........................ERROR 2026-11-23 07:33:31,252 django.request Service Unavailable: /api/v1/catalog/images/69d19d23-fe6d-4676-8bd2-eb31b32c79dc/
+....................ERROR 2026-11-23 07:33:39,979 django.request Service Unavailable: /api/v1/files/12cfcb3f-74ce-4bad-8c19-4539f089e238/download/
+..................................ERROR 2026-11-23 07:33:49,457 django.request Internal Server Error: /api/v1/auth/users/set-new-password/
+..
+----------------------------------------------------------------------
+Ran 319 tests in 71.069s
+
+OK (skipped=2)
+Destroying test database for alias 'default'...
+Found 633 test(s).
+System check identified no issues (0 silenced).

@@ -1,0 +1,27 @@
+[2026-11-23 09:36:58 +0200] [460733] [INFO] Starting gunicorn 26.2.0
+[2026-11-23 09:36:58 +0200] [460733] [INFO] Listening at: http://127.0.0.1:57343 (460733)
+[2026-11-23 09:36:58 +0200] [460733] [INFO] Using worker: sync
+[2026-11-23 09:36:58 +0200] [460743] [INFO] Booting worker with pid: 460743
+[2026-11-23 09:36:58 +0200] [460745] [INFO] Booting worker with pid: 460745
+[2026-11-23 09:36:58 +0200] [460750] [INFO] Booting worker with pid: 460750
+[2026-11-23 09:36:58 +0200] [460733] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [23/Nov/2026:07:37:00 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:37:01 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:37:01 +0000] "GET /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/ HTTP/1.0" 200 1791 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:02 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/preview/ HTTP/1.0" 200 2188 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:02 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/changes/ HTTP/1.0" 201 3978 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:02 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/changes/ HTTP/1.0" 200 3978 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:02 +0000] "GET /api/v1/operations/slice06-change-example/?action=booking_change HTTP/1.0" 200 3978 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:02 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/changes/ HTTP/1.0" 409 96 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/preview/ HTTP/1.0" 200 1849 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/changes/ HTTP/1.0" 409 106 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "GET /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/revisions/ HTTP/1.0" 200 245 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/preview/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/staff/bookings/679327a6-afd0-49e5-8c42-9e6dac13a495/inability/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/staff/bookings/679327a6-afd0-49e5-8c42-9e6dac13a495/inability/ HTTP/1.0" 201 307 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:37:03 +0000] "POST /api/v1/bookings/b897dc48-f96c-436e-9cca-6ddf76cec6c1/copy/ HTTP/1.0" 200 1448 "-" "curl/8.18.0"
+[2026-11-23 09:37:05 +0200] [460733] [INFO] Handling signal: term
+[2026-11-23 07:37:05 +0000] [460743] [INFO] Worker exiting (pid: 460743)
+[2026-11-23 07:37:05 +0000] [460745] [INFO] Worker exiting (pid: 460745)
+[2026-11-23 07:37:05 +0000] [460750] [INFO] Worker exiting (pid: 460750)
+[2026-11-23 09:37:06 +0200] [460733] [INFO] Shutting down: Master

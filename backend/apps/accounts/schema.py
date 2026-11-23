@@ -2,7 +2,7 @@ from drf_spectacular.extensions import OpenApiAuthenticationExtension
 
 
 class AccountTokenScheme(OpenApiAuthenticationExtension):
-    target_class = "rest_framework_simplejwt.authentication.JWTAuthentication"
+    target_class = "apps.accounts.authentication.AccountJWTAuthentication"
     name = ["bearerAuth", "jwtAuth"]
     priority = 1
 

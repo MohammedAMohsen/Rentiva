@@ -95,3 +95,1074 @@ msgstr "افتح حسابك"
 
 msgid "Sign in to view the authorized details."
 msgstr "سجّل الدخول للاطلاع على التفاصيل المسموح لك بها."
+
+msgid "A category cannot contain itself."
+msgstr "لا يمكن أن يحتوي التصنيف نفسه."
+
+msgid "A category keeps its original sector."
+msgstr "يحتفظ التصنيف بقطاعه الأصلي."
+
+msgid "A clear inspection cannot support damage or loss."
+msgstr "لا يدعم الفحص السليم مطالبة بتلف أو فقد."
+
+msgid "A closed account cannot be modified or reopened."
+msgstr "لا يمكن تعديل الحساب المغلق أو إعادة فتحه."
+
+msgid "A closed account cannot receive staff grants."
+msgstr "لا يمكن منح صلاحيات موظف لحساب مغلق."
+
+msgid "A decision already exists."
+msgstr "يوجد قرار مسجل بالفعل."
+
+msgid "A manager already exists; use the staff invitation workflow."
+msgstr "يوجد مدير بالفعل؛ استخدم مسار دعوة الموظفين."
+
+msgid "A model for the new period is unavailable."
+msgstr "أحد الطرازات غير متاح للفترة الجديدة."
+
+msgid "A replacement must belong to the same original payee."
+msgstr "يجب أن تخص الوجهة البديلة المستفيد الأصلي نفسه."
+
+msgid "A saved model is no longer available to copy."
+msgstr "أحد الطرازات المحفوظة لم يعد متاحًا للنسخ."
+
+msgid "A selected model is not published."
+msgstr "أحد الطرازات المختارة غير منشور."
+
+msgid "A selected package is unavailable."
+msgstr "إحدى الحزم المختارة غير متاحة."
+
+msgid "A user with that email already exists."
+msgstr "يوجد مستخدم بهذا البريد الإلكتروني بالفعل."
+
+msgid "Account closure requires the approved isolated retention workflow."
+msgstr "يتطلب إغلاق الحساب مسار الاحتفاظ المعزول المعتمد."
+
+msgid "Account for the accessories recorded at handover."
+msgstr "حدد حالة الملحقات المسجلة عند التسليم."
+
+msgid "Acknowledge the prepared condition and accessories."
+msgstr "أقر بالحالة والملحقات المجهزة."
+
+msgid "Acknowledge the prepared record."
+msgstr "أقر بسجل التجهيز."
+
+msgid "All components must be publicly visible."
+msgstr "يجب أن تكون جميع المكونات منشورة للعموم."
+
+msgid "An active package keeps its original slug."
+msgstr "تحتفظ الحزمة النشطة بمعرف مسارها الأصلي."
+
+msgid "An added model is unavailable."
+msgstr "أحد الطرازات المضافة غير متاح."
+
+msgid "An equipment model keeps its original SKU."
+msgstr "يحتفظ طراز المعدة برمز المخزون الأصلي."
+
+msgid "An essential package component is missing."
+msgstr "ينقص مكون أساسي من الحزمة."
+
+msgid "An explicit delivery-review grant is required."
+msgstr "يلزم تفويض صريح لمراجعة الإرسال."
+
+msgid "An image is already linked."
+msgstr "الصورة مرتبطة بالفعل."
+
+msgid "An invitation cannot change its issuer's own grants."
+msgstr "لا يمكن للدعوة تغيير صلاحيات مرسلها نفسه."
+
+msgid "An item is unavailable."
+msgstr "أحد العناصر غير متاح."
+
+msgid "Animated images are not accepted."
+msgstr "الصور المتحركة غير مقبولة."
+
+msgid "Approve a fresh preview before sending."
+msgstr "اعتمد معاينة حديثة قبل الإرسال."
+
+msgid "Archive active children and models first."
+msgstr "أرشف التصنيفات الفرعية والطرازات النشطة أولًا."
+
+msgid "Archived categories cannot be edited."
+msgstr "لا يمكن تعديل التصنيفات المؤرشفة."
+
+msgid "Archived models cannot be edited."
+msgstr "لا يمكن تعديل الطرازات المؤرشفة."
+
+msgid "Archived models cannot change status."
+msgstr "لا يمكن تغيير حالة الطرازات المؤرشفة."
+
+msgid "Archived models cannot receive prices."
+msgstr "لا يمكن إضافة أسعار للطرازات المؤرشفة."
+
+msgid "Archived packages cannot change status."
+msgstr "لا يمكن تغيير حالة الحزم المؤرشفة."
+
+msgid "Ask another authorized manager to change your grants."
+msgstr "اطلب من مدير مخول آخر تغيير صلاحياتك."
+
+msgid "Assign one unit to every current booking slot."
+msgstr "خصص وحدة لكل خانة في الحجز الحالي."
+
+msgid "Assistant client identity is unavailable."
+msgstr "تعذر تحديد هوية مستخدم المساعد."
+
+msgid "Authoritative local simulated usage is required."
+msgstr "يلزم قياس معتمد للاستخدام المحلي المحاكى."
+
+msgid "Availability could not be verified."
+msgstr "تعذر التحقق من التوافر."
+
+msgid "CSRF verification failed."
+msgstr "فشل التحقق من حماية الطلب."
+
+msgid "Cancellation takes no adjustments."
+msgstr "لا يقبل الإلغاء تعديلات إضافية."
+
+msgid "Choose a catalog image upload."
+msgstr "اختر ملف صورة للكتالوج."
+
+msgid "Choose a customer action."
+msgstr "اختر إجراءً متاحًا للعميل."
+
+msgid "Choose a date after the saved return date."
+msgstr "اختر تاريخًا بعد تاريخ الإرجاع المحفوظ."
+
+msgid "Choose a date within the local booking horizon."
+msgstr "اختر تاريخًا ضمن أفق الحجز المحلي."
+
+msgid "Choose a period within the rental duration limits."
+msgstr "اختر فترة ضمن حدود مدة التأجير."
+
+msgid "Choose a published model."
+msgstr "اختر طرازًا منشورًا."
+
+msgid "Choose a published package."
+msgstr "اختر حزمة منشورة."
+
+msgid "Choose a range of up to 31 days."
+msgstr "اختر فترة لا تتجاوز 31 يومًا."
+
+msgid "Choose a supported publication state."
+msgstr "اختر حالة نشر مدعومة."
+
+msgid "Choose a supported refund action."
+msgstr "اختر إجراء رد مالي مدعومًا."
+
+msgid "Choose a supported unit state."
+msgstr "اختر حالة وحدة مدعومة."
+
+msgid "Choose a unit of the model booked for that slot."
+msgstr "اختر وحدة من الطراز المحجوز لهذه الخانة."
+
+msgid "Choose a valid IANA time zone."
+msgstr "اختر منطقة زمنية صالحة من IANA."
+
+msgid "Choose a valid hold kind."
+msgstr "اختر نوع حجز مبلغ صالحًا."
+
+msgid "Choose a valid inspection result."
+msgstr "اختر نتيجة فحص صالحة."
+
+msgid "Choose after or before."
+msgstr "اختر بعد أو قبل."
+
+msgid "Choose an active category in a published sector."
+msgstr "اختر تصنيفًا نشطًا في قطاع منشور."
+
+msgid "Choose an active category."
+msgstr "اختر تصنيفًا نشطًا."
+
+msgid "Choose an active equipment model."
+msgstr "اختر طراز معدات نشطًا."
+
+msgid "Choose an active parent in the same sector."
+msgstr "اختر تصنيفًا أبًا نشطًا في القطاع نفسه."
+
+msgid "Choose an active support agent."
+msgstr "اختر موظف دعم نشطًا."
+
+msgid "Choose an avatar-purpose file."
+msgstr "اختر ملفًا مخصصًا للصورة الشخصية."
+
+msgid "Choose an end date before year 9999."
+msgstr "اختر تاريخ نهاية قبل سنة 9999."
+
+msgid "Choose an open return date on or after pickup."
+msgstr "اختر يوم إرجاع مفتوحًا يوافق الاستلام أو يليه."
+
+msgid "Choose an ordered date range of at most 366 days."
+msgstr "اختر فترة مرتبة لا تتجاوز 366 يومًا."
+
+msgid "Choose an organization rental."
+msgstr "اختر تأجيرًا باسم مؤسسة."
+
+msgid "Choose at least one essential component."
+msgstr "اختر مكونًا أساسيًا واحدًا على الأقل."
+
+msgid "Choose current lines and their disputed amounts."
+msgstr "اختر البنود الحالية ومبالغ الاعتراض عليها."
+
+msgid "Choose dates within the local booking horizon."
+msgstr "اختر تواريخ ضمن أفق الحجز المحلي."
+
+msgid "Choose each retained line once from this cart."
+msgstr "اختر كل بند محتفظ به مرة واحدة من هذه السلة."
+
+msgid "Choose one context."
+msgstr "اختر سياقًا واحدًا."
+
+msgid "Choose only supported staff grants."
+msgstr "اختر صلاحيات موظفين مدعومة فقط."
+
+msgid "Choose publish, dispute or decide."
+msgstr "اختر النشر أو الاعتراض أو القرار."
+
+msgid "Choose ready photos from this allocation."
+msgstr "اختر صورًا جاهزة من هذا التخصيص."
+
+msgid "Choose sent or unknown."
+msgstr "اختر مرسل أو غير معلوم."
+
+msgid "Choose two to ten distinct models."
+msgstr "اختر من طرازين إلى عشرة طرازات مختلفة."
+
+msgid "Choose units from the booked models."
+msgstr "اختر وحدات من الطرازات المحجوزة."
+
+msgid "Choose up to four different photos per record."
+msgstr "اختر حتى أربع صور مختلفة لكل سجل."
+
+msgid "Choose up to three different images."
+msgstr "اختر حتى ثلاث صور مختلفة."
+
+msgid "Commercial operations have not opened."
+msgstr "لم تُفتح عمليات التأجير والتحويلات الجديدة بعد."
+
+msgid "Company inability can only reduce a booking."
+msgstr "يمكن لتعذر الشركة تقليل الحجز فقط."
+
+msgid "Complete the account phone before confirming."
+msgstr "أكمل رقم هاتف الحساب قبل التأكيد."
+
+msgid "Complete the latest return inspection."
+msgstr "أكمل فحص الإرجاع الأخير."
+
+msgid "Document the preservation decision."
+msgstr "وثق قرار حفظ البيانات."
+
+msgid "Duplicate grants are not allowed."
+msgstr "لا يُسمح بتكرار الصلاحيات."
+
+msgid "Email already exists."
+msgstr "البريد الإلكتروني مستخدم بالفعل."
+
+msgid "Enter a key using letters, digits, - or _."
+msgstr "أدخل مفتاحًا من أحرف وأرقام و- أو _."
+
+msgid "Enter a positive minor-unit amount."
+msgstr "أدخل مبلغًا موجبًا بوحدات العملة الصغرى."
+
+msgid "Enter a valid synthetic transfer reference."
+msgstr "أدخل مرجع تحويل تجريبيًا صالحًا."
+
+msgid "Enter the organization for this agreement."
+msgstr "أدخل المؤسسة لهذا الاتفاق."
+
+msgid "Enum definitions require options. Other kinds cannot use them."
+msgstr "تتطلب تعريفات التعداد خيارات، ولا تقبلها الأنواع الأخرى."
+
+msgid "Every assigned unit must be ready for handover."
+msgstr "يجب أن تكون كل وحدة مخصصة جاهزة للتسليم."
+
+msgid "Explain this assessment."
+msgstr "اشرح سبب هذا التقييم."
+
+msgid "Export requires an explicit finance.export grant."
+msgstr "يتطلب التصدير تفويض finance.export صريحًا."
+
+msgid "Finance must verify an available destination for the original payee."
+msgstr "يجب أن تتحقق المالية من وجهة متاحة للمستفيد الأصلي."
+
+msgid "Give a customer-visible reason."
+msgstr "قدم سببًا يمكن عرضه للعميل."
+
+msgid "Google sign-in is not configured on this server."
+msgstr "الدخول عبر Google غير مهيأ على هذا الخادم."
+
+msgid "Headquarters calendar is unavailable."
+msgstr "تقويم المقر غير متاح."
+
+msgid "Headquarters rental settings are unavailable."
+msgstr "إعدادات التأجير في المقر غير متاحة."
+
+msgid "Inspect the returned unit before publication."
+msgstr "افحص الوحدة المرتجعة قبل النشر."
+
+msgid "Invalid current password."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "Invalid local adapter scenario."
+msgstr "سيناريو المحول المحلي غير صالح."
+
+msgid "Invalid local assistant status."
+msgstr "حالة المساعد المحلي غير صالحة."
+
+msgid "Invalid local task context."
+msgstr "سياق المهمة المحلية غير صالح."
+
+msgid "Invalid or expired Google token."
+msgstr "رمز Google غير صالح أو منتهي الصلاحية."
+
+msgid "Invalid or expired invitation."
+msgstr "الدعوة غير صالحة أو منتهية الصلاحية."
+
+msgid "Invalid simulated token bounds."
+msgstr "حدود وحدات التوكن المحاكى غير صالحة."
+
+msgid "Invalid specification text."
+msgstr "نص المواصفة غير صالح."
+
+msgid "Invalid suggestion item."
+msgstr "عنصر الاقتراح غير صالح."
+
+msgid "Invalid suggestion items."
+msgstr "عناصر الاقتراح غير صالحة."
+
+msgid "Invalid suggestion structure."
+msgstr "بنية الاقتراح غير صالحة."
+
+msgid "Invalid token"
+msgstr "الرمز غير صالح."
+
+msgid "Invalid validated selection."
+msgstr "الاختيار المتحقق منه غير صالح."
+
+msgid "Letters only, separated by a single space, hyphen or apostrophe."
+msgstr "استخدم أحرفًا فقط تفصلها مسافة واحدة أو شرطة أو فاصلة عليا."
+
+msgid "Match a started attempt first. Only an unattempted part can be rejected directly."
+msgstr "طابق المحاولة التي بدأت أولًا. لا يُرفض مباشرة إلا جزء لم تبدأ محاولته."
+
+msgid "Match the existing outcome before any further action."
+msgstr "طابق النتيجة الحالية قبل أي إجراء آخر."
+
+msgid "Match the trusted original synthetic transfer."
+msgstr "طابق التحويل التجريبي الأصلي الموثوق."
+
+msgid "No dispute deadline can be calculated."
+msgstr "تعذر حساب الموعد النهائي للاعتراض."
+
+msgid "Occupancy could not be verified."
+msgstr "تعذر التحقق من الإشغال."
+
+msgid "Only a started attempt can be matched."
+msgstr "لا يمكن مطابقة إلا محاولة بدأت بالفعل."
+
+msgid "Only assigned support may mark a reply important."
+msgstr "الدعم المسند وحده يستطيع تحديد الرد كمهم."
+
+msgid "Only equipment specification facts are accepted."
+msgstr "تُقبل حقائق مواصفات المعدات فقط."
+
+msgid "Only equipment specifications are accepted."
+msgstr "تُقبل مواصفات المعدات فقط."
+
+msgid "Only minimized structured task context may be retained."
+msgstr "لا يُحتفظ إلا بسياق مهمة منظم ومختصر."
+
+msgid "Only numeric specifications use units."
+msgstr "المواصفات الرقمية وحدها تستخدم وحدات قياس."
+
+msgid "Only optional package components can be excluded."
+msgstr "لا يمكن استبعاد إلا مكونات الحزمة الاختيارية."
+
+msgid "Only package components can be excluded."
+msgstr "لا يمكن استبعاد إلا مكونات الحزمة."
+
+msgid "Only published item selections are accepted."
+msgstr "تُقبل اختيارات العناصر المنشورة فقط."
+
+msgid "Only support_email may be changed."
+msgstr "لا يمكن تغيير سوى support_email."
+
+msgid "Only the current unknown attempt can be matched."
+msgstr "لا يمكن مطابقة إلا المحاولة الحالية مجهولة النتيجة."
+
+msgid "Only validated model quantities may be retained."
+msgstr "لا يُحتفظ إلا بكميات الطرازات المتحقق منها."
+
+msgid "Pickup and return must fall on open days."
+msgstr "يجب أن يقع الاستلام والإرجاع في أيام العمل."
+
+msgid "Pickup and return must fit within working hours."
+msgstr "يجب أن يقع الاستلام والإرجاع ضمن ساعات العمل."
+
+msgid "Pickup is outside its saved operating window."
+msgstr "الاستلام خارج نافذة التشغيل المحفوظة."
+
+msgid "Private storage is temporarily unavailable."
+msgstr "التخزين الخاص غير متاح مؤقتًا."
+
+msgid "Provide a change to the current booking."
+msgstr "قدم تعديلًا للحجز الحالي."
+
+msgid "Provide a correction reason."
+msgstr "قدم سبب التصحيح."
+
+msgid "Provide a customer-visible rejection reason."
+msgstr "قدم سبب رفض يمكن عرضه للعميل."
+
+msgid "Provide a definitive outcome, reason and evidence reference."
+msgstr "قدم نتيجة حاسمة وسببًا ومرجع دليل."
+
+msgid "Provide a key of at most 100 characters."
+msgstr "قدم مفتاحًا لا يتجاوز 100 محرف."
+
+msgid "Provide a package slug."
+msgstr "قدم معرف مسار الحزمة."
+
+msgid "Provide a pickup and return period."
+msgstr "قدم فترة الاستلام والإرجاع."
+
+msgid "Provide a positive amount and its cost justification."
+msgstr "قدم مبلغًا موجبًا ومبرر تكلفته."
+
+msgid "Provide a reason when correcting an inspection."
+msgstr "قدم سببًا عند تصحيح الفحص."
+
+msgid "Provide a return date for a move."
+msgstr "قدم تاريخ إرجاع عند نقل الموعد."
+
+msgid "Provide a valid interval and reason."
+msgstr "قدم فترة صالحة وسببًا."
+
+msgid "Provide a valid quote ID and revision."
+msgstr "قدم معرف عرض ورقم مراجعة صالحين."
+
+msgid "Provide a valid return date."
+msgstr "قدم تاريخ إرجاع صالحًا."
+
+msgid "Provide both Arabic and English terms."
+msgstr "قدم الشروط بالعربية والإنجليزية."
+
+msgid "Provide both Arabic and English text."
+msgstr "قدم النص بالعربية والإنجليزية."
+
+msgid "Provide both dates or clear both."
+msgstr "قدم التاريخين أو امسحهما معًا."
+
+msgid "Provide both dates."
+msgstr "قدم التاريخين معًا."
+
+msgid "Provide both pickup and return dates."
+msgstr "قدم تاريخي الاستلام والإرجاع."
+
+msgid "Provide both specification fields."
+msgstr "قدم حقلي المواصفة معًا."
+
+msgid "Provide dates or lines to edit."
+msgstr "قدم تواريخ أو بنودًا لتعديلها."
+
+msgid "Provide dates to check a quantity."
+msgstr "قدم تواريخ للتحقق من الكمية."
+
+msgid "Provide nonnegative integer amounts in minor units."
+msgstr "قدم مبالغ صحيحة غير سالبة بوحدات العملة الصغرى."
+
+msgid "Provide one line ID, model or package."
+msgstr "قدم معرف بند أو طرازًا أو حزمة واحدة."
+
+msgid "Provide only Arabic and English text."
+msgstr "قدم النص بالعربية والإنجليزية فقط."
+
+msgid "Provide only the new return date."
+msgstr "قدم تاريخ الإرجاع الجديد فقط."
+
+msgid "Provide the booking for an inspection photo."
+msgstr "حدد الحجز لصورة الفحص."
+
+msgid "Provide the budget and currency together."
+msgstr "قدم الميزانية والعملة معًا."
+
+msgid "Provide valid quantities."
+msgstr "قدم كميات صالحة."
+
+msgid "Publish a price first."
+msgstr "انشر سعرًا أولًا."
+
+msgid "Quantity exceeds verification limits."
+msgstr "الكمية تتجاوز حدود التحقق."
+
+msgid "Record a new operational issue for the current unit."
+msgstr "سجل مشكلة تشغيلية جديدة للوحدة الحالية."
+
+msgid "Record an amount within the claim and its reason."
+msgstr "سجل مبلغًا ضمن المطالبة وسببه."
+
+msgid "Record the discrepancy, then document the customer's reply."
+msgstr "سجل الاختلاف ثم وثق رد العميل."
+
+msgid "Record the required visual identity check."
+msgstr "سجل معاينة الهوية المطلوبة."
+
+msgid "Record the verification reason."
+msgstr "سجل سبب التحقق."
+
+msgid "Record why the company cannot fulfil this booking."
+msgstr "سجل سبب تعذر تنفيذ الشركة لهذا الحجز."
+
+msgid "Recover the original decision with its key."
+msgstr "استرجع القرار الأصلي بمفتاحه."
+
+msgid "Register a recipient name for pickup."
+msgstr "سجل اسم المستلم للاستلام."
+
+msgid "Rental limits must fit within the booking horizon."
+msgstr "يجب أن تقع حدود التأجير ضمن أفق الحجز."
+
+msgid "Rental settings are unavailable."
+msgstr "إعدادات التأجير غير متاحة."
+
+msgid "Reopen this conversation before sending."
+msgstr "أعد فتح هذه المحادثة قبل الإرسال."
+
+msgid "Resolve the listed obligations before closing this account."
+msgstr "عالج الالتزامات المعروضة قبل إغلاق هذا الحساب."
+
+msgid "Retired units cannot be changed."
+msgstr "لا يمكن تغيير الوحدات المتقاعدة."
+
+msgid "Retired units cannot receive new blocks."
+msgstr "لا يمكن إضافة فترات منع لوحدات متقاعدة."
+
+msgid "Review a current quote before confirming."
+msgstr "راجع عرضًا حاليًا قبل التأكيد."
+
+msgid "Review a fresh preparation after inspection."
+msgstr "راجع تجهيزًا حديثًا بعد الفحص."
+
+msgid "Review a fresh preview before confirming."
+msgstr "راجع معاينة حديثة قبل التأكيد."
+
+msgid "Review a fresh refund preview."
+msgstr "راجع معاينة رد مالي حديثة."
+
+msgid "Review every open current or earlier dispute."
+msgstr "راجع جميع الاعتراضات المفتوحة الحالية والسابقة."
+
+msgid "Review source eligibility again."
+msgstr "راجع أهلية المصادر مجددًا."
+
+msgid "Review the current booking before pickup."
+msgstr "راجع الحجز الحالي قبل الاستلام."
+
+msgid "Review the current booking revision."
+msgstr "راجع مراجعة الحجز الحالية."
+
+msgid "Review the current destination version."
+msgstr "راجع إصدار الوجهة الحالي."
+
+msgid "Review the current funds and destination versions."
+msgstr "راجع الأموال الحالية وإصدارات الوجهات."
+
+msgid "Review the current inspection."
+msgstr "راجع الفحص الحالي."
+
+msgid "Review the current preparation record."
+msgstr "راجع سجل التجهيز الحالي."
+
+msgid "Review the current settlement."
+msgstr "راجع التسوية الحالية."
+
+msgid "Review the currently available models."
+msgstr "راجع الطرازات المتاحة حاليًا."
+
+msgid "Review unavailable choices."
+msgstr "راجع الاختيارات غير المتاحة."
+
+msgid "Select an affected essential component."
+msgstr "اختر مكونًا أساسيًا متأثرًا."
+
+msgid "Select dates and at least one item."
+msgstr "اختر تواريخ وعنصرًا واحدًا على الأقل."
+
+msgid "Select each line or added model once."
+msgstr "اختر كل بند أو طراز مضاف مرة واحدة."
+
+msgid "Select each retained line once."
+msgstr "اختر كل بند محتفظ به مرة واحدة."
+
+msgid "Select lines from the current revision."
+msgstr "اختر بنودًا من المراجعة الحالية."
+
+msgid "Select lines from the two displayed carts."
+msgstr "اختر بنودًا من السلتين المعروضتين."
+
+msgid "Select the affected quantity."
+msgstr "حدد الكمية المتأثرة."
+
+msgid "Send the refresh cookie, not a JSON token."
+msgstr "أرسل ملف تعريف ارتباط التجديد بدل رمز JSON."
+
+msgid "Simulated usage exceeds its reserved bound."
+msgstr "الاستخدام المحاكى يتجاوز الحد المحجوز له."
+
+msgid "Specify disputed lines and explain the dispute."
+msgstr "حدد البنود المعترض عليها واشرح الاعتراض."
+
+msgid "Supply a matching outcome and a documented reason."
+msgstr "قدم نتيجة مطابقة وسببًا موثقًا."
+
+msgid "Supply specifications for the new category."
+msgstr "قدم مواصفات التصنيف الجديد."
+
+msgid "Temporary email addresses are not allowed."
+msgstr "عناوين البريد المؤقتة غير مسموحة."
+
+msgid "The available balance cannot cover this refund."
+msgstr "الرصيد المتاح لا يغطي هذا الرد المالي."
+
+msgid "The booking no longer allows this action."
+msgstr "حالة الحجز لم تعد تسمح بهذا الإجراء."
+
+msgid "The channel record does not match the frozen attempt, amount, currency and destination."
+msgstr "سجل القناة لا يطابق المحاولة والمبلغ والعملة والوجهة المحفوظة."
+
+msgid "The configured price currency is already in use."
+msgstr "عملة التسعير المهيأة مستخدمة بالفعل."
+
+msgid "The customer cannot be the assigned agent."
+msgstr "لا يمكن إسناد المحادثة إلى العميل نفسه."
+
+msgid "The dispute window has closed."
+msgstr "انتهت مهلة الاعتراض."
+
+msgid "The end date cannot precede pickup."
+msgstr "لا يمكن أن يسبق تاريخ النهاية الاستلام."
+
+msgid "The end must follow the start."
+msgstr "يجب أن تأتي النهاية بعد البداية."
+
+msgid "The evidence is unavailable."
+msgstr "الدليل غير متاح."
+
+msgid "The file exceeds the upload limit."
+msgstr "الملف يتجاوز حد الرفع."
+
+msgid "The file is not a readable image."
+msgstr "الملف ليس صورة قابلة للقراءة."
+
+msgid "The file is not ready."
+msgstr "الملف غير جاهز."
+
+msgid "The headquarters is closed for pickup."
+msgstr "المقر مغلق للاستلام."
+
+msgid "The image dimensions are too large."
+msgstr "أبعاد الصورة كبيرة جدًا."
+
+msgid "The isolated manual refund channel is disabled."
+msgstr "قناة الرد المالي اليدوي المعزولة معطلة."
+
+msgid "The local task context is too large."
+msgstr "سياق المهمة المحلية كبير جدًا."
+
+msgid "The maximum must be at least the minimum."
+msgstr "يجب ألا يقل الحد الأعلى عن الحد الأدنى."
+
+msgid "The model cannot be extended."
+msgstr "لا يمكن تمديد هذا الطراز."
+
+msgid "The new period cannot fit."
+msgstr "لا تتسع السعة للفترة الجديدة."
+
+msgid "The normalized value is too long."
+msgstr "القيمة المطَبّعة طويلة جدًا."
+
+msgid "The package contains unsupported items."
+msgstr "تحتوي الحزمة على عناصر غير مدعومة."
+
+msgid "The pickup day has ended."
+msgstr "انتهى يوم الاستلام."
+
+msgid "The pickup details could not be verified."
+msgstr "تعذر التحقق من بيانات الاستلام."
+
+msgid "The pickup window has passed."
+msgstr "انتهت نافذة الاستلام."
+
+msgid "The pickup window is affected by an emergency closure."
+msgstr "نافذة الاستلام متأثرة بإغلاق طارئ."
+
+msgid "The rent and deposit exceed the supported total."
+msgstr "الأجرة والضمان يتجاوزان المجموع المدعوم."
+
+msgid "The rental total is too large."
+msgstr "إجمالي التأجير كبير جدًا."
+
+msgid "The requested fields are not allowed for this action."
+msgstr "الحقول المطلوبة غير مسموحة لهذا الإجراء."
+
+msgid "The requested package has no components."
+msgstr "الحزمة المطلوبة بلا مكونات."
+
+msgid "The requested return time has passed."
+msgstr "انقضى وقت الإرجاع المطلوب."
+
+msgid "The return calendar is unavailable."
+msgstr "تقويم الإرجاع غير متاح."
+
+msgid "The return date cannot precede pickup."
+msgstr "لا يمكن أن يسبق تاريخ الإرجاع الاستلام."
+
+msgid "The return time is affected by an emergency closure."
+msgstr "وقت الإرجاع متأثر بإغلاق طارئ."
+
+msgid "The saved equipment cannot fit in one cart. Select the items for the new rental."
+msgstr "المعدات المحفوظة لا تتسع لها سلة واحدة. اختر عناصر التأجير الجديد."
+
+msgid "The saved pickup window has ended."
+msgstr "انتهت نافذة الاستلام المحفوظة."
+
+msgid "The saved price is unavailable."
+msgstr "السعر المحفوظ غير متاح."
+
+msgid "The selection is outside the requested sector."
+msgstr "الاختيار خارج القطاع المطلوب."
+
+msgid "The top-up changed or the requested action is not available."
+msgstr "تغيرت التعبئة أو لم يعد الإجراء المطلوب متاحًا."
+
+msgid "The total exceeds the supported amount."
+msgstr "الإجمالي يتجاوز المبلغ المدعوم."
+
+msgid "The units cannot be extended through this date."
+msgstr "لا يمكن تمديد الوحدات حتى هذا التاريخ."
+
+msgid "The wallet no longer allows this operation."
+msgstr "المحفظة لم تعد تسمح بهذه العملية."
+
+msgid "There are no units left to extend."
+msgstr "لا توجد وحدات متبقية للتمديد."
+
+msgid "There are no unsent parts to review."
+msgstr "لا توجد أجزاء غير مرسلة لمراجعتها."
+
+msgid "This Google email is not verified."
+msgstr "بريد Google هذا غير موثق."
+
+msgid "This account cannot close itself."
+msgstr "لا يمكن لهذا الحساب إغلاق نفسه."
+
+msgid "This account cannot perform this action."
+msgstr "لا يمكن لهذا الحساب تنفيذ هذا الإجراء."
+
+msgid "This account cannot update a cart."
+msgstr "لا يمكن لهذا الحساب تعديل سلة."
+
+msgid "This account cannot use the assistant."
+msgstr "لا يمكن لهذا الحساب استخدام المساعد."
+
+msgid "This account has been disabled. Contact support."
+msgstr "هذا الحساب معطل. تواصل مع الدعم."
+
+msgid "This account has not been activated yet."
+msgstr "لم يُفعّل هذا الحساب بعد."
+
+msgid "This action requires an explicit staff grant."
+msgstr "يتطلب هذا الإجراء تفويض موظف صريحًا."
+
+msgid "This action requires support assignment permission."
+msgstr "يتطلب هذا الإجراء صلاحية إسناد الدعم."
+
+msgid "This asset number is already in use."
+msgstr "رقم الأصل مستخدم بالفعل."
+
+msgid "This assignment conflicts with available capacity."
+msgstr "يتعارض هذا التخصيص مع السعة المتاحة."
+
+msgid "This attempt already has a different final matching result."
+msgstr "لهذه المحاولة نتيجة مطابقة نهائية مختلفة بالفعل."
+
+msgid "This booking cannot accept new photos."
+msgstr "لا يقبل هذا الحجز صورًا جديدة."
+
+msgid "This booking cannot issue a pickup code."
+msgstr "لا يمكن إصدار رمز استلام لهذا الحجز."
+
+msgid "This currency needs finance review."
+msgstr "تحتاج هذه العملة إلى مراجعة مالية."
+
+msgid "This customer account is closed."
+msgstr "حساب العميل هذا مغلق."
+
+msgid "This email is already in use."
+msgstr "البريد الإلكتروني مستخدم بالفعل."
+
+msgid "This file purpose is not enabled."
+msgstr "غرض الملف هذا غير مفعّل."
+
+msgid "This image is already linked."
+msgstr "هذه الصورة مرتبطة بالفعل."
+
+msgid "This is already your current email."
+msgstr "هذا هو بريدك الإلكتروني الحالي بالفعل."
+
+msgid "This key already confirms another message."
+msgstr "هذا المفتاح يؤكد رسالة أخرى بالفعل."
+
+msgid "This key belongs to another request."
+msgstr "هذا المفتاح يخص طلبًا آخر."
+
+msgid "This key belongs to different inputs."
+msgstr "هذا المفتاح يخص مدخلات مختلفة."
+
+msgid "This part is not processing."
+msgstr "هذا الجزء ليس قيد المعالجة."
+
+msgid "This quote has already been confirmed."
+msgstr "هذا العرض مؤكد بالفعل."
+
+msgid "This read tool is not permitted."
+msgstr "أداة القراءة هذه غير مسموحة."
+
+msgid "This reservation already has different authoritative usage."
+msgstr "لهذا الحجز استخدام معتمد مختلف بالفعل."
+
+msgid "This revision already has a recorded dispute."
+msgstr "لهذه المراجعة اعتراض مسجل بالفعل."
+
+msgid "This slug is reserved for a catalog route."
+msgstr "معرف المسار هذا محجوز لمسار كتالوج."
+
+msgid "This synthetic matching record is already used."
+msgstr "سجل المطابقة التجريبي هذا مستخدم بالفعل."
+
+msgid "This transfer has already been verified."
+msgstr "هذا التحويل موثق بالفعل."
+
+msgid "This unit is not out on this booking."
+msgstr "هذه الوحدة ليست مسلّمة ضمن هذا الحجز."
+
+msgid "This username is reserved."
+msgstr "اسم المستخدم هذا محجوز."
+
+msgid "This value is already in use."
+msgstr "هذه القيمة مستخدمة بالفعل."
+
+msgid "Tool arguments must be an object."
+msgstr "يجب أن تكون مدخلات الأداة كائنًا."
+
+msgid "Unknown field."
+msgstr "حقل غير معروف."
+
+msgid "Unknown public page field."
+msgstr "حقل صفحة عامة غير معروف."
+
+msgid "Unknown review field."
+msgstr "حقل مراجعة غير معروف."
+
+msgid "Unknown task fields are not accepted."
+msgstr "لا تُقبل حقول مهمة غير معروفة."
+
+msgid "Unsupported catalog label fields."
+msgstr "حقول تسمية كتالوج غير مدعومة."
+
+msgid "Unsupported category fields."
+msgstr "حقول تصنيف غير مدعومة."
+
+msgid "Unsupported equipment fields."
+msgstr "حقول معدات غير مدعومة."
+
+msgid "Unsupported image format."
+msgstr "تنسيق الصورة غير مدعوم."
+
+msgid "Unsupported operating configuration field."
+msgstr "حقل إعداد تشغيل غير مدعوم."
+
+msgid "Unsupported search argument."
+msgstr "مدخل بحث غير مدعوم."
+
+msgid "Unsupported unit creation fields."
+msgstr "حقول إنشاء وحدة غير مدعومة."
+
+msgid "Unsupported unit update fields."
+msgstr "حقول تعديل وحدة غير مدعومة."
+
+msgid "Use 1–128 letters, digits, underscores or hyphens."
+msgstr "استخدم من 1 إلى 128 حرفًا أو رقمًا أو شرطة سفلية أو شرطة."
+
+msgid "Use a boolean availability status."
+msgstr "استخدم قيمة منطقية لحالة الإتاحة."
+
+msgid "Use a string for the transfer reference."
+msgstr "استخدم نصًا لمرجع التحويل."
+
+msgid "Use a string of decimal digits in minor units."
+msgstr "استخدم نصًا من أرقام عشرية بوحدات العملة الصغرى."
+
+msgid "Use a synthetic test- account identifier."
+msgstr "استخدم معرف حساب تجريبيًا يبدأ بـ test-."
+
+msgid "Use a transfer date no later than today."
+msgstr "استخدم تاريخ تحويل لا يتجاوز اليوم."
+
+msgid "Use at most eight search terms."
+msgstr "استخدم ثمانية مصطلحات بحث على الأكثر."
+
+msgid "Use at most eight specification facts."
+msgstr "استخدم ثماني حقائق مواصفات على الأكثر."
+
+msgid "Use cancellation to remove the entire booking."
+msgstr "استخدم الإلغاء لإزالة الحجز كاملًا."
+
+msgid "Use distinct accessories other than the model itself."
+msgstr "استخدم ملحقات مختلفة عن الطراز نفسه."
+
+msgid "Use distinct definitions from this category."
+msgstr "استخدم تعريفات مختلفة من هذا التصنيف."
+
+msgid "Use distinct options."
+msgstr "استخدم خيارات غير مكررة."
+
+msgid "Use distinct public page slugs."
+msgstr "استخدم معرفات مسار مختلفة للصفحات العامة."
+
+msgid "Use distinct searchable aliases within each language."
+msgstr "استخدم أسماء بديلة مختلفة قابلة للبحث ضمن كل لغة."
+
+msgid "Use each booking slot once."
+msgstr "استخدم كل خانة حجز مرة واحدة."
+
+msgid "Use each model once."
+msgstr "استخدم كل طراز مرة واحدة."
+
+msgid "Use one damage or missing-item line per kind."
+msgstr "استخدم بند تلف أو فقد واحدًا لكل نوع."
+
+msgid "Use one to eight distinct published models."
+msgstr "استخدم من طراز واحد إلى ثمانية طرازات منشورة مختلفة."
+
+msgid "Use searchable text within the field limit."
+msgstr "استخدم نصًا قابلًا للبحث ضمن حد الحقل."
+
+msgid "Use text values of at most 1000 characters."
+msgstr "استخدم نصوصًا لا تتجاوز 1000 محرف."
+
+msgid "Use the allocation of this case."
+msgstr "استخدم تخصيص هذه الحالة."
+
+msgid "Use the recipient on the saved agreement."
+msgstr "استخدم المستلم المحدد في الاتفاق المحفوظ."
+
+msgid "Username can only contain letters, numbers, and underscores (_)."
+msgstr "لا يقبل اسم المستخدم إلا الأحرف والأرقام والشرطة السفلية (_)."
+
+msgid "Username cannot contain consecutive underscores (__)."
+msgstr "لا يمكن أن يحتوي اسم المستخدم شرطتين سفليتين متتاليتين (__)."
+
+msgid "Username cannot end with an underscore (_)."
+msgstr "لا يمكن أن ينتهي اسم المستخدم بشرطة سفلية (_)."
+
+msgid "Username must be between 3 and 20 characters."
+msgstr "يجب أن يتراوح اسم المستخدم بين 3 و20 محرفًا."
+
+msgid "Username must start with a letter."
+msgstr "يجب أن يبدأ اسم المستخدم بحرف."
+
+msgid "Wait until the current window closes."
+msgstr "انتظر حتى تنتهي النافذة الحالية."
+
+msgid "You cannot invite yourself to additional grants."
+msgstr "لا يمكنك دعوة نفسك لصلاحيات إضافية."
+
+msgid "Reporting needs a published headquarters time zone."
+msgstr "تتطلب التقارير منطقة زمنية منشورة للمقر."
+
+msgid "Request body too large."
+msgstr "حجم الطلب كبير جدًا."
+
+msgid "Malformed request."
+msgstr "طلب غير صالح."
+
+msgid "A server error occurred."
+msgstr "حدث خطأ في الخادم."
+
+msgid "Keep at most {count} distinct cart lines."
+msgstr "احتفظ بما لا يزيد عن {count} بند مختلف في السلة."
+
+msgid "Keep at most {count} choices."
+msgstr "احتفظ بما لا يزيد عن {count} اختيار."
+
+msgid "Invalid value for {key}."
+msgstr "قيمة غير صالحة للمواصفة {key}."
+
+msgid "The name must be at least {count} letters long."
+msgstr "يجب ألا يقل الاسم عن {count} أحرف."
+
+msgid "The name must be at most {count} characters long."
+msgstr "يجب ألا يتجاوز الاسم {count} محرفًا."
+
+msgid "{label} size must not exceed 10 MB."
+msgstr "يجب ألا يتجاوز حجم {label} مقدار 10 MB."
+
+msgid "The image dimensions are too large. Maximum {count} megapixels."
+msgstr "أبعاد الصورة كبيرة جدًا. الحد الأقصى {count} ميغابكسل."
+
+msgid "Image size must not exceed 10 MB."
+msgstr "يجب ألا يتجاوز حجم الصورة 10 MB."
+
+msgid "Cover size must not exceed 10 MB."
+msgstr "يجب ألا يتجاوز حجم صورة الغلاف 10 MB."
+
+msgid "No refresh cookie."
+msgstr "ملف تعريف ارتباط التجديد غير موجود."
+
+msgid "Clear the current cart before copying booking choices."
+msgstr "أفرغ السلة الحالية قبل نسخ اختيارات الحجز."
+
+msgid "Resolve the pending guest choices first."
+msgstr "احسم اختيارات الضيف المعلقة أولًا."
+
+msgid "No active account found with the given credentials"
+msgstr "لا يوجد حساب نشط ببيانات الدخول المقدمة"
+
+msgid "A verification email will be sent to your new address."
+msgstr "ستُرسل رسالة تحقق إلى بريدك الإلكتروني الجديد."
+
+msgid "Email changed successfully. Please log in again."
+msgstr "تم تغيير البريد الإلكتروني بنجاح. سجّل الدخول مجددًا."
+
+msgid "Password has been set successfully."
+msgstr "تم تعيين كلمة المرور بنجاح."
+
+msgid "Successfully logged out."
+msgstr "تم تسجيل الخروج بنجاح."
+
+msgid "Review the current cart before retrying."
+msgstr "راجع السلة الحالية قبل إعادة المحاولة."
+
+msgid "Password is already set. Use change password instead."
+msgstr "كلمة المرور معيّنة بالفعل. استخدم مسار تغيير كلمة المرور."
+
+msgid "The wallet cannot cover rent and deposit."
+msgstr "رصيد المحفظة لا يغطي الأجرة والضمان."
+
+msgid "Invalid or expired activation link."
+msgstr "رابط التفعيل غير صالح أو منتهي الصلاحية."
+
+msgid "This account is already activated."
+msgstr "هذا الحساب مفعّل بالفعل."
+
+msgid "Your current password is not correct."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "Invalid or expired confirmation link."
+msgstr "رابط التأكيد غير صالح أو منتهي الصلاحية."
+
+msgid "No pending email change request found."
+msgstr "لا يوجد طلب معلق لتغيير البريد الإلكتروني."
+
+msgid "Invalid confirmation link."
+msgstr "رابط التأكيد غير صالح."

@@ -1,0 +1,27 @@
+[2026-11-22 09:38:58 +0200] [193464] [INFO] Starting gunicorn 26.2.0
+[2026-11-22 09:38:58 +0200] [193464] [INFO] Listening at: http://127.0.0.1:33791 (193464)
+[2026-11-22 09:38:58 +0200] [193464] [INFO] Using worker: sync
+[2026-11-22 09:38:58 +0200] [193470] [INFO] Booting worker with pid: 193470
+[2026-11-22 09:38:58 +0200] [193471] [INFO] Booting worker with pid: 193471
+[2026-11-22 09:38:58 +0200] [193472] [INFO] Booting worker with pid: 193472
+[2026-11-22 09:38:58 +0200] [193464] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [22/Nov/2026:07:38:59 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [22/Nov/2026:07:38:59 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/dashboard/ HTTP/1.0" 200 538 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/me/ HTTP/1.0" 200 98 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-22&end_date=2026-11-22 HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-22&end_date=2026-11-22&kind=finance HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-22&end_date=2026-11-22 HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/?start_date=2026-12-02&end_date=2026-12-01 HTTP/1.0" 400 74 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01 HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/export/?start_date=2026-11-22&end_date=2026-11-22 HTTP/1.0" 200 85 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/staff/reports/export/?start_date=2026-11-22&end_date=2026-11-22 HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "POST /api/v1/staff/settings/ HTTP/1.0" 201 1324 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/headquarters/ HTTP/1.0" 200 300 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/content/ HTTP/1.0" 200 460 "-" "curl/8.18.0"
+127.0.0.1 - - [22/Nov/2026:07:39:00 +0000] "GET /api/v1/content/privacy/ HTTP/1.0" 200 408 "-" "curl/8.18.0"
+[2026-11-22 09:39:00 +0200] [193464] [INFO] Handling signal: term
+[2026-11-22 07:39:00 +0000] [193472] [INFO] Worker exiting (pid: 193472)
+[2026-11-22 07:39:00 +0000] [193471] [INFO] Worker exiting (pid: 193471)
+[2026-11-22 07:39:00 +0000] [193470] [INFO] Worker exiting (pid: 193470)
+[2026-11-22 09:39:01 +0200] [193464] [INFO] Shutting down: Master

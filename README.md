@@ -24,7 +24,7 @@ Use isolated development data. Google is initially disabled by an empty `GOOGLE_
 
 ## Current API contract
 
-Versioned routes start at `/api/v1/`. API responses are `Cache-Control: no-store`. OpenAPI at `/api/schema/` is staff-only outside DEBUG. Browser refresh transport intentionally changed under A-03:
+Versioned routes start at `/api/v1/`. Private and live API responses are `Cache-Control: no-store`; published images and the explicit public catalog snapshot have revalidation-only public caching. OpenAPI at `/api/schema/` is staff-only outside DEBUG. Browser refresh transport intentionally changed under A-03:
 
 | Route | Behavior |
 |---|---|
@@ -241,3 +241,19 @@ external trial is configured. See the [local guide](docs/backend/SLICE-12-LOCAL.
 [activation handoff](docs/backend/ASSISTANT-ACTIVATION.md). Real integration and
 website evaluation remain after06 completion and before07 final documentation/
 readiness, subject to provider/model/cost approval at that checkpoint.
+
+## Stage05 slice13 read contract
+
+`/api/v1/dashboard/` summarizes the active owner's resources; `/staff/me/` returns
+current grants/entry routes. `/staff/reports/` requires `reports.view` and inclusive
+local date bounds; `/staff/reports/export/` additionally requires `finance.export`
+and audits an aggregate CSV. Financial rows describe signed ledger movements,
+not revenue. `/headquarters/`, `/content/`, `/content/{slug}/` and `/guides/{slug}/`
+complete public reads through existing versioned settings/catalog content.
+
+The explicit `/catalog/snapshot/` is anonymous, published, paginated and cacheable
+with revalidation; it omits prices/live availability and all identity/private
+files. Other API JSON remains no-store. Account language precedes guest header
+and configured fallback. [Frontend contract](docs/backend/FRONTEND-CONTRACT.md)
+records cache exclusions, money/timezone, state actions and06 browser obligations.
+[Local/Postman guide](docs/backend/SLICE-13-LOCAL.md), [report](docs/backend/reports/slice-13.md).

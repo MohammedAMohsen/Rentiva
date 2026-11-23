@@ -21243,6 +21243,1294 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Slice 13 — Portals, reports and public contract",
+      "item": [
+        {
+          "name": "Read own dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/dashboard/",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read own dashboard. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/dashboard/",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read own dashboard. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"upcoming\": 0,\n  \"active\": 0,\n  \"bookings\": [],\n  \"unseen_support_replies\": 0\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/dashboard/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read own dashboard. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read current staff capabilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/me/",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read current staff capabilities. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/me/",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read current staff capabilities. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"grants\": [\n    \"finance.export\",\n    \"reports.view\"\n  ],\n  \"routes\": [\n    \"/staff/reports/\",\n    \"/staff/reports/export/\"\n  ]\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/me/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read current staff capabilities. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\",\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read operational aggregates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read operational aggregates. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read operational aggregates. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 0,\n  \"results\": [],\n  \"timezone\": \"Asia/Gaza\"\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read operational aggregates. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read financial movements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}&kind=finance",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read financial movements. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}&kind=finance",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read financial movements. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 0,\n  \"results\": [],\n  \"timezone\": \"Asia/Gaza\"\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}&kind=finance",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read financial movements. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refuse customer report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Refuse customer report. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Expected refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Refuse customer report. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refuse reversed date range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/?start_date=2026-12-02&end_date=2026-12-01",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Refuse reversed date range. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Expected refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date=2026-12-02&end_date=2026-12-01",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Refuse reversed date range. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "400",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"non_field_errors\": [\n    \"Choose an ordered date range of at most 366 days.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read empty historical report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Read empty historical report. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read empty historical report. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 0,\n  \"results\": []\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read empty historical report. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Export finance aggregates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/export/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{reports_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Export finance aggregates. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/export/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{reports_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Export finance aggregates. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/csv; charset=utf-8"
+                }
+              ],
+              "body": "timezone,date,metric,state,count,currency,currency_exponent,amount_minor,held_minor\r\n"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/export/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Export finance aggregates. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refuse ungranted export",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/reports/export/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Refuse ungranted export. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Expected refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/reports/export/?start_date={{report_start_date}}&end_date={{report_end_date}}",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Refuse ungranted export. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Publish synthetic public pages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/settings/",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Publish synthetic public pages. Use the indicated current role; no private response may enter browser caches.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": {\n    \"public_pages\": [\n      {\n        \"slug\": \"privacy\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": true\n      },\n      {\n        \"slug\": \"draft\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": false\n      }\n    ]\n  }\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Publish synthetic public pages. Use the indicated current role; no private response may enter browser caches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {\n    \"public_pages\": [\n      {\n        \"slug\": \"privacy\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": true\n      },\n      {\n        \"slug\": \"draft\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": false\n      }\n    ]\n  }\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commercial_enabled\": false\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/settings/",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Publish synthetic public pages. Use the indicated current role; no private response may enter browser caches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"configuration\": {\n    \"public_pages\": [\n      {\n        \"slug\": \"privacy\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": true\n      },\n      {\n        \"slug\": \"draft\",\n        \"title\": {\n          \"ar\": \"\\u0627\\u0644\\u062e\\u0635\\u0648\\u0635\\u064a\\u0629 \\u0627\\u0644\\u062a\\u062c\\u0631\\u064a\\u0628\\u064a\\u0629\",\n          \"en\": \"Synthetic privacy\"\n        },\n        \"body\": {\n          \"ar\": \"\\u0645\\u062d\\u062a\\u0648\\u0649 \\u062a\\u062c\\u0631\\u064a\\u0628\\u064a \\u0645\\u0639\\u0632\\u0648\\u0644 \\u0644\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0641\\u0642\\u0637.\",\n          \"en\": \"Isolated synthetic review content only.\"\n        },\n        \"published\": false\n      }\n    ]\n  }\n}"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"code\": \"permission_denied\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read public headquarters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/headquarters/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Read public headquarters. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/headquarters/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read public headquarters. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"hours\": {\n    \"timezone\": \"Asia/Gaza\"\n  }\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/headquarters/",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Read public headquarters. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Given token not valid for any token type\",\n  \"code\": \"token_not_valid\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List published pages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/content/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "List published pages. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/content/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "List published pages. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"results\": [\n    {\n      \"slug\": \"privacy\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/content/?page=999999",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "List published pages. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Invalid page.\",\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read published privacy page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/content/privacy/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Read published privacy page. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/content/privacy/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read published privacy page. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"slug\": \"privacy\",\n  \"body\": {\n    \"ar\": \"محتوى تجريبي معزول للمراجعة فقط.\",\n    \"en\": \"Isolated synthetic review content only.\"\n  }\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/content/draft/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read published privacy page. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Not found.\",\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refuse draft page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/content/draft/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Refuse draft page. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Expected refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/content/draft/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Refuse draft page. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "404",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read cacheable public catalog snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/catalog/snapshot/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Read cacheable public catalog snapshot. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/catalog/snapshot/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read cacheable public catalog snapshot. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"offline_only\": true,\n  \"requires_online_recheck\": true\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/catalog/snapshot/?page=999999",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read cacheable public catalog snapshot. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Invalid page.\",\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read published equipment guide",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/guides/{{guide_slug}}/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Read published equipment guide. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/guides/{{guide_slug}}/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read published equipment guide. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"slug\": \"{{guide_slug}}\"\n}"
+            },
+            {
+              "name": "Executable refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/guides/does-not-exist/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Read published equipment guide. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"Not found.\",\n  \"code\": \"not_found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refuse anonymous dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/dashboard/",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Refuse anonymous dashboard. Use the indicated current role; no private response may enter browser caches."
+          },
+          "response": [
+            {
+              "name": "Expected refusal",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/dashboard/",
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Refuse anonymous dashboard. Use the indicated current role; no private response may enter browser caches."
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

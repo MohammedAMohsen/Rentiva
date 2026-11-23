@@ -10,6 +10,7 @@ import os
 from io import BytesIO
 
 from django.core.files.base import ContentFile
+from django.utils.translation import gettext as _
 from PIL import Image, ImageOps, UnidentifiedImageError
 from PIL.Image import DecompressionBombError
 from rest_framework import serializers
@@ -57,7 +58,9 @@ def decode_image(file, *, max_pixels=None, static_only=False):
         image = Image.open(file, formats=ALLOWED_FORMATS)
         if image.width * image.height > max_pixels:
             raise serializers.ValidationError(
-                f"The image dimensions are too large. Maximum {max_pixels // 1_000_000} megapixels."
+                _("The image dimensions are too large. Maximum {count} megapixels.").format(
+                    count=max_pixels // 1_000_000
+                )
             )
         if static_only and getattr(image, "is_animated", False):
             raise serializers.ValidationError("Animated images are not accepted.")

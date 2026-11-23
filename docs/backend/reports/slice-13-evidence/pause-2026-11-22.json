@@ -1,0 +1,7 @@
+{
+  "scope": "root slice13 final-local-gate",
+  "group": 210334,
+  "action": "SIGINT requested for safe pause",
+  "test_database": null,
+  "already_exited": true
+}

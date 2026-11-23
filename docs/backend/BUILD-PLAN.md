@@ -719,6 +719,46 @@ independent/periodic review and stop-before-implementation boundaries remain.
 - Dependencies: 01–12. Rules §8.4/5/6/7/8. Finish: isolation before aggregate/export, stable pagination/query counts, no private data in cacheable responses, logout/session-switch contract, server-derived actions by state, ar/en fallback and text/HTML parity, unambiguous money/local dates and contract tests for 06 cache exclusions including avatars. Postman: each dashboard/report/content route under the proper role, including empty/error/refusal cases.
 - Read: `04`, `09`, `12`, `13`, `14`, ADR-005/008. New tools: none; any optional Push work remains a separate approved card. Implementer + independent reviewer for complete read coverage and frontend contract.
 
+### Slice 13 execution — 2026-11-22
+
+The owner accepted12 and explicitly started13 with the §11 light restart. Start:
+[slice-13-start.json](slice-13-start.json), clean local/live main `4c16f0d`,
+closing CI44914661574 success. The completed post12 review is not repeated at entry.
+
+1. Add owner-only dashboard and current staff capabilities; keep actions derived
+   from domain state and commercial gates. Counts and bounded lists filter first.
+2. Add aggregate operational/financial reporting with date/currency metadata.
+   `reports.view` authorizes company aggregates only; CSV finance aggregate export
+   additionally requires `finance.export`, rechecked under locks and audited.
+   No identities, source references, evidence or support bodies enter reports.
+3. Reuse OperatingVersion for bounded bilingual public pages and HQ metadata;
+   reuse EquipmentModel guides. Draft/unpublished content stays private. Content
+   editing uses existing settings/catalog grants; no legal policy is invented.
+4. Complete language negotiation (account preference, visitor header, configured
+   fallback), translatable errors and public offline catalog projection. Price,
+   availability and every private route remain online/no-store;06 builds the SW.
+5. Document/test role, empty/error, language/cache and pagination/query contracts;
+   regenerate OpenAPI/Postman and run the complete gate and isolated runtime.
+6. One fresh independent slice reviewer, then a separate fresh full-system01–13
+   reviewer. Both follow exact Backend §6.4, run their own checks, and never edit
+   production code. Fix/recheck every finding; record both verdicts prominently.
+   Publish only on full success under standing private-main authorization, verify
+   remote/CI, deliver and stop before14.
+
+Acceptance includes two-owner isolation, current revocation, export audit,
+no hidden fields in public content, stable bounded query counts/pagination,
+Arabic/English errors and messages, money/local dates and explicit cache exclusions
+including avatars/session changes. No new dependency or provider is planned.
+Local HTTP targets at C1/C5 with20 warmups/100 measured samples: dashboard250ms,
+operational/financial report400ms, finance CSV500ms p95 on the existing realistic
+fixture (500 accounts,300 models/1500 units/30 packages,5000 bookings,20000 ledger
+entries,100 conversations/10000 messages). Keep actual throttle settings; clear
+only disposable Redis between independent measurements. These are local targets.
+
+Risks: mixing financial totals/currencies, leaking configuration in public reads,
+old actions or language/caches crossing accounts. Keep explicit serializers,
+allowlists and domain gates. No new owner policy prerequisite is identified.
+
 ### 14 — Full journey and contract handoff
 
 **Goal:** deliver a proven Backend journey and an accurate, reviewable handoff to 06.
@@ -776,7 +816,8 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
 | 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. [Publication](PUBLICATION.md#slice-11-current-session). The subsequent local-only12 start/resumption is recorded below. |
 | 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Published code `c4cfb7b`; CI44913563470 passed605/mode,903 journeys and local evaluation. Documentation-only closing ref/CI checked at delivery; stop before13 for owner review. External provider untested. |
-| 13–14 | Record separately before each authorized slice | Not started |
+| 13 | [slice-13-start.json](slice-13-start.json); clean local/live main `4c16f0d`, successful closing CI | Locally complete2026-11-23; slice and full-system reviews PASS. Three633-test/mode gates;1006 journeys;119/119/152 sequential runtime checks and8 targets each. Publication/CI in progress; stop before14. |
+| 14 | Record before authorization | Not started |
 
 ## Performance targets and method
 
@@ -924,3 +965,18 @@ tests and the required local evaluation. All315 sealed sources match the
 committed tree. The five saved handoff edits are included. The documentation-only
 closing commit records actual publication results; verify its live ref and CI
 before delivery. Stop before13 for owner review. No provider or deployment.
+
+### Slice13 resumption —2026-11-23
+
+The owner resumed the safe pause with “اكمل”. Keep the existing source edits and
+failed/interrupted evidence. Fresh gates and independent review continuations
+remain required, then measured13 in non-overlapping windows. Do not widen the
+250/400/500ms targets or count partial/source-drift gates as closure. Continue
+standing successful-slice publication and stop before14. No new product decision.
+
+Slice13 closure verification repairs retain all product policies: typed paginated
+OpenAPI metadata/page/date parameters, translated success/cart problem display,
+UTC-bucket-bounded quota12 verification, and HQ-local fixture date bounds with
+explicit measured booking/ledger row-count checks. The last item includes seed
+intervals crossing midnight; a report/export cannot pass a benchmark on empty data.
+Final independent gates/runtimes remain required on this source.

@@ -1,0 +1,140 @@
+# Backend contract for stage06
+
+Slice13 completes the read surface. OpenAPI is [openapi.yaml](openapi.yaml);
+Postman and each `SLICE-XX-LOCAL.md` give executable flows. These contracts do not
+implement a browser, Service Worker, PWA installation, RTL layout or launch.
+
+## Portal data
+
+`GET /api/v1/dashboard/` requires the active owner. It returns upcoming/active
+booking counts, at most five current bookings ordered by due time/ID, wallet
+amounts, unread notifications, unseen visible support replies and open current
+settlements. `booking_list_url`, `support_url` and `settlements_url` lead to the
+existing paginated APIs. Opening the dashboard never marks messages/notices read.
+Accounts sharing an organization name share no resources. Full booking history,
+revisions, wallet ledger, refunds, support, inbox, profile/security/preferences
+use their existing scoped APIs.
+
+`GET /api/v1/staff/me/` returns current explicit grants and entry routes. No
+`is_staff`/manager shortcut unlocks finance, support bodies or evidence. Re-fetch
+on navigation and permission errors; every target still checks its own grant.
+Support stays assigned: `support` enters `/conversations/`, while the separate
+`support.assign` grant enters the summary queue at `/staff/conversations/`.
+Operation and finance serializers remain separate.
+
+`available_actions` in ordinary booking reads is derived from state. The dashboard
+also hides amendment/extension when commercial operations are closed, retaining
+cancellation/copy where the state permits them. Other booking screens combine
+state actions with `/operating-status/`. An action is an invitation to review,
+not authority or a capacity/financial promise. Confirmation rechecks everything.
+An idempotent replay retains its original result, including state actions; fetch
+current booking/operating status before showing a later live action.
+
+## Reports and export
+
+`GET /api/v1/staff/reports/?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&kind=operations|finance`
+requires `reports.view`. Dates are inclusive headquarters local dates, with a
+maximum366-day range; DST uses IANA local-midnight boundaries. The result is
+paginated and includes timezone, date bounds and generation instant. Missing
+published timezone returns503 `report_configuration_unavailable`.
+
+Operations rows count bookings **created in the period, grouped by their current
+state and local creation date**. They are not pickup/return forecasts; use existing
+`staff/today`/`staff/calendar` for those. Finance rows aggregate ledger movements
+by event date, kind, currency and exponent. `amount_minor` is signed available
+balance movement and `held_minor` is signed held movement. They are not revenue,
+current wallet liabilities or a booked-rental valuation. Summing both does not
+create an accounting profit report. Counts count entries, not customers.
+
+`GET /api/v1/staff/reports/export/?start_date=...&end_date=...` exports the same
+finance aggregates as UTF-8 CSV. It requires **both** `reports.view` and the separate
+`finance.export`, rechecks/holds grants through generation, and writes an
+`AuditEvent` with actor, bounds, timezone and row count. It includes no customer
+names/IDs/email, transfer references, account destinations, evidence or support
+text. The bounded aggregate export is an attachment, private/no-store/nosniff;
+it does not create a public stored file. Invalid/unauthorized export writes no
+audit of successful export. The export endpoint ignores `kind` and always exports
+finance; no detailed transaction export is introduced.
+
+## Public content
+
+- `/headquarters/`: allowlisted pickup address/directions/contact, timezone,
+  workdays/holidays/hours/pickup/return and currency. Workdays use Python weekday
+  numbering (Monday0 through Sunday6). Internal allocation budgets,
+  provider/channel data and commercial configuration do not appear.
+- `/policies/current/`: current published bilingual agreement terms, unchanged.
+- `/content/` and `/content/{slug}/`: paginated published bilingual pages from the
+  active immutable OperatingVersion; draft/missing pages404. `settings.manage`
+  edits `configuration.public_pages` through existing `/staff/settings/`.
+  At most50 unique slugs, explicit ar/en title/body, no unknown fields. Omitted
+  pages inherit; `[]` clears them. These can hold privacy, rental-policy and FAQ
+  content. No production legal text is seeded or approved by implementing reads.
+- `/guides/{slug}/`: existing published equipment name/description/guide. Hidden
+  sectors/categories/models404. Catalog editors keep the existing guide workflow.
+
+Treat page bodies, catalog labels and assistant reasons as untrusted plain text.
+Escape them; no raw HTML injection. Account/billing/security details and avatar
+references are never public content.
+
+## Language, money and dates
+
+The current account's ar/en preference precedes visitor `Accept-Language`, then
+configured fallback (initially ar). Account preference falls directly to configured
+fallback when unset. JWT authentication selects it before parameterized DRF field
+validation; request scope restores the prior thread language after response.
+`Content-Language` states the chosen language; private responses vary by
+Authorization/Cookie/Accept-Language. Success notices and the two typed cart preview problems also follow this locale,
+including problem payloads inside200 or409 responses. Customer/support text and
+saved agreements/catalog content are preserved. Error `code`, IDs and payload keys are stable;
+translate display text, never branch on it. Domain/static errors use the shared
+Arabic catalog; standard field errors use Django/DRF catalogs. Bilingual public
+content remains explicit ar/en rather than deleting the other version. Existing
+account and notification mail share translated text/HTML templates and language
+fallback, tested separately. The deterministic assistant's synthetic semantic
+content remains governed by S12; language handling does not prove real model quality.
+
+Amounts remain decimal integer **strings** in minor units, with currency and
+exponent. Bookings/quotes retain their saved metadata and agreements. Instants
+are ISO8601 with timezone; local dates remain YYYY-MM-DD with the headquarters
+IANA zone. Render mixed-script model names/IDs/numbers with bidi isolation in06.
+
+## Cache and offline allowlist
+
+All API responses stay `no-store`, except successful published catalog images and
+the explicit `/api/v1/catalog/snapshot/` projection, which use
+`public, max-age=0, must-revalidate`. No-store applies to errors too. Catalogue
+list/detail/comparison prices and all dated/live availability require online
+revalidation; they cannot be treated as cached offers.
+
+The paginated snapshot bypasses authentication intentionally and returns only
+published `id`, `slug`, bilingual `names`, `description`, `guide`, plus `fetched_at`,
+`offline_only=true`, `requires_online_recheck=true`. It has no price, available
+quantity, policy terms, file references, identity or account preference.06 may
+store this explicit public projection, show its age/offline status, and request
+fresh catalog/quote data on reconnect before any decision. A suspended model
+vanishes from subsequent online snapshots; previously stored public text can
+remain stale offline and must be labelled accordingly. No bulk private export
+or snapshot is introduced.
+
+Stage06 must use a positive SW allowlist: bundled fingerprinted assets, public
+catalog images and the explicit public snapshot only. Exclude **all other API
+paths**, schema, auth/CSRF, profile/avatar and authenticated blob URLs, files,
+cart/quotes/bookings/operations, wallet/topups/refunds/settlements, support,
+notifications/preferences, assistant sessions and every staff route. Respect
+no-store even on401/403/404/409/429/503. Never cache authenticated navigation HTML.
+
+On logout/session change: revoke using current cookie/CSRF, clear in-memory access,
+private query state and blobs/object URLs, assistant context and old SW caches;
+reset live carts/resources, navigate to signed-out state and fetch identity again.
+Do not render previous account data while fetching the next account. A deep link
+is a location, not permission. Offline UI must show unavailable private content,
+not stale identity/money/availability. SW version upgrades remove obsolete caches.
+These browser scenarios and neutral avatar fallback remain **unexecuted06 work**;
+Backend contract tests establish headers/projections/isolation only.
+
+## Later gates
+
+After06 completion and before07 final documentation/readiness: separately approve
+provider/model/settings/access/cost, integrate/test the real assistant and obtain
+the owner's website review. The local fake is not that gate.07 still owns A17,
+service installation, launch/backup/rollback rehearsals and commercial approval.

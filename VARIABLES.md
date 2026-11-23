@@ -282,3 +282,10 @@ disabled, run this purge/minimization command and verify no expired context is
 accessible. A stopped scheduler cannot prove a physical retention deadline;
 access expiry remains enforced on every turn. See the slice 12 local guide and
 [future activation checkpoint](docs/backend/ASSISTANT-ACTIVATION.md).
+
+Slice13 adds no environment variable. Existing `LANGUAGE_CODE` (initial ar), ar/en
+account preference and visitor `Accept-Language` control response/message language.
+Published currency/calendar determine report boundaries and metadata; absent HQ
+zone returns503 for reports. `configuration.public_pages` is bounded bilingual
+versioned content managed with `settings.manage`, not environment configuration.
+See [frontend contract](docs/backend/FRONTEND-CONTRACT.md).

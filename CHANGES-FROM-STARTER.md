@@ -226,3 +226,13 @@ closure clear assistant context, and monitoring excludes task bodies. A schedule
 and independent command purge expired local context and redacted telemetry.
 No dependency or external provider was added. Actual activation/evaluation remains
 after stage 06 and before stage 07 final documentation/readiness approval.
+
+## Stage05 slice13 — portals, public content and language contract
+
+Added owner dashboard/current staff capabilities, aggregate reports/audited finance
+CSV, published public pages in existing operating versions, HQ/guide reads and an
+explicit price-free public catalog snapshot. Existing JWT validation now selects
+account language before DRF field validation; scoped middleware translates static
+errors and restores request language. Money/private resources retain no-store;
+only the explicit anonymous snapshot joins published images in the public cache
+allowlist. No dependency, migration, provider, frontend or deployment was added.

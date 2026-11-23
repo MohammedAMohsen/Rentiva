@@ -8,6 +8,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
 from apps.accounts.models import User
@@ -197,7 +198,9 @@ def normalized_lines(cart, lines):
 
 def replace_lines(cart, choices):
     if len(choices) > MAX_CART_LINES:
-        raise ValidationError({"lines": f"Keep at most {MAX_CART_LINES} distinct cart lines."})
+        raise ValidationError(
+            {"lines": _("Keep at most {count} distinct cart lines.").format(count=MAX_CART_LINES)}
+        )
     cart.lines.all().delete()
     return CartLine.objects.bulk_create(choices)
 

@@ -10,23 +10,75 @@ English-only audience.
 
 import re
 
+from django.utils.translation import gettext as _
 from rest_framework import serializers
 
 # Username remains internal; reserve product roots so later URL features
 # cannot give a user control over a server-owned route.
 RESERVED_USERNAMES = {
     # roles
-    "admin", "administrator", "root", "superuser", "system", "support",
-    "help", "contact", "security", "abuse", "noreply", "no-reply",
+    "admin",
+    "administrator",
+    "root",
+    "superuser",
+    "system",
+    "support",
+    "help",
+    "contact",
+    "security",
+    "abuse",
+    "noreply",
+    "no-reply",
     # server-owned paths
-    "api", "auth", "static", "media", "assets", "silk",
+    "api",
+    "auth",
+    "static",
+    "media",
+    "assets",
+    "silk",
     # application pages — prune or extend per project
-    "login", "signup", "logout", "register", "search", "explore",
-    "settings", "profile", "account", "notifications", "about", "privacy",
-    "terms", "activate", "reset-password", "confirm-email",
-    "catalog", "sectors", "categories", "equipment", "packages", "cart", "checkout",
-    "bookings", "quotes", "wallet", "topups", "refunds", "settlements", "conversations",
-    "staff", "operations", "finance", "policies", "faq", "offline", "files", "operating-status",
+    "login",
+    "signup",
+    "logout",
+    "register",
+    "search",
+    "explore",
+    "settings",
+    "profile",
+    "account",
+    "notifications",
+    "about",
+    "privacy",
+    "terms",
+    "activate",
+    "reset-password",
+    "confirm-email",
+    "catalog",
+    "sectors",
+    "categories",
+    "equipment",
+    "packages",
+    "cart",
+    "checkout",
+    "bookings",
+    "quotes",
+    "wallet",
+    "topups",
+    "refunds",
+    "settlements",
+    "conversations",
+    "staff",
+    "operations",
+    "finance",
+    "policies",
+    "faq",
+    "offline",
+    "files",
+    "operating-status",
+    "dashboard",
+    "headquarters",
+    "content",
+    "guides",
 }
 
 # Starts with a letter, ends with a letter or digit. Anchored at both ends —
@@ -60,11 +112,11 @@ def validate_name(value):
     value = value.strip()
     if len(value) < MIN_NAME_LENGTH:
         raise serializers.ValidationError(
-            f"The name must be at least {MIN_NAME_LENGTH} letters long."
+            _("The name must be at least {count} letters long.").format(count=MIN_NAME_LENGTH)
         )
     if len(value) > MAX_NAME_LENGTH:
         raise serializers.ValidationError(
-            f"The name must be at most {MAX_NAME_LENGTH} characters long."
+            _("The name must be at most {count} characters long.").format(count=MAX_NAME_LENGTH)
         )
     if not NAME_PATTERN.match(value):
         raise serializers.ValidationError(

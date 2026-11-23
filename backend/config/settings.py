@@ -145,6 +145,7 @@ except ValueError:
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'config.languages.ApiLanguageMiddleware',
     'config.middleware.NoIndexApiMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -297,7 +298,7 @@ if DEBUG and not EMAIL_HOST_USER:
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'apps.accounts.authentication.AccountJWTAuthentication',
     ],
     # Nothing is public unless a view says so; the opposite default means one
     # forgotten permission_classes silently exposes an endpoint.

@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-11-23T17:11:43.728932+00:00",
+  "reviewer": "/root/slice13_review",
+  "source_files": 316,
+  "gate_passed": true,
+  "runtime_passed": true,
+  "gate_runtime_sources_match": true,
+  "current_sources_match": true,
+  "schema_matches_project_document": true,
+  "source_manifest_sha256": "363add57c6b5df74ef3d1008d7c8bbb4396fb995683b01d5bf6e816b00ea3c90",
+  "runtime_database_removed": true,
+  "postman_examples": 29,
+  "runtime_checks": 119,
+  "performance_targets_passed": true,
+  "passed": true
+}

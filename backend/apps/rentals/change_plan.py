@@ -5,6 +5,7 @@ from uuid import UUID, uuid5
 
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.db.models import Q
+from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
 from apps.accounts.models import OperatingVersion
@@ -224,7 +225,9 @@ def build_change(revision, kind, requested, active, now, namespace):
             if quantities.get(str(line.line_key), line.quantity) > 0
         }
         if len(kept_choices) + len(new_slugs) > MAX_CART_LINES:
-            raise ValidationError({"additions": f"Keep at most {MAX_CART_LINES} choices."})
+            raise ValidationError(
+                {"additions": _("Keep at most {count} choices.").format(count=MAX_CART_LINES)}
+            )
         requested_slots = sum(quantities.get(str(line.line_key), line.quantity) for line, _ in rows)
         if requested_slots + sum(new_slugs.values()) > schedule["allocation_attempts"]:
             raise BookingConflict(

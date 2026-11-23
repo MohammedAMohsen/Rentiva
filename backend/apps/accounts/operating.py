@@ -85,6 +85,14 @@ def publish_operating_version(actor, configuration, *, commercial_enabled=False,
         and configuration["currency"] != previous_configuration["currency"]
     ):
         raise ValidationError({"currency": "The configured price currency is already in use."})
+    if "public_pages" in configuration:
+        from .staff_serializers import OperatingWriteSerializer
+
+        validated = OperatingWriteSerializer(data={"configuration": configuration})
+        validated.is_valid(raise_exception=True)
+        configuration = validated.validated_data["configuration"]
+    elif "public_pages" in previous_configuration:
+        configuration["public_pages"] = previous_configuration["public_pages"]
     policy = previous.policy if previous else None
     if terms is not None and (policy is None or policy.terms != terms):
         policy = PolicyVersion.objects.create(terms=terms)

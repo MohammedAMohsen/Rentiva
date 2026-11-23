@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 702, in <module>
+    run(
+    ~~~^
+        args.output.resolve(),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        scenario_name="slice12",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 569, in run
+    catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 657, in scenario
+    verify_quota_and_cleanup(proxy_port, User.objects.get(username="fixture91"), day, check, report)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 434, in verify_quota_and_cleanup
+    check("HTTP account sixth turn refused", client.request("POST", SUGGEST, task(day))[0], 429)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 441, in check
+    raise AssertionError(f"{name}: expected {expected}, received {actual}")
+AssertionError: HTTP account sixth turn refused: expected 429, received 200

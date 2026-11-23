@@ -129,6 +129,7 @@ jobs:
       - run: python scripts/verify_slice10.py --functional-only --output /tmp/rentiva-slice10-runtime.json
       - run: python scripts/verify_slice11.py --functional-only --output /tmp/rentiva-slice11-runtime/runtime.json
       - run: python scripts/verify_slice12.py --functional-only --output /tmp/rentiva-slice12-runtime/runtime.json
+      - run: python scripts/verify_slice13.py --functional-only --output /tmp/rentiva-slice13-runtime/runtime.json
       - run: python -m unittest apps.assistant_evaluation.tests
       - run: python scripts/evaluate_slice12.py --local-outcomes --require-acceptance --no-timings --output /tmp/rentiva-slice12-evaluation
 

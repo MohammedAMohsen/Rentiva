@@ -292,3 +292,13 @@ opening. Real-provider integration and website testing are required after06
 completion and before07 final documentation/readiness/publication, following
 later provider/model/settings/cost approval; fake results do not establish those
 real-provider qualities. See [activation handoff](ASSISTANT-ACTIVATION.md).
+
+## Slice13
+
+The owner accepted12, explicitly started13, and resumed after both usage-limit
+interruptions. Local implementation, independent13 review and additional full
+system01–13 review are **PASS**. Three gates633/mode,1006 journeys and sequential
+measured runtimes119/119/152 checks with8 targets each are recorded in the
+[slice report](reports/slice-13.md). All eight independent findings are closed.
+No14/provider/deployment/commercial opening is included. Private-main code
+publication and actual GitHub CI are in progress; record their real results here.

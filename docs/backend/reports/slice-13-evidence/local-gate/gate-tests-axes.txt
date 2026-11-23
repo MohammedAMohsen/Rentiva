@@ -1,0 +1,72 @@
+Creating test database for alias 'default'...
+......................................ERROR 2026-11-22 07:43:53,921 django.request Service Unavailable: /api/v1/staff/reports/
+....................................................................................................................................................................................ERROR 2026-11-22 07:44:04,286 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........ERROR 2026-11-22 07:44:05,661 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........................ERROR 2026-11-22 07:44:10,437 django.request Service Unavailable: /api/v1/catalog/images/76c639de-971f-41e2-897b-9b3aa83ab80f/
+....................ERROR 2026-11-22 07:44:13,452 django.request Service Unavailable: /api/v1/files/57e56d5e-3999-4a18-b508-7f90510b4942/download/
+..................................ERROR 2026-11-22 07:44:16,505 django.request Internal Server Error: /api/v1/auth/users/set-new-password/
+..................ERROR 2026-11-22 07:44:18,016 django.request Internal Server Error: /api/v1/auth/users/set_password/
+.ERROR 2026-11-22 07:44:18,028 django.request Internal Server Error: /api/v1/auth/users/reset_password_confirm/
+..ERROR 2026-11-22 07:44:18,049 django.request Internal Server Error: /api/v1/auth/users/
+...........F..F...........................................................................................ERROR 2026-11-22 07:44:36,567 django.request Service Unavailable: /api/v1/staff/topups/027a2280-2da8-429b-8546-df87b85599dc/approve/
+ERROR 2026-11-22 07:44:36,584 django.request Service Unavailable: /api/v1/topups/027a2280-2da8-429b-8546-df87b85599dc/proof/
+................................ERROR 2026-11-22 07:44:41,290 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-22 07:44:41,292 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-22 07:44:41,294 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-22 07:44:41,310 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-22 07:44:41,326 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-22 07:44:41,382 django.request Service Unavailable: /api/ready/
+.......................F.....................ERROR 2026-11-22 07:45:14,967 django.request Service Unavailable: /api/v1/files/
+.........................................................................................ERROR 2026-11-22 07:46:10,791 django.request Service Unavailable: /api/ready/
+..............
+======================================================================
+FAIL: test_owner_list_detail_and_inbox_load_in_a_fixed_query_count (apps.rentals.test_booking.BookingTests.test_owner_list_detail_and_inbox_load_in_a_fixed_query_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/rentals/test_booking.py", line 330, in test_owner_list_detail_and_inbox_load_in_a_fixed_query_count
+    with self.assertNumQueries(2):
+         ~~~~~~~~~~~~~~~~~~~~~^^^
+AssertionError: 3 != 2 : 3 queries executed, 2 expected
+Captured queries were:
+1. SELECT COUNT(*) AS "__count" FROM "rentals_revision" INNER JOIN "rentals_booking" ON ("rentals_revision"."booking_id" = "rentals_booking"."id") WHERE ("rentals_booking"."current_revision_id" = ("rentals_revision"."id") AND "rentals_booking"."customer_id" = 467)
+2. SELECT "rentals_revision"."id", "rentals_revision"."booking_id", "rentals_revision"."sequence", "rentals_revision"."quote_id", "rentals_revision"."change_id", "rentals_revision"."pickup_at", "rentals_revision"."due_at", "rentals_revision"."operating_version_id", "rentals_revision"."policy_id", "rentals_revision"."currency", "rentals_revision"."currency_exponent", "rentals_revision"."rent_minor", "rentals_revision"."deposit_minor", "rentals_booking"."id", "rentals_booking"."customer_id", "rentals_booking"."current_revision_id", "rentals_booking"."state", "rentals_booking"."created_at", "rentals_booking"."no_show_at", "rentals_booking"."prepared_at", "rentals_booking"."closed_at" FROM "rentals_revision" INNER JOIN "rentals_booking" ON ("rentals_revision"."booking_id" = "rentals_booking"."id") WHERE ("rentals_booking"."current_revision_id" = ("rentals_revision"."id") AND "rentals_booking"."customer_id" = 467) ORDER BY "rentals_booking"."created_at" DESC, "rentals_revision"."booking_id" DESC LIMIT 1
+3. SELECT "accounts_operatingstate"."id", "accounts_operatingstate"."active_version_id", "accounts_operatingversion"."id", "accounts_operatingversion"."policy_id", "accounts_operatingversion"."configuration", "accounts_operatingversion"."commercial_enabled", "accounts_operatingversion"."policy_approved", "accounts_operatingversion"."gateway_state", "accounts_operatingversion"."created_by_id", "accounts_operatingversion"."created_at", "accounts_policyversion"."id", "accounts_policyversion"."terms", "accounts_policyversion"."published_at" FROM "accounts_operatingstate" LEFT OUTER JOIN "accounts_operatingversion" ON ("accounts_operatingstate"."active_version_id" = "accounts_operatingversion"."id") LEFT OUTER JOIN "accounts_policyversion" ON ("accounts_operatingversion"."policy_id" = "accounts_policyversion"."id") WHERE "accounts_operatingstate"."id" = 1 ORDER BY "accounts_operatingstate"."id" ASC LIMIT 1
+
+======================================================================
+FAIL: test_retry_lookup_conflict_and_private_reads (apps.rentals.test_booking.BookingTests.test_retry_lookup_conflict_and_private_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/rentals/test_booking.py", line 153, in test_retry_lookup_conflict_and_private_reads
+    self.assertEqual((retry.status_code, retry.data), (200, first.data))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200,[323 chars]y', 'cancel'], 'quote_id': '3c7eade1-a48b-4c50[1530 chars]one}) != (200,[323 chars]y', 'amend', 'cancel'], 'quote_id': '3c7eade1-[1539 chars]one})
+
+First differing element 1:
+{'boo[317 chars]y', 'cancel'], 'quote_id': '3c7eade1-a48b-4c50[1529 chars]None}
+{'boo[317 chars]y', 'amend', 'cancel'], 'quote_id': '3c7eade1-[1538 chars]None}
+
+Diff is 4171 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_the_byte_ceiling_is_enforced_before_decoding (apps.accounts.tests.ImageUploadSecurityTests.test_the_byte_ceiling_is_enforced_before_decoding)
+----------------------------------------------------------------------
+rest_framework.exceptions.ValidationError: [ErrorDetail(string='يجب ألا يتجاوز حجم Image مقدار 10 MB.', code='invalid')]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests.py", line 1111, in test_the_byte_ceiling_is_enforced_before_decoding
+    with self.assertRaisesMessage(ValidationError, "size must not exceed"):
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 'size must not exceed' not found in "[ErrorDetail(string='يجب ألا يتجاوز حجم Image مقدار 10 MB.', code='invalid')]"
+
+----------------------------------------------------------------------
+Ran 619 tests in 138.595s
+
+FAILED (failures=3)
+Destroying test database for alias 'default'...
+Found 619 test(s).
+System check identified no issues (1 silenced).

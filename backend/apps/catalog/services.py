@@ -230,6 +230,7 @@ def save_equipment(actor, values, pk=None):
         raise ValidationError({"sku": "An equipment model keeps its original SKU."})
     if values.get("slug") in {
         "compare",
+        "snapshot",
         "sectors",
         "categories",
         "brands",

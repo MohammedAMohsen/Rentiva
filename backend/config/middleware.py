@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.http import JsonResponse
+from django.utils.translation import gettext as _
 
 # Not hardcoded, because ADMIN_URL moves the admin.
 NOINDEX_PREFIXES = ("/api/", f"/{settings.ADMIN_URL}")
@@ -26,10 +27,12 @@ class NoIndexApiMiddleware:
             if response.status_code == 404 and not response.get("Content-Type", "").startswith(
                 "application/json"
             ):
-                response = JsonResponse({"detail": "Not found.", "code": "not_found"}, status=404)
+                response = JsonResponse(
+                    {"detail": _("Not found."), "code": "not_found"}, status=404
+                )
             published_image = (
                 request.resolver_match is not None
-                and request.resolver_match.url_name == "catalog-image"
+                and request.resolver_match.url_name in {"catalog-image", "public-catalog-snapshot"}
                 and response.status_code in (200, 304)
                 and response.get("Cache-Control") == "public, max-age=0, must-revalidate"
             )

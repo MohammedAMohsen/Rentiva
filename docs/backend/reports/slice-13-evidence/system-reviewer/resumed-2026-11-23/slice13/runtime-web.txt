@@ -1,0 +1,45 @@
+[2026-11-23 09:19:49 +0200] [419780] [INFO] Starting gunicorn 26.2.0
+[2026-11-23 09:19:49 +0200] [419780] [INFO] Listening at: http://127.0.0.1:39723 (419780)
+[2026-11-23 09:19:49 +0200] [419780] [INFO] Using worker: sync
+[2026-11-23 09:19:49 +0200] [419803] [INFO] Booting worker with pid: 419803
+[2026-11-23 09:19:49 +0200] [419804] [INFO] Booting worker with pid: 419804
+[2026-11-23 09:19:49 +0200] [419805] [INFO] Booting worker with pid: 419805
+[2026-11-23 09:19:50 +0200] [419780] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [23/Nov/2026:07:19:53 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:54 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:55 +0000] "GET /api/v1/dashboard/ HTTP/1.0" 200 538 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:55 +0000] "GET /api/v1/dashboard/ HTTP/1.0" 401 85 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:55 +0000] "GET /api/v1/staff/me/ HTTP/1.0" 200 98 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/me/ HTTP/1.0" 401 85 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-23&end_date=2026-11-23&kind=finance HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-23&end_date=2026-11-23&kind=finance HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2026-12-02&end_date=2026-12-01 HTTP/1.0" 400 74 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01 HTTP/1.0" 200 175 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/?start_date=2000-01-01&end_date=2000-01-01 HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/export/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 200 85 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/export/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/staff/reports/export/?start_date=2026-11-23&end_date=2026-11-23 HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "POST /api/v1/staff/settings/ HTTP/1.0" 201 1060 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "POST /api/v1/staff/settings/ HTTP/1.0" 403 90 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/headquarters/ HTTP/1.0" 200 300 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/headquarters/ HTTP/1.0" 401 172 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/content/ HTTP/1.0" 200 328 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/content/?page=999999 HTTP/1.0" 404 45 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/content/privacy/ HTTP/1.0" 200 276 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/content/draft/ HTTP/1.0" 404 42 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/content/draft/ HTTP/1.0" 404 42 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/catalog/snapshot/ HTTP/1.0" 200 1268 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:56 +0000] "GET /api/v1/catalog/snapshot/?page=999999 HTTP/1.0" 404 45 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:57 +0000] "GET /api/v1/guides/bench-0/ HTTP/1.0" 200 100 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:57 +0000] "GET /api/v1/guides/does-not-exist/ HTTP/1.0" 404 42 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:19:57 +0000] "GET /api/v1/dashboard/ HTTP/1.0" 401 85 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:20:24 +0000] "GET /api/v1/dashboard/ HTTP/1.1" 200 2153 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:20:24 +0000] "GET /api/v1/dashboard/ HTTP/1.1" 200 536 "-" "Python-urllib/3.14"
+[2026-11-23 09:20:27 +0200] [419780] [INFO] Handling signal: term
+[2026-11-23 07:20:27 +0000] [419805] [INFO] Worker exiting (pid: 419805)
+[2026-11-23 07:20:27 +0000] [419803] [INFO] Worker exiting (pid: 419803)
+[2026-11-23 07:20:27 +0000] [419804] [INFO] Worker exiting (pid: 419804)
+[2026-11-23 09:20:29 +0200] [419780] [INFO] Shutting down: Master

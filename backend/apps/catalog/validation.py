@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.validators import ProhibitNullCharactersValidator
+from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 from rest_framework.validators import ProhibitSurrogateCharactersValidator
 
@@ -40,7 +41,9 @@ def specification_value(definition, value):
         canonical = decimal_key(search_key(str(value)))
         if canonical is not None:
             return canonical
-    raise ValidationError({"specifications": f"Invalid value for {definition.key}."})
+    raise ValidationError(
+        {"specifications": _("Invalid value for {key}.").format(key=definition.key)}
+    )
 
 
 def decimal_key(value):

@@ -3,6 +3,8 @@
 from django.urls import path
 
 from . import views
+from .portal_views import DashboardView, StaffCapabilitiesView
+from .report_views import ReportExportView, ReportView
 from .staff_views import (
     InvitationAcceptView,
     InvitationListView,
@@ -14,18 +16,24 @@ from .staff_views import (
 )
 
 urlpatterns = [
+    path("dashboard/", DashboardView.as_view(), name="customer-dashboard"),
+    path("staff/me/", StaffCapabilitiesView.as_view(), name="staff-capabilities"),
+    path("staff/reports/", ReportView.as_view(), name="staff-reports"),
+    path("staff/reports/export/", ReportExportView.as_view(), name="staff-report-export"),
     path("google/", views.GoogleAuthAPIView.as_view(), name="google-auth"),
     path("profile/me/", views.PrivateProfileView.as_view(), name="profile-me"),
     path("staff/team/", TeamListView.as_view(), name="staff-team"),
     path("staff/team/<int:user_id>/grants/", TeamGrantView.as_view(), name="staff-grants"),
     path("staff/team/invitations/", InvitationListView.as_view(), name="staff-invitations"),
     path(
-        "staff/team/invitations/accept/", InvitationAcceptView.as_view(),
+        "staff/team/invitations/accept/",
+        InvitationAcceptView.as_view(),
         name="staff-invite-accept",
     ),
     path(
         "staff/team/invitations/<uuid:invitation_id>/revoke/",
-        InvitationRevokeView.as_view(), name="staff-invite-revoke",
+        InvitationRevokeView.as_view(),
+        name="staff-invite-revoke",
     ),
     path("staff/settings/", OperatingSettingsView.as_view(), name="staff-settings"),
     path("operating-status/", OperatingStatusView.as_view(), name="operating-status"),

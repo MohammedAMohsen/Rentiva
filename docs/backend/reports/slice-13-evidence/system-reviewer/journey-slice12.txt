@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 702, in <module>
+    run(
+    ~~~^
+        args.output.resolve(),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        scenario_name="slice12",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 569, in run
+    catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 659, in scenario
+    verify_failures(actors[135:150], day, check, report)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 218, in verify_failures
+    with fake_server(report, scenario) as port:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 98, in fake_server
+    wait_until(
+    ~~~~~~~~~~^
+        lambda: (
+        ^^^^^^^^^
+            Client(f"http://127.0.0.1:{port}").request("GET", "/api/ready/")[0] == 200
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 83, in wait_until
+    if probe():
+       ~~~~~^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice12.py", line 100, in <lambda>
+    Client(f"http://127.0.0.1:{port}").request("GET", "/api/ready/")[0] == 200
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 69, in request
+    response = self.opener.open(request, timeout=10)
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+KeyboardInterrupt

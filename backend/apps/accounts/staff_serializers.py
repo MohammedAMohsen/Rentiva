@@ -71,8 +71,18 @@ class OperatingWriteSerializer(serializers.Serializer):
 
     def validate_configuration(self, value):
         public_fields = {"pickup_address", "pickup_directions", "contact_email"}
-        if set(value) - public_fields - {"calendar", "currency"}:
+        if set(value) - public_fields - {"calendar", "currency", "public_pages"}:
             raise serializers.ValidationError("Unsupported operating configuration field.")
+        if "public_pages" in value:
+            from apps.catalog.content_serializers import PublicPageWriteSerializer
+
+            pages = serializers.ListSerializer(
+                child=PublicPageWriteSerializer(), max_length=50
+            ).run_validation(value["public_pages"])
+            slugs = [page["slug"] for page in pages]
+            if len(slugs) != len(set(slugs)):
+                raise serializers.ValidationError("Use distinct public page slugs.")
+            value = {**value, "public_pages": pages}
         for key in public_fields & value.keys():
             item = value[key]
             if not isinstance(item, str) or len(item) > 1000:

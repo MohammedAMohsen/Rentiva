@@ -1,6 +1,13 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
+from .content_views import (
+    HeadquartersView,
+    PublicCatalogSnapshotView,
+    PublicGuideView,
+    PublicPageDetailView,
+    PublicPageListView,
+)
 from .staff_views import (
     BrandViewSet,
     CategoryViewSet,
@@ -35,6 +42,11 @@ staff.register("staff/catalog/packages", PackageViewSet)
 staff.register("staff/catalog", ModelViewSet, basename="staff-model")
 
 urlpatterns = [
+    path("headquarters/", HeadquartersView.as_view(), name="headquarters"),
+    path("content/", PublicPageListView.as_view(), name="public-content"),
+    path("content/<slug:slug>/", PublicPageDetailView.as_view(), name="public-page"),
+    path("guides/<slug:slug>/", PublicGuideView.as_view(), name="public-guide"),
+    path("catalog/snapshot/", PublicCatalogSnapshotView.as_view(), name="public-catalog-snapshot"),
     path("catalog/", CatalogListView.as_view(), name="catalog-list"),
     path("catalog/compare/", ComparisonView.as_view(), name="catalog-compare"),
     path("catalog/sectors/", CatalogSectorView.as_view(), name="catalog-sectors"),

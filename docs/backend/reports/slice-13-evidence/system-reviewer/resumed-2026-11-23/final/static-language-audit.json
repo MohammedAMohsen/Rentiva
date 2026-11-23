@@ -1,0 +1,157 @@
+{
+  "scope": "Static dict.detail/default_detail/default_error_messages in production apps only",
+  "scanned_count": 25,
+  "missing": [],
+  "checks": [
+    {
+      "file": "backend/apps/wallet/refund_processing.py",
+      "line": 130,
+      "message": "The channel record does not match the frozen attempt, amount, currency and destination.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/wallet/ledger.py",
+      "line": 15,
+      "message": "The wallet no longer allows this operation.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/wallet/ledger.py",
+      "line": 27,
+      "message": "The wallet cannot cover rent and deposit.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/wallet/services.py",
+      "line": 37,
+      "message": "The top-up changed or the requested action is not available.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/wallet/services.py",
+      "line": 43,
+      "message": "This transfer has already been verified.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 128,
+      "message": "Invalid or expired activation link.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 128,
+      "message": "This account is already activated.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 196,
+      "message": "Your current password is not correct.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 226,
+      "message": "Invalid or expired confirmation link.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 226,
+      "message": "No pending email change request found.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 226,
+      "message": "Invalid confirmation link.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 334,
+      "message": "This account has been disabled. Contact support.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/serializers.py",
+      "line": 349,
+      "message": "This account has not been activated yet.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/operating.py",
+      "line": 14,
+      "message": "Commercial operations have not opened.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/views.py",
+      "line": 191,
+      "message": "A verification email will be sent to your new address.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/views.py",
+      "line": 211,
+      "message": "Email changed successfully. Please log in again.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/views.py",
+      "line": 241,
+      "message": "Password has been set successfully.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/views.py",
+      "line": 260,
+      "message": "Successfully logged out.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/views.py",
+      "line": 231,
+      "message": "Password is already set. Use change password instead.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/sessions.py",
+      "line": 11,
+      "message": "CSRF verification failed.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/accounts/sessions.py",
+      "line": 25,
+      "message": "Send the refresh cookie, not a JSON token.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/files/services.py",
+      "line": 32,
+      "message": "The file is not ready.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/files/services.py",
+      "line": 38,
+      "message": "Private storage is temporarily unavailable.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/files/services.py",
+      "line": 44,
+      "message": "The file exceeds the upload limit.",
+      "translated": true
+    },
+    {
+      "file": "backend/apps/rentals/calendar.py",
+      "line": 11,
+      "message": "Headquarters rental settings are unavailable.",
+      "translated": true
+    }
+  ]
+}

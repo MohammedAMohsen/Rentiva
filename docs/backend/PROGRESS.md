@@ -1,8 +1,56 @@
 # Stage 05 progress
 
-Updated 2026-11-21.
+Updated 2026-11-23.
 
-## Current checkpoint — slice12 complete and published, 2026-11-21
+## Current checkpoint — slice13 locally complete; both reviews PASS, 2026-11-23
+
+The owner accepted12 and explicitly started13, then resumed both usage-limit
+interruptions. HEAD at entry remains `4c16f0d`; all task edits are preserved.
+Implementation, final local gates and both independent reviews are complete.
+Private-main publication/CI verification is the remaining closure step. Stop
+before14 after delivery; the next slice still needs the owner's instruction.
+
+- Three independent ten-command gates passed633 tests per Axes mode, with only
+  two inherited default skips. Strict schema/audit and deployment checks passed;
+  no new dependency, migration, skip or security suppression.
+- System01–13 journeys passed1006 checks; oracle10 and local evaluation7/7 passed
+  (108/120 overall,76/80 held out). Source continuity is explicit for runs begun
+  before final catalog/annotation repairs; every final runtime and gate is sealed.
+- Sequential measured13: implementer119 checks/8 targets; slice reviewer119/8;
+  system reviewer152/8. All29 examples from17 Postman requests ran; runserver and
+  actual Celery exercised ar/en. Service/serialization queries stayed8→8 while
+  history grew to5000 bookings and20000 ledger entries. Temporary runtime DBs and
+  services were removed. No development DB seeding, provider or deployment.
+- Independent slice review and additional full-system review both **PASS**.
+  All four R13 and four SYS13 findings are closed; no critical/error/quality
+  finding remains. Old failed/interrupted/source-drift attempts stay non-acceptance.
+
+Reports: [slice13](reports/slice-13.md), [independent slice review](reviews/slice-13-review-1.md),
+[additional system review](reviews/system-after-slice-13-review.md).
+Final evidence is under `reports/slice-13-evidence/resumed-2026-11-23/closure-final/`
+and the independent reviewers' final directories named in the report.
+
+### Product trace after13
+
+| Area | Backend status / next boundary |
+|---|---|
+| Accounts, private avatar, grants and closure |01/09 complete; browser blob/fallback/logout stays06. |
+| Published catalog, search, packages and cart/quotes |02/03/12 complete locally; no model-provider quality claim. |
+| Atomic booking, revisions, wallet/source funding and refunds |04–09 complete under approved isolated policies; live channels remain separate. |
+| Preparation, handover, partial return, inspection and settlement |07–09 complete; human financial decisions and original allocations preserved. |
+| Assigned support, visible receipts, inbox and durable recovery |10/11 complete with isolated channels; live delivery/Push remain later decisions. |
+| Read-only assistant and privacy/quota/evaluation |12 local fake complete; actual provider after06 and before07 final documentation/readiness, separately approved. |
+| Portal/report/content/language/cache contract |13 complete;06 implements actual screens/RTL/SW/PWA and session-cache lifecycle. |
+| Final Backend journey/contract handoff |14 not started; owner continuation required after this delivery. |
+| Launch/recovery/commercial opening |07 remains unexecuted, including A17 and approved operating/provider/retention policies. |
+
+The eight governing-rule evidence owners remain the named booking/capacity,
+ledger/source/revision, permission/private-file, assistant-validation,
+support-receipt/notification-recovery and isolated-commercial-gate suites, rerun
+in633-test gates and1006 journeys. The system review lists exact rule/test links.
+No new product deviation or owner policy decision was introduced in13.
+
+## Historical slice12 closure checkpoint
 
 The owner resumed the safe pause with “أكمل الشريحة12 من نقطة التوقف”.
 Implementation and the required independent slice and periodic01–12 reviews
@@ -48,7 +96,7 @@ S12-D1–D5 remain local-only: no provider/SDK/key/spend or deployment.
 Real integration and website testing remain after06 completion and before07
 final documentation/readiness, after later provider/model/cost approval.
 
-## Product trace after local12 — both reviews passed
+## Historical product trace after local12 — superseded by13 above
 
 This is the latest implementation map; older matrices below are dated historical
 checkpoints. Final gates, both independent reviews and code publication/CI are complete; closing metadata is checked against live main/Actions at delivery.

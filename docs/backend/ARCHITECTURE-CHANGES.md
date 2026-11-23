@@ -283,3 +283,23 @@ final documentation/readiness approval. [ASSISTANT-ACTIVATION.md](ASSISTANT-ACTI
 records the replaceable contract, future configuration placeholders, data/usage/
 error/recovery requirements and unexecuted real-provider/browser/human-review
 matrix. Local12 acceptance cannot close that later gate or authorize spending.
+
+## 2026-11-22 — slice12 accepted and slice13 started
+
+The owner accepted closure12 and explicitly authorized13 after the §11 light
+restart, with independent13 and additional full-system review before14. Existing
+`reports.view`/`finance.export`, account language, isolated currency/timezone and
+private/no-store boundaries apply. No product policy, provider, dependency or
+production configuration is newly approved. Implementation choices and acceptance
+are in BUILD-PLAN.md; the reference architecture remains unchanged/read-only.
+
+## 2026-11-23 — slice13 verified within the approved read contract
+
+Owner dashboard, aggregate reports/audited export, public content/HQ/guides,
+locale display and explicit public cache projection follow the accepted plan.
+Existing reports.view/finance.export and resource permissions are preserved.
+No new model/dependency/migration/product policy/provider is introduced. Independent
+slice and additional01–13 reviews passed; all findings were repaired. Verification
+repairs include UTC quota-bucket fencing in12's harness and HQ-local populated
+report probes in13's harness; product quota and money policies did not change.
+The real-assistant gate after06/before07 and A17 remain later obligations.

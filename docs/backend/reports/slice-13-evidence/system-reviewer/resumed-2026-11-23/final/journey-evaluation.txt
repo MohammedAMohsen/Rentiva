@@ -1,0 +1,79 @@
+{
+  "evaluation_status": "measured",
+  "local_acceptance_passed": true,
+  "results": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-13-evidence/system-reviewer/resumed-2026-11-23/final/evaluation/results.json",
+  "strata": {
+    "all/photography/ar": {
+      "cases": 30,
+      "answerable": 26,
+      "hit_at_5_numerator": 24,
+      "hit_at_5_denominator": 26,
+      "hit_at_5": 0.9230769230769231,
+      "ndcg_at_5_sum": 23.857951417210522,
+      "ndcg_at_5_denominator": 26,
+      "ndcg_at_5": 0.9176135160465585,
+      "exact_rank_one_numerator": 4,
+      "exact_rank_one_denominator": 4,
+      "unexpected_no_match_results": [],
+      "misses": [
+        "photography-ar-06",
+        "photography-ar-15"
+      ],
+      "threshold_passed": true
+    },
+    "all/photography/en": {
+      "cases": 30,
+      "answerable": 26,
+      "hit_at_5_numerator": 24,
+      "hit_at_5_denominator": 26,
+      "hit_at_5": 0.9230769230769231,
+      "ndcg_at_5_sum": 23.857951417210522,
+      "ndcg_at_5_denominator": 26,
+      "ndcg_at_5": 0.9176135160465585,
+      "exact_rank_one_numerator": 4,
+      "exact_rank_one_denominator": 4,
+      "unexpected_no_match_results": [],
+      "misses": [
+        "photography-en-06",
+        "photography-en-15"
+      ],
+      "threshold_passed": true
+    },
+    "all/construction/ar": {
+      "cases": 30,
+      "answerable": 26,
+      "hit_at_5_numerator": 24,
+      "hit_at_5_denominator": 26,
+      "hit_at_5": 0.9230769230769231,
+      "ndcg_at_5_sum": 23.857951417210522,
+      "ndcg_at_5_denominator": 26,
+      "ndcg_at_5": 0.9176135160465585,
+      "exact_rank_one_numerator": 4,
+      "exact_rank_one_denominator": 4,
+      "unexpected_no_match_results": [],
+      "misses": [
+        "construction-ar-06",
+        "construction-ar-15"
+      ],
+      "threshold_passed": true
+    },
+    "all/construction/en": {
+      "cases": 30,
+      "answerable": 26,
+      "hit_at_5_numerator": 24,
+      "hit_at_5_denominator": 26,
+      "hit_at_5": 0.9230769230769231,
+      "ndcg_at_5_sum": 23.857951417210522,
+      "ndcg_at_5_denominator": 26,
+      "ndcg_at_5": 0.9176135160465585,
+      "exact_rank_one_numerator": 4,
+      "exact_rank_one_denominator": 4,
+      "unexpected_no_match_results": [],
+      "misses": [
+        "construction-en-06",
+        "construction-en-15"
+      ],
+      "threshold_passed": true
+    }
+  }
+}

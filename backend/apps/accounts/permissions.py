@@ -31,3 +31,13 @@ class CanCloseEmergency(BasePermission):
 class CanManageFinance(BasePermission):
     def has_permission(self, request, view):
         return has_grant(request.user, "finance")
+
+
+class CanViewReports(BasePermission):
+    def has_permission(self, request, view):
+        return has_grant(request.user, "reports.view")
+
+
+class CanExportFinance(BasePermission):
+    def has_permission(self, request, view):
+        return has_grant(request.user, "finance.export")

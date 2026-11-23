@@ -1,0 +1,52 @@
+[2026-11-23 09:18:41 +0200] [418215] [INFO] Starting gunicorn 26.2.0
+[2026-11-23 09:18:41 +0200] [418215] [INFO] Listening at: http://127.0.0.1:43775 (418215)
+[2026-11-23 09:18:41 +0200] [418215] [INFO] Using worker: sync
+[2026-11-23 09:18:41 +0200] [418229] [INFO] Booting worker with pid: 418229
+[2026-11-23 09:18:41 +0200] [418230] [INFO] Booting worker with pid: 418230
+[2026-11-23 09:18:41 +0200] [418231] [INFO] Booting worker with pid: 418231
+[2026-11-23 09:18:41 +0200] [418215] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [23/Nov/2026:07:18:44 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:44 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:49 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:49 +0000] "GET /api/v1/catalog/?q=LUMA-P7 HTTP/1.0" 200 789 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:49 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:51 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:51 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 409 429 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:51 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1949 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:52 +0000] "GET /api/v1/cart/ HTTP/1.0" 200 1949 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:52 +0000] "POST /api/v1/assistant/sessions/end/ HTTP/1.0" 200 14 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:52 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 409 429 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:52 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 456 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:53 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 433 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:53 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 403 81 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:53 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:53 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:54 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 445 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:54 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 400 79 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:54 +0000] "GET /api/v1/catalog/luma-p7/?start_date=2026-11-29&end_date=2026-11-29 HTTP/1.0" 200 1133 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:55 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 2126 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:55 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 447 "-" "curl/8.18.0"
+127.0.0.1 - - [23/Nov/2026:07:18:55 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:55 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 409 429 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:56 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 821 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "POST /api/v1/assistant/sessions/end/ HTTP/1.0" 200 14 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "POST /api/v1/auth/users/logout/ HTTP/1.0" 205 37 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:57 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:58 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:58 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:58 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:58 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 409 429 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:59 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:18:59 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:00 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:01 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:01 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+127.0.0.1 - - [23/Nov/2026:07:19:02 +0000] "POST /api/v1/assistant/suggestions/ HTTP/1.0" 200 789 "-" "Python-urllib/3.14"
+[2026-11-23 09:19:02 +0200] [418215] [INFO] Handling signal: term
+[2026-11-23 07:19:02 +0000] [418231] [INFO] Worker exiting (pid: 418231)
+[2026-11-23 07:19:02 +0000] [418230] [INFO] Worker exiting (pid: 418230)
+[2026-11-23 07:19:02 +0000] [418229] [INFO] Worker exiting (pid: 418229)
+[2026-11-23 09:19:04 +0200] [418215] [INFO] Shutting down: Master

@@ -1,0 +1,59 @@
+Creating test database for alias 'default'...
+FFF
+======================================================================
+FAIL: test_copy_into_nonempty_cart_error_uses_account_arabic (apps.accounts.tests_review_portals.ReviewerPortalLanguageTests.test_copy_into_nonempty_cart_error_uses_account_arabic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 56, in test_copy_into_nonempty_cart_error_uses_account_arabic
+    self.assert_arabic_detail(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response,
+        ^^^^^^^^^
+    ...<2 lines>...
+        "Clear the current cart before copying booking choices.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 39, in assert_arabic_detail
+    self.assertNotEqual(str(response.data["detail"]), source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Clear the current cart before copying booking choices.' == 'Clear the current cart before copying booking choices.'
+
+======================================================================
+FAIL: test_missing_refresh_cookie_error_uses_guest_arabic (apps.accounts.tests_review_portals.ReviewerPortalLanguageTests.test_missing_refresh_cookie_error_uses_guest_arabic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 47, in test_missing_refresh_cookie_error_uses_guest_arabic
+    self.assert_arabic_detail(response, 401, "token_not_valid", "No refresh cookie.")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 39, in assert_arabic_detail
+    self.assertNotEqual(str(response.data["detail"]), source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'No refresh cookie.' == 'No refresh cookie.'
+
+======================================================================
+FAIL: test_quote_with_pending_merge_error_uses_account_arabic (apps.accounts.tests_review_portals.ReviewerPortalLanguageTests.test_quote_with_pending_merge_error_uses_account_arabic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 80, in test_quote_with_pending_merge_error_uses_account_arabic
+    self.assert_arabic_detail(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response,
+        ^^^^^^^^^
+    ...<2 lines>...
+        "Resolve the pending guest choices first.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/tests_review_portals.py", line 39, in assert_arabic_detail
+    self.assertNotEqual(str(response.data["detail"]), source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Resolve the pending guest choices first.' == 'Resolve the pending guest choices first.'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.148s
+
+FAILED (failures=3)
+Destroying test database for alias 'default'...
+Found 3 test(s).
+System check identified no issues (0 silenced).

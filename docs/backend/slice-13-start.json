@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "head": "4c16f0d00c0e73d4326de863f81c30450ec4342f",
+  "working_tree": "clean at entry",
+  "remote_main": "4c16f0d00c0e73d4326de863f81c30450ec4342f",
+  "closing_ci": {
+    "id": 44914661574,
+    "conclusion": "success"
+  },
+  "owner_instruction": "Accept slice 12, light restart under Backend \u00a711, implement slice 13 and complete independent slice plus additional full-system review before 14.",
+  "scope": "Portal reads, reports/export, published content, ar/en and frontend cache contract.",
+  "reviewers": [
+    "fresh independent slice reviewer",
+    "fresh independent full-system reviewer"
+  ],
+  "boundaries": [
+    "no slice14",
+    "no provider or paid use",
+    "no deployment",
+    "reference repository read-only"
+  ]
+}

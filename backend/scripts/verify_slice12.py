@@ -12,7 +12,7 @@ from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
-from time import perf_counter
+from time import perf_counter, sleep
 from uuid import uuid4
 
 from verify_slice01 import BACKEND, Client, free_port, run, wait_until
@@ -425,13 +425,27 @@ def verify_quota_and_cleanup(port, owner, day, check, report):
     from apps.assistant.tasks import purge_assistant_data
 
     client = client_for(port, owner)
-    for number in range(5):
+    now = timezone.now()
+    # The approved quota uses fixed UTC minute buckets. Start near a bucket's
+    # beginning rather than accidentally testing two independent windows.
+    if now.second >= 10:
+        sleep(60 - now.second - now.microsecond / 1_000_000)
+    bucket = timezone.now().replace(second=0, microsecond=0)
+    report["quota_bucket_started_at_utc"] = bucket.isoformat()
+    for number in range(6):
+        status, _, _ = client.request("POST", SUGGEST, task(day))
         check(
-            f"HTTP account quota allowed {number + 1}",
-            client.request("POST", SUGGEST, task(day))[0],
-            200,
+            f"HTTP account quota turn {number + 1} stays in one UTC bucket",
+            timezone.now().replace(second=0, microsecond=0) == bucket,
+            True,
         )
-    check("HTTP account sixth turn refused", client.request("POST", SUGGEST, task(day))[0], 429)
+        check(
+            f"HTTP account quota allowed {number + 1}"
+            if number < 5
+            else "HTTP account sixth turn refused",
+            status,
+            200 if number < 5 else 429,
+        )
     expired = AssistantSession.objects.create(
         owner=owner,
         principal_key="synthetic-expiry-key",

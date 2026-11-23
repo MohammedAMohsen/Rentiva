@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-11-23T16:59:07.885826+00:00",
+  "language": "ar",
+  "entries": [
+    {
+      "source": "Password is already set. Use change password instead.",
+      "translated": "كلمة المرور معيّنة بالفعل. استخدم مسار تغيير كلمة المرور.",
+      "passed": true
+    },
+    {
+      "source": "The wallet cannot cover rent and deposit.",
+      "translated": "رصيد المحفظة لا يغطي الأجرة والضمان.",
+      "passed": true
+    },
+    {
+      "source": "Invalid or expired activation link.",
+      "translated": "رابط التفعيل غير صالح أو منتهي الصلاحية.",
+      "passed": true
+    },
+    {
+      "source": "This account is already activated.",
+      "translated": "هذا الحساب مفعّل بالفعل.",
+      "passed": true
+    },
+    {
+      "source": "Your current password is not correct.",
+      "translated": "كلمة المرور الحالية غير صحيحة.",
+      "passed": true
+    },
+    {
+      "source": "Invalid or expired confirmation link.",
+      "translated": "رابط التأكيد غير صالح أو منتهي الصلاحية.",
+      "passed": true
+    },
+    {
+      "source": "No pending email change request found.",
+      "translated": "لا يوجد طلب معلق لتغيير البريد الإلكتروني.",
+      "passed": true
+    },
+    {
+      "source": "Invalid confirmation link.",
+      "translated": "رابط التأكيد غير صالح.",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

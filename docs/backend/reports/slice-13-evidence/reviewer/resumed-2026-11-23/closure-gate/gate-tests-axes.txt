@@ -1,0 +1,28 @@
+Creating test database for alias 'default'...
+......................................ERROR 2026-11-23 07:45:15,644 django.request Service Unavailable: /api/v1/staff/reports/
+.................................................................................................................................................................................................ERROR 2026-11-23 07:45:39,343 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........ERROR 2026-11-23 07:45:42,486 django.request Service Unavailable: /api/v1/assistant/suggestions/
+........................ERROR 2026-11-23 07:45:54,097 django.request Service Unavailable: /api/v1/catalog/images/dc7ae411-c142-46c8-a72b-d8cf1dfefbb2/
+....................ERROR 2026-11-23 07:46:01,543 django.request Service Unavailable: /api/v1/files/a1a222d3-8949-4ed8-9050-fbf3768413cd/download/
+..................................ERROR 2026-11-23 07:46:09,442 django.request Internal Server Error: /api/v1/auth/users/set-new-password/
+..................ERROR 2026-11-23 07:46:13,896 django.request Internal Server Error: /api/v1/auth/users/set_password/
+.ERROR 2026-11-23 07:46:13,935 django.request Internal Server Error: /api/v1/auth/users/reset_password_confirm/
+..ERROR 2026-11-23 07:46:13,997 django.request Internal Server Error: /api/v1/auth/users/
+..........................................................................................................ERROR 2026-11-23 07:47:01,152 django.request Service Unavailable: /api/v1/staff/topups/8e56925e-aef0-4676-a44d-4219e9184bc2/approve/
+ERROR 2026-11-23 07:47:01,206 django.request Service Unavailable: /api/v1/topups/8e56925e-aef0-4676-a44d-4219e9184bc2/proof/
+................................ERROR 2026-11-23 07:47:11,556 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-23 07:47:11,560 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-23 07:47:11,565 django.request Service Unavailable: /api/health/
+.ERROR 2026-11-23 07:47:11,604 django.request Service Unavailable: /api/ready/
+.ERROR 2026-11-23 07:47:11,640 django.request Service Unavailable: /api/ready/
+....ERROR 2026-11-23 07:47:11,823 django.request Service Unavailable: /api/ready/
+..............................................ERROR 2026-11-23 07:47:58,881 django.request Service Unavailable: /api/v1/files/
+.........................................................................................ERROR 2026-11-23 07:49:25,029 django.request Service Unavailable: /api/ready/
+..............
+----------------------------------------------------------------------
+Ran 633 tests in 252.632s
+
+OK
+Destroying test database for alias 'default'...
+Found 633 test(s).
+System check identified no issues (1 silenced).

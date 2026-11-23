@@ -1,0 +1,57 @@
+Creating test database for alias 'default'...
+FFFF
+======================================================================
+FAIL: test_success_change_email (review_preview.PreviewLanguageRepro.test_success_change_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 45, in test_success_change_email
+    self.check_success_language(response, 200, 'A verification email will be sent to your new address.')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 38, in check_success_language
+    self.assertNotEqual(detail, source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 'A verification email will be sent to your new address.' == 'A verification email will be sent to your new address.'
+
+======================================================================
+FAIL: test_success_confirm_email (review_preview.PreviewLanguageRepro.test_success_confirm_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 56, in test_success_confirm_email
+    self.check_success_language(response, 200, 'Email changed successfully. Please log in again.')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 38, in check_success_language
+    self.assertNotEqual(detail, source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 'Email changed successfully. Please log in again.' == 'Email changed successfully. Please log in again.'
+
+======================================================================
+FAIL: test_success_set_password (review_preview.PreviewLanguageRepro.test_success_set_password)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 60, in test_success_set_password
+    self.check_success_language(response, 200, 'Password has been set successfully.')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 38, in check_success_language
+    self.assertNotEqual(detail, source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 'Password has been set successfully.' == 'Password has been set successfully.'
+
+======================================================================
+FAIL: test_success_logout (review_preview.PreviewLanguageRepro.test_success_logout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 67, in test_success_logout
+    self.check_success_language(response, 205, 'Successfully logged out.')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rentiva-s13-preview-review/review_preview.py", line 38, in check_success_language
+    self.assertNotEqual(detail, source)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 'Successfully logged out.' == 'Successfully logged out.'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.416s
+
+FAILED (failures=4)
+Destroying test database for alias 'default'...
+Found 4 test(s).
+System check identified no issues (0 silenced).
