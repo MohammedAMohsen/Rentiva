@@ -300,5 +300,21 @@ interruptions. Local implementation, independent13 review and additional full
 system01–13 review are **PASS**. Three gates633/mode,1006 journeys and sequential
 measured runtimes119/119/152 checks with8 targets each are recorded in the
 [slice report](reports/slice-13.md). All eight independent findings are closed.
-No14/provider/deployment/commercial opening is included. Private-main code
-publication and actual GitHub CI are in progress; record their real results here.
+No14/provider/deployment/commercial opening is included.
+
+Code checkpoint [`cde2a0678ba03947a1eec2b353c9e4524720648e`](https://github.com/MohammedAMohsen/Rentiva/commit/cde2a0678ba03947a1eec2b353c9e4524720648e)
+was pushed normally to private main and matched the live remote ref. All322
+reviewed source/config/contract hashes matched both the worktree and committed
+source before/after publication; see the [seal](reports/slice-13-evidence/publication-source-sha256.json).
+[CI45227945884](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45227945884)
+passed both633-test modes (two inherited skips only in the default mode), strict
+audit/schema, all13 runtime journeys/1006 checks, oracle10 and local evaluation.
+[Run/step results](reports/slice-13-evidence/github-code-ci.json) and the
+[actual log summary](reports/slice-13-evidence/github-code-ci-summary.txt) preserve
+the result. [Final cleanup](reports/slice-13-evidence/final-cleanup.json) records
+removal of inactive slice13 fixture DBs without modifying the development DB.
+
+The following documentation-only closing commit records publication and CI.
+Its own CI/live main and clean worktree are checked at final delivery; use Git
+and Actions for that closing SHA/result. No reviewed product source changes.
+Stop before14 for owner acceptance and continuation.

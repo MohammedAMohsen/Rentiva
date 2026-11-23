@@ -2,13 +2,17 @@
 
 Updated 2026-11-23.
 
-## Current checkpoint — slice13 locally complete; both reviews PASS, 2026-11-23
+## Current checkpoint — slice13 published; both reviews and code CI PASS, 2026-11-23
 
 The owner accepted12 and explicitly started13, then resumed both usage-limit
-interruptions. HEAD at entry remains `4c16f0d`; all task edits are preserved.
+interruptions. HEAD at entry was `4c16f0d`; all task edits were preserved.
 Implementation, final local gates and both independent reviews are complete.
-Private-main publication/CI verification is the remaining closure step. Stop
-before14 after delivery; the next slice still needs the owner's instruction.
+Code `cde2a0678ba03947a1eec2b353c9e4524720648e` is published to private main;
+[CI45227945884](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45227945884)
+passed both633-test modes, all13 journeys/1006 checks, oracle10 and local evaluation.
+The following documentation-only closing commit records publication; its own
+CI/live ref and clean worktree are verified at delivery. Stop before14; the next
+slice still needs the owner's instruction.
 
 - Three independent ten-command gates passed633 tests per Axes mode, with only
   two inherited default skips. Strict schema/audit and deployment checks passed;
