@@ -5,8 +5,9 @@ physical lifecycle, claims/refund and linked support, with actual Redis recovery
 The complete regression gate/journeys passed locally in14-C1.14-C2 supplies
 the consolidated manual setup/contracts. Performance and independent whole-system
 acceptance are recorded in the current PROGRESS/VERIFICATION and independent
-review; C4 final document verdict is PASS, while D delivery remains deferred.
-This guide does not mark Backend complete.
+review; C4 final document verdict is PASS. D publication and code CI passed;
+[FINAL](reports/FINAL.md) records Backend closure within the isolated scope.
+This reproducibility guide itself is not deployment or next-stage authorization.
 Do not start06.
 
 ## Reproduce14-A

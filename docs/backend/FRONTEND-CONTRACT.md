@@ -3,10 +3,11 @@
 Slice13 completes the read surface. OpenAPI is [openapi.yaml](openapi.yaml);
 Postman and each `SLICE-XX-LOCAL.md` give executable flows. These contracts do not
 implement a browser, Service Worker, PWA installation, RTL layout or launch.
-The current [handoff draft](HANDOFF.md) consolidates app/API/config pointers and
-06/07 obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend
-C3/C4 verification and the independent final verdict are PASS; the later D
-delivery remains explicitly deferred and stage05 is not yet closed.
+The [handoff](HANDOFF.md) consolidates app/API/config pointers and06/07
+obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend C3/C4
+and the independent final verdict passed; D delivery/code CI is complete.
+[FINAL](reports/FINAL.md) and [publication](PUBLICATION.md#slice14) own closure
+evidence. Stop before05-ux-ui/06; browser and launch duties remain open.
 The current implementer measurement summary records99 passed local targets;
 see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
 

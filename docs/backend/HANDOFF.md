@@ -1,10 +1,10 @@
-# Backend handoff — C4 verified, D pending
+# Backend handoff — Stage05 complete
 
-Updated2026-11-26. **Stage05 remains open.** This draft prepares reviewable contracts
-and later-stage obligations. C3 measurement and independent execution have passed;
-The independent C4 report/verdict is PASS. D final report/publication/CI remains
-explicitly deferred. Do not start06 from this document. Create
-`reports/FINAL.md` only after complete acceptance; its existence is a phase marker.
+Updated2026-11-26. Backend01–14 passed independent whole-system acceptance and
+D publication. [FINAL](reports/FINAL.md) records the delivered scope and
+[PUBLICATION](PUBLICATION.md#slice14) links successful code CI and source proofs.
+This handoff supplies contracts and later-stage obligations. It authorizes no
+next-stage start, production deployment or real-provider activation.
 
 ## Design and implementation order
 
@@ -25,7 +25,8 @@ in the UX/UI `IMPLEMENTATION.md` without editing approved release files. Consult
 and [Backend needs](/home/mohammed/MyFiles/Rentiva/05-ux-ui/BACKEND-NEEDS.md) for
 design handoff and new contract needs. Existing06 browser/PWA/avatar checks and
 the mandatory after06/before07 real-assistant checkpoint below remain required.
-Current authorization ends after14-C4; D and all later stages remain unstarted.
+D publication/delivery is authorized and complete; all later stages await owner
+assignment. Stop before05-ux-ui/06.
 
 ## Start here
 
@@ -169,11 +170,11 @@ See [activation requirements](ASSISTANT-ACTIVATION.md). This gate is **unexecute
   review and owner readiness approval before deployment/publication. No such
   deployment, service installation, real transfer or commercial opening occurred05.
 
-## Remaining Backend acceptance
+## Backend acceptance and delivery boundary
 
-14-C3 and independent14-C4 are PASS within the approved isolated Backend scope;
-both review findings are closed. This does not close stage05 or discharge the
-explicit later-stage obligations above. Only14-D remains: final slice/FINAL
-reports, scoped publication, CI and live-ref/worktree delivery. The latest owner
-instruction defers D: STOP until they request continuation. Do not start05-ux-ui
-or06 from Backend acceptance alone.
+14-C3 and independent14-C4 passed within the approved isolated Backend scope;
+both findings are closed. The owner subsequently authorized14-D: final reports,
+scoped code publication and code CI are complete. The documentation-only closing
+commit records that success; its own CI/live main/clean worktree are checked at
+delivery. Stage05 Backend is complete; the explicit later-stage obligations above
+remain open. STOP before05-ux-ui/06 and await owner assignment.

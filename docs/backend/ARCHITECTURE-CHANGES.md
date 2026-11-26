@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-24. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-26. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -371,3 +371,15 @@ actual saved runs; no heavy replay occurred solely for resumption. No new policy
 architecture, dependency, migration, provider or operational approval is added.
 OnlyD final reports/publication/CI/delivery remains and is explicitly unstarted.
 C4 success authorizes neither design/06 nor production/commercial activation.
+
+
+## 2026-11-26 — Stage05 final delivery and authorized publication
+
+The owner subsequently authorized14-D, superseding the historical stop beforeD.
+Final reports/handoff and code publication are complete. Code0373c17 preserves
+all342 accepted source hashes; CI45878651697 passed635 tests per Axes mode,
+1436 journey assertions, oracle10/local evaluation and strict audit/schema.
+See [FINAL](reports/FINAL.md). Closing metadata changes documentation/evidence only and is
+verified against live main/CI at delivery. No new architecture, dependency,
+migration or operating policy is introduced. Stop before05-ux-ui/06; deployment,
+real-provider/spend and commercial activation remain outside this delivery.

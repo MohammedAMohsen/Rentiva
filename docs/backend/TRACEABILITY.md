@@ -1,4 +1,4 @@
-# Backend traceability through14-C4
+# Backend traceability — completed Stage05
 
 Initial audit2026-11-24; current evidence updated2026-11-26. The read-only [idea](/home/mohammed/MyFiles/Rentiva/01-idea/Rentiva-Idea-Prompt.md),
 [decisions](/home/mohammed/MyFiles/Rentiva/01-idea/DECISIONS.md),
@@ -7,13 +7,15 @@ and approved amendments in [ARCHITECTURE-CHANGES](ARCHITECTURE-CHANGES.md) gover
 [BUILD-PLAN](BUILD-PLAN.md) retains the detailed accepted policy text. The read
 manifest is [reading.json](reports/slice-14-evidence/part-c2/reading.json).
 
-This is an implementation/evidence index, **not an independent verdict or stage05
-closure**. Historical C1 ran633 tests per Axes mode and1436 assertions. Current
+This is the implementation/evidence index; [FINAL](reports/FINAL.md) records
+Stage05 delivery and [review](reviews/slice-14-review-1.md) owns independent
+judgment. Historical C1 ran633 tests per Axes mode and1436 assertions. Current
 independent execution passed635 tests per mode,1436 journey assertions and99
 measured targets on342 stable source hashes, plus manual/runserver checks. Test
 names below exist in current source; full modules were executed. Historical
-reports remain historical. C4 final independent document audit/verdict is PASS; D remains
-deferred. [Review](reviews/slice-14-review-1.md) owns the independent judgment.
+reports remain historical. C4 final independent document audit/verdict is PASS;
+D code publication and CI passed. [Publication](PUBLICATION.md#slice14) preserves
+actual evidence. Stop before05-ux-ui/06; later-stage obligations remain open.
 
 ## Current workflow addendum —2026-11-26
 
@@ -24,8 +26,9 @@ between Backend and06. Identity/design decisions are05-ux-ui;06 requires approve
 section00, explicit owner assignment and green immutable `releases/<section>/vN/`
 packages with verified approval/checksums. See [handoff](HANDOFF.md#design-and-implementation-order).
 The feature/API and later06 browser/07 deployment responsibilities below remain;
-this index neither starts design nor authorizes06. Owner now authorized C3/C4
-only, then STOP before D. Original C2/C1 evidence above is historical, not a new gate.
+this index neither starts design nor authorizes06. The owner subsequently
+authorized D; code publication and CI passed. Stop before05-ux-ui/06. Original
+C2/C1 evidence is historical, not a new gate.
 
 ## Corrections verified during14-C3/C4
 

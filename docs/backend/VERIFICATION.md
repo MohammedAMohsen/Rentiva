@@ -145,7 +145,8 @@ mandatory stop before06 remain in force.
 
 ## Current continuation through C4 —2026-11-26
 
-The owner now authorizes C3 and C4, then **STOP before D**. The current
+At this historical checkpoint the owner authorized C3/C4 and a stop before D;
+the later explicit D instruction superseded that stop for publication. The
 [measurement summary](reports/slice-14-evidence/part-c3/measurement-summary-current.json)
 records99 passed targets:26 unaffected01/04/05/06 from attempt01,67 updated02/03/
 07–13 from stable-source attempt04, and6 from supplement01 on the complete later
@@ -195,8 +196,8 @@ scope/hashes/addresses. It proves the actual strict audit, not stable system DNS
 The reviewer harness records its real actor; the generic implementer tool's fixed
 actor text is not substituted for independent judgment. No tests/benchmarks were
 repeated solely because of the pause. C4 final document audit/verdict is PASS in the independent report.
-Current definitive state remains [PROGRESS](PROGRESS.md); D/FINAL/commit/push/CI
-publication and all later-stage work remain deferred until owner continuation.
+Current definitive state is [PROGRESS](PROGRESS.md). The following D closure
+records the later owner-authorized publication; earlier failures remain failed.
 
 
 The owner-resumed final document audit is complete: C4/Backend01–14 **PASS**, with
@@ -204,7 +205,21 @@ R14-01/R14-02 closed and no open critical/error/quality findings. See the actual
 [independent report](reviews/slice-14-review-1.md) and
 [verdict](reviews/slice-14-review-1-evidence/verdict.json). The pause/source and
 current-document checks were read-only; no accepted heavy tests were replayed.
-Only D remains, explicitly unstarted until owner continuation. The closure
+At the C4 checkpoint D was explicitly unstarted until owner continuation. The closure
 [checkpoint](reports/slice-14-evidence/part-c4/checkpoint.json) records the unchanged
 342 sources and distinguishes the documents read before judgment from factual
 status updates after it. No production/provider/browser/launch result is inferred.
+
+
+## D publication verified —2026-11-26
+
+Owner authorized D after the above PASS. Code0373c17 preserved all342 reviewed
+source hashes and passed [CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697)
+without the local DNS wrapper:635 tests per Axes mode,1436 journey assertions,
+oracle10, frozen local evaluation, strict audit and schema. See actual
+[summary](reports/slice-14-evidence/part-d/github-code-ci-summary.json) and
+[full log](reports/slice-14-evidence/part-d/github-code-ci-log.txt).
+Independent performance remains the99 local targets above, not a shared-runner
+latency claim. [FINAL](reports/FINAL.md) closes Backend within the approved scope.
+The documentation-only closing commit's own CI/live ref/clean status is checked
+at delivery. Stop before05-ux-ui/06; no production/provider activation.

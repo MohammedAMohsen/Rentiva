@@ -1,0 +1,12 @@
+{
+  "reviewed_sources": 342,
+  "all_reviewed_source_hashes_match_worktree_index_code_commit": true,
+  "original_C4_report_unchanged": true,
+  "closing_files_examined": 20,
+  "privacy_findings": [],
+  "broken_local_links_in_changed_documents": [],
+  "code_commit": "0373c17ee43dfb1fdaa47ab97cb29afa1836eec8",
+  "code_ci": 45878651697,
+  "code_ci_success_evidence": "github-code-ci-summary.json",
+  "scope": "Documentation/evidence only; no product/config/contract change"
+}

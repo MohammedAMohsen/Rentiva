@@ -2,13 +2,14 @@
 
 Rental equipment software for one company and headquarters, covering multiple sectors. The backend includes private accounts, staff grants, catalog/inventory, source-backed bookings/wallet/refunds, physical operations, settlements and assigned support with actual-display receipts. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
 
-Stage05 slice14 is in bounded final verification, before frontend. The
-[handoff draft](docs/backend/HANDOFF.md) maps apps/APIs and06/07 obligations;
+Stage05 Backend is complete and published within the approved isolated scope.
+The [final report](docs/backend/reports/FINAL.md) records independent whole-system
+acceptance and successful [code CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697).
+The [handoff](docs/backend/HANDOFF.md) maps apps/APIs and06/07 obligations;
 [traceability](docs/backend/TRACEABILITY.md) links requirements to tests. Use the
-[verification guide](docs/backend/VERIFICATION.md) for complete local checks and
-the [connected Postman setup](docs/backend/SLICE-14-LOCAL.md#manual-postman-setup)
-for an isolated interactive journey. Final independent acceptance/publication
-remain pending; this is not deployment readiness.
+[verification guide](docs/backend/VERIFICATION.md) and
+[connected Postman setup](docs/backend/SLICE-14-LOCAL.md#manual-postman-setup)
+for isolated checks. Deployment readiness belongs to the later launch stage.
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
@@ -34,7 +35,9 @@ The current reference places `05-ux-ui` after Backend and before06. Identity/UX
 is decided there;06 requires approved section00 and explicit owner assignment,
 then implements only green approved immutable release packages. See the
 [handoff order](docs/backend/HANDOFF.md#design-and-implementation-order).
-This Backend session is authorized through14-C4 only and stops before14-D.
+The owner authorized14-D publication and delivery. Stop before05-ux-ui/06; await
+the owner's next-stage assignment. Real-provider activation remains after06 and
+before final07 readiness approval, under its separate approval/evaluation gate.
 
 ## Current API contract
 
@@ -272,15 +275,17 @@ and configured fallback. [Frontend contract](docs/backend/FRONTEND-CONTRACT.md)
 records cache exclusions, money/timezone, state actions and06 browser obligations.
 [Local/Postman guide](docs/backend/SLICE-13-LOCAL.md), [report](docs/backend/reports/slice-13.md).
 
-## Stage05 slice14 — bounded final verification in progress
+## Stage05 slice14 — complete and published
 
 The owner accepted13 and authorized14 in small checkpoints.14-A/B add the
 connected guest-to-booking-to-return/claim/refund/support Postman journey and
 actual isolated Redis recovery; [local guide](docs/backend/SLICE-14-LOCAL.md) and
-[partial report](docs/backend/reports/slice-14.md).14-C1 passed the full local gate
+[slice report](docs/backend/reports/slice-14.md).14-C1 passed the full local gate
 and01–14 functional journeys;14-C2 supplies the reference/contract/manual audit.
 C3 measurements passed99 targets; the independent whole-system execution passed
 635 tests per Axes mode,1436 journey assertions and99 targets on342 stable hashes.
-C4 final independent handoff audit/verdict is PASS; D publication remains deferred.
-Backend is not yet closed;05-ux-ui/stage06 have not started. Real assistant
-activation remains after06 and before07 final documentation/readiness approval.
+C4 final independent handoff audit/verdict passed; D code publication and
+[CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697) passed.
+[FINAL](docs/backend/reports/FINAL.md) closes Backend within the approved isolated
+scope. Stop before05-ux-ui/stage06. Real-assistant activation remains after06 and
+before07 final documentation/readiness approval, with separate approval/evaluation.

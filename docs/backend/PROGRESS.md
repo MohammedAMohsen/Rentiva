@@ -2,21 +2,29 @@
 
 Updated 2026-11-26.
 
-## Current checkpoint —14-D publication in progress, 2026-11-26
+## Current checkpoint —14-D Backend delivered, 2026-11-26
 
-Owner explicitly resumed the last part of the last slice. D now authorizes final
-Backend reports, scoped commit/push to the existing private main and CI follow-up.
-All342 C4-reviewed hashes match; local/live main still6ca28fc and repository privacy
-was verified. Existing Git identity is preserved. No new source change or heavy
-local test replay is needed. The actual FINAL report is written from accepted
-C4 evidence (169→635 tests/mode,1436 journeys,99 targets); publication/CI is still
-pending, not falsely reported as complete. Preserve all existing14 work/failures.
+Owner explicitly authorized the last part after C3/C4 PASS. Final reports and
+scoped ordinary publication are complete at code0373c17ee43dfb1fdaa47ab97cb29afa1836eec8.
+The existing private repository/main and Git identity were preserved. All342
+reviewed source/config/contract hashes match worktree/index/committed tree.
+[Code CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697)
+passed every step:635 tests per Axes mode,1436 journey checks across01–14,
+oracle10, local evaluation and strict audit/schema. Actual results/logs are in
+[part-d](reports/slice-14-evidence/part-d/github-code-ci-summary.json).
 
-Next: final-report factual check, privacy/source/index preflight, ordinary scoped
-commit/push, monitor CI and fix any actual failure, record publication/CI evidence,
-verify closing live ref/clean worktree and deliver. Stop before05-ux-ui/06. No
-production deployment, service installation, real provider/spend or commercial
-activation is authorized by Git publication.
+[FINAL](reports/FINAL.md) records169→635 tests/mode, independent whole-system
+PASS,99 local measured targets, all handoff contracts and later-stage obligations.
+Independent review also checked the final report; no material finding remains.
+The following documentation-only closing commit records the successful code CI;
+its own CI, live main and clean worktree are verified at delivery. Use current Git
+and Actions for that closing metadata SHA/result, not the earlier code SHA.
+No heavy accepted local tests were replayed merely for a new session.
+
+**STOP before05-ux-ui/06.** Await owner assignment. No production deployment,
+real provider/spend, live financial channel or commercial activation occurred.
+Real-assistant integration/evaluation remains after completion06 and before final
+07 documentation/readiness approval, with separate provider/settings/cost approval.
 
 ## Historical checkpoint — C3/C4 PASS before D, 2026-11-26
 

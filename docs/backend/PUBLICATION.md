@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-16. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-26. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -322,10 +322,22 @@ Stop before14 for owner acceptance and continuation.
 
 ## Slice14
 
-Owner explicitly authorized14-D after C3/C4 PASS on2026-11-26. Source342 matches
-the independent verdict; local/live main6ca28fc and private repository status were
-verified before publication. Reports and source/index/privacy preflight are being
-prepared. No code checkpoint has been pushed by this D step yet and no new CI
-result is claimed. See [FINAL](reports/FINAL.md), [slice14](reports/slice-14.md) and
-[independent full-system review](reviews/slice-14-review-1.md). Publication is Git
-only, not deployment, provider activation or commercial opening.
+Owner explicitly authorized14-D after C3/C4 PASS on2026-11-26. All342 reviewed
+sources match worktree/index/committed tree; preflight found no scope/secret
+violation and the repository remains private. Ordinary push published code
+[`0373c17`](https://github.com/MohammedAMohsen/Rentiva/commit/0373c17ee43dfb1fdaa47ab97cb29afa1836eec8); live main
+matched immediately. [CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697) **passed every step**:635 tests per Axes mode,
+1436 assertions across all14 journeys, oracle10, local evaluation, strict audit
+and schema checks. [Run/steps](reports/slice-14-evidence/part-d/github-code-ci.json),
+[log](reports/slice-14-evidence/part-d/github-code-ci-log.txt) and
+[summary](reports/slice-14-evidence/part-d/github-code-ci-summary.json) record actual results.
+[FINAL](reports/FINAL.md), [slice14](reports/slice-14.md) and the
+[independent review](reviews/slice-14-review-1.md) record actual local acceptance.
+[Preflight](reports/slice-14-evidence/part-d/preflight.json),
+[index proof](reports/slice-14-evidence/part-d/index-preflight.json) and
+[committed source proof](reports/slice-14-evidence/part-d/committed-source-check.json)
+preserve publication checks. The following documentation-only closing commit
+records successful code CI and final handoff. Its own CI/live main and clean
+worktree are verified at delivery; use current Git/Actions for that closing SHA
+and result. All342 reviewed sources remain unchanged. Stop before05-ux-ui/06.
+No deployment, provider/spend or commercial activation occurred.
