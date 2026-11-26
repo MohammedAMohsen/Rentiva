@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-24",
+  "baseline": "6ca28fcd67caef4b67f2254e50e16e62c7c9f710",
+  "owner_instruction": "Continue the next bounded checkpoint; stop after14-C1 gates/regressions before later14-C work.",
+  "entry": "All33814-B source fingerprints matched; existing local14 work preserved.",
+  "previous_checkpoint": "../part-b/checkpoint.json",
+  "scope": [
+    "ten-command gate",
+    "all01-14 functional journeys",
+    "local oracle/frozen evaluation",
+    "strict generated OpenAPI and sealed source/cleanup evidence"
+  ],
+  "not_in_this_part": [
+    "whole-reference final audit/traceability/manual handoff",
+    "measured final latency/query acceptance",
+    "independent whole-system review",
+    "commit/push/publication/06"
+  ],
+  "runner": "backend/scripts/verify_backend.py",
+  "previous_manifest_sha256": "e590134c19e6d6bc30ac17d63f05ad811754b7cca8ec78fad458183e35593042"
+}

@@ -1,0 +1,3891 @@
+{
+  "gate_status": "passed",
+  "started_at_utc": "2026-11-26T10:44:40.032453+00:00",
+  "environment": "disposable PostgreSQL/Redis/Nginx/Gunicorn(3 workers)/Celery; fake mail",
+  "fixture": {
+    "customers": 500,
+    "models": 300,
+    "units": 1500,
+    "booking_history": 5000,
+    "large_wallet_ledger_entries": 20000,
+    "support_conversations": 100,
+    "support_messages": 10000,
+    "notification_events": 1000,
+    "packages": 30,
+    "categories": 30,
+    "sectors": 3,
+    "published_sectors": 2,
+    "frozen_evaluation_packages": 2
+  },
+  "checks": [
+    {
+      "check": "01 Direct search remains available",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 01 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "exact public SKU ranks first through HTTP",
+      "result": "passed",
+      "status": "luma-p7"
+    },
+    {
+      "check": "02 Request a local suggestion",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 02 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 02 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "03 Review the same owned task",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 03 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 03 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "04 Refuse another account session",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "Postman12 04 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "05 Apply only through an explicit cart request",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 05 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "06 Review the ordinary cart",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 06 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "07 End the task and clear context",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 07 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "08 Refuse an ended task",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "Postman12 08 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "09 Clarify missing owned specifications",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 09 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 09 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "10 Reject a known specification mismatch",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 10 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 10 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "11 Guest mutation requires CSRF",
+      "result": "passed",
+      "status": 403
+    },
+    {
+      "check": "Postman12 11 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "12 Bootstrap guest CSRF",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 12 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "13 Guest suggestion with independent cookie",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 13 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 13 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "14 Unknown public search has no invented result",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 14 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 14 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "15 Refuse private fields in task input",
+      "result": "passed",
+      "status": 400
+    },
+    {
+      "check": "Postman12 15 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "16 Ordinary dated availability remains available",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 16 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "17 A low budget keeps essential package components",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 17 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 17 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "18 Private unpublished package is rejected",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Postman12 18 body",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Postman12 18 private cache",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP suggestion",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "published catalogue-backed suggestion",
+      "result": "passed",
+      "status": "suggested"
+    },
+    {
+      "check": "suggestion has no cart/quote/booking/ledger effect",
+      "result": "passed",
+      "status": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "check": "other account cannot use opaque session UUID",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "retained context excludes account identifiers",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "next response uses current price",
+      "result": "passed",
+      "status": "1600"
+    },
+    {
+      "check": "next response rechecks current capacity",
+      "result": "passed",
+      "status": "unavailable"
+    },
+    {
+      "check": "explicit session end",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "explicit end clears context immediately",
+      "result": "passed",
+      "status": {}
+    },
+    {
+      "check": "HTTP logout",
+      "result": "passed",
+      "status": 205
+    },
+    {
+      "check": "HTTP logout clears assistant context",
+      "result": "passed",
+      "status": {}
+    },
+    {
+      "check": "shared-device account request clears guest context",
+      "result": "passed",
+      "status": {}
+    },
+    {
+      "check": "late logged-out guest cookie cannot restore context",
+      "result": "passed",
+      "status": 409
+    },
+    {
+      "check": "HTTP account quota turn 1 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account quota allowed 1",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "HTTP account quota turn 2 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account quota allowed 2",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "HTTP account quota turn 3 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account quota allowed 3",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "HTTP account quota turn 4 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account quota allowed 4",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "HTTP account quota turn 5 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account quota allowed 5",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "HTTP account quota turn 6 stays in one UTC bucket",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "HTTP account sixth turn refused",
+      "result": "passed",
+      "status": 429
+    },
+    {
+      "check": "real Celery worker purges expired assistant context",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "independent restore cleanup command",
+      "result": "passed",
+      "status": 0
+    },
+    {
+      "check": "command purges context before restored access",
+      "result": "passed",
+      "status": {}
+    },
+    {
+      "check": "controlled fake refused HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake refused handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake refused no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake malformed HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake malformed handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake malformed no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake incomplete HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake incomplete handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake incomplete no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake invented HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake invented handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake invented no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake forbidden_tool HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake forbidden_tool handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake forbidden_tool no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake essential_loss HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake essential_loss handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake essential_loss no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake wrong_price HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "untrusted simulated price replaced",
+      "result": "passed",
+      "status": "1600"
+    },
+    {
+      "check": "controlled fake missing_usage HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "missing_usage retains worst-case charge",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "controlled fake 429 HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake 429 handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake 429 no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake 5xx HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake 5xx handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake 5xx no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "controlled fake lost_response HTTP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "controlled fake lost_response handled",
+      "result": "passed",
+      "status": "fallback"
+    },
+    {
+      "check": "controlled fake lost_response no unsafe selection",
+      "result": "passed",
+      "status": []
+    },
+    {
+      "check": "lost_response retains worst-case charge",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "missing local accounting disables assistant",
+      "result": "passed",
+      "status": 503
+    },
+    {
+      "check": "missing accounting leaves direct search usable",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "missing accounting leaves cart usable",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "tool query counts do not grow with unrelated domain history",
+      "result": "passed",
+      "status": {
+        "search": 1,
+        "estimate": 10
+      }
+    },
+    {
+      "check": "direct_search p95 concurrency 1",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "direct_search p95 concurrency 5",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "availability p95 concurrency 1",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "availability p95 concurrency 5",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "third slow fake rejected without queue",
+      "result": "passed",
+      "status": 429
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "ordinary booking while fake is slow",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "same two worker leases span the complete booking request",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "two slow local rounds complete within turn deadline",
+      "result": "passed",
+      "status": "review_selection"
+    },
+    {
+      "check": "ordinary booking p95 during slow fake",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "eight-second simulated round timeout returns fallback",
+      "result": "passed",
+      "status": "timeout"
+    },
+    {
+      "check": "real local round deadline bounds injected delay",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "runtime application/fixture/Postman source remains stable",
+      "result": "passed",
+      "status": {
+        "backend/apps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/accounts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/accounts/access.py": "07dc6e0327c1b7b20fcd852b67152f46f15a30b47463966efe2e25aa26a95b0f",
+        "backend/apps/accounts/admin.py": "9f215944d0b6a6fbe9ef15107dc98d1d566c9c18c3f178cf8854bf11f53a1cae",
+        "backend/apps/accounts/apps.py": "f1b770a0bda8e115a5ad8f9bef01b49f153f6f7026601c207b0b335be3dea95d",
+        "backend/apps/accounts/authentication.py": "7104554d8916223ab06990c9b91464b367c00ca4e6d6c2b419104ca857a8b4d2",
+        "backend/apps/accounts/closure.py": "8d9bfda4ee3595d8bc1361a028489c5ee2319a0f600338071e604a135b5d3571",
+        "backend/apps/accounts/djoser_services.py": "7b8e0f9f4606ce1208dc1fa60b22b8705eef2f653990df601b60d1cf8118449c",
+        "backend/apps/accounts/emails.py": "aff32b8f2fdaa3e2951f1694f1937cfa2abe9e4f2626e8574464807993978f01",
+        "backend/apps/accounts/google_auth.py": "718c90569fdd876a4345fd2f0ad5393426d79a45fd61c28c97319377f4961f5a",
+        "backend/apps/accounts/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/accounts/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/accounts/management/commands/backfill_profiles.py": "47cdfaecb75e56de50f0a60806bc14ccbf4463543f27f57e33b84e1564be006d",
+        "backend/apps/accounts/management/commands/bootstrap_manager.py": "c4eb0843fba7a7cc5ad46a09d44626b2d289d53221eadb9d5055719b602070f4",
+        "backend/apps/accounts/migrations/0001_initial.py": "a8d82ee05e3545da74412c0a75a2b4d80b399f630e20b062dadfe9cc1814fa96",
+        "backend/apps/accounts/migrations/0002_consistency_bio_and_ordering.py": "f5aa507d4bfee67b86a097da084293f9dbbb17ae7b141935d13a52a38c79b926",
+        "backend/apps/accounts/migrations/0003_pending_email_expiry_and_bio_limit.py": "3c914aea2689953dcd7e145785cabfc4ff07c871e1e3efa7f3e3719f9fed24fb",
+        "backend/apps/accounts/migrations/0004_user_is_banned.py": "12e6685f969f836fa585a3aa3a5a416f99b6d4bbbd41e7d35849aae5e468b528",
+        "backend/apps/accounts/migrations/0005_email_case_insensitive.py": "8af2cb6f24413e39df327356678f6d20dd35802a38a7a16a730e52a73e62b689",
+        "backend/apps/accounts/migrations/0006_pending_email_not_unique.py": "f7dece557bcb7701073de54380ef610034808153b167748b5242cab44773246b",
+        "backend/apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py": "fb5904c629b1b7bc16edde27f21e34b595c5e1479a3e4857624e31a427bae47c",
+        "backend/apps/accounts/migrations/0008_profile_avatar_file_operatingversion_staffaccess_and_more.py": "152f25450e33ae47b3dfe0a9747f24706ae30dc1d46d79f6c9519e295a9a9b33",
+        "backend/apps/accounts/migrations/0009_initialize_access_and_operating_state.py": "c0d56044c92e2fead1f07bc89cf9a449e6d45498df3cacaa72e225980579cb0b",
+        "backend/apps/accounts/migrations/0010_policyversion_operatingversion_policy.py": "9804645a0a0cf3f3a973d33fbe53763065bd2d062f80bbaa84f177da619bd873",
+        "backend/apps/accounts/migrations/0011_user_closed_at.py": "2dab3148660777ddb4478028da9c9b7f1e7a6b85e62009156d6886ccd438d737",
+        "backend/apps/accounts/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/accounts/models.py": "f82ab6c38cc2737d1d065463643044e20cbefb85039d9600795343790bdbd8f6",
+        "backend/apps/accounts/operating.py": "7e565ea7d06743cc7c884c2bb0d1275d986904ed4d49a28d7915161026bcd10d",
+        "backend/apps/accounts/operating_serializers.py": "a0225fc9ef905b2dcfbb823b36460531b318b6c9c2ab8fe25d61ad618e18574b",
+        "backend/apps/accounts/permissions.py": "f4377ddbf5af4c1e3db629d936a405fb30eb4fc06166b7e604e0e62981a680ab",
+        "backend/apps/accounts/portal.py": "7afef852de82d23d4d539fb5dc7aa5f40cde41166ee8487de522f01a388f25a1",
+        "backend/apps/accounts/portal_serializers.py": "0e8f107e1b4ff3ac79bfb4599044c4413042fd320aa658d631dd018e4cdd900f",
+        "backend/apps/accounts/portal_views.py": "261d8a87dc223d50748082b52602f40c29a9623d8f343e54d41284a717eb8f2d",
+        "backend/apps/accounts/report_serializers.py": "f4b608e1722706c6305e304196ca7a780d7bc4b2f94bcdd44adfb116048e434c",
+        "backend/apps/accounts/report_views.py": "611b53f8d2861522a3da0dadc824a5370a7e867df66a2d74478d390224c1cb01",
+        "backend/apps/accounts/reports.py": "eaf238aa8db7718814ce4d73411fb863a23f0971ab83b583eceb5762bdd12d8a",
+        "backend/apps/accounts/schema.py": "e83e21ce3f82089e8bf178d35a0b1b5028b894d258088997cbd1934d4d24b42b",
+        "backend/apps/accounts/serializers.py": "c2332ba205ea1641c1acce068e37f0a6bd0f51b4c55cb5a59736298c51ca1c8e",
+        "backend/apps/accounts/services.py": "585d33a1c92eff2651ab8c4576a411316b9badd8401b4e45fda64f1ba9474d7e",
+        "backend/apps/accounts/sessions.py": "1fbef2d4ca8b898f8d858b7c828759fa111ad43ee578d535975fa9a77e6e93d3",
+        "backend/apps/accounts/signals.py": "5ff310e72e88816c369be19274c9840683f2156edaa683cf16e7c03bd63d587d",
+        "backend/apps/accounts/staff_emails.py": "89917e6aca86aa456c5c0c9aba0088b65abda1068b34562f0e1006b745707fd1",
+        "backend/apps/accounts/staff_serializers.py": "301d64e05b0941ef7a86a3fb61a5b7af7f66e07a0772e46b7a2aaf65965d1890",
+        "backend/apps/accounts/staff_services.py": "85fca55c686a8ac3e9be27e2a6064a747616ae28b87d51d2901d0005a0fdf336",
+        "backend/apps/accounts/staff_tasks.py": "74b0a851372e0bc0c58ce03ed9fdf0fea3433197808cd9ac8d33ef1e436c8f07",
+        "backend/apps/accounts/staff_views.py": "a79f0305a12ff7b3ec5d021e81f99177d2742a93b727c7e9fb845b3b647ceea2",
+        "backend/apps/accounts/tasks.py": "54c5af6a58c9e05089fae93baf1028b5b45b0353387817676ce8149ef984c873",
+        "backend/apps/accounts/test_browser_sessions.py": "9878307550d2cc9b8a03846fc3595d0e108af6f63813e07d7087af49c8a270e8",
+        "backend/apps/accounts/test_closure.py": "9e19047ab9805459a0463be32d8f25d03d17b1c798ad2455a40216dd0e2aa810",
+        "backend/apps/accounts/test_closure_concurrency.py": "bb32239530987d135d69fd154511664c7ce488ebd1c9a2f8c956e257da4fd8ea",
+        "backend/apps/accounts/test_closure_storage.py": "9be2bb8f0403b731775102b136c59a674c8bcb7387c2ed1e5b8d2d31abe41991",
+        "backend/apps/accounts/test_concurrency.py": "739c8e3bd2864a912d39388df969ec288ecd447821a1445b7f526e3f9efbba1b",
+        "backend/apps/accounts/test_email_languages.py": "b6cf4555012ed56cb89a93b5bcf0407c434c0c8a98656cb624674770118c9448",
+        "backend/apps/accounts/test_portals.py": "67bd92fe9114a857ca5fa02b8015a588032ea9b648af4f2b077463484c950498",
+        "backend/apps/accounts/test_schema.py": "e3511db6e762945c82334e09d755608322b55b9a7d2178f4d318b21a83e06fb3",
+        "backend/apps/accounts/test_staff.py": "7f2db4f31ae189168f4ac64aa332ecd089748725e38e7e22e0440cac0ee2b75b",
+        "backend/apps/accounts/tests.py": "61d3d4e9c2795c77b1142258a7d4a2d5f103315cf2bb11210a1da55ef9209541",
+        "backend/apps/accounts/tests_review.py": "b3820041d2a2f570dbb924a5e51ea5e4acf3d1d098000b1b7dfd55056445429e",
+        "backend/apps/accounts/tests_review_closure.py": "3fabeb071cb29f35ccb9b0958c18e4c8d709dda106bd8dda1e101b38b1f02955",
+        "backend/apps/accounts/tests_review_portals.py": "cefb3f5ff3b0deed9e853bb5fefecf39f08219fcd7b862a498905ca101a6e98b",
+        "backend/apps/accounts/tokens.py": "7f0c45dc3e400fb542895e01d4a1881209efcb32b66813e985283577ce60a72d",
+        "backend/apps/accounts/urls.py": "06d643140317562fd470219b8886b7161b4937be422fbed11c6685fa92a5ed78",
+        "backend/apps/accounts/validators/__init__.py": "468a62c6c82051ee2bc709521294a7d8709b31d9416a66f20df9c4be210ce1d8",
+        "backend/apps/accounts/validators/image.py": "64cef3875a37da0811cc2c8cfe6e903350ffe02ca4f70e0a41d87c465340db85",
+        "backend/apps/accounts/validators/user.py": "e5c03e682048e2895a64fa05009c80116ac9d99196a99267307d9c1be34c04bd",
+        "backend/apps/accounts/views.py": "15166462eec8aa18be40f934c9cd576a4bb45e8e6d7edd8c1b4557596f1657d7",
+        "backend/apps/assistant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/assistant/accounting.py": "2dfa61d27c06a948461d85da07c9a2685a943526e0135ebb41a77b5a164b6d36",
+        "backend/apps/assistant/adapter.py": "e835f1045d315229d5b45d9f388bdb3450900580e43426e5ac08fdad535715a5",
+        "backend/apps/assistant/context.py": "359a93a85439c6fc50eea8985daa5cd3e94029646916395572f14d78c6a5c94f",
+        "backend/apps/assistant/identity.py": "2f71138ec5106be3ea5b027c34ec0d630e532d9aa0fc20e8dd6c8ebb149e4449",
+        "backend/apps/assistant/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/assistant/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/assistant/management/commands/purge_assistant_data.py": "0d6ee38e61617efd2ecd570043a6444414b64632516c38010673a76d2a5473cf",
+        "backend/apps/assistant/migrations/0001_initial.py": "e34ae5d3cd79f2c927e531895111bddad7fb18ff443248598183fc9533e3f2b3",
+        "backend/apps/assistant/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/assistant/models.py": "6b220f48e031ca1710a9f6e8e8d4f9c2c673a8bc6203e448ff17bfd28490d0b0",
+        "backend/apps/assistant/monitoring.py": "0db8b69efcd79af3ae54be8b033c5718bcd306298afb66cb13c8e0fd608a6566",
+        "backend/apps/assistant/retention.py": "fcfb81f3a567f0252fe5529cdbb17cfbb1b318d670ed5ee74038b8f0038838e3",
+        "backend/apps/assistant/serializers.py": "2bed99372e7c249e8064cc9208bf272188af4a692c9e612f93989690d2c877a1",
+        "backend/apps/assistant/services.py": "4636c855570ce14ff58dc924d7e10a9a6beb03554afff288012f8adb64d5075b",
+        "backend/apps/assistant/tasks.py": "ba2c6802d340b64ef5fc98bb07ecfdf090d08cab7eecb2c9be50b87a5a58279f",
+        "backend/apps/assistant/test_accounting.py": "5724fb286bd872459c43c9b46aa9b445cb9cd0b7075a3f9cf13ca8a485c4be8e",
+        "backend/apps/assistant/test_concurrency.py": "ba131d980e427cc7b91674e3489cf321eb335c7d1315cc88699e7c0e85c38acf",
+        "backend/apps/assistant/test_privacy.py": "b03146eb36525278397a4c6482d0f53de0a0040cfcf109997a34762579ee4b7a",
+        "backend/apps/assistant/tests.py": "9e09175d5357c2dcfadaac7f8acee52729a0195db6122e2cf930519341b1a322",
+        "backend/apps/assistant/tools.py": "04090aa246e1570eca467a2283306cea3324f30a59bb78455ad97eb466b9db79",
+        "backend/apps/assistant/urls.py": "c4ebae1ea5fc2a0d4091b4093b6a25d50597d6dfc2e0251def7fa6c6c2818756",
+        "backend/apps/assistant/views.py": "36876abd30e1a8e35c42427ecfe902871acbeb525f7bf19be6c23465c7bcaae4",
+        "backend/apps/assistant_evaluation/__init__.py": "1db26f8b2dda52808a0e4ba1b27d37258915a22cce262abd761a9409d5e0e44c",
+        "backend/apps/assistant_evaluation/controller.py": "7d55a748737355b801a3d716341b7909101f4d34b5e4030bc9e8a7d2f12cf2da",
+        "backend/apps/assistant_evaluation/exact_coverage.py": "727c226c1bde7b5233a4cb4269c88f7c4395fc3ea179364176eab64b2bf77850",
+        "backend/apps/assistant_evaluation/fixture.py": "2da789d5743e5b6f8a304b67e9e6b593eba3ca1c366e65f9f6d2d6aec53570cc",
+        "backend/apps/assistant_evaluation/invalid_scenarios.py": "ea3aabcafe66812b6d6b99690695dbcff766319dc13e9582ea0d559015e9bffe",
+        "backend/apps/assistant_evaluation/manifest.py": "047ad1004024006dbdb75de74ca8d45aa4e57ac728086af0fba386785c928a36",
+        "backend/apps/assistant_evaluation/oracle.py": "fb0690dab85a72831fde7407980638c24feaf5b2697af1dc5ef0f015bed7503c",
+        "backend/apps/assistant_evaluation/tests.py": "20dfd3ccf495baddcd959ca83295a848878ab1cbae71e202c71e8fce206abd6b",
+        "backend/apps/catalog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/catalog/admin.py": "b90f3abb52092c070f0a8919e8f528309d6d1de92fe2490c2df74c351d483a95",
+        "backend/apps/catalog/content_serializers.py": "e02703f56e3c31f3e5ded1702e7b7e33df01e4eb39333bdf0c162742fe54f3bc",
+        "backend/apps/catalog/content_views.py": "b509ac43f5dd8f4e5a4aeb3eaab3c325428711092e7c9a47d89664fc5853fd01",
+        "backend/apps/catalog/images.py": "8bc614ac0b50efc84e351591eb453a7670b1fc6d7f7484ac87b8022ffa1e4064",
+        "backend/apps/catalog/migrations/0001_initial.py": "210a432bed6d34b51fda6b39f7a04f7a57db033ec92425a521e0aacf8bcff54d",
+        "backend/apps/catalog/migrations/0002_equipmentmodel_requires_pickup_id.py": "1756c70f5ed319d8789d4045602e6dd0cb393690d65a8d4e4f4a744e04753b23",
+        "backend/apps/catalog/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/catalog/models.py": "498c29af0b021173be300b431af4f8d8b8e36fdef42086b5418b02d0994d10be",
+        "backend/apps/catalog/queries.py": "ec3029564e9c404797cdaba2d6392022945b5c8df09f820d4a3bb3ced046f5b4",
+        "backend/apps/catalog/serializers.py": "492773464d5ac353362506ed5cff02dd4c52107762a0d759bd2f5e767b95e3db",
+        "backend/apps/catalog/services.py": "ae67a794b0cbfd59854db7a74c787156bf9a2119ccbf0fdfd2a4f152fea48643",
+        "backend/apps/catalog/staff_serializers.py": "2d42cf99400890379a76da28ba6dc489e6e0476ae89f75e7166f8f399ffe32a9",
+        "backend/apps/catalog/staff_views.py": "674af805f442e4f46d8e27ff107dfecd85571cd31ba0d17defcadcf0a765264c",
+        "backend/apps/catalog/test_concurrency.py": "995bd50a58a83ccbb40e1ae1e59d1dc3ded681b7d138beaa3b87bb0dd30e3fbb",
+        "backend/apps/catalog/tests.py": "45f45b0b38fa1d593e93af992bcde4a9f1e2f4ccc937670a7f92b2e51fbcb96d",
+        "backend/apps/catalog/tests_review.py": "566d434c097ccc3b7a2a5ba67ce1ff8c9e5e26f572b1bc967e7a96d53daf6e22",
+        "backend/apps/catalog/urls.py": "455bc44a25938be1f50379c0b08a090da3c1616b574b9aa729bcb62170a02a41",
+        "backend/apps/catalog/validation.py": "55af5fcfb66506765c052208f1d807007d9134b374a98cb90b38c1c83c4791b2",
+        "backend/apps/catalog/views.py": "0c61b1d1448260fe2bf3ccbebd359faf8dc09a6927cb03654c1824915ad662b1",
+        "backend/apps/files/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/files/admin.py": "b677357444cf668f9eebe7108b6c479fb30c9c55a7a3710ac682bacb471668f0",
+        "backend/apps/files/apps.py": "0119c9dab8d774adf4ae7e30868cdecff6d6dd775b45cbef1656bae3025bbdc3",
+        "backend/apps/files/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/files/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/files/management/commands/process_pending_files.py": "959dabd504ccf3c5a1838b74815b37c61a7d386ec03dad224c8504e99875637e",
+        "backend/apps/files/migrations/0001_initial.py": "3c7202ba5688bb4f77f82f0fa22f153f4e25e20f939a90c20f526654defc25a1",
+        "backend/apps/files/migrations/0002_alter_fileobject_source_key_and_more.py": "66557245003f314f52caedcfa5bc509c96d185eeee3d45cb083708638b896b78",
+        "backend/apps/files/migrations/0003_alter_fileobject_state.py": "0b89748fe65237a31a71e8e152424ca7145c24a68f1a2f49aff90cdf84a45b3c",
+        "backend/apps/files/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/files/models.py": "7b92a4248b354c2efd2e91ed74ae268f405554638d97dc246703c95a035a2eb1",
+        "backend/apps/files/serializers.py": "58af7d59470d94be82d6744611425b10c444881fb265fc2d7ddf6c687558e52c",
+        "backend/apps/files/services.py": "1be431ef15a14bf98a5696c7d1c24a61ca5523e0e72f839323007428c32ebe5e",
+        "backend/apps/files/storage.py": "d7765f90577723d6f0455c89ecd3fb7443d8914eb45815ad98af7ab9a1b2df7a",
+        "backend/apps/files/tasks.py": "1e84217a97150d31ba00d961d65b5cc2ce4fbbfbee7001bb3978358982470789",
+        "backend/apps/files/tests.py": "1978537855f2dc6f3ff04cc670f87c148a5d29e4ea04b3158ca4a66ce0a74c8f",
+        "backend/apps/files/tests_review.py": "06e962832fd6f22a1bfebe2e0e1ed500f602280ddb4364fafea09ffda4eb3c9b",
+        "backend/apps/files/transfer_images.py": "f48f34af66078e33011cd28aec6f08ab42938c4d137c0957446fda79eebfdd49",
+        "backend/apps/files/urls.py": "b223f1a397900af914eb0e1b0806d3bc38dbdb5c92b7b28cc51183851da74d0d",
+        "backend/apps/files/views.py": "791045e97c53d0f99746564254eb4e0fb138ab25897b61875a06d3312ffc5182",
+        "backend/apps/notifications/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/notifications/admin.py": "035ca459e9b54193ca6a8190484cacf539b66ccd087decbfc562da7bed74acbe",
+        "backend/apps/notifications/channels.py": "10641fc82ac8d63b2d3494c523118aa00b04144afaba539494e0d293f4d00c24",
+        "backend/apps/notifications/content.py": "c840ad9646921d221b983fa1abdbf5ab76b5e0550090b3a1296c20e80b196625",
+        "backend/apps/notifications/dispatch.py": "72bd616137dbc1df1886ae60ecb4d2949bba90ba4484a70c0a60ef4e1aa272a2",
+        "backend/apps/notifications/eligibility.py": "ae8a0ddb9884db23d0f65c1a112f85f8c2e9660bb030c4671f5a837bb9e5b179",
+        "backend/apps/notifications/local_provider.py": "92f0196debdcd17705c09bf91ad139c424df30fec4296c032b3bf6e8bd301ed2",
+        "backend/apps/notifications/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/notifications/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/notifications/management/commands/scan_deliveries.py": "683b38422be89eef3e3b14652a3ee2576305c02085b6eb2f53f25cf3db1f43d1",
+        "backend/apps/notifications/migrations/0001_initial.py": "0f01ff3b5858c4f9b2e8f97c6d60aaceafa1610ead199420a06f9bc9c5e39c5f",
+        "backend/apps/notifications/migrations/0002_remove_event_unique_resource_event_and_more.py": "dc61bd36481081cb0d7464b3411fc4c5cdfb083e107707651461a4a6e8ea0eba",
+        "backend/apps/notifications/migrations/0003_deliveryattempt_deliveryreconciliation_reminder_and_more.py": "ae7909c5b4f936d8112658f2627d2de95a747a96702e687a73522e58f9aecfbe",
+        "backend/apps/notifications/migrations/0004_securitymessage.py": "352751946182f66fa6b1c7422c478c978b679d0204f7cbb692f15cbb66e91703",
+        "backend/apps/notifications/migrations/0005_notification_notice_unread_recipient_idx.py": "e23b2b96ba80e2ea3b0789d506bbab770a844efecd03cb513fd47779c6487663",
+        "backend/apps/notifications/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/notifications/models.py": "33322818b2eeef64ffa31d500717ca521a452f3e6033afb4c05f16f0abf04f61",
+        "backend/apps/notifications/reminders.py": "250a8cee75902aa1ac23801706202f8626fa96c1f5bf47ce3b3d161f20eda56e",
+        "backend/apps/notifications/review.py": "296b1f17cc6f0607104a7a0861630529b533769b417c1653643a21de1274ee1e",
+        "backend/apps/notifications/review_views.py": "65692d5df84953e8c10a6ebd52ea919599a21d341f4baedf3163f106e5cb3a2a",
+        "backend/apps/notifications/security.py": "65d5d925adfbf1ffb57df018f7fe69bd44811e2be0aba7b22351b2be5354b371",
+        "backend/apps/notifications/serializers.py": "b61d3565c74cd14d319c906e358ea2ad54a918e2de3171d6bd98584fd5a8ce7d",
+        "backend/apps/notifications/services.py": "e9df4ffcc8485018412450dae1c45ac95d3c108892cce418a8b66cf789d74a69",
+        "backend/apps/notifications/tasks.py": "f397fdbef289a5722ef31e99179b6c5e2ea9b34356b35c8159d4eb5b420f67ee",
+        "backend/apps/notifications/test_concurrency.py": "bca4841d87cf9d34d411880823d396de5fabdaf789927d590ce68a9769d7dc51",
+        "backend/apps/notifications/test_migrations.py": "0cdb4a4e420d031c805d8883d741018ff79573139fbb8dd9dfc3fe99c6db40ff",
+        "backend/apps/notifications/test_recovery.py": "0d77993bc44c74916a22fe088630ee6fc552a4589c2cb20f5b32d54022bb350c",
+        "backend/apps/notifications/test_reminders.py": "a0b74e64dc58097e5b41ae02eab3c5e5c171a20cedc60313b74faab69557626f",
+        "backend/apps/notifications/test_security_support.py": "512fcc156ebd2736019bacc9b39fcf8ebcbba4aab0a0444da5d1a134ac502952",
+        "backend/apps/notifications/tests.py": "f5afcfe30f2ad9179af2302ec0e16b586569a62a4885e23290046712fb58d05c",
+        "backend/apps/notifications/tests_review.py": "11ae0474ef0faad29a1663a7a04b3db7adc8c4a13480d8f148c9df8dec89eca3",
+        "backend/apps/notifications/urls.py": "ae951fa42ab01ab8186b8229da9c6b38d51c4d924119343327c5c74d8cefb51e",
+        "backend/apps/notifications/views.py": "999fe37b106076d5b47871144dd1b60394efc4c24323b799baf2c5178de6eb47",
+        "backend/apps/rentals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/rentals/admin.py": "8035de61426ae57798e29f92db9d0fdd5928d39e3fc9853d635390e5bf20f4a1",
+        "backend/apps/rentals/availability.py": "3c50f7524e56efbf3cfe02025001e49c60bc147f7ff583c8060db2fd85c8188a",
+        "backend/apps/rentals/booking.py": "b1a0264dc51fc48f46b6ce83c0d20486847156567beae0a01ec70c8c1a29738d",
+        "backend/apps/rentals/booking_fixtures.py": "eb67e0c38976ddd20c9db4447a014ff94080e61a2be44879878864528de50d70",
+        "backend/apps/rentals/booking_serializers.py": "4eb057f4c0c0754ed289bab5f0c06e38cd2ce5b60fc399e0ec739949d73f4c38",
+        "backend/apps/rentals/booking_views.py": "2e198ebae6c8d31e223d69bcfac42abef4e008eca6aeb9360c8a4847c0878395",
+        "backend/apps/rentals/calendar.py": "f7b575e6d7ca81c34604b126587f2147dcd01bbb89ae09e83cbc4019fda727b3",
+        "backend/apps/rentals/cancellation.py": "0c2a495f2cff30b420f4212c2d9cc41778c7b243e60a07cc8a799106cbda7b1f",
+        "backend/apps/rentals/cart.py": "a9a356540a5b3951fb05aff66effa08b72284f4cd45a91573634950cc84785b7",
+        "backend/apps/rentals/cart_cookie.py": "ef14fdcc6d52eefb4a4abbd7d54386c2a7574db5b77693b46aa2627f1e786e3c",
+        "backend/apps/rentals/cart_serializers.py": "c42327909a0143cd398bd9c7efc5fe23e4b2648ec79b6f9f88b74951eb0d4f67",
+        "backend/apps/rentals/cart_views.py": "1c118885524075ba11d221e37494bb806ee849c5368509883c17ae9fbf58cc07",
+        "backend/apps/rentals/change_plan.py": "f3fbce655a6fd081f7d4f235e625faf377df82023ecdf5018f6d114c3d0b7cfd",
+        "backend/apps/rentals/change_serializers.py": "4732c282723ed9d8e65a0a53281b727d1db7f72f26408e8885c63a8785f3ef91",
+        "backend/apps/rentals/change_views.py": "89f9a973d45fde19b65f630a7714b3c598bb735b9b8537039c9d0bfbf73f988a",
+        "backend/apps/rentals/changes.py": "ad315717804481b691c1c79fb4a0690733bcdb215e1f528ebba206f9225aef35",
+        "backend/apps/rentals/closures.py": "b88aa856d3096fcfccdb6065c465d0722bb1e471ba4ca2d4b89bd8bd2ead3281",
+        "backend/apps/rentals/copy_booking.py": "4e16dd4a228b2a73608a89b74fa15fbad3f92b0a3fd491f008cadd873b3ba5f6",
+        "backend/apps/rentals/extension.py": "5dc37902015aadf3d2e05f9944dac697ebbb610691d7a8e06a2cddb6cf9453db",
+        "backend/apps/rentals/inspection_photos.py": "8f298118bd109e2715ad79d477e5d95d88442fd3e46f577e4b13f9d8faea3028",
+        "backend/apps/rentals/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/rentals/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/rentals/management/commands/publish_demo_calendar.py": "183ba5a617044b5a751d62f3d758bed6fd4d610d7666bffe60dc85f52e31fe09",
+        "backend/apps/rentals/migrations/0001_initial.py": "d5d63c5ae1253aaa1163cbaa51a26ca3f885bb0fe939715e92cf35ebc9e32715",
+        "backend/apps/rentals/migrations/0002_capacity_foundation.py": "aefada6461badbb17235d635366e3f72de3cf2006ed82da509ed976dbf462e66",
+        "backend/apps/rentals/migrations/0003_carts_and_quotes.py": "b7204ab4a67bb1822702e78559d8e3b8b9233844b6000730a69fe3bb48242aa7",
+        "backend/apps/rentals/migrations/0004_booking_confirmation.py": "8a299be7a911933c30c502fb2435f7c4ca2042b90f6d4c561fa9a16310b0f692",
+        "backend/apps/rentals/migrations/0005_bookingchange_booking_no_show_at_and_more.py": "f12ad5060a73d8e3f56c601aef6f719d8ba06e07a5221d3c2620518fdfb25649",
+        "backend/apps/rentals/migrations/0006_emergencyclosure_inspection_inspectionphoto_and_more.py": "1539d5f2b86201d4984552cef050ab09c345a981cd3890ea47f6f7dc83144fb9",
+        "backend/apps/rentals/migrations/0007_inspection_unit_condition_version_and_more.py": "eba15afd5a756cb05d9c73deaf20c6b77b50745f3b0327d82bbfa27a697aaffd",
+        "backend/apps/rentals/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/rentals/models.py": "6bcc980423f9bd49a30023327d79ab4a7dfcec7381d1d67fd87fc29cb44abaa7",
+        "backend/apps/rentals/operation_serializers.py": "e507fcaaf8f7fdc9f7b1726338b1be8d88f3f401557b935f2c58dd7624219d97",
+        "backend/apps/rentals/operation_views.py": "6894d96b43cfe566be30098759707d5c831574587de0f43a91a95aef3d62373b",
+        "backend/apps/rentals/operations.py": "e40fd630798148c6e07a118f95474b0475a62d505e5008d61ed3b92c0483d80b",
+        "backend/apps/rentals/pickup.py": "530790bb1f20788ff54064a39609f071a89a9c4af85eec411612ea1e0c2f9368",
+        "backend/apps/rentals/quotes.py": "2641efcb190e6789eaa404a26741e69c638b6d8139f8c37837bdaa7a134e4242",
+        "backend/apps/rentals/returns.py": "edacb482058acb41d357cdbaac276d15dcf5b071013336e9baa06bcf492c7444",
+        "backend/apps/rentals/serializers.py": "2ddcbf7a9168bf2c4284cb3148332a83159d2118e43bb5b1067179e2ca279149",
+        "backend/apps/rentals/services.py": "77afa431948248d9bdf6568fb484a8b05c43a1d9442da1ddafd3c6b2abd3ffe9",
+        "backend/apps/rentals/tasks.py": "abfae7d0d5cee6c1f8f6ac91a566889a6492033178155708e1efcac13c510f4a",
+        "backend/apps/rentals/test_booking.py": "a90f60de84e18c2575f0e1539553c106f34d5facccef27c8694aa7657b0197af",
+        "backend/apps/rentals/test_cancellation.py": "3b4e53242ee7a20ec7b40eac14485965d2937fc7d94cc18c4f6b7d72e0dcd42a",
+        "backend/apps/rentals/test_capacity.py": "f994bf28e13e13c3052473ca431e842e5e2c21406da26a049f5ea35f458a9c4f",
+        "backend/apps/rentals/test_cart.py": "5725f079c78c8a42edf4bd2cfb6b98178045a96518c29a7d0b6d2ea6334444fa",
+        "backend/apps/rentals/test_changes.py": "ce3082b55fad7191a821a1eacfe93633744870a061ff9eabbc2d3d7ce588cbaf",
+        "backend/apps/rentals/test_operations.py": "7b1e9269de0b155730fb70490bd9a7eaf51a1169f340527d25acbf6f67a33048",
+        "backend/apps/rentals/tests_review.py": "1d958ff452ec32b1920f627b3369f00fcfcad46a403a00d75f1680435fb2d176",
+        "backend/apps/rentals/urls.py": "54a528c34aab68f6425c13e6e787a5d4e142b1d2d7669dbf670b27ddf1fcf286",
+        "backend/apps/rentals/views.py": "1277badeaaca6c4ecf53666ddcd614cdd388de85570ae51b83c52c943e8499a7",
+        "backend/apps/support/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/support/access.py": "877c4e39761e98dbb3bf4474f2cb5116f1c35693e689287327bb764c91233a5f",
+        "backend/apps/support/admin.py": "5f04b10c650292b55b79d87628ba39e7fb5d467c0a43ee94c9c93757b202bc93",
+        "backend/apps/support/attachments.py": "f17120a233778f8d3ae824832f3b4b05fc4bb3c21fc3279ceccc78e41118273e",
+        "backend/apps/support/hours.py": "d7df79f5b58e6bd05abb51172263085c52fe08fd4a41fb561bc0016c1e11ea81",
+        "backend/apps/support/migrations/0001_initial.py": "a0bf5fdec05d796018e204dc6d56b83c3650f9a8a84b25ad49b77335151f3245",
+        "backend/apps/support/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/support/models.py": "4be030264b9565c4a89eb151adc02e1cd8eb2689de7d56e646d1a7006259e472",
+        "backend/apps/support/reads.py": "15509931abc53c372d8d27442d20a7163929129e27c4911f99f82c27b319fff9",
+        "backend/apps/support/retention.py": "5e8614427899afec3003b176d203d6c6c71421b63df1e69cdb26f532584d3b93",
+        "backend/apps/support/serializers.py": "3742a789259361230b2933191b2eb040f73d944329d5904d55307f7373ff9213",
+        "backend/apps/support/services.py": "686a7c2620712f1da5dbc3cf212f136bfeb03673c9e53b60b7c86befcfa89565",
+        "backend/apps/support/test_concurrency.py": "bccf7bd8dee3220be7b3a867ace4e12e113dd4d38fbc77bf201c0c3fa4593b3b",
+        "backend/apps/support/tests.py": "9ed677fd658b51a8e9ca2e1a8c39821a6ad9a83061fe289c81b7f2d8432cbb00",
+        "backend/apps/support/tests_review.py": "2f669c3224137eb6fad81d26add62f6042faa6d923f6044331c6764d03e41bb0",
+        "backend/apps/support/urls.py": "1d7a64b1934869ed3f506ddc452f7308d9d5d775e86595dec740e5d6af25241f",
+        "backend/apps/support/views.py": "d9056000b26588c83aa2fd9449fedb05f0a3dc0dadaf04b8e758f8d977be1393",
+        "backend/apps/wallet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/wallet/admin.py": "f2fee0eb3381382f53da8f8bd38087d6b3fe69bc3849892e4a8a5c229a79dd1e",
+        "backend/apps/wallet/booking_adjustments.py": "c36f20748ac4892bdc48b2b99b8a29f874c95bbf01f756e4272c9fab65a1ad4b",
+        "backend/apps/wallet/ledger.py": "f12905e1de8319fcf788f5394c7d24a0644c0aa6842ba3557ef2e482984e5463",
+        "backend/apps/wallet/migrations/0001_initial.py": "5374d4bcae49465cd355f6ac2144117826536f8734442a3356fcd44103890f04",
+        "backend/apps/wallet/migrations/0002_fundallocation_segment_alter_ledgerentry_kind.py": "86c735ce3ca913290505c17b285c342fb9c5f97b13ee7ea819b97fc09445c130",
+        "backend/apps/wallet/migrations/0003_alter_ledgerentry_actor_alter_ledgerentry_kind.py": "0a64318cdc95f448e3dab608f6d981fe73a1f8c5a76ca03f91d5cbc657f2428a",
+        "backend/apps/wallet/migrations/0004_dispute_alter_ledgerentry_kind_settlementcase_and_more.py": "a39a49d2e96f3686d4604989534a35ad24ed7e9d8e1c26560ba7973fa497587d",
+        "backend/apps/wallet/migrations/0005_alter_ledgerentry_kind_fundingpayee_and_more.py": "f501cd7557c12c51a3a6d4eee5b7a69f12f46017c857695b5517c6214c57753f",
+        "backend/apps/wallet/migrations/0006_refunddestination_available.py": "9f3e7ff40041bc82e02cfa7d143e12c5e7e91692825fb0d888eb1a3f9544c6bc",
+        "backend/apps/wallet/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend/apps/wallet/models.py": "d0793dfdad110305c92d1657ec2d27180249cf6971fd4ca5e134138ca411cb8c",
+        "backend/apps/wallet/refund_destinations.py": "c0b74c89ae56d64ababe66b04fd6696fe78f506d2ab03cdd2b8c014c56f9994a",
+        "backend/apps/wallet/refund_fixtures.py": "b494c1a6dac15ffdf6fd4ef3263289f10fd43c03352f0d759260be386d9df5fc",
+        "backend/apps/wallet/refund_models.py": "4d560a6db87fc1b01f1d50b361a9d9f4ac538064c720893468f632ddef5e2072",
+        "backend/apps/wallet/refund_money.py": "fe9e68c87c91a892e8743d55e992771038b08a0950d70fb3d56fe107ca15084b",
+        "backend/apps/wallet/refund_processing.py": "aabd94b5983864a26e4671acb0ad29d3ecabb984d943669a0e84921f8407bc9c",
+        "backend/apps/wallet/refund_retention.py": "2e10587e079d10a2bf7029e7620f8596c847fdc5d78847c8e3848a7c7264ce48",
+        "backend/apps/wallet/refund_serializers.py": "2a10b168b4d89a7f8607d3c7a28481b1acc05873a1eb4463ac738890ac60bcd7",
+        "backend/apps/wallet/refund_views.py": "e044e8b8c49538c324b1d4a799f89da96d1f4ac6d5bad751b33ac0bea5d1b49b",
+        "backend/apps/wallet/refunds.py": "0a71885c0ed5f5160d7de98006b5672fc305e34b6959d12529afe4a8610e5773",
+        "backend/apps/wallet/serializers.py": "0e9c69ffad1559006b581168d1dc35db929d4b2a622103f8362fde5daa5209b7",
+        "backend/apps/wallet/services.py": "899165d061eac620df676248f78372f7a3a3f53cc0490f7eef56170655919524",
+        "backend/apps/wallet/settlement_calculation.py": "7271e57ba9daf9f4eb2354004b4a2df1b61e29bae99ba879e3ab3d9fed66b3af",
+        "backend/apps/wallet/settlement_fixtures.py": "a4e7cfd681280bb6e6cba6928876e383652452133612b3c6787db7baf3a480cf",
+        "backend/apps/wallet/settlement_models.py": "a5e51b65775b16a2e49fb99305150bc62d073dfca4782954f2c423453a926b35",
+        "backend/apps/wallet/settlement_money.py": "bc3d7fc3adf5654fe381483d7c36e4579dfb738ef151c8b3635e23c5b6ea7dfb",
+        "backend/apps/wallet/settlement_serializers.py": "e7d4f3d3faae3a7913a7c5438b632f385eac060b74cb9e676d9d8ec030b7027f",
+        "backend/apps/wallet/settlement_views.py": "5ddee619d7e0e60cb3870d7b90c27de784769215703120e99aaa1f4d235e1b12",
+        "backend/apps/wallet/settlements.py": "2fa5b2cc6927685b1ad7851790444f538c1a9f18141cca3d379b060abd852a01",
+        "backend/apps/wallet/tasks.py": "f0b769a11c25f6e3006458b01d579bf4c22cefd6eee1f9f73587c8a006aab9df",
+        "backend/apps/wallet/test_concurrency.py": "4c6effdfae83e31edb02e25ce23e32f4bb031f72f088a135388a6b0d3fb63af8",
+        "backend/apps/wallet/test_fixtures.py": "4ab9e9541be74955ca87e4dbe10cdc639ef3e2a3b5da4cc4449e3b9ca6a3abe7",
+        "backend/apps/wallet/test_refund_concurrency.py": "30b8115adb1a44806e7e98eb388e9c801459539557d4d8b22f44d3cd41c6c45f",
+        "backend/apps/wallet/test_refunds.py": "d49e01b6ae4a8f3ab373263fe24b76cc9a5ae3f8ceb3d29ba560791c9b341160",
+        "backend/apps/wallet/test_settlement_concurrency.py": "85461e00356bf2733880d91adbd944ac18c4540022534bc15b8642a81c5cf776",
+        "backend/apps/wallet/test_settlements.py": "2e597daf7ce9c4696a8834813ea347fe0ddad75e6d732cfa0af6f3dbc3da91ae",
+        "backend/apps/wallet/tests.py": "1dbfa621dcda8fe4b012f1bebc50ab9acb46e6aaca890c0e5faec39d55d70b03",
+        "backend/apps/wallet/tests_review.py": "8b2e068c4f35a7258335abf556f311bb1c76e2fc33a5e848ae4f00ecbdf328be",
+        "backend/apps/wallet/tests_review_refunds.py": "fbc12d4425ffbea80e90398ebe984ffb7548505c24ca028d4df8a1e81a17cc23",
+        "backend/apps/wallet/tests_review_settlements.py": "8f6b5c163f11204deee8759d30c8493bc194a4be3db0f7f4429e1ff883623e61",
+        "backend/apps/wallet/urls.py": "ddac518de173e94a6097f30a35fd8a07d0c993c76391bcc4a7fbda38c9bdc341",
+        "backend/apps/wallet/views.py": "301a1a4198cc91afdb7339abd2429c87020df3db389709da4dfe2ca16d4dc755",
+        "backend/config/__init__.py": "8974a9c493587f508e73f358876ade4f3ab0369012b29ffb14280dbe30f721ce",
+        "backend/config/asgi.py": "78a4797b691eb64187e8a7c52081b557ee4dd535989c3fd0973b447d2b3ffdfa",
+        "backend/config/celery.py": "5c7dd14fc4d8c1fdf5995efbdf4a7520fa8c50e486dc77959d83c92da5f24cb0",
+        "backend/config/exceptions.py": "cdc62500a92dfb57b906e6d37d1f51bcf43d6dc038b5d854ba4c6707d0e45323",
+        "backend/config/health.py": "8551e6838b6f5c51c60d7e4d90456b2a285099a255e640e549c273689bbfcfa9",
+        "backend/config/languages.py": "4629732d0e014c07a7288fa3dd3f4701dee376d0ccd934dad82d933b63c65db7",
+        "backend/config/middleware.py": "155f9f9eda7f1a1ad56329a923a7a2e47780645fba1fea6e6f78b3cfd8d04e32",
+        "backend/config/readiness.py": "afdb4ed723b273e3a5a048ed6fb56c058b85883480d77a17ac8aae3a2bb62ac5",
+        "backend/config/settings.py": "22e0e4ec11a27baf9dd72bb80abfd90248f89ed1fd10f86be47a2c9a64cf641b",
+        "backend/config/spa.py": "a963e1e2d0035f473062a3036cb4fa02808182abeed9c38b094a0ab010b756ea",
+        "backend/config/storage.py": "587938e6f78b08e74b689c26380a52ed5bdd57805a673dff8669a7ae49ea9b7e",
+        "backend/config/test_private_monitoring.py": "c2bb23b2b022fdc46cd9a7b4801b6049d3ff6de5921794501e0f6d30a6a3695f",
+        "backend/config/tests.py": "d6c0ddbb174b1e2783c475eb3c176c26cd1745e04892cfea7c98843b2b2cfec2",
+        "backend/config/urls.py": "b80aae1ccc225a0f157a5e6ffeb42829593e9c88c48245eb094f05441106786b",
+        "backend/config/wsgi.py": "667c2d05bffee6ee469d0c124b3c60b43a63471ac9aaabe68945c2b9b02425db",
+        "backend/scripts/verify_slice12.py": "7fd99eea058a74cadeed35dfb363c7c13be4b9867d438836d13ab86c3967e41d",
+        "postman/Rentiva-local.postman_environment.json": "f52bfd9647897b9af7200309d45dc640666691d4b836962e301b43919f32b572",
+        "postman/Rentiva.postman_collection.json": "1dcca181e4a4e33c73b75df725a6f183681208b5b8f59a4c1ec4054196096dce"
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "route": "direct_search",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 73.88,
+      "p95_ms": 100.11,
+      "target_p95_ms": 400
+    },
+    {
+      "route": "direct_search",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 110.98,
+      "p95_ms": 146.64,
+      "target_p95_ms": 400
+    },
+    {
+      "route": "availability",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 66.08,
+      "p95_ms": 112.85,
+      "target_p95_ms": 800
+    },
+    {
+      "route": "availability",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 149.03,
+      "p95_ms": 211.34,
+      "target_p95_ms": 800
+    },
+    {
+      "route": "booking_during_two_slow_fake_calls",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 128.05,
+      "p95_ms": 167.0,
+      "target_p95_ms": 1000,
+      "injected_fake_delay_seconds_per_round": 6,
+      "all_warmups_and_samples_overlap_two_in_flight_calls": true,
+      "verified_unchanged_worker_leases": 120,
+      "slow_fake_turns": 6,
+      "maximum_slow_turns_per_worker": 6
+    }
+  ],
+  "python": "3.14.4",
+  "hardware": {
+    "logical_cpus": 8,
+    "machine": "x86_64"
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "load_average_start": [
+    2.5556640625,
+    2.23681640625,
+    1.8251953125
+  ],
+  "postgresql": "18.6 (Ubuntu 18.6-1.pgdg26.04+2)",
+  "source_manifest_before": {
+    "backend/apps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/access.py": "07dc6e0327c1b7b20fcd852b67152f46f15a30b47463966efe2e25aa26a95b0f",
+    "backend/apps/accounts/admin.py": "9f215944d0b6a6fbe9ef15107dc98d1d566c9c18c3f178cf8854bf11f53a1cae",
+    "backend/apps/accounts/apps.py": "f1b770a0bda8e115a5ad8f9bef01b49f153f6f7026601c207b0b335be3dea95d",
+    "backend/apps/accounts/authentication.py": "7104554d8916223ab06990c9b91464b367c00ca4e6d6c2b419104ca857a8b4d2",
+    "backend/apps/accounts/closure.py": "8d9bfda4ee3595d8bc1361a028489c5ee2319a0f600338071e604a135b5d3571",
+    "backend/apps/accounts/djoser_services.py": "7b8e0f9f4606ce1208dc1fa60b22b8705eef2f653990df601b60d1cf8118449c",
+    "backend/apps/accounts/emails.py": "aff32b8f2fdaa3e2951f1694f1937cfa2abe9e4f2626e8574464807993978f01",
+    "backend/apps/accounts/google_auth.py": "718c90569fdd876a4345fd2f0ad5393426d79a45fd61c28c97319377f4961f5a",
+    "backend/apps/accounts/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/management/commands/backfill_profiles.py": "47cdfaecb75e56de50f0a60806bc14ccbf4463543f27f57e33b84e1564be006d",
+    "backend/apps/accounts/management/commands/bootstrap_manager.py": "c4eb0843fba7a7cc5ad46a09d44626b2d289d53221eadb9d5055719b602070f4",
+    "backend/apps/accounts/migrations/0001_initial.py": "a8d82ee05e3545da74412c0a75a2b4d80b399f630e20b062dadfe9cc1814fa96",
+    "backend/apps/accounts/migrations/0002_consistency_bio_and_ordering.py": "f5aa507d4bfee67b86a097da084293f9dbbb17ae7b141935d13a52a38c79b926",
+    "backend/apps/accounts/migrations/0003_pending_email_expiry_and_bio_limit.py": "3c914aea2689953dcd7e145785cabfc4ff07c871e1e3efa7f3e3719f9fed24fb",
+    "backend/apps/accounts/migrations/0004_user_is_banned.py": "12e6685f969f836fa585a3aa3a5a416f99b6d4bbbd41e7d35849aae5e468b528",
+    "backend/apps/accounts/migrations/0005_email_case_insensitive.py": "8af2cb6f24413e39df327356678f6d20dd35802a38a7a16a730e52a73e62b689",
+    "backend/apps/accounts/migrations/0006_pending_email_not_unique.py": "f7dece557bcb7701073de54380ef610034808153b167748b5242cab44773246b",
+    "backend/apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py": "fb5904c629b1b7bc16edde27f21e34b595c5e1479a3e4857624e31a427bae47c",
+    "backend/apps/accounts/migrations/0008_profile_avatar_file_operatingversion_staffaccess_and_more.py": "152f25450e33ae47b3dfe0a9747f24706ae30dc1d46d79f6c9519e295a9a9b33",
+    "backend/apps/accounts/migrations/0009_initialize_access_and_operating_state.py": "c0d56044c92e2fead1f07bc89cf9a449e6d45498df3cacaa72e225980579cb0b",
+    "backend/apps/accounts/migrations/0010_policyversion_operatingversion_policy.py": "9804645a0a0cf3f3a973d33fbe53763065bd2d062f80bbaa84f177da619bd873",
+    "backend/apps/accounts/migrations/0011_user_closed_at.py": "2dab3148660777ddb4478028da9c9b7f1e7a6b85e62009156d6886ccd438d737",
+    "backend/apps/accounts/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/models.py": "f82ab6c38cc2737d1d065463643044e20cbefb85039d9600795343790bdbd8f6",
+    "backend/apps/accounts/operating.py": "7e565ea7d06743cc7c884c2bb0d1275d986904ed4d49a28d7915161026bcd10d",
+    "backend/apps/accounts/operating_serializers.py": "a0225fc9ef905b2dcfbb823b36460531b318b6c9c2ab8fe25d61ad618e18574b",
+    "backend/apps/accounts/permissions.py": "f4377ddbf5af4c1e3db629d936a405fb30eb4fc06166b7e604e0e62981a680ab",
+    "backend/apps/accounts/portal.py": "7afef852de82d23d4d539fb5dc7aa5f40cde41166ee8487de522f01a388f25a1",
+    "backend/apps/accounts/portal_serializers.py": "0e8f107e1b4ff3ac79bfb4599044c4413042fd320aa658d631dd018e4cdd900f",
+    "backend/apps/accounts/portal_views.py": "261d8a87dc223d50748082b52602f40c29a9623d8f343e54d41284a717eb8f2d",
+    "backend/apps/accounts/report_serializers.py": "f4b608e1722706c6305e304196ca7a780d7bc4b2f94bcdd44adfb116048e434c",
+    "backend/apps/accounts/report_views.py": "611b53f8d2861522a3da0dadc824a5370a7e867df66a2d74478d390224c1cb01",
+    "backend/apps/accounts/reports.py": "eaf238aa8db7718814ce4d73411fb863a23f0971ab83b583eceb5762bdd12d8a",
+    "backend/apps/accounts/schema.py": "e83e21ce3f82089e8bf178d35a0b1b5028b894d258088997cbd1934d4d24b42b",
+    "backend/apps/accounts/serializers.py": "c2332ba205ea1641c1acce068e37f0a6bd0f51b4c55cb5a59736298c51ca1c8e",
+    "backend/apps/accounts/services.py": "585d33a1c92eff2651ab8c4576a411316b9badd8401b4e45fda64f1ba9474d7e",
+    "backend/apps/accounts/sessions.py": "1fbef2d4ca8b898f8d858b7c828759fa111ad43ee578d535975fa9a77e6e93d3",
+    "backend/apps/accounts/signals.py": "5ff310e72e88816c369be19274c9840683f2156edaa683cf16e7c03bd63d587d",
+    "backend/apps/accounts/staff_emails.py": "89917e6aca86aa456c5c0c9aba0088b65abda1068b34562f0e1006b745707fd1",
+    "backend/apps/accounts/staff_serializers.py": "301d64e05b0941ef7a86a3fb61a5b7af7f66e07a0772e46b7a2aaf65965d1890",
+    "backend/apps/accounts/staff_services.py": "85fca55c686a8ac3e9be27e2a6064a747616ae28b87d51d2901d0005a0fdf336",
+    "backend/apps/accounts/staff_tasks.py": "74b0a851372e0bc0c58ce03ed9fdf0fea3433197808cd9ac8d33ef1e436c8f07",
+    "backend/apps/accounts/staff_views.py": "a79f0305a12ff7b3ec5d021e81f99177d2742a93b727c7e9fb845b3b647ceea2",
+    "backend/apps/accounts/tasks.py": "54c5af6a58c9e05089fae93baf1028b5b45b0353387817676ce8149ef984c873",
+    "backend/apps/accounts/test_browser_sessions.py": "9878307550d2cc9b8a03846fc3595d0e108af6f63813e07d7087af49c8a270e8",
+    "backend/apps/accounts/test_closure.py": "9e19047ab9805459a0463be32d8f25d03d17b1c798ad2455a40216dd0e2aa810",
+    "backend/apps/accounts/test_closure_concurrency.py": "bb32239530987d135d69fd154511664c7ce488ebd1c9a2f8c956e257da4fd8ea",
+    "backend/apps/accounts/test_closure_storage.py": "9be2bb8f0403b731775102b136c59a674c8bcb7387c2ed1e5b8d2d31abe41991",
+    "backend/apps/accounts/test_concurrency.py": "739c8e3bd2864a912d39388df969ec288ecd447821a1445b7f526e3f9efbba1b",
+    "backend/apps/accounts/test_email_languages.py": "b6cf4555012ed56cb89a93b5bcf0407c434c0c8a98656cb624674770118c9448",
+    "backend/apps/accounts/test_portals.py": "67bd92fe9114a857ca5fa02b8015a588032ea9b648af4f2b077463484c950498",
+    "backend/apps/accounts/test_schema.py": "e3511db6e762945c82334e09d755608322b55b9a7d2178f4d318b21a83e06fb3",
+    "backend/apps/accounts/test_staff.py": "7f2db4f31ae189168f4ac64aa332ecd089748725e38e7e22e0440cac0ee2b75b",
+    "backend/apps/accounts/tests.py": "61d3d4e9c2795c77b1142258a7d4a2d5f103315cf2bb11210a1da55ef9209541",
+    "backend/apps/accounts/tests_review.py": "b3820041d2a2f570dbb924a5e51ea5e4acf3d1d098000b1b7dfd55056445429e",
+    "backend/apps/accounts/tests_review_closure.py": "3fabeb071cb29f35ccb9b0958c18e4c8d709dda106bd8dda1e101b38b1f02955",
+    "backend/apps/accounts/tests_review_portals.py": "cefb3f5ff3b0deed9e853bb5fefecf39f08219fcd7b862a498905ca101a6e98b",
+    "backend/apps/accounts/tokens.py": "7f0c45dc3e400fb542895e01d4a1881209efcb32b66813e985283577ce60a72d",
+    "backend/apps/accounts/urls.py": "06d643140317562fd470219b8886b7161b4937be422fbed11c6685fa92a5ed78",
+    "backend/apps/accounts/validators/__init__.py": "468a62c6c82051ee2bc709521294a7d8709b31d9416a66f20df9c4be210ce1d8",
+    "backend/apps/accounts/validators/image.py": "64cef3875a37da0811cc2c8cfe6e903350ffe02ca4f70e0a41d87c465340db85",
+    "backend/apps/accounts/validators/user.py": "e5c03e682048e2895a64fa05009c80116ac9d99196a99267307d9c1be34c04bd",
+    "backend/apps/accounts/views.py": "15166462eec8aa18be40f934c9cd576a4bb45e8e6d7edd8c1b4557596f1657d7",
+    "backend/apps/assistant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/accounting.py": "2dfa61d27c06a948461d85da07c9a2685a943526e0135ebb41a77b5a164b6d36",
+    "backend/apps/assistant/adapter.py": "e835f1045d315229d5b45d9f388bdb3450900580e43426e5ac08fdad535715a5",
+    "backend/apps/assistant/context.py": "359a93a85439c6fc50eea8985daa5cd3e94029646916395572f14d78c6a5c94f",
+    "backend/apps/assistant/identity.py": "2f71138ec5106be3ea5b027c34ec0d630e532d9aa0fc20e8dd6c8ebb149e4449",
+    "backend/apps/assistant/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/management/commands/purge_assistant_data.py": "0d6ee38e61617efd2ecd570043a6444414b64632516c38010673a76d2a5473cf",
+    "backend/apps/assistant/migrations/0001_initial.py": "e34ae5d3cd79f2c927e531895111bddad7fb18ff443248598183fc9533e3f2b3",
+    "backend/apps/assistant/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/models.py": "6b220f48e031ca1710a9f6e8e8d4f9c2c673a8bc6203e448ff17bfd28490d0b0",
+    "backend/apps/assistant/monitoring.py": "0db8b69efcd79af3ae54be8b033c5718bcd306298afb66cb13c8e0fd608a6566",
+    "backend/apps/assistant/retention.py": "fcfb81f3a567f0252fe5529cdbb17cfbb1b318d670ed5ee74038b8f0038838e3",
+    "backend/apps/assistant/serializers.py": "2bed99372e7c249e8064cc9208bf272188af4a692c9e612f93989690d2c877a1",
+    "backend/apps/assistant/services.py": "4636c855570ce14ff58dc924d7e10a9a6beb03554afff288012f8adb64d5075b",
+    "backend/apps/assistant/tasks.py": "ba2c6802d340b64ef5fc98bb07ecfdf090d08cab7eecb2c9be50b87a5a58279f",
+    "backend/apps/assistant/test_accounting.py": "5724fb286bd872459c43c9b46aa9b445cb9cd0b7075a3f9cf13ca8a485c4be8e",
+    "backend/apps/assistant/test_concurrency.py": "ba131d980e427cc7b91674e3489cf321eb335c7d1315cc88699e7c0e85c38acf",
+    "backend/apps/assistant/test_privacy.py": "b03146eb36525278397a4c6482d0f53de0a0040cfcf109997a34762579ee4b7a",
+    "backend/apps/assistant/tests.py": "9e09175d5357c2dcfadaac7f8acee52729a0195db6122e2cf930519341b1a322",
+    "backend/apps/assistant/tools.py": "04090aa246e1570eca467a2283306cea3324f30a59bb78455ad97eb466b9db79",
+    "backend/apps/assistant/urls.py": "c4ebae1ea5fc2a0d4091b4093b6a25d50597d6dfc2e0251def7fa6c6c2818756",
+    "backend/apps/assistant/views.py": "36876abd30e1a8e35c42427ecfe902871acbeb525f7bf19be6c23465c7bcaae4",
+    "backend/apps/assistant_evaluation/__init__.py": "1db26f8b2dda52808a0e4ba1b27d37258915a22cce262abd761a9409d5e0e44c",
+    "backend/apps/assistant_evaluation/controller.py": "7d55a748737355b801a3d716341b7909101f4d34b5e4030bc9e8a7d2f12cf2da",
+    "backend/apps/assistant_evaluation/exact_coverage.py": "727c226c1bde7b5233a4cb4269c88f7c4395fc3ea179364176eab64b2bf77850",
+    "backend/apps/assistant_evaluation/fixture.py": "2da789d5743e5b6f8a304b67e9e6b593eba3ca1c366e65f9f6d2d6aec53570cc",
+    "backend/apps/assistant_evaluation/invalid_scenarios.py": "ea3aabcafe66812b6d6b99690695dbcff766319dc13e9582ea0d559015e9bffe",
+    "backend/apps/assistant_evaluation/manifest.py": "047ad1004024006dbdb75de74ca8d45aa4e57ac728086af0fba386785c928a36",
+    "backend/apps/assistant_evaluation/oracle.py": "fb0690dab85a72831fde7407980638c24feaf5b2697af1dc5ef0f015bed7503c",
+    "backend/apps/assistant_evaluation/tests.py": "20dfd3ccf495baddcd959ca83295a848878ab1cbae71e202c71e8fce206abd6b",
+    "backend/apps/catalog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/catalog/admin.py": "b90f3abb52092c070f0a8919e8f528309d6d1de92fe2490c2df74c351d483a95",
+    "backend/apps/catalog/content_serializers.py": "e02703f56e3c31f3e5ded1702e7b7e33df01e4eb39333bdf0c162742fe54f3bc",
+    "backend/apps/catalog/content_views.py": "b509ac43f5dd8f4e5a4aeb3eaab3c325428711092e7c9a47d89664fc5853fd01",
+    "backend/apps/catalog/images.py": "8bc614ac0b50efc84e351591eb453a7670b1fc6d7f7484ac87b8022ffa1e4064",
+    "backend/apps/catalog/migrations/0001_initial.py": "210a432bed6d34b51fda6b39f7a04f7a57db033ec92425a521e0aacf8bcff54d",
+    "backend/apps/catalog/migrations/0002_equipmentmodel_requires_pickup_id.py": "1756c70f5ed319d8789d4045602e6dd0cb393690d65a8d4e4f4a744e04753b23",
+    "backend/apps/catalog/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/catalog/models.py": "498c29af0b021173be300b431af4f8d8b8e36fdef42086b5418b02d0994d10be",
+    "backend/apps/catalog/queries.py": "ec3029564e9c404797cdaba2d6392022945b5c8df09f820d4a3bb3ced046f5b4",
+    "backend/apps/catalog/serializers.py": "492773464d5ac353362506ed5cff02dd4c52107762a0d759bd2f5e767b95e3db",
+    "backend/apps/catalog/services.py": "ae67a794b0cbfd59854db7a74c787156bf9a2119ccbf0fdfd2a4f152fea48643",
+    "backend/apps/catalog/staff_serializers.py": "2d42cf99400890379a76da28ba6dc489e6e0476ae89f75e7166f8f399ffe32a9",
+    "backend/apps/catalog/staff_views.py": "674af805f442e4f46d8e27ff107dfecd85571cd31ba0d17defcadcf0a765264c",
+    "backend/apps/catalog/test_concurrency.py": "995bd50a58a83ccbb40e1ae1e59d1dc3ded681b7d138beaa3b87bb0dd30e3fbb",
+    "backend/apps/catalog/tests.py": "45f45b0b38fa1d593e93af992bcde4a9f1e2f4ccc937670a7f92b2e51fbcb96d",
+    "backend/apps/catalog/tests_review.py": "566d434c097ccc3b7a2a5ba67ce1ff8c9e5e26f572b1bc967e7a96d53daf6e22",
+    "backend/apps/catalog/urls.py": "455bc44a25938be1f50379c0b08a090da3c1616b574b9aa729bcb62170a02a41",
+    "backend/apps/catalog/validation.py": "55af5fcfb66506765c052208f1d807007d9134b374a98cb90b38c1c83c4791b2",
+    "backend/apps/catalog/views.py": "0c61b1d1448260fe2bf3ccbebd359faf8dc09a6927cb03654c1824915ad662b1",
+    "backend/apps/files/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/admin.py": "b677357444cf668f9eebe7108b6c479fb30c9c55a7a3710ac682bacb471668f0",
+    "backend/apps/files/apps.py": "0119c9dab8d774adf4ae7e30868cdecff6d6dd775b45cbef1656bae3025bbdc3",
+    "backend/apps/files/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/management/commands/process_pending_files.py": "959dabd504ccf3c5a1838b74815b37c61a7d386ec03dad224c8504e99875637e",
+    "backend/apps/files/migrations/0001_initial.py": "3c7202ba5688bb4f77f82f0fa22f153f4e25e20f939a90c20f526654defc25a1",
+    "backend/apps/files/migrations/0002_alter_fileobject_source_key_and_more.py": "66557245003f314f52caedcfa5bc509c96d185eeee3d45cb083708638b896b78",
+    "backend/apps/files/migrations/0003_alter_fileobject_state.py": "0b89748fe65237a31a71e8e152424ca7145c24a68f1a2f49aff90cdf84a45b3c",
+    "backend/apps/files/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/models.py": "7b92a4248b354c2efd2e91ed74ae268f405554638d97dc246703c95a035a2eb1",
+    "backend/apps/files/serializers.py": "58af7d59470d94be82d6744611425b10c444881fb265fc2d7ddf6c687558e52c",
+    "backend/apps/files/services.py": "1be431ef15a14bf98a5696c7d1c24a61ca5523e0e72f839323007428c32ebe5e",
+    "backend/apps/files/storage.py": "d7765f90577723d6f0455c89ecd3fb7443d8914eb45815ad98af7ab9a1b2df7a",
+    "backend/apps/files/tasks.py": "1e84217a97150d31ba00d961d65b5cc2ce4fbbfbee7001bb3978358982470789",
+    "backend/apps/files/tests.py": "1978537855f2dc6f3ff04cc670f87c148a5d29e4ea04b3158ca4a66ce0a74c8f",
+    "backend/apps/files/tests_review.py": "06e962832fd6f22a1bfebe2e0e1ed500f602280ddb4364fafea09ffda4eb3c9b",
+    "backend/apps/files/transfer_images.py": "f48f34af66078e33011cd28aec6f08ab42938c4d137c0957446fda79eebfdd49",
+    "backend/apps/files/urls.py": "b223f1a397900af914eb0e1b0806d3bc38dbdb5c92b7b28cc51183851da74d0d",
+    "backend/apps/files/views.py": "791045e97c53d0f99746564254eb4e0fb138ab25897b61875a06d3312ffc5182",
+    "backend/apps/notifications/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/admin.py": "035ca459e9b54193ca6a8190484cacf539b66ccd087decbfc562da7bed74acbe",
+    "backend/apps/notifications/channels.py": "10641fc82ac8d63b2d3494c523118aa00b04144afaba539494e0d293f4d00c24",
+    "backend/apps/notifications/content.py": "c840ad9646921d221b983fa1abdbf5ab76b5e0550090b3a1296c20e80b196625",
+    "backend/apps/notifications/dispatch.py": "72bd616137dbc1df1886ae60ecb4d2949bba90ba4484a70c0a60ef4e1aa272a2",
+    "backend/apps/notifications/eligibility.py": "ae8a0ddb9884db23d0f65c1a112f85f8c2e9660bb030c4671f5a837bb9e5b179",
+    "backend/apps/notifications/local_provider.py": "92f0196debdcd17705c09bf91ad139c424df30fec4296c032b3bf6e8bd301ed2",
+    "backend/apps/notifications/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/management/commands/scan_deliveries.py": "683b38422be89eef3e3b14652a3ee2576305c02085b6eb2f53f25cf3db1f43d1",
+    "backend/apps/notifications/migrations/0001_initial.py": "0f01ff3b5858c4f9b2e8f97c6d60aaceafa1610ead199420a06f9bc9c5e39c5f",
+    "backend/apps/notifications/migrations/0002_remove_event_unique_resource_event_and_more.py": "dc61bd36481081cb0d7464b3411fc4c5cdfb083e107707651461a4a6e8ea0eba",
+    "backend/apps/notifications/migrations/0003_deliveryattempt_deliveryreconciliation_reminder_and_more.py": "ae7909c5b4f936d8112658f2627d2de95a747a96702e687a73522e58f9aecfbe",
+    "backend/apps/notifications/migrations/0004_securitymessage.py": "352751946182f66fa6b1c7422c478c978b679d0204f7cbb692f15cbb66e91703",
+    "backend/apps/notifications/migrations/0005_notification_notice_unread_recipient_idx.py": "e23b2b96ba80e2ea3b0789d506bbab770a844efecd03cb513fd47779c6487663",
+    "backend/apps/notifications/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/models.py": "33322818b2eeef64ffa31d500717ca521a452f3e6033afb4c05f16f0abf04f61",
+    "backend/apps/notifications/reminders.py": "250a8cee75902aa1ac23801706202f8626fa96c1f5bf47ce3b3d161f20eda56e",
+    "backend/apps/notifications/review.py": "296b1f17cc6f0607104a7a0861630529b533769b417c1653643a21de1274ee1e",
+    "backend/apps/notifications/review_views.py": "65692d5df84953e8c10a6ebd52ea919599a21d341f4baedf3163f106e5cb3a2a",
+    "backend/apps/notifications/security.py": "65d5d925adfbf1ffb57df018f7fe69bd44811e2be0aba7b22351b2be5354b371",
+    "backend/apps/notifications/serializers.py": "b61d3565c74cd14d319c906e358ea2ad54a918e2de3171d6bd98584fd5a8ce7d",
+    "backend/apps/notifications/services.py": "e9df4ffcc8485018412450dae1c45ac95d3c108892cce418a8b66cf789d74a69",
+    "backend/apps/notifications/tasks.py": "f397fdbef289a5722ef31e99179b6c5e2ea9b34356b35c8159d4eb5b420f67ee",
+    "backend/apps/notifications/test_concurrency.py": "bca4841d87cf9d34d411880823d396de5fabdaf789927d590ce68a9769d7dc51",
+    "backend/apps/notifications/test_migrations.py": "0cdb4a4e420d031c805d8883d741018ff79573139fbb8dd9dfc3fe99c6db40ff",
+    "backend/apps/notifications/test_recovery.py": "0d77993bc44c74916a22fe088630ee6fc552a4589c2cb20f5b32d54022bb350c",
+    "backend/apps/notifications/test_reminders.py": "a0b74e64dc58097e5b41ae02eab3c5e5c171a20cedc60313b74faab69557626f",
+    "backend/apps/notifications/test_security_support.py": "512fcc156ebd2736019bacc9b39fcf8ebcbba4aab0a0444da5d1a134ac502952",
+    "backend/apps/notifications/tests.py": "f5afcfe30f2ad9179af2302ec0e16b586569a62a4885e23290046712fb58d05c",
+    "backend/apps/notifications/tests_review.py": "11ae0474ef0faad29a1663a7a04b3db7adc8c4a13480d8f148c9df8dec89eca3",
+    "backend/apps/notifications/urls.py": "ae951fa42ab01ab8186b8229da9c6b38d51c4d924119343327c5c74d8cefb51e",
+    "backend/apps/notifications/views.py": "999fe37b106076d5b47871144dd1b60394efc4c24323b799baf2c5178de6eb47",
+    "backend/apps/rentals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/admin.py": "8035de61426ae57798e29f92db9d0fdd5928d39e3fc9853d635390e5bf20f4a1",
+    "backend/apps/rentals/availability.py": "3c50f7524e56efbf3cfe02025001e49c60bc147f7ff583c8060db2fd85c8188a",
+    "backend/apps/rentals/booking.py": "b1a0264dc51fc48f46b6ce83c0d20486847156567beae0a01ec70c8c1a29738d",
+    "backend/apps/rentals/booking_fixtures.py": "eb67e0c38976ddd20c9db4447a014ff94080e61a2be44879878864528de50d70",
+    "backend/apps/rentals/booking_serializers.py": "4eb057f4c0c0754ed289bab5f0c06e38cd2ce5b60fc399e0ec739949d73f4c38",
+    "backend/apps/rentals/booking_views.py": "2e198ebae6c8d31e223d69bcfac42abef4e008eca6aeb9360c8a4847c0878395",
+    "backend/apps/rentals/calendar.py": "f7b575e6d7ca81c34604b126587f2147dcd01bbb89ae09e83cbc4019fda727b3",
+    "backend/apps/rentals/cancellation.py": "0c2a495f2cff30b420f4212c2d9cc41778c7b243e60a07cc8a799106cbda7b1f",
+    "backend/apps/rentals/cart.py": "a9a356540a5b3951fb05aff66effa08b72284f4cd45a91573634950cc84785b7",
+    "backend/apps/rentals/cart_cookie.py": "ef14fdcc6d52eefb4a4abbd7d54386c2a7574db5b77693b46aa2627f1e786e3c",
+    "backend/apps/rentals/cart_serializers.py": "c42327909a0143cd398bd9c7efc5fe23e4b2648ec79b6f9f88b74951eb0d4f67",
+    "backend/apps/rentals/cart_views.py": "1c118885524075ba11d221e37494bb806ee849c5368509883c17ae9fbf58cc07",
+    "backend/apps/rentals/change_plan.py": "f3fbce655a6fd081f7d4f235e625faf377df82023ecdf5018f6d114c3d0b7cfd",
+    "backend/apps/rentals/change_serializers.py": "4732c282723ed9d8e65a0a53281b727d1db7f72f26408e8885c63a8785f3ef91",
+    "backend/apps/rentals/change_views.py": "89f9a973d45fde19b65f630a7714b3c598bb735b9b8537039c9d0bfbf73f988a",
+    "backend/apps/rentals/changes.py": "ad315717804481b691c1c79fb4a0690733bcdb215e1f528ebba206f9225aef35",
+    "backend/apps/rentals/closures.py": "b88aa856d3096fcfccdb6065c465d0722bb1e471ba4ca2d4b89bd8bd2ead3281",
+    "backend/apps/rentals/copy_booking.py": "4e16dd4a228b2a73608a89b74fa15fbad3f92b0a3fd491f008cadd873b3ba5f6",
+    "backend/apps/rentals/extension.py": "5dc37902015aadf3d2e05f9944dac697ebbb610691d7a8e06a2cddb6cf9453db",
+    "backend/apps/rentals/inspection_photos.py": "8f298118bd109e2715ad79d477e5d95d88442fd3e46f577e4b13f9d8faea3028",
+    "backend/apps/rentals/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/management/commands/publish_demo_calendar.py": "183ba5a617044b5a751d62f3d758bed6fd4d610d7666bffe60dc85f52e31fe09",
+    "backend/apps/rentals/migrations/0001_initial.py": "d5d63c5ae1253aaa1163cbaa51a26ca3f885bb0fe939715e92cf35ebc9e32715",
+    "backend/apps/rentals/migrations/0002_capacity_foundation.py": "aefada6461badbb17235d635366e3f72de3cf2006ed82da509ed976dbf462e66",
+    "backend/apps/rentals/migrations/0003_carts_and_quotes.py": "b7204ab4a67bb1822702e78559d8e3b8b9233844b6000730a69fe3bb48242aa7",
+    "backend/apps/rentals/migrations/0004_booking_confirmation.py": "8a299be7a911933c30c502fb2435f7c4ca2042b90f6d4c561fa9a16310b0f692",
+    "backend/apps/rentals/migrations/0005_bookingchange_booking_no_show_at_and_more.py": "f12ad5060a73d8e3f56c601aef6f719d8ba06e07a5221d3c2620518fdfb25649",
+    "backend/apps/rentals/migrations/0006_emergencyclosure_inspection_inspectionphoto_and_more.py": "1539d5f2b86201d4984552cef050ab09c345a981cd3890ea47f6f7dc83144fb9",
+    "backend/apps/rentals/migrations/0007_inspection_unit_condition_version_and_more.py": "eba15afd5a756cb05d9c73deaf20c6b77b50745f3b0327d82bbfa27a697aaffd",
+    "backend/apps/rentals/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/models.py": "6bcc980423f9bd49a30023327d79ab4a7dfcec7381d1d67fd87fc29cb44abaa7",
+    "backend/apps/rentals/operation_serializers.py": "e507fcaaf8f7fdc9f7b1726338b1be8d88f3f401557b935f2c58dd7624219d97",
+    "backend/apps/rentals/operation_views.py": "6894d96b43cfe566be30098759707d5c831574587de0f43a91a95aef3d62373b",
+    "backend/apps/rentals/operations.py": "e40fd630798148c6e07a118f95474b0475a62d505e5008d61ed3b92c0483d80b",
+    "backend/apps/rentals/pickup.py": "530790bb1f20788ff54064a39609f071a89a9c4af85eec411612ea1e0c2f9368",
+    "backend/apps/rentals/quotes.py": "2641efcb190e6789eaa404a26741e69c638b6d8139f8c37837bdaa7a134e4242",
+    "backend/apps/rentals/returns.py": "edacb482058acb41d357cdbaac276d15dcf5b071013336e9baa06bcf492c7444",
+    "backend/apps/rentals/serializers.py": "2ddcbf7a9168bf2c4284cb3148332a83159d2118e43bb5b1067179e2ca279149",
+    "backend/apps/rentals/services.py": "77afa431948248d9bdf6568fb484a8b05c43a1d9442da1ddafd3c6b2abd3ffe9",
+    "backend/apps/rentals/tasks.py": "abfae7d0d5cee6c1f8f6ac91a566889a6492033178155708e1efcac13c510f4a",
+    "backend/apps/rentals/test_booking.py": "a90f60de84e18c2575f0e1539553c106f34d5facccef27c8694aa7657b0197af",
+    "backend/apps/rentals/test_cancellation.py": "3b4e53242ee7a20ec7b40eac14485965d2937fc7d94cc18c4f6b7d72e0dcd42a",
+    "backend/apps/rentals/test_capacity.py": "f994bf28e13e13c3052473ca431e842e5e2c21406da26a049f5ea35f458a9c4f",
+    "backend/apps/rentals/test_cart.py": "5725f079c78c8a42edf4bd2cfb6b98178045a96518c29a7d0b6d2ea6334444fa",
+    "backend/apps/rentals/test_changes.py": "ce3082b55fad7191a821a1eacfe93633744870a061ff9eabbc2d3d7ce588cbaf",
+    "backend/apps/rentals/test_operations.py": "7b1e9269de0b155730fb70490bd9a7eaf51a1169f340527d25acbf6f67a33048",
+    "backend/apps/rentals/tests_review.py": "1d958ff452ec32b1920f627b3369f00fcfcad46a403a00d75f1680435fb2d176",
+    "backend/apps/rentals/urls.py": "54a528c34aab68f6425c13e6e787a5d4e142b1d2d7669dbf670b27ddf1fcf286",
+    "backend/apps/rentals/views.py": "1277badeaaca6c4ecf53666ddcd614cdd388de85570ae51b83c52c943e8499a7",
+    "backend/apps/support/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/support/access.py": "877c4e39761e98dbb3bf4474f2cb5116f1c35693e689287327bb764c91233a5f",
+    "backend/apps/support/admin.py": "5f04b10c650292b55b79d87628ba39e7fb5d467c0a43ee94c9c93757b202bc93",
+    "backend/apps/support/attachments.py": "f17120a233778f8d3ae824832f3b4b05fc4bb3c21fc3279ceccc78e41118273e",
+    "backend/apps/support/hours.py": "d7df79f5b58e6bd05abb51172263085c52fe08fd4a41fb561bc0016c1e11ea81",
+    "backend/apps/support/migrations/0001_initial.py": "a0bf5fdec05d796018e204dc6d56b83c3650f9a8a84b25ad49b77335151f3245",
+    "backend/apps/support/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/support/models.py": "4be030264b9565c4a89eb151adc02e1cd8eb2689de7d56e646d1a7006259e472",
+    "backend/apps/support/reads.py": "15509931abc53c372d8d27442d20a7163929129e27c4911f99f82c27b319fff9",
+    "backend/apps/support/retention.py": "5e8614427899afec3003b176d203d6c6c71421b63df1e69cdb26f532584d3b93",
+    "backend/apps/support/serializers.py": "3742a789259361230b2933191b2eb040f73d944329d5904d55307f7373ff9213",
+    "backend/apps/support/services.py": "686a7c2620712f1da5dbc3cf212f136bfeb03673c9e53b60b7c86befcfa89565",
+    "backend/apps/support/test_concurrency.py": "bccf7bd8dee3220be7b3a867ace4e12e113dd4d38fbc77bf201c0c3fa4593b3b",
+    "backend/apps/support/tests.py": "9ed677fd658b51a8e9ca2e1a8c39821a6ad9a83061fe289c81b7f2d8432cbb00",
+    "backend/apps/support/tests_review.py": "2f669c3224137eb6fad81d26add62f6042faa6d923f6044331c6764d03e41bb0",
+    "backend/apps/support/urls.py": "1d7a64b1934869ed3f506ddc452f7308d9d5d775e86595dec740e5d6af25241f",
+    "backend/apps/support/views.py": "d9056000b26588c83aa2fd9449fedb05f0a3dc0dadaf04b8e758f8d977be1393",
+    "backend/apps/wallet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/wallet/admin.py": "f2fee0eb3381382f53da8f8bd38087d6b3fe69bc3849892e4a8a5c229a79dd1e",
+    "backend/apps/wallet/booking_adjustments.py": "c36f20748ac4892bdc48b2b99b8a29f874c95bbf01f756e4272c9fab65a1ad4b",
+    "backend/apps/wallet/ledger.py": "f12905e1de8319fcf788f5394c7d24a0644c0aa6842ba3557ef2e482984e5463",
+    "backend/apps/wallet/migrations/0001_initial.py": "5374d4bcae49465cd355f6ac2144117826536f8734442a3356fcd44103890f04",
+    "backend/apps/wallet/migrations/0002_fundallocation_segment_alter_ledgerentry_kind.py": "86c735ce3ca913290505c17b285c342fb9c5f97b13ee7ea819b97fc09445c130",
+    "backend/apps/wallet/migrations/0003_alter_ledgerentry_actor_alter_ledgerentry_kind.py": "0a64318cdc95f448e3dab608f6d981fe73a1f8c5a76ca03f91d5cbc657f2428a",
+    "backend/apps/wallet/migrations/0004_dispute_alter_ledgerentry_kind_settlementcase_and_more.py": "a39a49d2e96f3686d4604989534a35ad24ed7e9d8e1c26560ba7973fa497587d",
+    "backend/apps/wallet/migrations/0005_alter_ledgerentry_kind_fundingpayee_and_more.py": "f501cd7557c12c51a3a6d4eee5b7a69f12f46017c857695b5517c6214c57753f",
+    "backend/apps/wallet/migrations/0006_refunddestination_available.py": "9f3e7ff40041bc82e02cfa7d143e12c5e7e91692825fb0d888eb1a3f9544c6bc",
+    "backend/apps/wallet/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/wallet/models.py": "d0793dfdad110305c92d1657ec2d27180249cf6971fd4ca5e134138ca411cb8c",
+    "backend/apps/wallet/refund_destinations.py": "c0b74c89ae56d64ababe66b04fd6696fe78f506d2ab03cdd2b8c014c56f9994a",
+    "backend/apps/wallet/refund_fixtures.py": "b494c1a6dac15ffdf6fd4ef3263289f10fd43c03352f0d759260be386d9df5fc",
+    "backend/apps/wallet/refund_models.py": "4d560a6db87fc1b01f1d50b361a9d9f4ac538064c720893468f632ddef5e2072",
+    "backend/apps/wallet/refund_money.py": "fe9e68c87c91a892e8743d55e992771038b08a0950d70fb3d56fe107ca15084b",
+    "backend/apps/wallet/refund_processing.py": "aabd94b5983864a26e4671acb0ad29d3ecabb984d943669a0e84921f8407bc9c",
+    "backend/apps/wallet/refund_retention.py": "2e10587e079d10a2bf7029e7620f8596c847fdc5d78847c8e3848a7c7264ce48",
+    "backend/apps/wallet/refund_serializers.py": "2a10b168b4d89a7f8607d3c7a28481b1acc05873a1eb4463ac738890ac60bcd7",
+    "backend/apps/wallet/refund_views.py": "e044e8b8c49538c324b1d4a799f89da96d1f4ac6d5bad751b33ac0bea5d1b49b",
+    "backend/apps/wallet/refunds.py": "0a71885c0ed5f5160d7de98006b5672fc305e34b6959d12529afe4a8610e5773",
+    "backend/apps/wallet/serializers.py": "0e9c69ffad1559006b581168d1dc35db929d4b2a622103f8362fde5daa5209b7",
+    "backend/apps/wallet/services.py": "899165d061eac620df676248f78372f7a3a3f53cc0490f7eef56170655919524",
+    "backend/apps/wallet/settlement_calculation.py": "7271e57ba9daf9f4eb2354004b4a2df1b61e29bae99ba879e3ab3d9fed66b3af",
+    "backend/apps/wallet/settlement_fixtures.py": "a4e7cfd681280bb6e6cba6928876e383652452133612b3c6787db7baf3a480cf",
+    "backend/apps/wallet/settlement_models.py": "a5e51b65775b16a2e49fb99305150bc62d073dfca4782954f2c423453a926b35",
+    "backend/apps/wallet/settlement_money.py": "bc3d7fc3adf5654fe381483d7c36e4579dfb738ef151c8b3635e23c5b6ea7dfb",
+    "backend/apps/wallet/settlement_serializers.py": "e7d4f3d3faae3a7913a7c5438b632f385eac060b74cb9e676d9d8ec030b7027f",
+    "backend/apps/wallet/settlement_views.py": "5ddee619d7e0e60cb3870d7b90c27de784769215703120e99aaa1f4d235e1b12",
+    "backend/apps/wallet/settlements.py": "2fa5b2cc6927685b1ad7851790444f538c1a9f18141cca3d379b060abd852a01",
+    "backend/apps/wallet/tasks.py": "f0b769a11c25f6e3006458b01d579bf4c22cefd6eee1f9f73587c8a006aab9df",
+    "backend/apps/wallet/test_concurrency.py": "4c6effdfae83e31edb02e25ce23e32f4bb031f72f088a135388a6b0d3fb63af8",
+    "backend/apps/wallet/test_fixtures.py": "4ab9e9541be74955ca87e4dbe10cdc639ef3e2a3b5da4cc4449e3b9ca6a3abe7",
+    "backend/apps/wallet/test_refund_concurrency.py": "30b8115adb1a44806e7e98eb388e9c801459539557d4d8b22f44d3cd41c6c45f",
+    "backend/apps/wallet/test_refunds.py": "d49e01b6ae4a8f3ab373263fe24b76cc9a5ae3f8ceb3d29ba560791c9b341160",
+    "backend/apps/wallet/test_settlement_concurrency.py": "85461e00356bf2733880d91adbd944ac18c4540022534bc15b8642a81c5cf776",
+    "backend/apps/wallet/test_settlements.py": "2e597daf7ce9c4696a8834813ea347fe0ddad75e6d732cfa0af6f3dbc3da91ae",
+    "backend/apps/wallet/tests.py": "1dbfa621dcda8fe4b012f1bebc50ab9acb46e6aaca890c0e5faec39d55d70b03",
+    "backend/apps/wallet/tests_review.py": "8b2e068c4f35a7258335abf556f311bb1c76e2fc33a5e848ae4f00ecbdf328be",
+    "backend/apps/wallet/tests_review_refunds.py": "fbc12d4425ffbea80e90398ebe984ffb7548505c24ca028d4df8a1e81a17cc23",
+    "backend/apps/wallet/tests_review_settlements.py": "8f6b5c163f11204deee8759d30c8493bc194a4be3db0f7f4429e1ff883623e61",
+    "backend/apps/wallet/urls.py": "ddac518de173e94a6097f30a35fd8a07d0c993c76391bcc4a7fbda38c9bdc341",
+    "backend/apps/wallet/views.py": "301a1a4198cc91afdb7339abd2429c87020df3db389709da4dfe2ca16d4dc755",
+    "backend/config/__init__.py": "8974a9c493587f508e73f358876ade4f3ab0369012b29ffb14280dbe30f721ce",
+    "backend/config/asgi.py": "78a4797b691eb64187e8a7c52081b557ee4dd535989c3fd0973b447d2b3ffdfa",
+    "backend/config/celery.py": "5c7dd14fc4d8c1fdf5995efbdf4a7520fa8c50e486dc77959d83c92da5f24cb0",
+    "backend/config/exceptions.py": "cdc62500a92dfb57b906e6d37d1f51bcf43d6dc038b5d854ba4c6707d0e45323",
+    "backend/config/health.py": "8551e6838b6f5c51c60d7e4d90456b2a285099a255e640e549c273689bbfcfa9",
+    "backend/config/languages.py": "4629732d0e014c07a7288fa3dd3f4701dee376d0ccd934dad82d933b63c65db7",
+    "backend/config/middleware.py": "155f9f9eda7f1a1ad56329a923a7a2e47780645fba1fea6e6f78b3cfd8d04e32",
+    "backend/config/readiness.py": "afdb4ed723b273e3a5a048ed6fb56c058b85883480d77a17ac8aae3a2bb62ac5",
+    "backend/config/settings.py": "22e0e4ec11a27baf9dd72bb80abfd90248f89ed1fd10f86be47a2c9a64cf641b",
+    "backend/config/spa.py": "a963e1e2d0035f473062a3036cb4fa02808182abeed9c38b094a0ab010b756ea",
+    "backend/config/storage.py": "587938e6f78b08e74b689c26380a52ed5bdd57805a673dff8669a7ae49ea9b7e",
+    "backend/config/test_private_monitoring.py": "c2bb23b2b022fdc46cd9a7b4801b6049d3ff6de5921794501e0f6d30a6a3695f",
+    "backend/config/tests.py": "d6c0ddbb174b1e2783c475eb3c176c26cd1745e04892cfea7c98843b2b2cfec2",
+    "backend/config/urls.py": "b80aae1ccc225a0f157a5e6ffeb42829593e9c88c48245eb094f05441106786b",
+    "backend/config/wsgi.py": "667c2d05bffee6ee469d0c124b3c60b43a63471ac9aaabe68945c2b9b02425db",
+    "backend/scripts/verify_slice12.py": "7fd99eea058a74cadeed35dfb363c7c13be4b9867d438836d13ab86c3967e41d",
+    "postman/Rentiva-local.postman_environment.json": "f52bfd9647897b9af7200309d45dc640666691d4b836962e301b43919f32b572",
+    "postman/Rentiva.postman_collection.json": "1dcca181e4a4e33c73b75df725a6f183681208b5b8f59a4c1ec4054196096dce"
+  },
+  "postman_requests": 18,
+  "authority": "Current server price/capacity rechecked; no assistant mutation.",
+  "quota_bucket_started_at_utc": "2026-11-26T10:46:00+00:00",
+  "cleanup_command": "contexts=1 sessions=0 quota_rows=0 telemetry_rows=0",
+  "local_fake_servers": [
+    {
+      "scenario": "refused",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "malformed",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "incomplete",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "invented",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "forbidden_tool",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "essential_loss",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "wrong_price",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "missing_usage",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "429",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "5xx",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "lost_response",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "default",
+      "injected_delay_seconds": 0,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "default",
+      "injected_delay_seconds": 6,
+      "unexpected_traceback": false,
+      "workers": 3
+    },
+    {
+      "scenario": "default",
+      "injected_delay_seconds": 8,
+      "unexpected_traceback": false,
+      "workers": 3
+    }
+  ],
+  "tool_queries_before_history_growth": {
+    "search": 1,
+    "estimate": 10
+  },
+  "tool_queries_after_history_growth": {
+    "search": 1,
+    "estimate": 10
+  },
+  "benchmarks_skipped": false,
+  "tool_search_queries": 1,
+  "tool_estimate_queries": 10,
+  "search_explain": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 10623.79,
+      "Total Cost": 10623.96,
+      "Plan Rows": 69,
+      "Plan Width": 1276,
+      "Disabled": false,
+      "Sort Key": [
+        "(CASE WHEN ((ANY (catalog_equipmentmodel.id = (hashed SubPlan 10).col1)) OR ((catalog_equipmentmodel.sku_key)::text = 'luma-p7'::text) OR ((catalog_equipmentmodel.name_ar_key)::text = 'luma-p7'::text) OR ((catalog_equipmentmodel.name_en_key)::text = 'luma-p7'::text) OR ((catalog_equipmentmodel.slug)::text = 'luma-p7'::text)) THEN 0 WHEN ((ANY (catalog_equipmentmodel.id = (hashed SubPlan 12).col1)) OR ((catalog_equipmentmodel.sku_key)::text ~~ 'luma-p7%'::text) OR ((catalog_equipmentmodel.name_ar_key)::text ~~ 'luma-p7%'::text) OR ((catalog_equipmentmodel.name_en_key)::text ~~ 'luma-p7%'::text) OR ((catalog_equipmentmodel.slug)::text ~~ 'luma-p7%'::text)) THEN 1 WHEN ((ANY (catalog_equipmentmodel.id = (hashed SubPlan 14).col1)) OR ((catalog_equipmentmodel.sku_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_ar_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_en_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.slug)::text ~~ '%luma-p7%'::text)) THEN 2 WHEN ((ANY (catalog_equipmentmodel.id = (hashed SubPlan 16).col1)) OR ((catalog_equipmentmodel.sku_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_ar_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_en_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.slug)::text ~~ '%luma-p7%'::text) OR ((catalog_category.slug)::text ~~ '%luma-p7%'::text) OR (catalog_category.label_key ~~ '%luma-p7%'::text) OR ((catalog_brand.slug)::text ~~ '%luma-p7%'::text) OR (catalog_brand.label_key ~~ '%luma-p7%'::text)) THEN 3 ELSE 4 END)",
+        "catalog_equipmentmodel.slug",
+        "catalog_equipmentmodel.id"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Limit",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "InitPlan 1",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.3,
+          "Total Cost": 16.37,
+          "Plan Rows": 1,
+          "Plan Width": 34,
+          "Disabled": false,
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Left",
+              "Startup Cost": 0.3,
+              "Total Cost": 16.37,
+              "Plan Rows": 1,
+              "Plan Width": 34,
+              "Disabled": false,
+              "Inner Unique": true,
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "accounts_operatingstate_pkey",
+                  "Relation Name": "accounts_operatingstate",
+                  "Alias": "u0",
+                  "Startup Cost": 0.15,
+                  "Total Cost": 8.17,
+                  "Plan Rows": 1,
+                  "Plan Width": 10,
+                  "Disabled": false,
+                  "Index Cond": "(id = 1)"
+                },
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "accounts_operatingversion_pkey",
+                  "Relation Name": "accounts_operatingversion",
+                  "Alias": "u1",
+                  "Startup Cost": 0.15,
+                  "Total Cost": 8.17,
+                  "Plan Rows": 1,
+                  "Plan Width": 40,
+                  "Disabled": false,
+                  "Index Cond": "(id = u0.active_version_id)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Left",
+          "Startup Cost": 32.2,
+          "Total Cost": 10605.31,
+          "Plan Rows": 69,
+          "Plan Width": 1276,
+          "Disabled": false,
+          "Inner Unique": true,
+          "Plans": [
+            {
+              "Node Type": "Hash Join",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 32.05,
+              "Total Cost": 60.25,
+              "Plan Rows": 69,
+              "Plan Width": 1052,
+              "Disabled": false,
+              "Inner Unique": true,
+              "Hash Cond": "(catalog_equipmentmodel.brand_id = catalog_brand.id)",
+              "Join Filter": "((ANY (catalog_equipmentmodel.id = (hashed SubPlan 18).col1)) OR ((catalog_equipmentmodel.sku_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_ar_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.name_en_key)::text ~~ '%luma-p7%'::text) OR ((catalog_equipmentmodel.slug)::text ~~ '%luma-p7%'::text) OR ((catalog_category.slug)::text ~~ '%luma-p7%'::text) OR (catalog_category.label_key ~~ '%luma-p7%'::text) OR ((catalog_brand.slug)::text ~~ '%luma-p7%'::text) OR (catalog_brand.label_key ~~ '%luma-p7%'::text) OR (ANY (catalog_equipmentmodel.id = (hashed SubPlan 20).col1)) OR (ANY (catalog_equipmentmodel.id = (hashed SubPlan 22).col1)) OR (replace(replace((catalog_equipmentmodel.sku_key)::text, ' '::text, ''::text), '-'::text, ''::text) ~~ '%lumap7%'::text) OR (replace(replace((catalog_equipmentmodel.name_ar_key)::text, ' '::text, ''::text), '-'::text, ''::text) ~~ '%lumap7%'::text) OR (replace(replace((catalog_equipmentmodel.name_en_key)::text, ' '::text, ''::text), '-'::text, ''::text) ~~ '%lumap7%'::text) OR (ANY (catalog_equipmentmodel.id = (hashed SubPlan 24).col1)))",
+              "Plans": [
+                {
+                  "Node Type": "Hash Join",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 15.52,
+                  "Total Cost": 43.53,
+                  "Plan Rows": 74,
+                  "Plan Width": 802,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Hash Cond": "(catalog_category.sector_id = catalog_sector.id)",
+                  "Plans": [
+                    {
+                      "Node Type": "Nested Loop",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 0.16,
+                      "Total Cost": 27.78,
+                      "Plan Rows": 149,
+                      "Plan Width": 583,
+                      "Disabled": false,
+                      "Inner Unique": true,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "catalog_equipmentmodel",
+                          "Alias": "catalog_equipmentmodel",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 17.75,
+                          "Plan Rows": 298,
+                          "Plan Width": 316,
+                          "Disabled": false,
+                          "Filter": "((status)::text = 'published'::text)"
+                        },
+                        {
+                          "Node Type": "Memoize",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Startup Cost": 0.16,
+                          "Total Cost": 0.34,
+                          "Plan Rows": 1,
+                          "Plan Width": 267,
+                          "Disabled": false,
+                          "Cache Key": "catalog_equipmentmodel.category_id",
+                          "Cache Mode": "logical",
+                          "Plans": [
+                            {
+                              "Node Type": "Index Scan",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Scan Direction": "Forward",
+                              "Index Name": "catalog_category_pkey",
+                              "Relation Name": "catalog_category",
+                              "Alias": "catalog_category",
+                              "Startup Cost": 0.15,
+                              "Total Cost": 0.33,
+                              "Plan Rows": 1,
+                              "Plan Width": 267,
+                              "Disabled": false,
+                              "Index Cond": "(id = catalog_equipmentmodel.category_id)",
+                              "Filter": "(NOT archived)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "Node Type": "Hash",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 13.3,
+                      "Total Cost": 13.3,
+                      "Plan Rows": 165,
+                      "Plan Width": 219,
+                      "Disabled": false,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "catalog_sector",
+                          "Alias": "catalog_sector",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 13.3,
+                          "Plan Rows": 165,
+                          "Plan Width": 219,
+                          "Disabled": false,
+                          "Filter": "published"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Hash",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 12.9,
+                  "Total Cost": 12.9,
+                  "Plan Rows": 290,
+                  "Plan Width": 250,
+                  "Disabled": false,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_brand",
+                      "Alias": "catalog_brand",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 12.9,
+                      "Plan Rows": 290,
+                      "Plan Width": 250,
+                      "Disabled": false
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "SubPlan",
+                  "Subplan Name": "SubPlan 18",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "catalog_modelalias",
+                  "Alias": "u0_12",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 8.03,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Filter": "((normalized_value)::text ~~ '%luma-p7%'::text)"
+                },
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "SubPlan",
+                  "Subplan Name": "SubPlan 20",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 4.21,
+                  "Total Cost": 28.8,
+                  "Plan Rows": 5,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Inner Unique": false,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_tag",
+                      "Alias": "u0_13",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 14.35,
+                      "Plan Rows": 1,
+                      "Plan Width": 8,
+                      "Disabled": false,
+                      "Filter": "(((slug)::text ~~ '%luma-p7%'::text) OR (label_key ~~ '%luma-p7%'::text))"
+                    },
+                    {
+                      "Node Type": "Bitmap Heap Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_equipmentmodel_tags",
+                      "Alias": "u1_4",
+                      "Startup Cost": 4.21,
+                      "Total Cost": 14.37,
+                      "Plan Rows": 8,
+                      "Plan Width": 16,
+                      "Disabled": false,
+                      "Recheck Cond": "(u0_13.id = tag_id)",
+                      "Plans": [
+                        {
+                          "Node Type": "Bitmap Index Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Index Name": "catalog_equipmentmodel_tags_tag_id_6afe1c15",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 4.21,
+                          "Plan Rows": 8,
+                          "Plan Width": 0,
+                          "Disabled": false,
+                          "Index Cond": "(tag_id = u0_13.id)"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "SubPlan",
+                  "Subplan Name": "SubPlan 22",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "catalog_specvalue",
+                  "Alias": "u0_14",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 8.03,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Filter": "((normalized_value)::text ~~ '%luma-p7%'::text)"
+                },
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "SubPlan",
+                  "Subplan Name": "SubPlan 24",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "catalog_modelalias",
+                  "Alias": "u0_15",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 9.64,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Filter": "(replace(replace((normalized_value)::text, ' '::text, ''::text), '-'::text, ''::text) ~~ '%lumap7%'::text)"
+                }
+              ]
+            },
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "accounts_policyversion_pkey",
+              "Relation Name": "accounts_policyversion",
+              "Alias": "accounts_policyversion",
+              "Startup Cost": 0.15,
+              "Total Cost": 0.33,
+              "Plan Rows": 1,
+              "Plan Width": 48,
+              "Disabled": false,
+              "Index Cond": "(id = catalog_equipmentmodel.policy_id)"
+            },
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 2",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 6.77,
+              "Total Cost": 6.78,
+              "Plan Rows": 1,
+              "Plan Width": 4,
+              "Disabled": false,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 6.77,
+                  "Total Cost": 6.78,
+                  "Plan Rows": 1,
+                  "Plan Width": 4,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "u0_1.version DESC"
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_modelpriceversion",
+                      "Alias": "u0_1",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 6.76,
+                      "Plan Rows": 1,
+                      "Plan Width": 4,
+                      "Disabled": false,
+                      "Filter": "(model_id = catalog_equipmentmodel.id)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 3",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 6.77,
+              "Total Cost": 6.78,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 6.77,
+                  "Total Cost": 6.78,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "u0_2.version DESC"
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_modelpriceversion",
+                      "Alias": "u0_2",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 6.76,
+                      "Plan Rows": 1,
+                      "Plan Width": 8,
+                      "Disabled": false,
+                      "Filter": "(model_id = catalog_equipmentmodel.id)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 4",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 6.77,
+              "Total Cost": 6.78,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 6.77,
+                  "Total Cost": 6.78,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "u0_3.version DESC"
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_modelpriceversion",
+                      "Alias": "u0_3",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 6.76,
+                      "Plan Rows": 1,
+                      "Plan Width": 8,
+                      "Disabled": false,
+                      "Filter": "(model_id = catalog_equipmentmodel.id)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 5",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 28.26,
+              "Total Cost": 28.28,
+              "Plan Rows": 8,
+              "Plan Width": 218,
+              "Disabled": false,
+              "Sort Key": [
+                "u0_4.slug",
+                "u0_4.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Hash Join",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 14.47,
+                  "Total Cost": 28.14,
+                  "Plan Rows": 8,
+                  "Plan Width": 218,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Hash Cond": "(u0_4.id = u1_1.tag_id)",
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_tag",
+                      "Alias": "u0_4",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 12.9,
+                      "Plan Rows": 290,
+                      "Plan Width": 218,
+                      "Disabled": false
+                    },
+                    {
+                      "Node Type": "Hash",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 14.37,
+                      "Total Cost": 14.37,
+                      "Plan Rows": 8,
+                      "Plan Width": 8,
+                      "Disabled": false,
+                      "Plans": [
+                        {
+                          "Node Type": "Bitmap Heap Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "catalog_equipmentmodel_tags",
+                          "Alias": "u1_1",
+                          "Startup Cost": 4.21,
+                          "Total Cost": 14.37,
+                          "Plan Rows": 8,
+                          "Plan Width": 8,
+                          "Disabled": false,
+                          "Recheck Cond": "(equipmentmodel_id = catalog_equipmentmodel.id)",
+                          "Plans": [
+                            {
+                              "Node Type": "Bitmap Index Scan",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Index Name": "catalog_equipmentmodel_tags_equipmentmodel_id_90025f34",
+                              "Startup Cost": 0.0,
+                              "Total Cost": 4.21,
+                              "Plan Rows": 8,
+                              "Plan Width": 0,
+                              "Disabled": false,
+                              "Index Cond": "(equipmentmodel_id = catalog_equipmentmodel.id)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 6",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 16.27,
+              "Total Cost": 16.28,
+              "Plan Rows": 1,
+              "Plan Width": 178,
+              "Disabled": false,
+              "Sort Key": [
+                "u2.key",
+                "u0_5.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 0.14,
+                  "Total Cost": 16.26,
+                  "Plan Rows": 1,
+                  "Plan Width": 178,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_specvalue",
+                      "Alias": "u0_5",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 8.03,
+                      "Plan Rows": 1,
+                      "Plan Width": 32,
+                      "Disabled": false,
+                      "Filter": "(model_id = catalog_equipmentmodel.id)"
+                    },
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "catalog_specdefinition_pkey",
+                      "Relation Name": "catalog_specdefinition",
+                      "Alias": "u2",
+                      "Startup Cost": 0.14,
+                      "Total Cost": 8.16,
+                      "Plan Rows": 1,
+                      "Plan Width": 355,
+                      "Disabled": false,
+                      "Index Cond": "(id = u0_5.definition_id)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 7",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 35.85,
+              "Total Cost": 35.86,
+              "Plan Rows": 1,
+              "Plan Width": 92,
+              "Disabled": false,
+              "Sort Key": [
+                "v1.slug",
+                "v0.relation",
+                "v0.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Semi",
+                  "Startup Cost": 13.13,
+                  "Total Cost": 35.84,
+                  "Plan Rows": 1,
+                  "Plan Width": 92,
+                  "Disabled": false,
+                  "Inner Unique": false,
+                  "Join Filter": "(v0.accessory_model_id = u0_6.id)",
+                  "Plans": [
+                    {
+                      "Node Type": "Hash Join",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 12.69,
+                      "Total Cost": 30.86,
+                      "Plan Rows": 4,
+                      "Plan Width": 154,
+                      "Disabled": false,
+                      "Inner Unique": false,
+                      "Hash Cond": "(v1.id = v0.accessory_model_id)",
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "catalog_equipmentmodel",
+                          "Alias": "v1",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 17.0,
+                          "Plan Rows": 300,
+                          "Plan Width": 96,
+                          "Disabled": false
+                        },
+                        {
+                          "Node Type": "Hash",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Startup Cost": 12.64,
+                          "Total Cost": 12.64,
+                          "Plan Rows": 4,
+                          "Plan Width": 58,
+                          "Disabled": false,
+                          "Plans": [
+                            {
+                              "Node Type": "Bitmap Heap Scan",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Relation Name": "catalog_modelaccessory",
+                              "Alias": "v0",
+                              "Startup Cost": 4.18,
+                              "Total Cost": 12.64,
+                              "Plan Rows": 4,
+                              "Plan Width": 58,
+                              "Disabled": false,
+                              "Recheck Cond": "(model_id = catalog_equipmentmodel.id)",
+                              "Plans": [
+                                {
+                                  "Node Type": "Bitmap Index Scan",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Index Name": "catalog_modelaccessory_model_id_e9055d1b",
+                                  "Startup Cost": 0.0,
+                                  "Total Cost": 4.18,
+                                  "Plan Rows": 4,
+                                  "Plan Width": 0,
+                                  "Disabled": false,
+                                  "Index Cond": "(model_id = catalog_equipmentmodel.id)"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "Node Type": "Nested Loop",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 0.44,
+                      "Total Cost": 1.23,
+                      "Plan Rows": 1,
+                      "Plan Width": 8,
+                      "Disabled": false,
+                      "Inner Unique": true,
+                      "Plans": [
+                        {
+                          "Node Type": "Nested Loop",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Join Type": "Inner",
+                          "Startup Cost": 0.29,
+                          "Total Cost": 0.71,
+                          "Plan Rows": 1,
+                          "Plan Width": 16,
+                          "Disabled": false,
+                          "Inner Unique": true,
+                          "Plans": [
+                            {
+                              "Node Type": "Index Scan",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Scan Direction": "Forward",
+                              "Index Name": "catalog_equipmentmodel_pkey",
+                              "Relation Name": "catalog_equipmentmodel",
+                              "Alias": "u0_6",
+                              "Startup Cost": 0.15,
+                              "Total Cost": 0.38,
+                              "Plan Rows": 1,
+                              "Plan Width": 16,
+                              "Disabled": false,
+                              "Index Cond": "(id = v1.id)",
+                              "Filter": "((status)::text = 'published'::text)"
+                            },
+                            {
+                              "Node Type": "Index Scan",
+                              "Parent Relationship": "Inner",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Scan Direction": "Forward",
+                              "Index Name": "catalog_category_pkey",
+                              "Relation Name": "catalog_category",
+                              "Alias": "u1_2",
+                              "Startup Cost": 0.15,
+                              "Total Cost": 0.33,
+                              "Plan Rows": 1,
+                              "Plan Width": 16,
+                              "Disabled": false,
+                              "Index Cond": "(id = u0_6.category_id)",
+                              "Filter": "(NOT archived)"
+                            }
+                          ]
+                        },
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "catalog_sector_pkey",
+                          "Relation Name": "catalog_sector",
+                          "Alias": "u2_1",
+                          "Startup Cost": 0.15,
+                          "Total Cost": 0.52,
+                          "Plan Rows": 1,
+                          "Plan Width": 8,
+                          "Disabled": false,
+                          "Index Cond": "(id = u1_2.sector_id)",
+                          "Filter": "published"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 8",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 19.01,
+              "Total Cost": 19.02,
+              "Plan Rows": 1,
+              "Plan Width": 42,
+              "Disabled": false,
+              "Sort Key": [
+                "u0_7.\"position\"",
+                "u0_7.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 19.0,
+                  "Plan Rows": 1,
+                  "Plan Width": 42,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "files_fileo_state_e1e067_idx",
+                      "Relation Name": "files_fileobject",
+                      "Alias": "u1_3",
+                      "Startup Cost": 0.14,
+                      "Total Cost": 8.16,
+                      "Plan Rows": 1,
+                      "Plan Width": 24,
+                      "Disabled": false,
+                      "Index Cond": "((state)::text = 'ready'::text)",
+                      "Filter": "((purpose)::text = 'catalog_image'::text)"
+                    },
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "catalog_modelimage_file_id_key",
+                      "Relation Name": "catalog_modelimage",
+                      "Alias": "u0_7",
+                      "Startup Cost": 0.15,
+                      "Total Cost": 8.17,
+                      "Plan Rows": 1,
+                      "Plan Width": 50,
+                      "Disabled": false,
+                      "Index Cond": "(file_id = u1_3.id)",
+                      "Filter": "(model_id = catalog_equipmentmodel.id)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 10",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "catalog_modelalias",
+              "Alias": "u0_8",
+              "Startup Cost": 0.0,
+              "Total Cost": 8.03,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Filter": "((normalized_value)::text = 'luma-p7'::text)"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 12",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "catalog_modelalias",
+              "Alias": "u0_9",
+              "Startup Cost": 0.0,
+              "Total Cost": 8.03,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Filter": "((normalized_value)::text ~~ 'luma-p7%'::text)"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 14",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "catalog_modelalias",
+              "Alias": "u0_10",
+              "Startup Cost": 0.0,
+              "Total Cost": 8.03,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Filter": "((normalized_value)::text ~~ '%luma-p7%'::text)"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 16",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "catalog_modelalias",
+              "Alias": "u0_11",
+              "Startup Cost": 0.0,
+              "Total Cost": 8.03,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Disabled": false,
+              "Filter": "((normalized_value)::text ~~ '%luma-p7%'::text)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simulated_timeout_elapsed_seconds": 8.161,
+  "scope": "Local fake only; zero external provider calls or spending.",
+  "source_manifest_after": {
+    "backend/apps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/access.py": "07dc6e0327c1b7b20fcd852b67152f46f15a30b47463966efe2e25aa26a95b0f",
+    "backend/apps/accounts/admin.py": "9f215944d0b6a6fbe9ef15107dc98d1d566c9c18c3f178cf8854bf11f53a1cae",
+    "backend/apps/accounts/apps.py": "f1b770a0bda8e115a5ad8f9bef01b49f153f6f7026601c207b0b335be3dea95d",
+    "backend/apps/accounts/authentication.py": "7104554d8916223ab06990c9b91464b367c00ca4e6d6c2b419104ca857a8b4d2",
+    "backend/apps/accounts/closure.py": "8d9bfda4ee3595d8bc1361a028489c5ee2319a0f600338071e604a135b5d3571",
+    "backend/apps/accounts/djoser_services.py": "7b8e0f9f4606ce1208dc1fa60b22b8705eef2f653990df601b60d1cf8118449c",
+    "backend/apps/accounts/emails.py": "aff32b8f2fdaa3e2951f1694f1937cfa2abe9e4f2626e8574464807993978f01",
+    "backend/apps/accounts/google_auth.py": "718c90569fdd876a4345fd2f0ad5393426d79a45fd61c28c97319377f4961f5a",
+    "backend/apps/accounts/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/management/commands/backfill_profiles.py": "47cdfaecb75e56de50f0a60806bc14ccbf4463543f27f57e33b84e1564be006d",
+    "backend/apps/accounts/management/commands/bootstrap_manager.py": "c4eb0843fba7a7cc5ad46a09d44626b2d289d53221eadb9d5055719b602070f4",
+    "backend/apps/accounts/migrations/0001_initial.py": "a8d82ee05e3545da74412c0a75a2b4d80b399f630e20b062dadfe9cc1814fa96",
+    "backend/apps/accounts/migrations/0002_consistency_bio_and_ordering.py": "f5aa507d4bfee67b86a097da084293f9dbbb17ae7b141935d13a52a38c79b926",
+    "backend/apps/accounts/migrations/0003_pending_email_expiry_and_bio_limit.py": "3c914aea2689953dcd7e145785cabfc4ff07c871e1e3efa7f3e3719f9fed24fb",
+    "backend/apps/accounts/migrations/0004_user_is_banned.py": "12e6685f969f836fa585a3aa3a5a416f99b6d4bbbd41e7d35849aae5e468b528",
+    "backend/apps/accounts/migrations/0005_email_case_insensitive.py": "8af2cb6f24413e39df327356678f6d20dd35802a38a7a16a730e52a73e62b689",
+    "backend/apps/accounts/migrations/0006_pending_email_not_unique.py": "f7dece557bcb7701073de54380ef610034808153b167748b5242cab44773246b",
+    "backend/apps/accounts/migrations/0007_remove_profile_avatar_remove_profile_bio_and_more.py": "fb5904c629b1b7bc16edde27f21e34b595c5e1479a3e4857624e31a427bae47c",
+    "backend/apps/accounts/migrations/0008_profile_avatar_file_operatingversion_staffaccess_and_more.py": "152f25450e33ae47b3dfe0a9747f24706ae30dc1d46d79f6c9519e295a9a9b33",
+    "backend/apps/accounts/migrations/0009_initialize_access_and_operating_state.py": "c0d56044c92e2fead1f07bc89cf9a449e6d45498df3cacaa72e225980579cb0b",
+    "backend/apps/accounts/migrations/0010_policyversion_operatingversion_policy.py": "9804645a0a0cf3f3a973d33fbe53763065bd2d062f80bbaa84f177da619bd873",
+    "backend/apps/accounts/migrations/0011_user_closed_at.py": "2dab3148660777ddb4478028da9c9b7f1e7a6b85e62009156d6886ccd438d737",
+    "backend/apps/accounts/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/accounts/models.py": "f82ab6c38cc2737d1d065463643044e20cbefb85039d9600795343790bdbd8f6",
+    "backend/apps/accounts/operating.py": "7e565ea7d06743cc7c884c2bb0d1275d986904ed4d49a28d7915161026bcd10d",
+    "backend/apps/accounts/operating_serializers.py": "a0225fc9ef905b2dcfbb823b36460531b318b6c9c2ab8fe25d61ad618e18574b",
+    "backend/apps/accounts/permissions.py": "f4377ddbf5af4c1e3db629d936a405fb30eb4fc06166b7e604e0e62981a680ab",
+    "backend/apps/accounts/portal.py": "7afef852de82d23d4d539fb5dc7aa5f40cde41166ee8487de522f01a388f25a1",
+    "backend/apps/accounts/portal_serializers.py": "0e8f107e1b4ff3ac79bfb4599044c4413042fd320aa658d631dd018e4cdd900f",
+    "backend/apps/accounts/portal_views.py": "261d8a87dc223d50748082b52602f40c29a9623d8f343e54d41284a717eb8f2d",
+    "backend/apps/accounts/report_serializers.py": "f4b608e1722706c6305e304196ca7a780d7bc4b2f94bcdd44adfb116048e434c",
+    "backend/apps/accounts/report_views.py": "611b53f8d2861522a3da0dadc824a5370a7e867df66a2d74478d390224c1cb01",
+    "backend/apps/accounts/reports.py": "eaf238aa8db7718814ce4d73411fb863a23f0971ab83b583eceb5762bdd12d8a",
+    "backend/apps/accounts/schema.py": "e83e21ce3f82089e8bf178d35a0b1b5028b894d258088997cbd1934d4d24b42b",
+    "backend/apps/accounts/serializers.py": "c2332ba205ea1641c1acce068e37f0a6bd0f51b4c55cb5a59736298c51ca1c8e",
+    "backend/apps/accounts/services.py": "585d33a1c92eff2651ab8c4576a411316b9badd8401b4e45fda64f1ba9474d7e",
+    "backend/apps/accounts/sessions.py": "1fbef2d4ca8b898f8d858b7c828759fa111ad43ee578d535975fa9a77e6e93d3",
+    "backend/apps/accounts/signals.py": "5ff310e72e88816c369be19274c9840683f2156edaa683cf16e7c03bd63d587d",
+    "backend/apps/accounts/staff_emails.py": "89917e6aca86aa456c5c0c9aba0088b65abda1068b34562f0e1006b745707fd1",
+    "backend/apps/accounts/staff_serializers.py": "301d64e05b0941ef7a86a3fb61a5b7af7f66e07a0772e46b7a2aaf65965d1890",
+    "backend/apps/accounts/staff_services.py": "85fca55c686a8ac3e9be27e2a6064a747616ae28b87d51d2901d0005a0fdf336",
+    "backend/apps/accounts/staff_tasks.py": "74b0a851372e0bc0c58ce03ed9fdf0fea3433197808cd9ac8d33ef1e436c8f07",
+    "backend/apps/accounts/staff_views.py": "a79f0305a12ff7b3ec5d021e81f99177d2742a93b727c7e9fb845b3b647ceea2",
+    "backend/apps/accounts/tasks.py": "54c5af6a58c9e05089fae93baf1028b5b45b0353387817676ce8149ef984c873",
+    "backend/apps/accounts/test_browser_sessions.py": "9878307550d2cc9b8a03846fc3595d0e108af6f63813e07d7087af49c8a270e8",
+    "backend/apps/accounts/test_closure.py": "9e19047ab9805459a0463be32d8f25d03d17b1c798ad2455a40216dd0e2aa810",
+    "backend/apps/accounts/test_closure_concurrency.py": "bb32239530987d135d69fd154511664c7ce488ebd1c9a2f8c956e257da4fd8ea",
+    "backend/apps/accounts/test_closure_storage.py": "9be2bb8f0403b731775102b136c59a674c8bcb7387c2ed1e5b8d2d31abe41991",
+    "backend/apps/accounts/test_concurrency.py": "739c8e3bd2864a912d39388df969ec288ecd447821a1445b7f526e3f9efbba1b",
+    "backend/apps/accounts/test_email_languages.py": "b6cf4555012ed56cb89a93b5bcf0407c434c0c8a98656cb624674770118c9448",
+    "backend/apps/accounts/test_portals.py": "67bd92fe9114a857ca5fa02b8015a588032ea9b648af4f2b077463484c950498",
+    "backend/apps/accounts/test_schema.py": "e3511db6e762945c82334e09d755608322b55b9a7d2178f4d318b21a83e06fb3",
+    "backend/apps/accounts/test_staff.py": "7f2db4f31ae189168f4ac64aa332ecd089748725e38e7e22e0440cac0ee2b75b",
+    "backend/apps/accounts/tests.py": "61d3d4e9c2795c77b1142258a7d4a2d5f103315cf2bb11210a1da55ef9209541",
+    "backend/apps/accounts/tests_review.py": "b3820041d2a2f570dbb924a5e51ea5e4acf3d1d098000b1b7dfd55056445429e",
+    "backend/apps/accounts/tests_review_closure.py": "3fabeb071cb29f35ccb9b0958c18e4c8d709dda106bd8dda1e101b38b1f02955",
+    "backend/apps/accounts/tests_review_portals.py": "cefb3f5ff3b0deed9e853bb5fefecf39f08219fcd7b862a498905ca101a6e98b",
+    "backend/apps/accounts/tokens.py": "7f0c45dc3e400fb542895e01d4a1881209efcb32b66813e985283577ce60a72d",
+    "backend/apps/accounts/urls.py": "06d643140317562fd470219b8886b7161b4937be422fbed11c6685fa92a5ed78",
+    "backend/apps/accounts/validators/__init__.py": "468a62c6c82051ee2bc709521294a7d8709b31d9416a66f20df9c4be210ce1d8",
+    "backend/apps/accounts/validators/image.py": "64cef3875a37da0811cc2c8cfe6e903350ffe02ca4f70e0a41d87c465340db85",
+    "backend/apps/accounts/validators/user.py": "e5c03e682048e2895a64fa05009c80116ac9d99196a99267307d9c1be34c04bd",
+    "backend/apps/accounts/views.py": "15166462eec8aa18be40f934c9cd576a4bb45e8e6d7edd8c1b4557596f1657d7",
+    "backend/apps/assistant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/accounting.py": "2dfa61d27c06a948461d85da07c9a2685a943526e0135ebb41a77b5a164b6d36",
+    "backend/apps/assistant/adapter.py": "e835f1045d315229d5b45d9f388bdb3450900580e43426e5ac08fdad535715a5",
+    "backend/apps/assistant/context.py": "359a93a85439c6fc50eea8985daa5cd3e94029646916395572f14d78c6a5c94f",
+    "backend/apps/assistant/identity.py": "2f71138ec5106be3ea5b027c34ec0d630e532d9aa0fc20e8dd6c8ebb149e4449",
+    "backend/apps/assistant/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/management/commands/purge_assistant_data.py": "0d6ee38e61617efd2ecd570043a6444414b64632516c38010673a76d2a5473cf",
+    "backend/apps/assistant/migrations/0001_initial.py": "e34ae5d3cd79f2c927e531895111bddad7fb18ff443248598183fc9533e3f2b3",
+    "backend/apps/assistant/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assistant/models.py": "6b220f48e031ca1710a9f6e8e8d4f9c2c673a8bc6203e448ff17bfd28490d0b0",
+    "backend/apps/assistant/monitoring.py": "0db8b69efcd79af3ae54be8b033c5718bcd306298afb66cb13c8e0fd608a6566",
+    "backend/apps/assistant/retention.py": "fcfb81f3a567f0252fe5529cdbb17cfbb1b318d670ed5ee74038b8f0038838e3",
+    "backend/apps/assistant/serializers.py": "2bed99372e7c249e8064cc9208bf272188af4a692c9e612f93989690d2c877a1",
+    "backend/apps/assistant/services.py": "4636c855570ce14ff58dc924d7e10a9a6beb03554afff288012f8adb64d5075b",
+    "backend/apps/assistant/tasks.py": "ba2c6802d340b64ef5fc98bb07ecfdf090d08cab7eecb2c9be50b87a5a58279f",
+    "backend/apps/assistant/test_accounting.py": "5724fb286bd872459c43c9b46aa9b445cb9cd0b7075a3f9cf13ca8a485c4be8e",
+    "backend/apps/assistant/test_concurrency.py": "ba131d980e427cc7b91674e3489cf321eb335c7d1315cc88699e7c0e85c38acf",
+    "backend/apps/assistant/test_privacy.py": "b03146eb36525278397a4c6482d0f53de0a0040cfcf109997a34762579ee4b7a",
+    "backend/apps/assistant/tests.py": "9e09175d5357c2dcfadaac7f8acee52729a0195db6122e2cf930519341b1a322",
+    "backend/apps/assistant/tools.py": "04090aa246e1570eca467a2283306cea3324f30a59bb78455ad97eb466b9db79",
+    "backend/apps/assistant/urls.py": "c4ebae1ea5fc2a0d4091b4093b6a25d50597d6dfc2e0251def7fa6c6c2818756",
+    "backend/apps/assistant/views.py": "36876abd30e1a8e35c42427ecfe902871acbeb525f7bf19be6c23465c7bcaae4",
+    "backend/apps/assistant_evaluation/__init__.py": "1db26f8b2dda52808a0e4ba1b27d37258915a22cce262abd761a9409d5e0e44c",
+    "backend/apps/assistant_evaluation/controller.py": "7d55a748737355b801a3d716341b7909101f4d34b5e4030bc9e8a7d2f12cf2da",
+    "backend/apps/assistant_evaluation/exact_coverage.py": "727c226c1bde7b5233a4cb4269c88f7c4395fc3ea179364176eab64b2bf77850",
+    "backend/apps/assistant_evaluation/fixture.py": "2da789d5743e5b6f8a304b67e9e6b593eba3ca1c366e65f9f6d2d6aec53570cc",
+    "backend/apps/assistant_evaluation/invalid_scenarios.py": "ea3aabcafe66812b6d6b99690695dbcff766319dc13e9582ea0d559015e9bffe",
+    "backend/apps/assistant_evaluation/manifest.py": "047ad1004024006dbdb75de74ca8d45aa4e57ac728086af0fba386785c928a36",
+    "backend/apps/assistant_evaluation/oracle.py": "fb0690dab85a72831fde7407980638c24feaf5b2697af1dc5ef0f015bed7503c",
+    "backend/apps/assistant_evaluation/tests.py": "20dfd3ccf495baddcd959ca83295a848878ab1cbae71e202c71e8fce206abd6b",
+    "backend/apps/catalog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/catalog/admin.py": "b90f3abb52092c070f0a8919e8f528309d6d1de92fe2490c2df74c351d483a95",
+    "backend/apps/catalog/content_serializers.py": "e02703f56e3c31f3e5ded1702e7b7e33df01e4eb39333bdf0c162742fe54f3bc",
+    "backend/apps/catalog/content_views.py": "b509ac43f5dd8f4e5a4aeb3eaab3c325428711092e7c9a47d89664fc5853fd01",
+    "backend/apps/catalog/images.py": "8bc614ac0b50efc84e351591eb453a7670b1fc6d7f7484ac87b8022ffa1e4064",
+    "backend/apps/catalog/migrations/0001_initial.py": "210a432bed6d34b51fda6b39f7a04f7a57db033ec92425a521e0aacf8bcff54d",
+    "backend/apps/catalog/migrations/0002_equipmentmodel_requires_pickup_id.py": "1756c70f5ed319d8789d4045602e6dd0cb393690d65a8d4e4f4a744e04753b23",
+    "backend/apps/catalog/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/catalog/models.py": "498c29af0b021173be300b431af4f8d8b8e36fdef42086b5418b02d0994d10be",
+    "backend/apps/catalog/queries.py": "ec3029564e9c404797cdaba2d6392022945b5c8df09f820d4a3bb3ced046f5b4",
+    "backend/apps/catalog/serializers.py": "492773464d5ac353362506ed5cff02dd4c52107762a0d759bd2f5e767b95e3db",
+    "backend/apps/catalog/services.py": "ae67a794b0cbfd59854db7a74c787156bf9a2119ccbf0fdfd2a4f152fea48643",
+    "backend/apps/catalog/staff_serializers.py": "2d42cf99400890379a76da28ba6dc489e6e0476ae89f75e7166f8f399ffe32a9",
+    "backend/apps/catalog/staff_views.py": "674af805f442e4f46d8e27ff107dfecd85571cd31ba0d17defcadcf0a765264c",
+    "backend/apps/catalog/test_concurrency.py": "995bd50a58a83ccbb40e1ae1e59d1dc3ded681b7d138beaa3b87bb0dd30e3fbb",
+    "backend/apps/catalog/tests.py": "45f45b0b38fa1d593e93af992bcde4a9f1e2f4ccc937670a7f92b2e51fbcb96d",
+    "backend/apps/catalog/tests_review.py": "566d434c097ccc3b7a2a5ba67ce1ff8c9e5e26f572b1bc967e7a96d53daf6e22",
+    "backend/apps/catalog/urls.py": "455bc44a25938be1f50379c0b08a090da3c1616b574b9aa729bcb62170a02a41",
+    "backend/apps/catalog/validation.py": "55af5fcfb66506765c052208f1d807007d9134b374a98cb90b38c1c83c4791b2",
+    "backend/apps/catalog/views.py": "0c61b1d1448260fe2bf3ccbebd359faf8dc09a6927cb03654c1824915ad662b1",
+    "backend/apps/files/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/admin.py": "b677357444cf668f9eebe7108b6c479fb30c9c55a7a3710ac682bacb471668f0",
+    "backend/apps/files/apps.py": "0119c9dab8d774adf4ae7e30868cdecff6d6dd775b45cbef1656bae3025bbdc3",
+    "backend/apps/files/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/management/commands/process_pending_files.py": "959dabd504ccf3c5a1838b74815b37c61a7d386ec03dad224c8504e99875637e",
+    "backend/apps/files/migrations/0001_initial.py": "3c7202ba5688bb4f77f82f0fa22f153f4e25e20f939a90c20f526654defc25a1",
+    "backend/apps/files/migrations/0002_alter_fileobject_source_key_and_more.py": "66557245003f314f52caedcfa5bc509c96d185eeee3d45cb083708638b896b78",
+    "backend/apps/files/migrations/0003_alter_fileobject_state.py": "0b89748fe65237a31a71e8e152424ca7145c24a68f1a2f49aff90cdf84a45b3c",
+    "backend/apps/files/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/files/models.py": "7b92a4248b354c2efd2e91ed74ae268f405554638d97dc246703c95a035a2eb1",
+    "backend/apps/files/serializers.py": "58af7d59470d94be82d6744611425b10c444881fb265fc2d7ddf6c687558e52c",
+    "backend/apps/files/services.py": "1be431ef15a14bf98a5696c7d1c24a61ca5523e0e72f839323007428c32ebe5e",
+    "backend/apps/files/storage.py": "d7765f90577723d6f0455c89ecd3fb7443d8914eb45815ad98af7ab9a1b2df7a",
+    "backend/apps/files/tasks.py": "1e84217a97150d31ba00d961d65b5cc2ce4fbbfbee7001bb3978358982470789",
+    "backend/apps/files/tests.py": "1978537855f2dc6f3ff04cc670f87c148a5d29e4ea04b3158ca4a66ce0a74c8f",
+    "backend/apps/files/tests_review.py": "06e962832fd6f22a1bfebe2e0e1ed500f602280ddb4364fafea09ffda4eb3c9b",
+    "backend/apps/files/transfer_images.py": "f48f34af66078e33011cd28aec6f08ab42938c4d137c0957446fda79eebfdd49",
+    "backend/apps/files/urls.py": "b223f1a397900af914eb0e1b0806d3bc38dbdb5c92b7b28cc51183851da74d0d",
+    "backend/apps/files/views.py": "791045e97c53d0f99746564254eb4e0fb138ab25897b61875a06d3312ffc5182",
+    "backend/apps/notifications/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/admin.py": "035ca459e9b54193ca6a8190484cacf539b66ccd087decbfc562da7bed74acbe",
+    "backend/apps/notifications/channels.py": "10641fc82ac8d63b2d3494c523118aa00b04144afaba539494e0d293f4d00c24",
+    "backend/apps/notifications/content.py": "c840ad9646921d221b983fa1abdbf5ab76b5e0550090b3a1296c20e80b196625",
+    "backend/apps/notifications/dispatch.py": "72bd616137dbc1df1886ae60ecb4d2949bba90ba4484a70c0a60ef4e1aa272a2",
+    "backend/apps/notifications/eligibility.py": "ae8a0ddb9884db23d0f65c1a112f85f8c2e9660bb030c4671f5a837bb9e5b179",
+    "backend/apps/notifications/local_provider.py": "92f0196debdcd17705c09bf91ad139c424df30fec4296c032b3bf6e8bd301ed2",
+    "backend/apps/notifications/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/management/commands/scan_deliveries.py": "683b38422be89eef3e3b14652a3ee2576305c02085b6eb2f53f25cf3db1f43d1",
+    "backend/apps/notifications/migrations/0001_initial.py": "0f01ff3b5858c4f9b2e8f97c6d60aaceafa1610ead199420a06f9bc9c5e39c5f",
+    "backend/apps/notifications/migrations/0002_remove_event_unique_resource_event_and_more.py": "dc61bd36481081cb0d7464b3411fc4c5cdfb083e107707651461a4a6e8ea0eba",
+    "backend/apps/notifications/migrations/0003_deliveryattempt_deliveryreconciliation_reminder_and_more.py": "ae7909c5b4f936d8112658f2627d2de95a747a96702e687a73522e58f9aecfbe",
+    "backend/apps/notifications/migrations/0004_securitymessage.py": "352751946182f66fa6b1c7422c478c978b679d0204f7cbb692f15cbb66e91703",
+    "backend/apps/notifications/migrations/0005_notification_notice_unread_recipient_idx.py": "e23b2b96ba80e2ea3b0789d506bbab770a844efecd03cb513fd47779c6487663",
+    "backend/apps/notifications/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/notifications/models.py": "33322818b2eeef64ffa31d500717ca521a452f3e6033afb4c05f16f0abf04f61",
+    "backend/apps/notifications/reminders.py": "250a8cee75902aa1ac23801706202f8626fa96c1f5bf47ce3b3d161f20eda56e",
+    "backend/apps/notifications/review.py": "296b1f17cc6f0607104a7a0861630529b533769b417c1653643a21de1274ee1e",
+    "backend/apps/notifications/review_views.py": "65692d5df84953e8c10a6ebd52ea919599a21d341f4baedf3163f106e5cb3a2a",
+    "backend/apps/notifications/security.py": "65d5d925adfbf1ffb57df018f7fe69bd44811e2be0aba7b22351b2be5354b371",
+    "backend/apps/notifications/serializers.py": "b61d3565c74cd14d319c906e358ea2ad54a918e2de3171d6bd98584fd5a8ce7d",
+    "backend/apps/notifications/services.py": "e9df4ffcc8485018412450dae1c45ac95d3c108892cce418a8b66cf789d74a69",
+    "backend/apps/notifications/tasks.py": "f397fdbef289a5722ef31e99179b6c5e2ea9b34356b35c8159d4eb5b420f67ee",
+    "backend/apps/notifications/test_concurrency.py": "bca4841d87cf9d34d411880823d396de5fabdaf789927d590ce68a9769d7dc51",
+    "backend/apps/notifications/test_migrations.py": "0cdb4a4e420d031c805d8883d741018ff79573139fbb8dd9dfc3fe99c6db40ff",
+    "backend/apps/notifications/test_recovery.py": "0d77993bc44c74916a22fe088630ee6fc552a4589c2cb20f5b32d54022bb350c",
+    "backend/apps/notifications/test_reminders.py": "a0b74e64dc58097e5b41ae02eab3c5e5c171a20cedc60313b74faab69557626f",
+    "backend/apps/notifications/test_security_support.py": "512fcc156ebd2736019bacc9b39fcf8ebcbba4aab0a0444da5d1a134ac502952",
+    "backend/apps/notifications/tests.py": "f5afcfe30f2ad9179af2302ec0e16b586569a62a4885e23290046712fb58d05c",
+    "backend/apps/notifications/tests_review.py": "11ae0474ef0faad29a1663a7a04b3db7adc8c4a13480d8f148c9df8dec89eca3",
+    "backend/apps/notifications/urls.py": "ae951fa42ab01ab8186b8229da9c6b38d51c4d924119343327c5c74d8cefb51e",
+    "backend/apps/notifications/views.py": "999fe37b106076d5b47871144dd1b60394efc4c24323b799baf2c5178de6eb47",
+    "backend/apps/rentals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/admin.py": "8035de61426ae57798e29f92db9d0fdd5928d39e3fc9853d635390e5bf20f4a1",
+    "backend/apps/rentals/availability.py": "3c50f7524e56efbf3cfe02025001e49c60bc147f7ff583c8060db2fd85c8188a",
+    "backend/apps/rentals/booking.py": "b1a0264dc51fc48f46b6ce83c0d20486847156567beae0a01ec70c8c1a29738d",
+    "backend/apps/rentals/booking_fixtures.py": "eb67e0c38976ddd20c9db4447a014ff94080e61a2be44879878864528de50d70",
+    "backend/apps/rentals/booking_serializers.py": "4eb057f4c0c0754ed289bab5f0c06e38cd2ce5b60fc399e0ec739949d73f4c38",
+    "backend/apps/rentals/booking_views.py": "2e198ebae6c8d31e223d69bcfac42abef4e008eca6aeb9360c8a4847c0878395",
+    "backend/apps/rentals/calendar.py": "f7b575e6d7ca81c34604b126587f2147dcd01bbb89ae09e83cbc4019fda727b3",
+    "backend/apps/rentals/cancellation.py": "0c2a495f2cff30b420f4212c2d9cc41778c7b243e60a07cc8a799106cbda7b1f",
+    "backend/apps/rentals/cart.py": "a9a356540a5b3951fb05aff66effa08b72284f4cd45a91573634950cc84785b7",
+    "backend/apps/rentals/cart_cookie.py": "ef14fdcc6d52eefb4a4abbd7d54386c2a7574db5b77693b46aa2627f1e786e3c",
+    "backend/apps/rentals/cart_serializers.py": "c42327909a0143cd398bd9c7efc5fe23e4b2648ec79b6f9f88b74951eb0d4f67",
+    "backend/apps/rentals/cart_views.py": "1c118885524075ba11d221e37494bb806ee849c5368509883c17ae9fbf58cc07",
+    "backend/apps/rentals/change_plan.py": "f3fbce655a6fd081f7d4f235e625faf377df82023ecdf5018f6d114c3d0b7cfd",
+    "backend/apps/rentals/change_serializers.py": "4732c282723ed9d8e65a0a53281b727d1db7f72f26408e8885c63a8785f3ef91",
+    "backend/apps/rentals/change_views.py": "89f9a973d45fde19b65f630a7714b3c598bb735b9b8537039c9d0bfbf73f988a",
+    "backend/apps/rentals/changes.py": "ad315717804481b691c1c79fb4a0690733bcdb215e1f528ebba206f9225aef35",
+    "backend/apps/rentals/closures.py": "b88aa856d3096fcfccdb6065c465d0722bb1e471ba4ca2d4b89bd8bd2ead3281",
+    "backend/apps/rentals/copy_booking.py": "4e16dd4a228b2a73608a89b74fa15fbad3f92b0a3fd491f008cadd873b3ba5f6",
+    "backend/apps/rentals/extension.py": "5dc37902015aadf3d2e05f9944dac697ebbb610691d7a8e06a2cddb6cf9453db",
+    "backend/apps/rentals/inspection_photos.py": "8f298118bd109e2715ad79d477e5d95d88442fd3e46f577e4b13f9d8faea3028",
+    "backend/apps/rentals/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/management/commands/publish_demo_calendar.py": "183ba5a617044b5a751d62f3d758bed6fd4d610d7666bffe60dc85f52e31fe09",
+    "backend/apps/rentals/migrations/0001_initial.py": "d5d63c5ae1253aaa1163cbaa51a26ca3f885bb0fe939715e92cf35ebc9e32715",
+    "backend/apps/rentals/migrations/0002_capacity_foundation.py": "aefada6461badbb17235d635366e3f72de3cf2006ed82da509ed976dbf462e66",
+    "backend/apps/rentals/migrations/0003_carts_and_quotes.py": "b7204ab4a67bb1822702e78559d8e3b8b9233844b6000730a69fe3bb48242aa7",
+    "backend/apps/rentals/migrations/0004_booking_confirmation.py": "8a299be7a911933c30c502fb2435f7c4ca2042b90f6d4c561fa9a16310b0f692",
+    "backend/apps/rentals/migrations/0005_bookingchange_booking_no_show_at_and_more.py": "f12ad5060a73d8e3f56c601aef6f719d8ba06e07a5221d3c2620518fdfb25649",
+    "backend/apps/rentals/migrations/0006_emergencyclosure_inspection_inspectionphoto_and_more.py": "1539d5f2b86201d4984552cef050ab09c345a981cd3890ea47f6f7dc83144fb9",
+    "backend/apps/rentals/migrations/0007_inspection_unit_condition_version_and_more.py": "eba15afd5a756cb05d9c73deaf20c6b77b50745f3b0327d82bbfa27a697aaffd",
+    "backend/apps/rentals/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/rentals/models.py": "6bcc980423f9bd49a30023327d79ab4a7dfcec7381d1d67fd87fc29cb44abaa7",
+    "backend/apps/rentals/operation_serializers.py": "e507fcaaf8f7fdc9f7b1726338b1be8d88f3f401557b935f2c58dd7624219d97",
+    "backend/apps/rentals/operation_views.py": "6894d96b43cfe566be30098759707d5c831574587de0f43a91a95aef3d62373b",
+    "backend/apps/rentals/operations.py": "e40fd630798148c6e07a118f95474b0475a62d505e5008d61ed3b92c0483d80b",
+    "backend/apps/rentals/pickup.py": "530790bb1f20788ff54064a39609f071a89a9c4af85eec411612ea1e0c2f9368",
+    "backend/apps/rentals/quotes.py": "2641efcb190e6789eaa404a26741e69c638b6d8139f8c37837bdaa7a134e4242",
+    "backend/apps/rentals/returns.py": "edacb482058acb41d357cdbaac276d15dcf5b071013336e9baa06bcf492c7444",
+    "backend/apps/rentals/serializers.py": "2ddcbf7a9168bf2c4284cb3148332a83159d2118e43bb5b1067179e2ca279149",
+    "backend/apps/rentals/services.py": "77afa431948248d9bdf6568fb484a8b05c43a1d9442da1ddafd3c6b2abd3ffe9",
+    "backend/apps/rentals/tasks.py": "abfae7d0d5cee6c1f8f6ac91a566889a6492033178155708e1efcac13c510f4a",
+    "backend/apps/rentals/test_booking.py": "a90f60de84e18c2575f0e1539553c106f34d5facccef27c8694aa7657b0197af",
+    "backend/apps/rentals/test_cancellation.py": "3b4e53242ee7a20ec7b40eac14485965d2937fc7d94cc18c4f6b7d72e0dcd42a",
+    "backend/apps/rentals/test_capacity.py": "f994bf28e13e13c3052473ca431e842e5e2c21406da26a049f5ea35f458a9c4f",
+    "backend/apps/rentals/test_cart.py": "5725f079c78c8a42edf4bd2cfb6b98178045a96518c29a7d0b6d2ea6334444fa",
+    "backend/apps/rentals/test_changes.py": "ce3082b55fad7191a821a1eacfe93633744870a061ff9eabbc2d3d7ce588cbaf",
+    "backend/apps/rentals/test_operations.py": "7b1e9269de0b155730fb70490bd9a7eaf51a1169f340527d25acbf6f67a33048",
+    "backend/apps/rentals/tests_review.py": "1d958ff452ec32b1920f627b3369f00fcfcad46a403a00d75f1680435fb2d176",
+    "backend/apps/rentals/urls.py": "54a528c34aab68f6425c13e6e787a5d4e142b1d2d7669dbf670b27ddf1fcf286",
+    "backend/apps/rentals/views.py": "1277badeaaca6c4ecf53666ddcd614cdd388de85570ae51b83c52c943e8499a7",
+    "backend/apps/support/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/support/access.py": "877c4e39761e98dbb3bf4474f2cb5116f1c35693e689287327bb764c91233a5f",
+    "backend/apps/support/admin.py": "5f04b10c650292b55b79d87628ba39e7fb5d467c0a43ee94c9c93757b202bc93",
+    "backend/apps/support/attachments.py": "f17120a233778f8d3ae824832f3b4b05fc4bb3c21fc3279ceccc78e41118273e",
+    "backend/apps/support/hours.py": "d7df79f5b58e6bd05abb51172263085c52fe08fd4a41fb561bc0016c1e11ea81",
+    "backend/apps/support/migrations/0001_initial.py": "a0bf5fdec05d796018e204dc6d56b83c3650f9a8a84b25ad49b77335151f3245",
+    "backend/apps/support/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/support/models.py": "4be030264b9565c4a89eb151adc02e1cd8eb2689de7d56e646d1a7006259e472",
+    "backend/apps/support/reads.py": "15509931abc53c372d8d27442d20a7163929129e27c4911f99f82c27b319fff9",
+    "backend/apps/support/retention.py": "5e8614427899afec3003b176d203d6c6c71421b63df1e69cdb26f532584d3b93",
+    "backend/apps/support/serializers.py": "3742a789259361230b2933191b2eb040f73d944329d5904d55307f7373ff9213",
+    "backend/apps/support/services.py": "686a7c2620712f1da5dbc3cf212f136bfeb03673c9e53b60b7c86befcfa89565",
+    "backend/apps/support/test_concurrency.py": "bccf7bd8dee3220be7b3a867ace4e12e113dd4d38fbc77bf201c0c3fa4593b3b",
+    "backend/apps/support/tests.py": "9ed677fd658b51a8e9ca2e1a8c39821a6ad9a83061fe289c81b7f2d8432cbb00",
+    "backend/apps/support/tests_review.py": "2f669c3224137eb6fad81d26add62f6042faa6d923f6044331c6764d03e41bb0",
+    "backend/apps/support/urls.py": "1d7a64b1934869ed3f506ddc452f7308d9d5d775e86595dec740e5d6af25241f",
+    "backend/apps/support/views.py": "d9056000b26588c83aa2fd9449fedb05f0a3dc0dadaf04b8e758f8d977be1393",
+    "backend/apps/wallet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/wallet/admin.py": "f2fee0eb3381382f53da8f8bd38087d6b3fe69bc3849892e4a8a5c229a79dd1e",
+    "backend/apps/wallet/booking_adjustments.py": "c36f20748ac4892bdc48b2b99b8a29f874c95bbf01f756e4272c9fab65a1ad4b",
+    "backend/apps/wallet/ledger.py": "f12905e1de8319fcf788f5394c7d24a0644c0aa6842ba3557ef2e482984e5463",
+    "backend/apps/wallet/migrations/0001_initial.py": "5374d4bcae49465cd355f6ac2144117826536f8734442a3356fcd44103890f04",
+    "backend/apps/wallet/migrations/0002_fundallocation_segment_alter_ledgerentry_kind.py": "86c735ce3ca913290505c17b285c342fb9c5f97b13ee7ea819b97fc09445c130",
+    "backend/apps/wallet/migrations/0003_alter_ledgerentry_actor_alter_ledgerentry_kind.py": "0a64318cdc95f448e3dab608f6d981fe73a1f8c5a76ca03f91d5cbc657f2428a",
+    "backend/apps/wallet/migrations/0004_dispute_alter_ledgerentry_kind_settlementcase_and_more.py": "a39a49d2e96f3686d4604989534a35ad24ed7e9d8e1c26560ba7973fa497587d",
+    "backend/apps/wallet/migrations/0005_alter_ledgerentry_kind_fundingpayee_and_more.py": "f501cd7557c12c51a3a6d4eee5b7a69f12f46017c857695b5517c6214c57753f",
+    "backend/apps/wallet/migrations/0006_refunddestination_available.py": "9f3e7ff40041bc82e02cfa7d143e12c5e7e91692825fb0d888eb1a3f9544c6bc",
+    "backend/apps/wallet/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/wallet/models.py": "d0793dfdad110305c92d1657ec2d27180249cf6971fd4ca5e134138ca411cb8c",
+    "backend/apps/wallet/refund_destinations.py": "c0b74c89ae56d64ababe66b04fd6696fe78f506d2ab03cdd2b8c014c56f9994a",
+    "backend/apps/wallet/refund_fixtures.py": "b494c1a6dac15ffdf6fd4ef3263289f10fd43c03352f0d759260be386d9df5fc",
+    "backend/apps/wallet/refund_models.py": "4d560a6db87fc1b01f1d50b361a9d9f4ac538064c720893468f632ddef5e2072",
+    "backend/apps/wallet/refund_money.py": "fe9e68c87c91a892e8743d55e992771038b08a0950d70fb3d56fe107ca15084b",
+    "backend/apps/wallet/refund_processing.py": "aabd94b5983864a26e4671acb0ad29d3ecabb984d943669a0e84921f8407bc9c",
+    "backend/apps/wallet/refund_retention.py": "2e10587e079d10a2bf7029e7620f8596c847fdc5d78847c8e3848a7c7264ce48",
+    "backend/apps/wallet/refund_serializers.py": "2a10b168b4d89a7f8607d3c7a28481b1acc05873a1eb4463ac738890ac60bcd7",
+    "backend/apps/wallet/refund_views.py": "e044e8b8c49538c324b1d4a799f89da96d1f4ac6d5bad751b33ac0bea5d1b49b",
+    "backend/apps/wallet/refunds.py": "0a71885c0ed5f5160d7de98006b5672fc305e34b6959d12529afe4a8610e5773",
+    "backend/apps/wallet/serializers.py": "0e9c69ffad1559006b581168d1dc35db929d4b2a622103f8362fde5daa5209b7",
+    "backend/apps/wallet/services.py": "899165d061eac620df676248f78372f7a3a3f53cc0490f7eef56170655919524",
+    "backend/apps/wallet/settlement_calculation.py": "7271e57ba9daf9f4eb2354004b4a2df1b61e29bae99ba879e3ab3d9fed66b3af",
+    "backend/apps/wallet/settlement_fixtures.py": "a4e7cfd681280bb6e6cba6928876e383652452133612b3c6787db7baf3a480cf",
+    "backend/apps/wallet/settlement_models.py": "a5e51b65775b16a2e49fb99305150bc62d073dfca4782954f2c423453a926b35",
+    "backend/apps/wallet/settlement_money.py": "bc3d7fc3adf5654fe381483d7c36e4579dfb738ef151c8b3635e23c5b6ea7dfb",
+    "backend/apps/wallet/settlement_serializers.py": "e7d4f3d3faae3a7913a7c5438b632f385eac060b74cb9e676d9d8ec030b7027f",
+    "backend/apps/wallet/settlement_views.py": "5ddee619d7e0e60cb3870d7b90c27de784769215703120e99aaa1f4d235e1b12",
+    "backend/apps/wallet/settlements.py": "2fa5b2cc6927685b1ad7851790444f538c1a9f18141cca3d379b060abd852a01",
+    "backend/apps/wallet/tasks.py": "f0b769a11c25f6e3006458b01d579bf4c22cefd6eee1f9f73587c8a006aab9df",
+    "backend/apps/wallet/test_concurrency.py": "4c6effdfae83e31edb02e25ce23e32f4bb031f72f088a135388a6b0d3fb63af8",
+    "backend/apps/wallet/test_fixtures.py": "4ab9e9541be74955ca87e4dbe10cdc639ef3e2a3b5da4cc4449e3b9ca6a3abe7",
+    "backend/apps/wallet/test_refund_concurrency.py": "30b8115adb1a44806e7e98eb388e9c801459539557d4d8b22f44d3cd41c6c45f",
+    "backend/apps/wallet/test_refunds.py": "d49e01b6ae4a8f3ab373263fe24b76cc9a5ae3f8ceb3d29ba560791c9b341160",
+    "backend/apps/wallet/test_settlement_concurrency.py": "85461e00356bf2733880d91adbd944ac18c4540022534bc15b8642a81c5cf776",
+    "backend/apps/wallet/test_settlements.py": "2e597daf7ce9c4696a8834813ea347fe0ddad75e6d732cfa0af6f3dbc3da91ae",
+    "backend/apps/wallet/tests.py": "1dbfa621dcda8fe4b012f1bebc50ab9acb46e6aaca890c0e5faec39d55d70b03",
+    "backend/apps/wallet/tests_review.py": "8b2e068c4f35a7258335abf556f311bb1c76e2fc33a5e848ae4f00ecbdf328be",
+    "backend/apps/wallet/tests_review_refunds.py": "fbc12d4425ffbea80e90398ebe984ffb7548505c24ca028d4df8a1e81a17cc23",
+    "backend/apps/wallet/tests_review_settlements.py": "8f6b5c163f11204deee8759d30c8493bc194a4be3db0f7f4429e1ff883623e61",
+    "backend/apps/wallet/urls.py": "ddac518de173e94a6097f30a35fd8a07d0c993c76391bcc4a7fbda38c9bdc341",
+    "backend/apps/wallet/views.py": "301a1a4198cc91afdb7339abd2429c87020df3db389709da4dfe2ca16d4dc755",
+    "backend/config/__init__.py": "8974a9c493587f508e73f358876ade4f3ab0369012b29ffb14280dbe30f721ce",
+    "backend/config/asgi.py": "78a4797b691eb64187e8a7c52081b557ee4dd535989c3fd0973b447d2b3ffdfa",
+    "backend/config/celery.py": "5c7dd14fc4d8c1fdf5995efbdf4a7520fa8c50e486dc77959d83c92da5f24cb0",
+    "backend/config/exceptions.py": "cdc62500a92dfb57b906e6d37d1f51bcf43d6dc038b5d854ba4c6707d0e45323",
+    "backend/config/health.py": "8551e6838b6f5c51c60d7e4d90456b2a285099a255e640e549c273689bbfcfa9",
+    "backend/config/languages.py": "4629732d0e014c07a7288fa3dd3f4701dee376d0ccd934dad82d933b63c65db7",
+    "backend/config/middleware.py": "155f9f9eda7f1a1ad56329a923a7a2e47780645fba1fea6e6f78b3cfd8d04e32",
+    "backend/config/readiness.py": "afdb4ed723b273e3a5a048ed6fb56c058b85883480d77a17ac8aae3a2bb62ac5",
+    "backend/config/settings.py": "22e0e4ec11a27baf9dd72bb80abfd90248f89ed1fd10f86be47a2c9a64cf641b",
+    "backend/config/spa.py": "a963e1e2d0035f473062a3036cb4fa02808182abeed9c38b094a0ab010b756ea",
+    "backend/config/storage.py": "587938e6f78b08e74b689c26380a52ed5bdd57805a673dff8669a7ae49ea9b7e",
+    "backend/config/test_private_monitoring.py": "c2bb23b2b022fdc46cd9a7b4801b6049d3ff6de5921794501e0f6d30a6a3695f",
+    "backend/config/tests.py": "d6c0ddbb174b1e2783c475eb3c176c26cd1745e04892cfea7c98843b2b2cfec2",
+    "backend/config/urls.py": "b80aae1ccc225a0f157a5e6ffeb42829593e9c88c48245eb094f05441106786b",
+    "backend/config/wsgi.py": "667c2d05bffee6ee469d0c124b3c60b43a63471ac9aaabe68945c2b9b02425db",
+    "backend/scripts/verify_slice12.py": "7fd99eea058a74cadeed35dfb363c7c13be4b9867d438836d13ab86c3967e41d",
+    "postman/Rentiva-local.postman_environment.json": "f52bfd9647897b9af7200309d45dc640666691d4b836962e301b43919f32b572",
+    "postman/Rentiva.postman_collection.json": "1dcca181e4a4e33c73b75df725a6f183681208b5b8f59a4c1ec4054196096dce"
+  },
+  "service_logs": {
+    "web": "runtime-web.txt",
+    "worker": "runtime-worker.txt",
+    "nginx-error": "runtime-nginx-error.txt"
+  },
+  "disposable_database_removed": true,
+  "load_average_end": [
+    1.5771484375,
+    2.0380859375,
+    1.8359375
+  ],
+  "finished_at_utc": "2026-11-26T10:48:17.100522+00:00"
+}

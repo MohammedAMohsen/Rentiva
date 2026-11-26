@@ -3,6 +3,23 @@
 Slice13 completes the read surface. OpenAPI is [openapi.yaml](openapi.yaml);
 Postman and each `SLICE-XX-LOCAL.md` give executable flows. These contracts do not
 implement a browser, Service Worker, PWA installation, RTL layout or launch.
+The current [handoff draft](HANDOFF.md) consolidates app/API/config pointers and
+06/07 obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend
+C3/C4 verification and the independent final verdict are PASS; the later D
+delivery remains explicitly deferred and stage05 is not yet closed.
+The current implementer measurement summary records99 passed local targets;
+see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
+
+## Approved design prerequisite
+
+The current [reference workflow](/home/mohammed/MyFiles/Rentiva/README.md#طريقة-العمل)
+places05-ux-ui between Backend and06. Identity/UX/UI is decided there;06 starts
+only after section00 approval and explicit owner assignment, and implements only
+green approved sections from their immutable `05-ux-ui/releases/<section>/vN/`
+package, with approval/version/checksum verification. `working/` and unapproved
+candidates are not implementation sources. The [handoff](HANDOFF.md#design-and-implementation-order)
+links the design contract and Backend-needs register. These API contracts remain
+the data/behavior basis; they authorize neither design nor frontend work.
 
 ## Portal data
 
@@ -94,7 +111,9 @@ fallback, tested separately. The deterministic assistant's synthetic semantic
 content remains governed by S12; language handling does not prove real model quality.
 
 Amounts remain decimal integer **strings** in minor units, with currency and
-exponent. Bookings/quotes retain their saved metadata and agreements. Instants
+exponent. This includes public catalog and staff price-version outputs. Send price
+amounts as strings; legacy numeric staff price input remains accepted with the
+existing0..2147483647 bounds. Bookings/quotes retain their saved metadata and agreements. Instants
 are ISO8601 with timezone; local dates remain YYYY-MM-DD with the headquarters
 IANA zone. Render mixed-script model names/IDs/numbers with bidi isolation in06.
 

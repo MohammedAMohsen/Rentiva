@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-26",
+  "finished_at_utc": "2026-11-26T10:19:10.217606+00:00",
+  "status": "14-C3a partial; C3 NOT passed; STOP before a third blind07 attempt",
+  "actor": "implementer; not an independent review",
+  "baseline": "6ca28fcd67caef4b67f2254e50e16e62c7c9f710",
+  "source_manifest": "checkpoint-source-sha256.json",
+  "source_files": 342,
+  "entry_C2_files": 340,
+  "entry_C2_all_matched": true,
+  "changed_C2_sources": [
+    "backend/scripts/verify_slice07.py: benchmark-only ANALYZE of fresh bulk fixture"
+  ],
+  "new_sources": [
+    "backend/scripts/benchmark_backend.py",
+    "backend/scripts/benchmark_slice14.py"
+  ],
+  "source_continuity": {
+    "each_attempt_stable": true,
+    "between_attempts_changed": [
+      "backend/scripts/verify_slice07.py"
+    ],
+    "between_attempts_added": [
+      "backend/scripts/benchmark_slice14.py"
+    ]
+  },
+  "query_tests_per_mode": 14,
+  "query_modes": [
+    "AxesFalse",
+    "AxesTrue"
+  ],
+  "attempts_repeating_queries": 2,
+  "query_skips": 0,
+  "accepted_measured_slices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "accepted_p95_measurements": 36,
+  "measurement_summary": "measurement-summary.json",
+  "failed_performance_attempts": [
+    {
+      "path": "attempt-01/slice07/runtime.json",
+      "staff_today_c1_p95_ms": 195.8,
+      "staff_today_c5_p95_ms": 468.5,
+      "target_ms": 400
+    },
+    {
+      "path": "attempt-02/slice07/runtime.json",
+      "staff_today_c1_p95_ms": 174.0,
+      "staff_today_c5_p95_ms": 447.73,
+      "target_ms": 400
+    }
+  ],
+  "diagnosis": "operations-diagnosis.json",
+  "open_defect": "Staff today C5 exceeds400ms; statistics repair reduced SQL cost but did not resolve actual authenticated Gunicorn p95. Full cause unresolved.",
+  "diagnostic_scope": "Same four forced-auth request queries, one before/after ANALYZE; not a p95 or full authenticated HTTP decomposition. No JIT in observed plans.",
+  "first_diagnostic_failure": "operations-profile/runtime.json omitted pre-existing isolated photo flag; preserved; corrected operations-profile-02 passed64 functional checks",
+  "no_third_blind_retry": true,
+  "stop_reference": "/home/mohammed/MyFiles/Rentiva/05-backend/BACKEND-PROMPT.md:374 (stop after two serious attempts while cause remains unresolved), plus owner bounded-session instruction",
+  "later_measurements_08_to_13_executed": false,
+  "supplemental_avatar_and_settlement_runtime_executed": false,
+  "supplemental_status": "Prepared source; Ruff/two CLI guards only; no runtime/pipeline/p95 acceptance",
+  "guard_checks": 5,
+  "cleanup": "cleanup.json",
+  "runtime_log_audit": "runtime-log-audit.json",
+  "prior_full_gate": "C1 actual633 tests/mode and1436 journeys; not repeated or relabeled as C3",
+  "next": "Light restart: read current progress/plan/report/architecture changes, Git and342 hashes. Profile actual authenticated07 Gunicorn SQL/serialization/worker-queue cost, establish root cause and fix without relaxing400ms/security; remeasure07 then08\u201313 and supplement. Reassess source-change rechecks, preserve failures and do not blindly rerun01\u201306/C1/reference audit.",
+  "remaining_sections": 3,
+  "remaining": [
+    "Unfinished14-C3 performance/query acceptance",
+    "14-C4 fresh independent whole-system review, fixes and appropriate rechecks",
+    "14-D final reports/scoped commit/push/CI/Backend delivery"
+  ],
+  "new_owner_decision_blocker": null,
+  "domain_api_dependency_migration_or_policy_changes": false,
+  "stage05_complete": false,
+  "stage06_started": false,
+  "final_marker_created": false,
+  "commit_push_or_new_ci": false,
+  "real_assistant": "Required after06 completion and before07 final documentation/readiness, with later provider/model/settings/cost approval, real integration/evaluation and owner website review."
+}

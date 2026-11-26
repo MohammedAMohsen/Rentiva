@@ -1,0 +1,76 @@
+{
+  "all_passed": true,
+  "checks": 1436,
+  "journeys": [
+    {
+      "slice": 1,
+      "checks": 25,
+      "database_removed": true
+    },
+    {
+      "slice": 2,
+      "checks": 68,
+      "database_removed": true
+    },
+    {
+      "slice": 3,
+      "checks": 39,
+      "database_removed": true
+    },
+    {
+      "slice": 4,
+      "checks": 65,
+      "database_removed": true
+    },
+    {
+      "slice": 5,
+      "checks": 76,
+      "database_removed": true
+    },
+    {
+      "slice": 6,
+      "checks": 45,
+      "database_removed": true
+    },
+    {
+      "slice": 7,
+      "checks": 64,
+      "database_removed": true
+    },
+    {
+      "slice": 8,
+      "checks": 65,
+      "database_removed": true
+    },
+    {
+      "slice": 9,
+      "checks": 153,
+      "database_removed": true
+    },
+    {
+      "slice": 10,
+      "checks": 93,
+      "database_removed": true
+    },
+    {
+      "slice": 11,
+      "checks": 106,
+      "database_removed": true
+    },
+    {
+      "slice": 12,
+      "checks": 110,
+      "database_removed": true
+    },
+    {
+      "slice": 13,
+      "checks": 97,
+      "database_removed": true
+    },
+    {
+      "slice": 14,
+      "checks": 430,
+      "database_removed": true
+    }
+  ]
+}

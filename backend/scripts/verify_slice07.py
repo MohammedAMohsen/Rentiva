@@ -141,6 +141,7 @@ def verify_late_worker(revision, check):
 
 
 def benchmark(port, ops, finance, revision, report):
+    from django.db import connection
     from rest_framework_simplejwt.tokens import AccessToken
 
     from apps.accounts.models import StaffAccess, User
@@ -159,6 +160,10 @@ def benchmark(port, ops, finance, revision, report):
         historical_bookings=5000,
         ledger_entries=ledger_entries,
     )
+    # Bulk fixture inserts need planner statistics before timed requests.
+    with connection.cursor() as cursor:
+        cursor.execute("ANALYZE")
+    report["fixture"]["planner_statistics"] = "ANALYZE after bulk history and ledger seed"
     additional = list(User.objects.filter(username__in=["fixture90", "fixture91", "fixture92"]))
     for actor in additional:
         StaffAccess.objects.update_or_create(user=actor, defaults={"grants": ["operations"]})

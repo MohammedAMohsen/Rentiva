@@ -1,0 +1,52 @@
+WARNING 2026-11-24 09:45:23,946 rest_framework_simplejwt Creating token for inactive user: 501. If this is not intentional, consider checking the user's status before calling the `for_user` method.
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice14.py", line 299, in <module>
+    run(
+    ~~~^
+        options.output.resolve(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        scenario_name="slice14",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 569, in run
+    catalog_scenario(proxy_port, web_port, manager, check, report, functional_only)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice14.py", line 264, in scenario
+    complete_journey(proxy_port, manager, owner, variables, check, report)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice14_lifecycle.py", line 444, in complete_journey
+    verify_financial(folders[1], variables, manager, owner, check, report)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice14_lifecycle.py", line 264, in verify_financial
+    step(folder, 14, variables, check)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice14_lifecycle.py", line 55, in step
+    check(label, status, expected["code"])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/scripts/verify_slice01.py", line 441, in check
+    raise AssertionError(f"{name}: expected {expected}, received {actual}")
+AssertionError: Slice 14 B2 14 Verify original synthetic payer destination: expected 200, received 400
+Exception ignored while calling deallocator <function AsyncResult.__del__ at 0x7ea06d92e4b0>:
+Traceback (most recent call last):
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/result.py", line 419, in __del__
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 285, in remove_pending_result
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 293, in on_result_fulfilled
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/redis.py", line 171, in cancel_for
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/asynchronous.py", line 352, in reconnect_on_error
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/redis.py", line 121, in _reconnect
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/redis.py", line 413, in ensure
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/kombu/utils/functional.py", line 331, in retry_over_time
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/celery/backends/redis.py", line 114, in _reconnect_pubsub
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3142, in get_connection
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 3217, in make_connection
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 1531, in __init__
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/utils.py", line 258, in wrapper
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/connection.py", line 866, in __init__
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/driver_info.py", line 179, in resolve_driver_info
+  File "<string>", line 6, in __init__
+  File "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/redis/driver_info.py", line 101, in __post_init__
+ImportError: sys.meta_path is None, Python is likely shutting down

@@ -2,6 +2,14 @@
 
 Rental equipment software for one company and headquarters, covering multiple sectors. The backend includes private accounts, staff grants, catalog/inventory, source-backed bookings/wallet/refunds, physical operations, settlements and assigned support with actual-display receipts. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
 
+Stage05 slice14 is in bounded final verification, before frontend. The
+[handoff draft](docs/backend/HANDOFF.md) maps apps/APIs and06/07 obligations;
+[traceability](docs/backend/TRACEABILITY.md) links requirements to tests. Use the
+[verification guide](docs/backend/VERIFICATION.md) for complete local checks and
+the [connected Postman setup](docs/backend/SLICE-14-LOCAL.md#manual-postman-setup)
+for an isolated interactive journey. Final independent acceptance/publication
+remain pending; this is not deployment readiness.
+
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
 **A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next slice still requires the owner's instruction.
@@ -22,6 +30,12 @@ python manage.py runserver
 
 Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`; there is no live mail, payment or AI provider configuration. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
 
+The current reference places `05-ux-ui` after Backend and before06. Identity/UX
+is decided there;06 requires approved section00 and explicit owner assignment,
+then implements only green approved immutable release packages. See the
+[handoff order](docs/backend/HANDOFF.md#design-and-implementation-order).
+This Backend session is authorized through14-C4 only and stops before14-D.
+
 ## Current API contract
 
 Versioned routes start at `/api/v1/`. Private and live API responses are `Cache-Control: no-store`; published images and the explicit public catalog snapshot have revalidation-only public caching. OpenAPI at `/api/schema/` is staff-only outside DEBUG. Browser refresh transport intentionally changed under A-03:
@@ -39,7 +53,7 @@ Versioned routes start at `/api/v1/`. Private and live API responses are `Cache-
 
 Refresh cookie: host-only, HttpOnly, SameSite=Lax, path `/api/v1/auth/`, Secure outside DEBUG. Ordinary private API calls still require `Authorization: Bearer <access>`; the cookie alone grants no profile access. Keep access in frontend memory. After login rotates CSRF, read the new CSRF cookie or bootstrap again. Postman uses its cookie jar and current CSRF header. There is no JSON-refresh fallback. [Django CSRF guidance](https://docs.djangoproject.com/en/6.0/howto/csrf/) supports this header/cookie flow.
 
-Account activation/recovery/email changes retain distinct token purposes, expiry, password proof, revocation and `transaction.on_commit` scheduling. All five messages have Arabic/English subjects, text and escaped HTML, using the private preference or Arabic fallback. Phone completion is required by booking confirmation; it is not SMS verification. Existing account mail enqueueing can still fail after commit when the broker is unavailable; durable domain delivery is stage 05 work.
+Account activation/recovery/email changes retain distinct token purposes, expiry, password proof and revocation. All five messages have Arabic/English subjects, text and escaped HTML, using the private preference or Arabic fallback. Phone completion is required by booking confirmation; it is not SMS verification. Slice11 persists security delivery intents with account mutations and recovers them through the independent PostgreSQL scanner; broker failure does not authorize blind resend of an unknown attempt.
 
 ## Readiness and private storage
 
@@ -66,7 +80,7 @@ python manage.py spectacular --validate --fail-on-warn --file /tmp/rentiva-opena
 pip-audit -r requirements.txt
 ```
 
-Keep a valid separate private path in the environment for production-setting checks. Audit has no vulnerability exclusions. Both Axes modes are required. Shell syntax checks do not establish deployment or real Redis-outage behavior.
+Keep a valid separate private path in the environment for production-setting checks. Audit has no vulnerability exclusions. Both Axes modes are required. Shell syntax checks do not establish deployment or real Redis-outage behavior. The [verification runner](docs/backend/VERIFICATION.md) repeats these checks and all functional journeys with sealed local evidence.
 
 [Deployment examples](DEPLOY.md) and `deploy/` use `rentiva.example.invalid`. They are preparation templates: `deploy.sh` still has inherited health/rollback behavior that can roll back code on Redis failure, exit early on a failed service check and leave migrations applied. It also expects the unbuilt frontend. Stage 07 must separate ready/dependency checks, preserve proxy headers, bound/validate responses, verify rollback/schema compatibility and rehearse A17. Nothing has been deployed.
 
@@ -257,3 +271,16 @@ files. Other API JSON remains no-store. Account language precedes guest header
 and configured fallback. [Frontend contract](docs/backend/FRONTEND-CONTRACT.md)
 records cache exclusions, money/timezone, state actions and06 browser obligations.
 [Local/Postman guide](docs/backend/SLICE-13-LOCAL.md), [report](docs/backend/reports/slice-13.md).
+
+## Stage05 slice14 — bounded final verification in progress
+
+The owner accepted13 and authorized14 in small checkpoints.14-A/B add the
+connected guest-to-booking-to-return/claim/refund/support Postman journey and
+actual isolated Redis recovery; [local guide](docs/backend/SLICE-14-LOCAL.md) and
+[partial report](docs/backend/reports/slice-14.md).14-C1 passed the full local gate
+and01–14 functional journeys;14-C2 supplies the reference/contract/manual audit.
+C3 measurements passed99 targets; the independent whole-system execution passed
+635 tests per Axes mode,1436 journey assertions and99 targets on342 stable hashes.
+C4 final independent handoff audit/verdict is PASS; D publication remains deferred.
+Backend is not yet closed;05-ux-ui/stage06 have not started. Real assistant
+activation remains after06 and before07 final documentation/readiness approval.

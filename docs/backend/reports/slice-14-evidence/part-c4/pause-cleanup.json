@@ -1,0 +1,7 @@
+{
+  "checked_at_utc": "2026-11-26T11:32:26.362351+00:00",
+  "remaining_verification_databases": [],
+  "remaining_verification_directories": [],
+  "all_removed": true,
+  "scope": "Read-only shutdown confirmation; no production or unrelated services touched."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "not acceptance",
+  "reason": "staff today C5 p95 still exceeded400ms after fixture ANALYZE",
+  "measurements": [
+    {
+      "route": "staff today",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 142.66,
+      "p95_ms": 174.0,
+      "target_p95_ms": 400
+    },
+    {
+      "route": "staff today",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 352.13,
+      "p95_ms": 447.73,
+      "target_p95_ms": 400
+    }
+  ],
+  "disposable_database_removed": true,
+  "source_stable": true,
+  "next": "STOP before third performance attempt; instrument actual authenticated Gunicorn request/query/serialization/queue cost. No approved target/throttle/product change."
+}

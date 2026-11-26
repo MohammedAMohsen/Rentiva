@@ -236,3 +236,74 @@ account language before DRF field validation; scoped middleware translates stati
 errors and restores request language. Money/private resources retain no-store;
 only the explicit anonymous snapshot joins published images in the public cache
 allowlist. No dependency, migration, provider, frontend or deployment was added.
+
+## Stage05 slice14-A — connected booking verification checkpoint
+
+Added a43-request connected Postman journey and disposable HTTP/worker verifier
+from guest choices through registration, explicit merge, synthetic source-backed
+funding and avatar-free organization booking. The shared curl helper accepts an
+optional cookie jar; existing callers keep their prior behavior. Added the
+functional checkpoint to CI configuration. No production domain behavior,
+dependency or migration changed. Remaining lifecycle, final full-system review
+and Backend handoff are pending; no stage06 work or successful-slice publication
+has occurred for this partial checkpoint.
+
+## Stage05 slice14-B — connected lifecycle and recovery verification
+
+Extended the same14-A customer/booking/source through failed/successful changes,
+handover, partial return/extension, inspection, revised disputes/human settlement,
+unknown/matched refund and linked support/reconnect. The local script stops Redis
+during that original topup approval/booking confirmation and independently
+recovers the two durable notices. Existing policies/services remain unchanged;
+pickup/deadline fixture retiming is confined to a guarded throwaway database.
+CI is configured for the112-request functional journey. Final measurements,
+whole-system gates/review, handoff and publication remain pending14-C/D.
+
+## Stage05 slice14-C1 — reproducible local verification
+
+Added a guarded Python wrapper for the existing ten-command gate and functional
+01–14/oracle/local evaluation, with fresh output directories, a unique disposable
+TEST database, source hashes and redacted command outputs. It does not replace
+independent review or measured performance acceptance. The accepted local run
+passed633 tests per mode and1436 runtime assertions without domain/dependency/
+migration/security changes. Final reference/handoff/performance/review and
+publication remain pending14-C2/C3/C4/D.
+
+## Stage05 slice14-C2 — reference, contracts and manual handoff
+
+Audited the whole idea/architecture/ADRs/Backend protocol, accepted decisions and
+slice01–14 reports. Added a current feature/rule/A1–A17 traceability index and draft
+app/API/configuration handoff with explicit06,07 and after06 real-assistant gates.
+The consolidated Postman guide now has a guarded interactive disposable fixture
+using the existing stack; credentials/images remain private and temporary. It
+passed112 saved requests/367 implementer checks, including actual broker recovery
+and cleanup. Fixed a stale README security-delivery description to match11.
+No API/domain/dependency/migration/security-policy change; full measured and
+independent acceptance/publication remain14-C3/C4/D, before06.
+
+
+## Stage05 slice14-C3a — partial performance evidence
+
+Added guarded orchestration for existing measured01–13 runs and focused query
+checks, plus a prepared (not yet runtime-validated) avatar-write/settlement
+supplement.14 query tests/mode and36 targets01–06 passed.07 staff-today C5 still
+misses400ms in two preserved attempts; a planner-statistics probe led only to
+ANALYZE of that verifier's fresh bulk fixture. Product queries/security/targets
+are unchanged. C3 is incomplete; safe diagnostic stop before a third repeat.
+342 source hashes and clean disposable teardown are saved. Independent review,
+publication and Backend acceptance remain pending;06 is unstarted.
+
+
+## Stage05 slice14-C3/C4 — verified corrections and final independent audit
+
+Completed99 measured targets and full isolated journey evidence. Operations risk
+uses a same-statement guard for empty closure tables, retaining new closure
+visibility. Catalog public/staff money outputs now follow the existing string
+contract, preserving old numeric staff input/model bounds; schema/Postman/tests
+follow. Handoff carries05-ux-ui/approved-release prerequisites and06/07 duties.
+The fresh independent full-system review PASS closes the error/quality findings:
+635 tests per mode,1436 journey assertions,99 targets, manual112/374/runserver
+112/433 and strict audit on342 stable sources. Temporary DNS caching only
+stabilized audit transport; TLS/pins/check scope remain unchanged and prior
+failures are retained. D publication/final reports/CI and later stages remain
+unstarted under the owner's explicit stop.

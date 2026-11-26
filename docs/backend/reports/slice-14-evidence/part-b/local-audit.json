@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-24",
+  "final_source_stable": true,
+  "source_files": 338,
+  "production_apps_config_requirements_unchanged": true,
+  "all_prior_postman_folders_unchanged": true,
+  "new_postman_examples_preserve_requests": true,
+  "saved_journey_variables_empty": true,
+  "ci_yaml_parses_and_runs_lifecycle_mode": true,
+  "final_service_logs": {
+    "web": {
+      "tracebacks": 130,
+      "exception_classes": {
+        "redis.exceptions.ConnectionError": 44,
+        "django_redis.exceptions.ConnectionInterrupted": 44,
+        "ConnectionRefusedError": 41,
+        "RuntimeError": 1
+      },
+      "http500": 0,
+      "exposed_jwt": false
+    },
+    "worker": {
+      "tracebacks": 8,
+      "exception_classes": {
+        "redis.exceptions.ConnectionError": 6,
+        "ConnectionRefusedError": 2
+      },
+      "http500": 0,
+      "exposed_jwt": false
+    },
+    "nginx-error": {
+      "tracebacks": 0,
+      "exception_classes": {},
+      "http500": 0,
+      "exposed_jwt": false
+    }
+  },
+  "log_scope": "Expected Redis/cache connection failures and degraded health during deliberate outage; no HTTP500 or exposed JWT. Inactive-token warning is intentional.",
+  "booking_mode_regression_checks": 176,
+  "remaining": [
+    "14-C full regression/gates/performance/traceability/independent review and final handoff",
+    "14-D successful-slice publication/CI"
+  ],
+  "stage05_complete": false,
+  "stage06_started": false
+}

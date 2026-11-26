@@ -1,0 +1,34 @@
+[2026-11-26 13:01:55 +0200] [61084] [INFO] Starting gunicorn 26.2.0
+[2026-11-26 13:01:55 +0200] [61084] [INFO] Listening at: http://127.0.0.1:39131 (61084)
+[2026-11-26 13:01:55 +0200] [61084] [INFO] Using worker: sync
+[2026-11-26 13:01:55 +0200] [61090] [INFO] Booting worker with pid: 61090
+[2026-11-26 13:01:55 +0200] [61091] [INFO] Booting worker with pid: 61091
+[2026-11-26 13:01:55 +0200] [61092] [INFO] Booting worker with pid: 61092
+[2026-11-26 13:01:55 +0200] [61084] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [26/Nov/2026:11:01:56 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:11:01:56 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:11:01:56 +0000] "POST /api/v1/staff/settlements/ HTTP/1.0" 201 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/ HTTP/1.0" 200 1360 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/revise/ HTTP/1.0" 201 1868 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/decide/ HTTP/1.0" 409 90 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/revisions/9d20d794-7874-4b16-b52d-27550f5faac1/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/revisions/9d20d794-7874-4b16-b52d-27550f5faac1/ HTTP/1.0" 200 2310 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/disputes/ HTTP/1.0" 201 303 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/settlements/operations/slice08-publish-s2/?action=publish HTTP/1.0" 200 174 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/decide/ HTTP/1.0" 409 101 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/files/631445d8-70c7-451d-9958-e543cb13d7a3/inspection-reference/ HTTP/1.0" 200 275 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/files/631445d8-70c7-451d-9958-e543cb13d7a3/inspection-download/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "GET /api/v1/files/631445d8-70c7-451d-9958-e543cb13d7a3/inspection-reference/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:57 +0000] "POST /api/v1/staff/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/decide/ HTTP/1.0" 200 250 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:58 +0000] "GET /api/v1/settlements/84f938a2-7a8d-4c68-baf3-f630eea425ba/ HTTP/1.0" 200 3224 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:58 +0000] "GET /api/v1/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:58 +0000] "GET /api/v1/staff/settlements/ HTTP/1.0" 200 625 "-" "curl/8.18.0"
+[2026-11-26 13:01:58 +0200] [61084] [INFO] Handling signal: term
+[2026-11-26 11:01:58 +0000] [61091] [INFO] Worker exiting (pid: 61091)
+[2026-11-26 11:01:58 +0000] [61092] [INFO] Worker exiting (pid: 61092)
+[2026-11-26 11:01:58 +0000] [61090] [INFO] Worker exiting (pid: 61090)
+[2026-11-26 13:01:59 +0200] [61084] [INFO] Shutting down: Master

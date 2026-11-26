@@ -769,6 +769,95 @@ allowlists and domain gates. No new owner policy prerequisite is identified.
 - Carry the slice12 adapter/activation documentation and the [required real-assistant checkpoint](#real-assistant-activation-checkpoint-after-stage-06) into the06/07 handoff: after06 completion, choose/approve provider/model/cost, integrate/test and obtain the owner's website review before07 final documentation/readiness approval. Backend/local fake acceptance does not close this later gate.
 - Read: whole idea and architecture/ADRs, Backend prompt, code style, all decisions and reports. New tools: none planned. Implementer + independent reviewer for the complete system and factual handoff. Stop before 06.
 
+### Slice14 bounded execution — 2026-11-23
+
+The owner accepted13 and authorized14 with the §11 light restart, explicitly
+requiring small completed checkpoints and a stop until they request continuation.
+Entry: clean `main` at `6ca28fcd67caef4b67f2254e50e16e62c7c9f710`; live main
+matched and closing CI45230534079 succeeded. [Start](slice-14-start.json).
+
+| Part | Reviewable outcome and acceptance | Stop |
+|---|---|---|
+|14-A|Connected guest cart → registration/activation → conflicting-cart merge → worker-verified synthetic topup → avatar-free organization booking; Postman, isolation/replay/refusal assertions, local runtime evidence and restart instructions.|After the local checkpoint, before lifecycle continuation.|
+|14-B|Continue the same journey through failed/successful changes, preparation/pickup/extension, partial return/inspection, release/dispute/refund and support/reconnect; include the closed-commercial/AI-unavailable/real Redis outage and recovery variants.|After functional journey and its checks.|
+|14-C|Complete whole-reference/decision/report reading and final traceability, measure performance/query behavior, finalize OpenAPI/config/Postman and 06/07 obligations; full gate and fresh independent whole-system §6.4 review, fixes and rechecks until PASS.|Before final publication if a separate usage checkpoint is needed.|
+|14-D|Only after all acceptance passes: finalize slice14 and FINAL reports, scoped commit/push under continuing authorization, follow CI, verify live ref/clean worktree and deliver Backend.|Before06, unconditionally.|
+
+One implementer owns14-A/B and fixes. A fresh independent reviewer is assigned
+in14-C after the completed journey and draft handoff exist; partial14-A is not an
+independent-review verdict. No extra builders are needed. Final whole-reference
+review remains required even though the pre14 post13 full-system review passed.
+No new tool, provider, product decision, live money or deployment is authorized.
+Do not create `reports/FINAL.md` as a placeholder: the root reference uses its
+existence as the stage-completion marker. Keep partial status in `reports/slice-14.md`.
+
+14-B resumed and locally verified on2026-11-24 at the owner's continuation.
+The31514-A fingerprints matched at entry. Connected final proof passed112 requests/
+430 checks on338 stable source hashes; booking-only regression passed176 checks.
+Same-booking Redis outage/recovery, physical operations, S1/D1/S2/D2 human review,
+unknown/matched refund and support reconnect are included. No domain code/policy
+changed and no independent14 verdict/publication is claimed. Stop before14-C;
+resume from [checkpoint](reports/slice-14-evidence/part-b/checkpoint.json).
+
+14-C is further bounded at the owner's continuing request to avoid usage-limit
+interruptions. The owner authorized continuation on2026-11-24;338 saved14-B hashes
+matched before editing.14-C1 runs the complete current ten-command local gate,
+all01–14 functional journeys and the frozen local oracle/evaluation, with a
+reusable implementer runner and stable-source/cleanup evidence. Stop afterward.
+14-C2 owns the whole-reference/decision/report audit and final traceability/manual/
+OpenAPI/setup handoff;14-C3 owns measured latency/query proof;14-C4 assigns a fresh
+independent whole-system §6.4 reviewer, fixes findings and repeats relevant final
+acceptance until PASS. Do not count14-C1 as an independent review, final-stage
+acceptance or deployment. Only then14-D may finalize/publish the successful slice.
+
+14-C1 completed locally on2026-11-24: all26 commands exit0; ten-command gate with
+633 tests per Axes mode,1436 functional assertions across01–14, oracle10 and7/7
+local evaluation checks.339 source hashes remained identical throughout. Strict
+OpenAPI165 paths/204 operations matches13 semantically; strict audit clean.
+PostgreSQL catalog reads confirmed no gate/journey/evaluation database remains.
+New [runner/guide](VERIFICATION.md) reproduces the existing checks and identifies
+the actor as implementer. Stop before14-C2; final full-reference traceability,
+measured performance, complete handoff and fresh independent review still remain.
+
+14-C2 completed locally on2026-11-24. All339 saved C1 sources still match;
+a new guarded manual Postman helper starts the existing disposable stack and
+supports exact fixture controls without a public API or persistent seeding.
+All112 saved requests/367 implementer checks passed through that manual setup;
+credentials/files/database were removed. Whole reference/accepted-decision/report
+audit, [feature/rule/A1–A17 index](TRACEABILITY.md), [handoff draft](HANDOFF.md),
+manual guide and actual schema/API pointers are current. No new product decision,
+API, dependency or migration. C3 performance, C4 independent full-system review
+and D final report/publication remain: **three main sections**. Stop before C3;
+resume with340 saved source fingerprints, not repeated full-reference reading.
+
+
+14-C3a resumed2026-11-26 and stops **without performance acceptance**. All340 C2
+hashes matched at entry.14 focused query tests/mode passed in both attempts;
+01–06 passed36 measured targets.07 staff-today C5 missed400ms at468.5ms; a single
+EXPLAIN before/after ANALYZE showed lower SQL cost with four unchanged queries,
+but the measured repeat still missed at447.73ms.07's harness now ANALYZEs only
+its fresh bulk fixture; no app/index/cache/JIT/throttle/target change. No third
+blind retry: Backend §8.1 requires a stop while the full cause is unresolved.
+All failures and the first misconfigured photo-flag diagnostic are preserved.
+08–13 and the new supplemental avatar/settlement runner remain unexecuted.
+[Checkpoint](reports/slice-14-evidence/part-c3/checkpoint.json):342 source hashes,
+all disposable DB/scratch paths removed, CLI guards/Ruff pass. Next bounded unit:
+profile actual authenticated Gunicorn request/query/serialization/queue cost,
+resolve07, then finish C3 measurements. Do not count partial evidence as C3 PASS.
+Three sections remain: unfinished C3, independent C4/fixes, D publication/delivery.
+
+
+Latest continuation2026-11-26: owner explicitly authorizes completing C3 and C4,
+then **STOP before D** (no FINAL/commit/push/publication/06). One fresh independent
+reviewer with `fork_turns=none` audits the whole system; an initial all-context
+invocation declined independence and did no review work. No extra builders.
+Authenticated HTTP profiling and EXPLAIN identified repeated closure subplans;
+a same-statement Exists guard preserves snapshot semantics and has a regression
+for new pickup/return closures. IndependentR14-01 repairs catalog money output
+strings to match the existing contract, with schema/Postman and bounds/tests.
+39 affected tests/mode pass. Attempt04 measures02,03,07–13; previous unaltered
+01/04/05/06 measurements remain scoped evidence. Final C3/C4 acceptance pending.
+
 ## Acceptance trace
 
 The original [traceability matrices](/home/mohammed/MyFiles/Rentiva/03-architecture/output/16-traceability.md) remain authoritative. These entries allocate proof; current verified status and remaining boundaries are recorded in PROGRESS.md, including the post-09 periodic review.
@@ -817,7 +906,7 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. [Publication](PUBLICATION.md#slice-11-current-session). The subsequent local-only12 start/resumption is recorded below. |
 | 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Published code `c4cfb7b`; CI44913563470 passed605/mode,903 journeys and local evaluation. Documentation-only closing ref/CI checked at delivery; stop before13 for owner review. External provider untested. |
 | 13 | [slice-13-start.json](slice-13-start.json); clean local/live main `4c16f0d`, successful closing CI | Published2026-11-23 at `cde2a06`; slice and full-system reviews PASS. Three633-test/mode gates;1006 journeys;119/119/152 sequential runtime checks and8 targets each. Code CI45227945884 passed; closing metadata CI/live ref verified at delivery; stop before14. |
-| 14 | Record before authorization | Not started |
+| 14 | [slice-14-start.json](slice-14-start.json); clean local/live main `6ca28fc`, closing CI45230534079 success |14-A/B and14-C1 locally verified through2026-11-24: gate633/mode, all01–14 journeys1436 checks, oracle10/local evaluation7/7,339 stable sources. 14-C2 reference/contracts/manual handoff complete; manual112/367.14-C3 measured99 targets;07 repaired without changing400ms target. Independent execution:gate10/10/635 per Axes mode,1436 journeys,99 targets,manual112/374,runserver112/433,342 stable sources. Owner pause resumed2026-11-26; final C4/whole01–14 independent verdict PASS, both findings closed. OnlyD remains; mandatory STOPbeforeD. |
 
 ## Performance targets and method
 
@@ -849,7 +938,7 @@ Non-blocking CI maintenance for slice 02 preparation: successful publication run
 | O-02 | [Transfer proof](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved), [inspection photos](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved) and S09-D2/D3 remain approved. [S10-D1/D2](#slice-10-decisions-approved-on-2026-11-13) settle isolated support image limits, retention and account-closure minimization. Production evidence/retention and PDF inspection remain open. | Isolated 10 evidence work complete and accepted; production/PDF choices remain open |
 | Financial channel scope | Synthetic transfer identity/manual matching remain approved for 04. S09-D1 settles verified original-payee destinations and fresh consent for isolated 09, approved on 2026-11-13. Live institution and channel-specific requirements remain open. | Isolated 09 policy prerequisite resolved; live matching/refunds remain separate |
 | O-04 | [S10-D3/D4](#slice-10-decisions-approved-on-2026-11-13) and Arabic fallback/account language remain approved. [Approved S11-D1/D2](#slice-11-decisions-approved-on-2026-11-14) settle isolated pickup/return/claim timings and channel preferences; production schedules remain open. | Isolated 11 implemented, published and accepted; production timings remain open |
-| O-05 | [S11-D2/D3/D4](#slice-11-decisions-approved-on-2026-11-14) settle isolated delivery recovery. [S12-D1–D5](#slice-12-decisions-approved-on-2026-11-16--local-only) settle local assistant usage/privacy/fake evaluation only. Every external-provider connection/paid use needs later independent approval; no model/provider/settings/prices/spend are selected. Storage/live channels/Push retain their own decisions. | Local12 implementation authorized and in closure review. External selection, budgets and activation remain deferred |
+| O-05 | [S11-D2/D3/D4](#slice-11-decisions-approved-on-2026-11-14) settle isolated delivery recovery. [S12-D1–D5](#slice-12-decisions-approved-on-2026-11-16--local-only) settle local assistant usage/privacy/fake evaluation only. Every external-provider connection/paid use needs later independent approval; no model/provider/settings/prices/spend are selected. Storage/live channels/Push retain their own decisions. | Local12 complete/published/accepted; external selection, budgets and activation remain deferred |
 | Stage 05 Git | Owner authorized automatic scoped commit/push to the existing private main after each successful slice, continuing across sessions. Verify remote and CI; stop before the next slice. | Resolved for all stage 05 slice publications |
 
 The owner approved the `10/min` per-account confirmation scope for slice 05 and
@@ -980,3 +1069,42 @@ UTC-bucket-bounded quota12 verification, and HQ-local fixture date bounds with
 explicit measured booking/ledger row-count checks. The last item includes seed
 intervals crossing midnight; a report/export cannot pass a benchmark on empty data.
 Final independent gates/runtimes remain required on this source.
+
+
+## Owner pause2026-11-26 — before final C4 verdict
+
+Owner stopped the session because their usage allowance ended. STOP until an
+explicit continuation. Independent gate10/10/635 per Axes mode,99 measured targets,
+1436 journeys and manual112/374/runserver112/433 passed with342 stable sources.
+Reviewer confirms final C4 verdict/report has not yet been issued; final evidence/
+source/schema/cleanup summary remains. Preserve all results and failures. Resume
+from [pause](reports/slice-14-evidence/part-c4/pause.json), compare342 saved hashes
+and reviewer pause state, finish only the pending C4 audit/report. Do not replay
+accepted checks solely for resumption. D/FINAL/commit/push/publication/UX/06 remain
+unstarted and outside this continuation scope.
+
+
+## Current resumption2026-11-26 — final C4 audit only
+
+Owner resumed after the usage-limit pause. All342 pause fingerprints and baseline
+HEAD match, so the original independent reviewer resumes its report/document
+truth audit with existing complete execution, not a repeated heavy run. Current
+HANDOFF/TRACEABILITY/VERIFICATION/report14 distinguish historical C1/C2 and failed
+implementer audits from the completed independent gate10/10/635 per mode/strict
+audit,99 measured targets and1436 journeys. Close verified findings and write the
+actual independent final verdict. Stop beforeD/FINAL/commit/push/publication/
+design/06 under the owner's unchanged scope.
+
+
+## Current closure2026-11-26 — C3/C4 PASS, STOP before D
+
+The original independent reviewer completed the final document/evidence audit
+and issued PASS for Backend01–14 within approved isolated scope. R14-01/error
+and R14-02/quality are closed; no critical/error/quality finding remains. Saved
+342 source hashes match the actual gate10/10/635 per mode,1436 journeys and99
+measurements, manual112/374/runserver112/433. Resumption did not replay accepted
+heavy checks. See [review](reviews/slice-14-review-1.md) and the current
+[checkpoint](reports/slice-14-evidence/part-c4/checkpoint.json). OnlyD remains,
+explicitly unstarted: no FINAL/commit/push/CI publication/design/06/provider/launch.
+Await owner continuation; next session resumes lightly and verifies actual drift,
+not a fresh rebuild or rerun solely because the session changed.

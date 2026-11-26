@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from apps.files.models import FileObject
+from apps.wallet.serializers import MinorUnitsField
 
 from .models import (
     CatalogStatus,
@@ -48,6 +49,9 @@ class AccessorySerializer(serializers.ModelSerializer):
 
 
 class PriceVersionSerializer(serializers.ModelSerializer):
+    daily_minor = MinorUnitsField(min_value=0, max_value=2147483647)
+    deposit_minor = MinorUnitsField(min_value=0, max_value=2147483647)
+
     class Meta:
         model = ModelPriceVersion
         fields = ("version", "daily_minor", "deposit_minor", "effective_at")

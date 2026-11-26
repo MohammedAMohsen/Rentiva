@@ -1,0 +1,34 @@
+[2026-11-26 13:01:37 +0200] [60960] [INFO] Starting gunicorn 26.2.0
+[2026-11-26 13:01:37 +0200] [60960] [INFO] Listening at: http://127.0.0.1:42787 (60960)
+[2026-11-26 13:01:37 +0200] [60960] [INFO] Using worker: sync
+[2026-11-26 13:01:37 +0200] [60966] [INFO] Booting worker with pid: 60966
+[2026-11-26 13:01:37 +0200] [60967] [INFO] Booting worker with pid: 60967
+[2026-11-26 13:01:37 +0200] [60968] [INFO] Booting worker with pid: 60968
+[2026-11-26 13:01:37 +0200] [60960] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [26/Nov/2026:11:01:37 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:11:01:37 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "GET /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/ HTTP/1.0" 200 1011 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/prepare/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "POST /api/v1/files/ HTTP/1.0" 202 209 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "GET /api/v1/files/7ce4a9de-3a55-411e-8ce4-abb369359da8/ HTTP/1.0" 200 207 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "GET /api/v1/files/7ce4a9de-3a55-411e-8ce4-abb369359da8/ HTTP/1.0" 200 207 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/prepare/ HTTP/1.0" 409 177 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/prepare/ HTTP/1.0" 200 1863 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "GET /api/v1/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/operations/ HTTP/1.0" 200 950 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "GET /api/v1/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/operations/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:38 +0000] "POST /api/v1/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/pickup-code/ HTTP/1.0" 201 62 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/handover/ HTTP/1.0" 200 1951 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/handover/ HTTP/1.0" 409 102 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/units/1/return/ HTTP/1.0" 201 157 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/units/1/return/ HTTP/1.0" 200 157 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/staff/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/units/1/inspect/ HTTP/1.0" 201 251 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/preview/ HTTP/1.0" 200 1969 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "POST /api/v1/bookings/d061cd10-8794-4699-b18f-50a1fe47b1af/changes/ HTTP/1.0" 201 3887 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "GET /api/v1/staff/calendar/?start_date=2026-12-01&end_date=2026-12-01 HTTP/1.0" 200 232 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "GET /api/v1/files/7ce4a9de-3a55-411e-8ce4-abb369359da8/inspection-reference/ HTTP/1.0" 200 275 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:11:01:39 +0000] "GET /api/v1/files/7ce4a9de-3a55-411e-8ce4-abb369359da8/inspection-download/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+[2026-11-26 13:01:40 +0200] [60960] [INFO] Handling signal: term
+[2026-11-26 11:01:40 +0000] [60967] [INFO] Worker exiting (pid: 60967)
+[2026-11-26 11:01:40 +0000] [60966] [INFO] Worker exiting (pid: 60966)
+[2026-11-26 11:01:40 +0000] [60968] [INFO] Worker exiting (pid: 60968)
+[2026-11-26 13:01:40 +0200] [60960] [INFO] Shutting down: Master

@@ -1,0 +1,20 @@
+[
+  {
+    "check": "wrong-database",
+    "exit_code": 1,
+    "passed": true,
+    "expected": "Use the documented local"
+  },
+  {
+    "check": "existing-output",
+    "exit_code": 1,
+    "passed": true,
+    "expected": "FileExistsError"
+  },
+  {
+    "check": "invalid-slice",
+    "exit_code": 2,
+    "passed": true,
+    "expected": "Use distinct slice numbers"
+  }
+]

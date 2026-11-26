@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-16. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-24. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -303,3 +303,71 @@ slice and additional01–13 reviews passed; all findings were repaired. Verifica
 repairs include UTC quota-bucket fencing in12's harness and HQ-local populated
 report probes in13's harness; product quota and money policies did not change.
 The real-assistant gate after06/before07 and A17 remain later obligations.
+
+## 2026-11-23 — slice13 accepted; bounded slice14 authorized
+
+The owner accepted13 and requested the §11 light restart and14 implementation,
+final journey, independent full-system review and Backend handoff, stopping
+before06. The latest instruction requires small completed parts with a safe stop
+until the owner requests continuation. BUILD-PLAN records14-A/B/C/D and the
+baseline; this is execution scheduling, with no architecture/product policy change.
+Existing isolated decisions and the after06/before07 real-assistant checkpoint
+remain in force. Partial14-A cannot close14 or stage05.
+
+## 2026-11-24 — slice14-C2 contract/manual audit checkpoint
+
+Whole reference/accepted-decision/report audit and feature/rule/A1–A17 index are
+recorded in TRACEABILITY.md. HANDOFF.md carries06/07 responsibilities and the
+mandatory after06/before07 real-assistant gate. The interactive manual fixture
+uses existing local tools and guarded throwaway state; no public API, new
+production configuration, dependency or policy is adopted. A result-consumer
+cleanup defect in that new helper was repaired and the complete manual journey
+re-run. C3 measured performance, C4 independent review and D publication remain;
+this execution record does not approve a new architecture amendment or start06.
+
+
+## 2026-11-26 — slice14-C3a partial measurement and diagnostic stop
+
+The owner continued the bounded work.14 query tests/mode and36 measured01–06
+targets passed;07 staff-today C5 remains above400ms after two serious attempts.
+An EXPLAIN diagnostic justified ANALYZE of07's fresh bulk benchmark fixture but
+that alone did not resolve the miss. No product query/index/cache/JIT/target/
+throttle, policy, dependency, API or migration is changed or newly approved.
+Two benchmark helpers are local verification tooling; the supplemental avatar/
+settlement helper is not runtime-validated yet. Backend §8.1 diagnostic stop and
+the owner's small-checkpoint preference apply. C3 remains open, followed by C4
+independent review and D delivery; no stage06/provider/publication activity.
+
+
+## 2026-11-26 — continuation through C4, before D
+
+The owner explicitly authorized completing C3 and independent C4, stopping before
+D. A fresh no-context reviewer found R14-01: catalog public/staff money outputs
+were numeric despite the approved decimal-string contract. They now reuse the
+existing MinorUnitsField; numeric staff input remains accepted and model0..2^31-1
+bounds remain. Schema/Postman/tests follow the correction. This closes an existing
+contract gap; no new currency, pricing policy, dependency or migration.
+
+Authenticated HTTP/EXPLAIN diagnosis found repeated emergency-closure subplans.
+A same-statement Exists guard in scheduled_bookings skips them for an empty table
+without a separate/cached read; a regression checks new pickup/return closures.
+The actual measured07 day/calendar C5 p95 now349.68/263.19ms against400ms; final
+C3/C4 acceptance still requires remaining runs. No permissions/throttles weakened.
+
+R14-02 carries the current reference workflow into the handoff:05-ux-ui follows
+Backend and owns identity/design;06 requires approved00, explicit owner assignment
+and green immutable releases with verified approval/checksums. No design,06,
+provider or07 operational work has started. The after06/before07 real-assistant
+gate remains required. This records the reference amendment, not a new proposal.
+
+
+## 2026-11-26 — C3/C4 accepted locally; owner defers D
+
+The original fresh-context independent reviewer resumed the paused final audit
+on342 unchanged tested hashes and issued PASS for Backend01–14. R14-01 money
+representation and R14-02 workflow handoff are closed.635 tests per Axes mode,
+1436 journeys and99 measured targets plus manual/runserver evidence remain the
+actual saved runs; no heavy replay occurred solely for resumption. No new policy,
+architecture, dependency, migration, provider or operational approval is added.
+OnlyD final reports/publication/CI/delivery remains and is explicitly unstarted.
+C4 success authorizes neither design/06 nor production/commercial activation.

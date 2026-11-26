@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "check": "refuse undocumented DB_NAME before output or DB access",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "refuse reuse of existing output directory",
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}

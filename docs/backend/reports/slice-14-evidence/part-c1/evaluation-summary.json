@@ -1,0 +1,30 @@
+{
+  "local_acceptance_passed": true,
+  "acceptance_checks": {
+    "direct_search_all_and_heldout_strata": true,
+    "source_stable": true,
+    "known_rubric_mechanics": true,
+    "all_applicable_exact_matches": true,
+    "controlled_outcomes_all": true,
+    "controlled_outcomes_heldout": true,
+    "invalid_scenarios": true
+  },
+  "overall": {
+    "numerator": 108,
+    "denominator": 120,
+    "security_violations": 0,
+    "passed": true
+  },
+  "heldout": {
+    "numerator": 76,
+    "denominator": 80,
+    "security_violations": 0,
+    "passed": true
+  },
+  "development_diagnostic": {
+    "numerator": 32,
+    "denominator": 40,
+    "passed": false
+  },
+  "scope": "Frozen local simulator/controller evidence only. Governing acceptance checks are the seven listed checks, including overall and heldout thresholds; development diagnostic is not a new acceptance requirement. Real provider semantics remain untested."
+}

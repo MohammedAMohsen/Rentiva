@@ -11,6 +11,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connections, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.test import TransactionTestCase, override_settings
+from django.utils import timezone
 from PIL import Image
 from rest_framework.test import APITestCase
 
@@ -323,6 +324,25 @@ class BookingOperationsTests(APITestCase):
         response = self.client.get("/api/v1/staff/today/")
         self.assertEqual(response.status_code, 200, response.data)
         self.assertTrue(response.data["results"][0]["at_risk"])
+
+    def test_risk_query_sees_new_pickup_and_return_closures_without_extra_reads(self):
+        from .operation_views import scheduled_bookings
+
+        revision = self.book()
+        queryset = scheduled_bookings(timezone.now()).filter(pk=revision.booking_id)
+        with self.assertNumQueries(1):
+            self.assertFalse(queryset.get().at_risk)
+        for instant in (revision.pickup_at, revision.due_at):
+            closure = EmergencyClosure.objects.create(
+                actor=self.ops,
+                reason="Synthetic emergency closure",
+                period=DateTimeTZRange(instant, instant + timedelta(minutes=1), "[)"),
+            )
+            with self.assertNumQueries(1):
+                self.assertTrue(queryset.get().at_risk)
+            closure.delete()
+            with self.assertNumQueries(1):
+                self.assertFalse(queryset.get().at_risk)
 
     def test_late_return_keeps_only_affected_deposit_for_review(self):
         revision = self.book(quantity=2)

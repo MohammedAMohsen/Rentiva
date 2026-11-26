@@ -1,0 +1,160 @@
+[
+  {
+    "test": "apps.accounts.test_portals.PortalTests.test_dashboard_query_count_is_bounded_as_booking_and_message_history_grows",
+    "file": "backend/apps/accounts/test_portals.py",
+    "line": 101,
+    "assertions": [
+      "self.assertEqual(count(), small)",
+      "self.assertLessEqual(small, 12)",
+      "self.assertEqual(response.status_code, 200)"
+    ]
+  },
+  {
+    "test": "apps.accounts.test_staff.StaffFoundationTests.test_team_listing_is_paginated_and_has_fixed_query_count",
+    "file": "backend/apps/accounts/test_staff.py",
+    "line": 101,
+    "assertions": [
+      "self.assertEqual(response.data[\"count\"], 13)",
+      "self.assertEqual(len(response.data[\"results\"]), 10)",
+      "self.assertNumQueries(3)"
+    ]
+  },
+  {
+    "test": "apps.catalog.tests.CatalogTests.test_public_lists_filters_and_comparison_use_bounded_queries",
+    "file": "backend/apps/catalog/tests.py",
+    "line": 217,
+    "assertions": [
+      "self.assertEqual(self.public.get(CATALOG, {\"spec_key\": \"only\"}).status_code, 400)",
+      "self.assertEqual(\n            self.public.get(CATALOG, {\"price_min\": 4, \"price_max\": 1}).status_code, 400\n        )",
+      "self.assertEqual(\n            self.public.get(f\"{CATALOG}compare/\", {\"models\": \"first,first\"}).status_code, 400\n        )",
+      "self.assertEqual(self.public.get(f\"{CATALOG}sectors/\").data[\"count\"], 1)",
+      "self.assertEqual(self.public.get(f\"{CATALOG}categories/\").data[\"count\"], 1)",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.public.get(CATALOG, {\"q\": \"canon\"}).status_code, 200)",
+      "self.assertNumQueries(1)",
+      "self.assertEqual(\n                self.public.get(f\"{CATALOG}compare/\", {\"models\": \"first,second\"}).status_code,\n                200,\n            )"
+    ]
+  },
+  {
+    "test": "apps.files.tests.PrivateAvatarTests.test_metadata_never_exposes_storage_and_profile_read_has_one_query",
+    "file": "backend/apps/files/tests.py",
+    "line": 216,
+    "assertions": [
+      "self.assertNumQueries(1)"
+    ]
+  },
+  {
+    "test": "apps.notifications.test_recovery.RecoveryTests.test_unread_list_and_review_reads_keep_constant_query_counts",
+    "file": "backend/apps/notifications/test_recovery.py",
+    "line": 116,
+    "assertions": [
+      "self.assertEqual(response.status_code, 200)",
+      "self.assertNumQueries(2)",
+      "self.assertNumQueries(1)",
+      "self.assertEqual(client.get(\"/api/v1/notifications/unread/\").data, {\"unread\": 1})",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(len(client.get(\"/api/v1/notifications/\").data[\"results\"]), 10)",
+      "self.assertNumQueries(3)",
+      "self.assertEqual(client.get(\"/api/v1/staff/deliveries/\").status_code, 200)",
+      "self.assertNumQueries(3)",
+      "self.assertEqual(\n                client.get(f\"/api/v1/staff/deliveries/{self.delivery.pk}/\").status_code, 200\n            )"
+    ]
+  },
+  {
+    "test": "apps.notifications.test_security_support.SecuritySupportTests.test_grouping_query_count_does_not_grow_with_unseen_replies",
+    "file": "backend/apps/notifications/test_security_support.py",
+    "line": 81,
+    "assertions": [
+      "self.assertEqual(counts[1], counts[0])",
+      "self.assertEqual(Delivery.objects.filter(grouped_into=delivery).count(), size - 1)"
+    ]
+  },
+  {
+    "test": "apps.notifications.tests_review.SupportGroupingQueriesReviewTests.test_grouping_and_display_rechecks_keep_constant_queries_for_one_or_twenty_replies",
+    "file": "backend/apps/notifications/tests_review.py",
+    "line": 280,
+    "assertions": [
+      "self.assertEqual(send_queries[0], send_queries[1])",
+      "self.assertEqual(display_queries[0], display_queries[1])",
+      "self.assertEqual(Notification.objects.filter(recipient=owner).count(), 21)",
+      "self.assertEqual(deliveries.filter(state=\"grouped\").count(), size - 1)",
+      "self.assertEqual(DeliveryAttempt.objects.filter(delivery__in=deliveries).count(), 1)"
+    ]
+  },
+  {
+    "test": "apps.rentals.test_booking.BookingTests.test_owner_list_detail_and_inbox_load_in_a_fixed_query_count",
+    "file": "backend/apps/rentals/test_booking.py",
+    "line": 326,
+    "assertions": [
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(API + \"/bookings/\").status_code, 200)",
+      "self.assertNumQueries(1)",
+      "self.assertEqual(self.client.get(f\"{API}/bookings/{booked}/\").status_code, 200)",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(API + \"/notifications/\").status_code, 200)"
+    ]
+  },
+  {
+    "test": "apps.rentals.test_capacity.CapacityTests.test_verified_alternative_uses_same_batched_query_count",
+    "file": "backend/apps/rentals/test_capacity.py",
+    "line": 137,
+    "assertions": [
+      "self.assertEqual(result[self.item.pk].verified_quantity, 2)",
+      "self.assertEqual(results[other.pk].verified_quantity, 1)",
+      "self.assertNumQueries(6)",
+      "self.assertNumQueries(6)"
+    ]
+  },
+  {
+    "test": "apps.support.tests.SupportTests.test_message_page_query_count_does_not_grow_with_messages",
+    "file": "backend/apps/support/tests.py",
+    "line": 465,
+    "assertions": [
+      "self.assertNumQueries(len(first))"
+    ]
+  },
+  {
+    "test": "apps.wallet.test_refunds.RefundWorkflowTests.test_read_query_counts_are_bounded",
+    "file": "backend/apps/wallet/test_refunds.py",
+    "line": 298,
+    "assertions": [
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(\"/api/v1/refunds/\").status_code, 200)",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(f\"/api/v1/refunds/{refund.pk}/\").status_code, 200)"
+    ]
+  },
+  {
+    "test": "apps.wallet.test_settlements.SettlementTests.test_list_and_detail_have_bounded_query_counts",
+    "file": "backend/apps/wallet/test_settlements.py",
+    "line": 390,
+    "assertions": [
+      "self.assertNumQueries(2)",
+      "self.assertEqual(response.status_code, 200)",
+      "self.assertNumQueries(4)",
+      "self.assertEqual(response.status_code, 200, response.data)"
+    ]
+  },
+  {
+    "test": "apps.wallet.tests.WalletTests.test_paginated_topup_reads_keep_a_fixed_query_count",
+    "file": "backend/apps/wallet/tests.py",
+    "line": 431,
+    "assertions": [
+      "self.assertEqual(queue[\"count\"], 5)",
+      "self.assertEqual(self.case_detail(topup, staff=True).status_code, 200)",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(f\"{API}/topups/\").json()[\"count\"], 1)",
+      "self.assertNumQueries(2)",
+      "self.assertEqual(self.client.get(f\"{API}/topups/\").json()[\"count\"], 5)",
+      "self.assertNumQueries(3)"
+    ]
+  },
+  {
+    "test": "apps.wallet.tests_review_refunds.RefundReconciliationQueryReviewTests.test_reconciliation_queries_do_not_grow_with_refund_parts",
+    "file": "backend/apps/wallet/tests_review_refunds.py",
+    "line": 255,
+    "assertions": [
+      "self.assertEqual(len(many), len(first))"
+    ]
+  }
+]

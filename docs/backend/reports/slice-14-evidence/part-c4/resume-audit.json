@@ -1,0 +1,10 @@
+{
+  "scope": "Read-only resumption: source and current document targets; no heavy test/service replay",
+  "source_files": 342,
+  "source_matches_pause": true,
+  "document_targets_checked": 324,
+  "missing_targets": [],
+  "final_marker_exists": false,
+  "recorded_package_versions_unchanged": 7,
+  "python_version_unchanged": "3.14.4"
+}

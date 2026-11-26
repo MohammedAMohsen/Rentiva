@@ -1,0 +1,6 @@
+{
+  "result": "passed",
+  "checks": 25,
+  "benchmarks": 8,
+  "evidence": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-14-evidence/part-c3/attempt-01/slice01/runtime.json"
+}

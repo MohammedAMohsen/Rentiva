@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "runtime_json_written": false,
+  "reason": "Support hidden-note example expected403 instead of actual authorized-resource404; while reporting the failure, a UUID check status also failed JSON serialization. Both harness issues corrected without product changes.",
+  "command_log": "command.txt",
+  "cleanup_evidence": "../cleanup.json",
+  "acceptance": "not accepted; no check count inferred"
+}

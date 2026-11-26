@@ -1,0 +1,1 @@
+WARNING 2026-11-26 11:06:49,595 rest_framework_simplejwt Creating token for inactive user: 501. If this is not intentional, consider checking the user's status before calling the `for_user` method.

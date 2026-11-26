@@ -1,8 +1,346 @@
 # Stage 05 progress
 
-Updated 2026-11-23.
+Updated 2026-11-26.
 
-## Current checkpoint — slice13 published; both reviews and code CI PASS, 2026-11-23
+## Current checkpoint —14-D publication in progress, 2026-11-26
+
+Owner explicitly resumed the last part of the last slice. D now authorizes final
+Backend reports, scoped commit/push to the existing private main and CI follow-up.
+All342 C4-reviewed hashes match; local/live main still6ca28fc and repository privacy
+was verified. Existing Git identity is preserved. No new source change or heavy
+local test replay is needed. The actual FINAL report is written from accepted
+C4 evidence (169→635 tests/mode,1436 journeys,99 targets); publication/CI is still
+pending, not falsely reported as complete. Preserve all existing14 work/failures.
+
+Next: final-report factual check, privacy/source/index preflight, ordinary scoped
+commit/push, monitor CI and fix any actual failure, record publication/CI evidence,
+verify closing live ref/clean worktree and deliver. Stop before05-ux-ui/06. No
+production deployment, service installation, real provider/spend or commercial
+activation is authorized by Git publication.
+
+## Historical checkpoint — C3/C4 PASS before D, 2026-11-26
+
+The owner resumed the usage-limit pause. All342 saved source/config/contract
+hashes and baseline13 HEAD6ca28fc still match. The original fresh-context reviewer
+completed the remaining document/evidence audit and issued **PASS for C4 and the
+whole Backend01–14 within the approved isolated scope**. Both findings are closed:
+R14-01 catalog money output types, R14-02 the05-ux-ui/06 handoff prerequisite.
+No critical/error/quality finding remains. [Independent report](reviews/slice-14-review-1.md),
+[verdict](reviews/slice-14-review-1-evidence/verdict.json).
+
+Independent execution: gate10/10,635 tests per Axes mode (two inherited default
+Axes skips/zero enabled), strict schema/audit PASS;1436 journey assertions,
+oracle10/7-of-7 local evaluation,99 measured targets, manual112/374 and runserver
+112/433. All342 tested source hashes still match. Resumption read/closed reports
+only; no accepted heavy checks were replayed. Failed implementer audit attempts
+remain failed; independent strict audit passed using documented command-local
+positive PyPI DNS caching, unchanged TLS/pins/resolution/check scope.
+
+[Closure checkpoint](reports/slice-14-evidence/part-c4/checkpoint.json) seals source,
+report and current documents. Historical pause/failures remain preserved below.
+Only **14-D** remains: final slice/FINAL reports, scoped publication, CI and final
+live-ref/worktree delivery. **STOP until the owner explicitly resumes D.** No
+FINAL marker,14 commit/push/new CI, design,06, provider activation or deployment.
+After Backend delivery:05-ux-ui owns design;06 requires approved00/green immutable
+releases and owner assignment. Browser/PWA/avatar checks remain06, A17/deployment/
+restore remain07. Real assistant is required after06 and before07 final readiness,
+with later provider/model/cost approval, real evaluation and owner website review.
+
+Resume D lightly from this checkpoint: Git/current report/plan/architecture changes,
+342 hashes and the actual independent verdict; preserve all partial14 files.
+Do not repeat accepted gates/journeys/benchmarks/reference reading solely for a
+session boundary. Reassess checks only for actual changes/failure/new concern.
+
+## Historical owner pause —2026-11-26
+
+The owner explicitly stopped this session because their usage limit ended.
+Do not start any new check/review/publication. Independent current gate completed
+PASS10/10,635 tests per Axes mode (default two inherited skips/enabled zero),
+strict schema/audit PASS; source342 matches independent journeys/benchmarks.
+Independent journeys1436, manual112/374, runserver112/433 and93+6 measured targets
+passed. The reviewer was finishing final source/schema/cleanup/document audit and
+its report; **do not assume final C4 verdict/closure until its saved pause state
+and report are read**. Reviewer has been asked to save/close all owned processes.
+
+[Pause checkpoint](reports/slice-14-evidence/part-c4/pause.json),
+[source hashes](reports/slice-14-evidence/part-c4/pause-source-sha256.json),
+[review report](reviews/slice-14-review-1.md),
+[reviewer pause](reviews/slice-14-review-1-checkpoint.md). Reviewer confirms all
+owned jobs/services have ended. Read-only PG and/tmp checks found zero remaining
+verification databases/scratch directories; see pause-cleanup.json.
+Preserve all work/failures and the
+local failed pip-audit attempts; the final independent strict audit really passed
+with a reviewed temporary positive DNS cache, unchanged TLS/pins/check scope.
+No D/FINAL/commit/push/CI publication/design/06. Resume lightly, compare hashes,
+verify reviewer cleanup/pause state, then finish only pending C4 final audit/report.
+Do not replay accepted gates/journeys/benchmarks merely because the chat stopped.
+
+## Historical continuation — C3/C4 verification, before owner pause
+
+Latest owner instruction: continue through independent C4 acceptance/fixes and
+**do not start D**. No final report marker, commit/push/CI publication or06 work.
+All342 C3a source hashes matched at entry. Current task: profile actual07
+Gunicorn authenticated HTTP, resolve400ms p95 with evidence, finish remaining
+C3 measurements, then fresh independent whole-system acceptance and fixes.
+A fresh reviewer (`slice14_fresh_review`, forked with no inherited context) is
+reading/auditing independently; heavy reviewer runs wait until implementer
+benchmarks finish. The first all-context reviewer declined independence and
+produced no verdict/changes. Authenticated HTTP/SQL profiling found repeated
+closure subplans across5000 bookings. A same-statement Exists guard now skips
+those checks only when no closures exist; a regression proves newly added
+pickup/return closures remain visible with one query. Independent findingR14-01
+also corrected public/staff catalog money output to decimal strings, preserving
+legacy numeric staff input and0..2147483647 bounds. Strict OpenAPI and16 saved
+Postman price values were updated. Affected39-test modules passed in both Axes
+modes; current stable-source benchmark is `part-c3/attempt-04` (02,03,07–13).
+Attempt03 was cancelled before benchmark results after Ruff caught a missing
+import in the new test; fixed before39-test acceptance and preserved separately.
+Current measured proof now passes99 targets:93 core plus6 supplement. Selected
+unaffected01/04/05/06 use their26 actual attempt01 measurements;02/03/07–13 use
+67 fresh stable-source attempt04 measurements. Supplement01 passes6/12 checks,
+including full-fixture avatar link/clear and240 settlement publications. C5 p95:
+avatar link42.44ms/clear41.53ms versus250; settlement321.78ms versus1000. Actual
+single upload→worker-ready observed389.94ms (includes polling), download16.6ms;
+client decode22.999ms, not browser/worker CPU or p95 proof. Full current gate runs
+in `part-c3/gate-after-fixes`; C3/C4 closure awaits its result and independent work.
+Summary: `part-c3/measurement-summary-current.json`. R14-02 also carries the
+current05-ux-ui intermediate stage/approved release prerequisites into handoff.
+Do not start design/06 or D. All source remains frozen during verification.
+
+Current gate update:635 tests per Axes mode passed (default two inherited skips,
+enabled zero), plus the other eight checks except strict audit. Last pip-audit
+failed dependency resolution for pinnedPillow13, not a reported vulnerability;
+raw `gate-after-fixes/gate/pip-audit.txt` remains a failure. Official PyPI JSON
+confirms13.0.0/Python>=3.11/cp314 Linux wheels. Strict same-pins audit recheck
+with scoped official index/no pip cache failed at vulnerability lookup with
+EAI_AGAIN forpypi.org (`part-c3/audit-recheck-01`); it is NOT PASS. A later read-only
+DNS/HTTPS probe resolved both PyPI hosts and current metadata, confirming an
+intermittent external transport issue. No exclusion, pin or scope reduction.
+A command-local positive DNS cache helper (`part-c3/audit_dns_cache.py`) was
+prepared and independently reviewed: it caches only fresh OS-resolved public
+PyPI addresses, keeps URL/SNI/CA verification/strict resolution unchanged, expires
+after900s per process and writes no system/account configuration. The reviewer
+will run its full gate with this transparent transport after benchmarks; no
+parent duplicate audit will interfere or be repeated if that current source's
+independent strict audit passes. The failed local attempts remain failed.
+
+Independent journeys01–14 passed1436 assertions plus oracle10/local evaluation,
+manual112/374 and runserver112/433, on342 stable sources. Independent measured
+01–13/supplement now run sequentially; no other heavy gate/test/benchmark overlaps.
+Independent full gate/strict audit and final review verdict remain pending.
+Raw verify_backend actor text is statically implementer; the independent review
+records actual separate actor/execution and does not treat that tool tag as a
+review verdict. No D/FINAL/commit/push/design/06 work.
+ Preserve all
+prior attempts, source/user work and incomplete evidence. No new policy blocker.
+
+## Historical checkpoint —14-C3a partial performance, 2026-11-26
+
+The owner authorized continuation; all340 C2 hashes matched at entry. Preserve
+all previous14 work and failures. **C3 has NOT passed.** A guarded reusable
+`backend/scripts/benchmark_backend.py` ran14 focused query tests per Axes mode
+(no skips; repeated in both attempts), then measured01–06: all36 route/concurrency
+p95 targets passed. Raw p50/p95, actual domain-specific fixtures, versions and
+commands are in [measurement summary](reports/slice-14-evidence/part-c3/measurement-summary.json).
+These are local Gunicorn timings (functional requests use Nginx), with real PG,
+20 warmups/100 samples/C1-C5, unchanged throttles and lock waits included. They do
+not establish the full final fixture on every earlier slice or production SLAs.
+
+**Open performance defect:**07 `staff today` C5 p95=468.5ms versus400ms. EXPLAIN
+in one isolated fixture found four unchanged request queries and lower SQL cost
+after ANALYZE; no JIT was observed. Only07's benchmark now ANALYZEs its fresh bulk
+fixture, matching08's approach; no app/index/cache/JIT/target change. The second
+measured attempt still missed: C1 p95=174.0ms, C5=447.73ms. Thus planner statistics
+are insufficient to explain/fix the complete authenticated Gunicorn cost. Keep
+both failures; **no third blind retry**, target relaxation or false closure.
+Backend §8.1's two-serious-attempt stop applies while the full cause is unresolved.
+The first diagnostic also omitted07's existing isolated photo flag; it failed
+before SQL, was corrected and preserved. The corrected diagnostic passed64
+functional checks; its single before/after request is not a p95 acceptance run.
+
+Ruff and CLI guard checks pass. New supplemental `benchmark_slice14.py` prepares
+final-full-fixture avatar link/clear and settlement-publication measurement, but
+has **not run**; do not count its six planned measurements or pipeline timings.
+08–13 were not measured because fail-fast stopped07. C1's633-test/mode gate and
+1436 journeys remain prior actual evidence; not repeated or relabeled as C3.
+All342 current source fingerprints are saved; versus C2, only07's benchmark
+statistics changed and two benchmark scripts were added. No product apps/config/
+API/dependency/migration/policy changes. All runtime/test DBs and scratch paths
+were removed; read-only catalog check confirms it. No exposed JWT/HTTP500 found;
+04/05 contain deliberate outage tracebacks, and07's benchmark failure stays open.
+Lock sampling observed no waits in its recorded windows; it can miss short waits
+and is not an exact per-request breakdown. All HTTP times include waits.
+
+[Checkpoint](reports/slice-14-evidence/part-c3/checkpoint.json),
+[diagnosis](reports/slice-14-evidence/part-c3/operations-diagnosis.json),
+[verification guide](VERIFICATION.md). **STOP until owner continuation.** Next:
+light restart, compare342 hashes; instrument actual authenticated07 Gunicorn
+query/serialization/worker-queue cost and resolve the400ms miss with evidence,
+then remeasure07, continue08–13, run the supplemental benchmark and seal C3.
+Do not replay01–06/C1/reference reading merely because the session stopped;
+assess source changes before appropriate rechecks. Three sections remain:
+unfinished C3, fresh independent whole-system C4/fixes/rechecks, then D final
+reports/scoped publication/CI/delivery. No FINAL,14 commit/push/new CI, provider
+activation or06 work. Real assistant remains after06 and before07 final readiness.
+
+## Historical checkpoint —14-C2 locally verified, 2026-11-24
+
+The owner requested continuation and the remaining-section count. All339 C1
+source fingerprints matched at entry and still match: only a new manual fixture
+helper was added outside that manifest. Preserve all existing14 work/evidence.
+No product apps/config/dependency/migration/API or approved policy changed.
+
+Completed the whole idea/decisions/architecture/ADRs/Backend-prompt/code-style
+reading, accepted policy sections and all01–14 reports. The read manifest records
+exact inputs; the implementer found no new unapproved product/architecture
+deviation or owner decision blocking C3. This is not C4's independent verdict.
+
+[TRACEABILITY](TRACEABILITY.md) now maps **every product feature, the eight
+governing rules and A1–A17** to current owning code, named tests and C1 execution.
+Accounts/files/catalog/cart/quotes/booking/ledger/operations/settlement/refund/
+support/notifications and13 read contracts are implemented within isolated scope.
+Assistant language/real-model quality is partial (fake only); browser/PWA/RTL/
+private-cache/avatar rendering remains06; A17/production/restore remains07.
+[HANDOFF](HANDOFF.md) consolidates app/API/setup pointers and those obligations,
+including the real assistant **after06 and before07 final documentation/readiness**
+with later provider/model/cost approval, actual integration/evaluation and owner
+website review. OpenAPI165 paths/204 operations matches C1 semantically.
+
+The [manual guide](SLICE-14-LOCAL.md#manual-postman-setup) now starts a persistent
+interactive **disposable** stack via `backend/scripts/manual_slice14.py`, with
+named guarded fixture controls, private temporary environment/images and cleanup.
+Implementer reproduction passed112 saved Postman requests and367 checks through
+curl, including Redis outage/recovery, ready/health, refusals, deadline worker and
+cleanup. This is not GUI Postman/browser or independent evidence. Two earlier
+external-driver metadata failures remain recorded; no product was changed to pass.
+Attempt03 passed HTTP but its console exposed a result-consumer cleanup error
+after Redis shutdown. The helper now releases task handles/collects results before
+stopping recovered Redis; accepted attempt04 re-ran112/367 with no console
+traceback (only the deliberate inactive-token warning). Earlier03 is not closure
+acceptance. Full Ruff and scoped whitespace checks pass. Existing339 hashes are unchanged;
+C1's633-test/mode gate and1436 journeys remain their actual prior evidence, not a
+new run or independent review. C2 audited links/test names/schema/empty committed
+Postman secrets and live PostgreSQL cleanup; evidence is under
+[part-c2](reports/slice-14-evidence/part-c2/checkpoint.json).
+
+**STOP until the owner requests continuation. Three main sections remain:**
+14-C3 measured performance/query proof;14-C4 fresh independent whole-system §6.4
+review, fixes and appropriate rechecks until PASS;14-D final reports/scoped
+publication/CI/Backend delivery. Review fixes may require loops inside C4.
+No FINAL marker,14 commit/push/new CI, provider activation or06 work occurred.
+
+Next C3: §11 light restart, inspect Git and current report/plan/architecture log,
+then compare all340 saved fingerprints in `part-c2/checkpoint-source-sha256.json`.
+Preserve partial14 files and failed attempts. Do not repeat all reference reading
+or C1 gates solely because the session stopped. Collect fresh measured query/p50/
+p95/C1-C5 evidence using approved fixed fixtures/targets and existing isolated
+runners, keeping throttles and failures visible. Final independent review remains
+C4; never convert functional-only checks or older measured results into C3 proof.
+
+## Historical checkpoint —14-C1 locally verified, 2026-11-24
+
+The owner authorized continuation; all33814-B fingerprints matched before edits.
+The implementer completed the ten-command gate plus all01–14 functional journeys,
+oracle and frozen local evaluation on339 stable source/config/contract hashes.
+All26 commands exited0. Both full test modes passed633 tests (two inherited Axes
+skips only in default mode); all14 journeys passed1436 assertions, with every
+disposable database removed. Oracle10 and all7 frozen local acceptance checks
+passed:108/120 overall and76/80 heldout; this is not real-provider quality proof.
+Strict pip-audit found no known vulnerabilities. Strict OpenAPI generated165
+paths/204 operations and is semantically identical to the accepted13 schema.
+Post-run PostgreSQL reads found zero remaining gate/journey/evaluation databases.
+
+New reusable runner:
+`backend/scripts/verify_backend.py --phase all --output <new-output-directory>`.
+Accepted evidence: [checkpoint](reports/slice-14-evidence/part-c1/checkpoint.json),
+[all results](reports/slice-14-evidence/part-c1/attempt-01/results.json),
+[journeys](reports/slice-14-evidence/part-c1/journey-summary.json),
+[cleanup](reports/slice-14-evidence/part-c1/cleanup.json),
+[runner guide](VERIFICATION.md). Product apps/config/dependencies remain
+unchanged. Tests use a unique disposable TEST database; journeys keep their own
+disposable databases/services. No development seeding, provider or deployment.
+
+**STOP until the owner requests continuation.** Next14-C2: light restart from this
+checkpoint, plan/report/architecture-change log and Git; compare all339 fingerprints
+in `part-c1/attempt-01/results.json` before editing. Preserve all partial14 work and
+evidence. Do not rerun this accepted gate merely because the chat stopped; assess
+actual source changes before choosing rechecks. Complete whole-reference/decision/
+report reading and traceability/final manual/OpenAPI/setup handoff in14-C2; measured
+query/latency proof in14-C3; fresh independent whole-system §6.4 review and closure
+fixes in14-C4.14-D publication/CI follows successful acceptance. No independent14
+verdict, FINAL marker, commit/push, provider activation or06 work has occurred.
+
+## Historical checkpoint —14-B locally verified, 2026-11-24
+
+The owner said to continue. The315 saved14-A source fingerprints matched before
+editing; all local14-A work and failed-attempt evidence are preserved.14-B completed
+the same registered customer's booking through changes/physical operations,
+claims/refund and linked support, with Redis stopped during its original topup
+approval/confirmation and recovered through the real scanner/worker.
+
+Final connected run:112 Postman requests/430 checks, exit0; all338 source hashes
+stable before/after. Booking-only mode regression:43 requests/176 checks, exit0.
+Ruff passed across backend; JSON/examples/environment/CI YAML and scoped diff
+checks passed. PostgreSQL catalog inspection confirmed zero `rentiva_slice14_*`
+databases remain, including the failed serialization attempt. No product
+apps/config/requirements changed. Expected Redis/cache errors during the injected
+outage are classified separately; final logs contain no HTTP500 or exposed JWT.
+Evidence: [checkpoint](reports/slice-14-evidence/part-b/checkpoint.json),
+[final verification](reports/slice-14-evidence/part-b/final/verification.json),
+[audit](reports/slice-14-evidence/part-b/local-audit.json),
+[cleanup](reports/slice-14-evidence/part-b/cleanup.json).
+
+Run: `backend/.venv/bin/python backend/scripts/verify_slice14.py --functional-only --through lifecycle --output <fresh-output>/runtime.json`.
+Implementation: `backend/scripts/verify_slice14_lifecycle.py` plus the mode switch
+in14's existing verifier; Postman folders14-B1/B2/B3. Attempt evidence is under
+`reports/slice-14-evidence/part-b/`; failed attempts are not acceptance. No product
+policy/provider/dependency/migration change. No commit/push or independent14 verdict.
+
+**STOP until the owner requests continuation.** Next is14-C: light restart from
+this current checkpoint, bounded plan/report/local guide and architecture-change
+log, inspect Git, then compare `part-b/final/source-after.json` fingerprints.
+Preserve all partial14 work/evidence. Complete whole-reference/decision/report
+reading, final traceability/manual handoff/OpenAPI, query/performance acceptance,
+full gate and fresh independent whole-system §6.4 review. Reuse the checked
+connected verifier; do not replace it with separate seeded journeys or count
+prior checkpoints as current final gates.14-D publication/CI remains after all
+acceptance; do not create `reports/FINAL.md` prematurely and do not start06.
+
+## Historical checkpoint — slice14-A locally verified, 2026-11-23
+
+The owner accepted13 and authorized14, requesting bounded parts and an explicit
+stop after each completed checkpoint until they say to continue. Entry was clean
+`main` `6ca28fcd67caef4b67f2254e50e16e62c7c9f710`; live main matched and closing
+[CI45230534079](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45230534079)
+succeeded. [Start](slice-14-start.json), [bounded plan](BUILD-PLAN.md#slice14-bounded-execution--2026-11-23).
+
+14-A completed the connected guest-to-booking journey locally:43 Postman requests,
+176 checks; shared-curl regression04 passed65 checks. Ruff passed across backend;
+old Postman folders are unchanged and runtime sources under apps/config are
+unchanged from baseline. All five created databases (three failed fixture attempts,
+accepted14-A and regression04) were removed. [Evidence/checkpoint](reports/slice-14-evidence/part-a/checkpoint.json).
+No independent14 verdict, final gate/latency acceptance, commit/push or06 work.
+
+**Resume only after the owner requests continuation.** Read this checkpoint,
+[slice14](reports/slice-14.md), [local guide](SLICE-14-LOCAL.md), the bounded plan
+and architecture-change log; inspect Git and compare the saved source fingerprints
+before editing. Preserve all local files and failed-attempt evidence. Do not rerun
+completed13 reviews or rebuild14-A merely because this chat stopped.14-B extends
+the existing connected verifier/Postman journey through the same booking; it must
+not substitute separate seed-only slice journeys for a connected lifecycle proof.
+The temporary runtime database is intentionally gone; reproduce with a fresh one.
+
+14-B continues the same lifecycle/recovery journey;
+14-C owns the complete final reference/traceability audit, handoff/full gate and
+fresh independent whole-system review;14-D owns successful-slice publication/CI.
+There is no slice14 or stage05 closure claim yet. Do not start06.
+
+Existing isolated money/delivery/settings decisions remain unchanged. The real
+assistant remains after06 completion and before07 final documentation/readiness,
+subject to provider/model/cost approval, actual integration/evaluation and the
+owner's website review. A17/live deployment and production policies remain07.
+
+## Historical slice13 published checkpoint — accepted by owner2026-11-23
 
 The owner accepted12 and explicitly started13, then resumed both usage-limit
 interruptions. HEAD at entry was `4c16f0d`; all task edits were preserved.

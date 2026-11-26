@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-24",
+  "actor": "implementer",
+  "c1_manifest_count": 339,
+  "c1_existing_source_changes": [],
+  "new_source": "backend/scripts/manual_slice14.py",
+  "new_source_sha256": "451468aa35fc30dab7ff0c431c4b6a12ad0cb0b3ba40098f6e50c81cd87fac0b",
+  "openapi_semantic_match_c1": true,
+  "paths": 165,
+  "operations": 204,
+  "postman_journey_requests": 112,
+  "document_links_checked": 33,
+  "explicit_source_paths_checked": 40,
+  "named_tests_checked": 18,
+  "missing": [
+    {
+      "file": "TRACEABILITY.md",
+      "missing_source": "rentals/reads.py"
+    }
+  ],
+  "jwt_shaped_evidence_files": [],
+  "final_marker_exists": false,
+  "product_diff": []
+}

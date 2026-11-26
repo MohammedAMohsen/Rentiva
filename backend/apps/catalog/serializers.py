@@ -3,6 +3,7 @@ from rest_framework import serializers
 from rest_framework.reverse import reverse
 
 from apps.accounts.staff_serializers import PolicySerializer
+from apps.wallet.serializers import MinorUnitsField
 
 from .models import (
     Brand,
@@ -129,8 +130,8 @@ class ComparisonSerializer(CatalogDatesSerializer):
 
 class PriceSerializer(serializers.Serializer):
     version = serializers.IntegerField(source="price_version")
-    daily_minor = serializers.IntegerField()
-    deposit_minor = serializers.IntegerField()
+    daily_minor = MinorUnitsField(read_only=True)
+    deposit_minor = MinorUnitsField(read_only=True)
     currency = serializers.CharField(
         source="headquarters_currency.code", read_only=True, default=None, allow_null=True
     )

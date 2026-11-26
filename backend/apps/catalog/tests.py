@@ -326,10 +326,38 @@ class CatalogTests(TestCase):
         self.assertEqual(self.staff.post(path, values, format="json").status_code, 400)
         prices = self.staff.get(path).data["results"]
         self.assertEqual(
-            [(price["version"], price["daily_minor"]) for price in prices], [(2, 50), (1, 200)]
+            [(price["version"], price["daily_minor"]) for price in prices], [(2, "50"), (1, "200")]
         )
         self.assertEqual(self.public.get(CATALOG, {"price_max": 49}).data["count"], 0)
         self.assertEqual(self.public.get(CATALOG, {"price_max": 50}).data["count"], 1)
+
+    def test_catalog_and_staff_price_outputs_use_decimal_strings(self):
+        model_id = self.create_model("camera")
+        self.create_model("lens")
+        price_path = f"{STAFF}{model_id}/prices/"
+        created = self.staff.post(
+            price_path, {"daily_minor": "250", "deposit_minor": "1000"}, format="json"
+        )
+        self.assertEqual(created.status_code, 201, created.data)
+        self.assertEqual(
+            (created.data["daily_minor"], created.data["deposit_minor"]), ("250", "1000")
+        )
+        public = self.public.get(CATALOG).data["results"]
+        detail = self.public.get(f"{CATALOG}camera/").data
+        comparison = self.public.get(f"{CATALOG}compare/", {"models": "camera,lens"}).data
+        for row in [*public, detail, *comparison]:
+            for field in ("daily_minor", "deposit_minor"):
+                self.assertIsInstance(row["price"][field], str)
+                self.assertTrue(row["price"][field].isascii())
+                self.assertTrue(row["price"][field].isdecimal())
+        for price in self.staff.get(price_path).data["results"]:
+            self.assertIsInstance(price["daily_minor"], str)
+            self.assertIsInstance(price["deposit_minor"], str)
+        for amount in ("-1", "2147483648", "1.5"):
+            invalid = self.staff.post(
+                price_path, {"daily_minor": amount, "deposit_minor": "1000"}, format="json"
+            )
+            self.assertEqual(invalid.status_code, 400, invalid.data)
 
     def test_package_versions_preserve_components_and_hide_when_component_is_archived(self):
         model_id = self.create_model("camera")

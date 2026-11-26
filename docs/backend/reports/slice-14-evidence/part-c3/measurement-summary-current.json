@@ -1,0 +1,1273 @@
+{
+  "status": "99 performance targets passed; current full gate/C4 pending",
+  "actor": "implementer",
+  "accepted_main_measurements": 93,
+  "source_selection": {
+    "attempt-01": "Only unaffected01/04/05/06,26 targets. Earlier02/03 superseded by04 after price-output correction. Failed07 excluded.",
+    "attempt-04": "02/03/07\u201313,67 targets; all requested commands exit0 and source-stable."
+  },
+  "main_measurements": [
+    {
+      "slice": 1,
+      "route": "profile",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 26.49,
+      "p95_ms": 33.13,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "profile",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 55.7,
+      "p95_ms": 73.04,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "status",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 25.12,
+      "p95_ms": 30.35,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "status",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 57.33,
+      "p95_ms": 64.91,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "file-metadata",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 29.26,
+      "p95_ms": 35.45,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "file-metadata",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 53.48,
+      "p95_ms": 62.49,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "team",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 27.66,
+      "p95_ms": 30.49,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 1,
+      "route": "team",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 63.01,
+      "p95_ms": 76.4,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "wallet",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 21.66,
+      "p95_ms": 24.02,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "wallet",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 20.86,
+      "p95_ms": 30.81,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "ledger",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 79.28,
+      "p95_ms": 111.69,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "ledger",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 96.95,
+      "p95_ms": 175.01,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "finance_queue",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 34.27,
+      "p95_ms": 40.92,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "finance_queue",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 32.95,
+      "p95_ms": 54.62,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 4,
+      "route": "topup_approval",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 96.08,
+      "p95_ms": 113.17,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 4,
+      "route": "topup_approval",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 109.41,
+      "p95_ms": 170.18,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 5,
+      "route": "booking_list",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 62.49,
+      "p95_ms": 85.7,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 5,
+      "route": "booking_list",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 79.51,
+      "p95_ms": 105.0,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 5,
+      "route": "booking_detail",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 33.98,
+      "p95_ms": 43.25,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 5,
+      "route": "booking_detail",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 35.01,
+      "p95_ms": 71.87,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 5,
+      "route": "confirmation",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 169.62,
+      "p95_ms": 262.88,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 5,
+      "route": "confirmation",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 319.44,
+      "p95_ms": 591.7,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 6,
+      "route": "preview cancellation",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 71.56,
+      "p95_ms": 109.89,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 6,
+      "route": "commit cancellation",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 153.33,
+      "p95_ms": 228.55,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 6,
+      "route": "preview cancellation",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 250.23,
+      "p95_ms": 367.96,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 6,
+      "route": "commit cancellation",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 394.19,
+      "p95_ms": 575.23,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 2,
+      "route": "catalog-search",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 73.24,
+      "p95_ms": 87.63,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 2,
+      "route": "catalog-search",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 110.55,
+      "p95_ms": 234.3,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 2,
+      "route": "catalog-compare",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 69.48,
+      "p95_ms": 116.38,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 2,
+      "route": "catalog-compare",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 153.02,
+      "p95_ms": 191.35,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 3,
+      "route": "dated-list",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 109.3,
+      "p95_ms": 143.02,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 3,
+      "route": "dated-list",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 242.17,
+      "p95_ms": 325.52,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 3,
+      "route": "dated-detail",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 69.94,
+      "p95_ms": 119.0,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 3,
+      "route": "dated-detail",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 124.6,
+      "p95_ms": 304.73,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 3,
+      "route": "quote",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 88.17,
+      "p95_ms": 117.49,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 3,
+      "route": "quote",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 215.65,
+      "p95_ms": 310.17,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 7,
+      "route": "staff today",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 131.07,
+      "p95_ms": 188.68,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 7,
+      "route": "staff today",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 260.55,
+      "p95_ms": 349.68,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 7,
+      "route": "staff calendar",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 85.88,
+      "p95_ms": 100.91,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 7,
+      "route": "staff calendar",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 172.89,
+      "p95_ms": 263.19,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 8,
+      "route": "owner settlement list",
+      "concurrency": 1,
+      "p50_ms": 42.059094999785884,
+      "p95_ms": 75.43254799929855,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 8,
+      "route": "owner settlement list",
+      "concurrency": 5,
+      "p50_ms": 87.34087100037868,
+      "p95_ms": 137.68039699971268,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 8,
+      "route": "owner settlement detail",
+      "concurrency": 1,
+      "p50_ms": 77.09864899970853,
+      "p95_ms": 87.82214299935731,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 8,
+      "route": "owner settlement detail",
+      "concurrency": 5,
+      "p50_ms": 146.129359999577,
+      "p95_ms": 214.31340699928114,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 8,
+      "route": "finance settlement list",
+      "concurrency": 1,
+      "p50_ms": 41.4964619994862,
+      "p95_ms": 48.20308899979864,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 8,
+      "route": "finance settlement list",
+      "concurrency": 5,
+      "p50_ms": 56.35761299981823,
+      "p95_ms": 67.14575699970737,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "owner refund list",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 31.17,
+      "p95_ms": 35.57,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "owner refund list",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 61.34,
+      "p95_ms": 69.13,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "owner refund detail",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 37.27,
+      "p95_ms": 42.39,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "owner refund detail",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 79.16,
+      "p95_ms": 96.01,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "finance refund list",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 33.08,
+      "p95_ms": 37.31,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "finance refund list",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 43.89,
+      "p95_ms": 58.06,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "finance source list",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 40.66,
+      "p95_ms": 44.6,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "finance source list",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 99.44,
+      "p95_ms": 127.0,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 9,
+      "route": "refund preview",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 44.44,
+      "p95_ms": 49.38,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 9,
+      "route": "refund preview",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 96.48,
+      "p95_ms": 129.36,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 9,
+      "route": "refund request commit",
+      "concurrency": 1,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 97.5,
+      "p95_ms": 111.61,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 9,
+      "route": "refund request commit",
+      "concurrency": 5,
+      "samples": 100,
+      "warmup": 20,
+      "p50_ms": 261.78,
+      "p95_ms": 312.16,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 10,
+      "route": "support message page",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 53.44,
+      "p95_ms": 64.73,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "support conversation list",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 37.85,
+      "p95_ms": 43.46,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "support message page",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 136.09,
+      "p95_ms": 173.12,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "support conversation list",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 102.16,
+      "p95_ms": 113.14,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "visible support reply commit",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 70.91,
+      "p95_ms": 83.83,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 10,
+      "route": "visible support reply commit",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 112.21,
+      "p95_ms": 211.83,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 10,
+      "route": "linked support file metadata",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 49.94,
+      "p95_ms": 56.61,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "support image descriptor",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 44.44,
+      "p95_ms": 50.08,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "linked support file metadata",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 63.45,
+      "p95_ms": 80.75,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 10,
+      "route": "support image descriptor",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 68.5,
+      "p95_ms": 77.4,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "notification inbox",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 37.69,
+      "p95_ms": 44.93,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "unread count",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 26.27,
+      "p95_ms": 32.68,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery review",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 50.55,
+      "p95_ms": 57.56,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery detail",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 24.77,
+      "p95_ms": 51.63,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "notification inbox",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 49.75,
+      "p95_ms": 59.93,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "unread count",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 33.12,
+      "p95_ms": 38.96,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery review",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 44.83,
+      "p95_ms": 55.06,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery detail",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 45.7,
+      "p95_ms": 52.57,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "notification read",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 38.44,
+      "p95_ms": 46.19,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery match",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 56.91,
+      "p95_ms": 67.64,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 11,
+      "route": "notification read",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 55.88,
+      "p95_ms": 68.24,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 11,
+      "route": "delivery match",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 156.44,
+      "p95_ms": 195.18,
+      "target_p95_ms": 1000
+    },
+    {
+      "slice": 12,
+      "route": "direct_search",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 73.88,
+      "p95_ms": 100.11,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 12,
+      "route": "direct_search",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 110.98,
+      "p95_ms": 146.64,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 12,
+      "route": "availability",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 66.08,
+      "p95_ms": 112.85,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 12,
+      "route": "availability",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 149.03,
+      "p95_ms": 211.34,
+      "target_p95_ms": 800
+    },
+    {
+      "slice": 12,
+      "route": "booking_during_two_slow_fake_calls",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 128.05,
+      "p95_ms": 167.0,
+      "target_p95_ms": 1000,
+      "injected_fake_delay_seconds_per_round": 6,
+      "all_warmups_and_samples_overlap_two_in_flight_calls": true,
+      "verified_unchanged_worker_leases": 120,
+      "slow_fake_turns": 6,
+      "maximum_slow_turns_per_worker": 6
+    },
+    {
+      "slice": 13,
+      "route": "dashboard",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 48.04,
+      "p95_ms": 60.79,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 13,
+      "route": "operations report",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 25.96,
+      "p95_ms": 31.5,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 13,
+      "route": "finance report",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 52.39,
+      "p95_ms": 68.55,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 13,
+      "route": "finance export",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 49.62,
+      "p95_ms": 59.44,
+      "target_p95_ms": 500
+    },
+    {
+      "slice": 13,
+      "route": "dashboard",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 87.41,
+      "p95_ms": 107.72,
+      "target_p95_ms": 250
+    },
+    {
+      "slice": 13,
+      "route": "operations report",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 42.54,
+      "p95_ms": 77.57,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 13,
+      "route": "finance report",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 92.84,
+      "p95_ms": 124.39,
+      "target_p95_ms": 400
+    },
+    {
+      "slice": 13,
+      "route": "finance export",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 109.65,
+      "p95_ms": 150.1,
+      "target_p95_ms": 500
+    }
+  ],
+  "slices": [
+    {
+      "slice": 1,
+      "runtime": "attempt-01/slice01/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "domain_data": "slice 01 account/staff/files only"
+      },
+      "checks": 25,
+      "measurements": 8,
+      "max_c1_p95_ms": 35.45,
+      "max_c5_p95_ms": 76.4,
+      "all_targets_met": true
+    },
+    {
+      "slice": 2,
+      "runtime": "attempt-04/slice02/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "catalog_benchmark": {
+          "sectors": 3,
+          "categories": 30,
+          "models": 300,
+          "units": 1500,
+          "packages": 30
+        }
+      },
+      "checks": 68,
+      "measurements": 4,
+      "max_c1_p95_ms": 116.38,
+      "max_c5_p95_ms": 234.3,
+      "all_targets_met": true
+    },
+    {
+      "slice": 3,
+      "runtime": "attempt-04/slice03/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "catalog_benchmark": {
+          "sectors": 3,
+          "categories": 30,
+          "models": 300,
+          "units": 1500,
+          "packages": 30,
+          "active_capacity_demands": 5000
+        }
+      },
+      "checks": 39,
+      "measurements": 6,
+      "max_c1_p95_ms": 143.02,
+      "max_c5_p95_ms": 325.52,
+      "all_targets_met": true
+    },
+    {
+      "slice": 4,
+      "runtime": "attempt-01/slice04/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "large_wallet_ledger_entries": 20000,
+        "pre_matched_approval_requests": 240
+      },
+      "checks": 65,
+      "measurements": 8,
+      "max_c1_p95_ms": 113.17,
+      "max_c5_p95_ms": 175.01,
+      "all_targets_met": true
+    },
+    {
+      "slice": 5,
+      "runtime": "attempt-01/slice05/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "booking_history": 5000,
+        "benchmark_models": 300,
+        "benchmark_units": 1500,
+        "large_wallet_ledger_entries": 20000
+      },
+      "checks": 76,
+      "measurements": 6,
+      "max_c1_p95_ms": 262.88,
+      "max_c5_p95_ms": 591.7,
+      "all_targets_met": true
+    },
+    {
+      "slice": 6,
+      "runtime": "attempt-01/slice06/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "models": 300,
+        "units": 1500,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000
+      },
+      "checks": 45,
+      "measurements": 4,
+      "max_c1_p95_ms": 228.55,
+      "max_c5_p95_ms": 575.23,
+      "all_targets_met": true
+    },
+    {
+      "slice": 7,
+      "runtime": "attempt-04/slice07/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "models": 300,
+        "units": 1500,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000,
+        "planner_statistics": "ANALYZE after bulk history and ledger seed",
+        "benchmark_operations_accounts": 4
+      },
+      "checks": 64,
+      "measurements": 4,
+      "max_c1_p95_ms": 188.68,
+      "max_c5_p95_ms": 349.68,
+      "all_targets_met": true
+    },
+    {
+      "slice": 8,
+      "runtime": "attempt-04/slice08/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "models": 300,
+        "units": 1500,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000,
+        "settlement_cases": 11
+      },
+      "checks": 65,
+      "measurements": 6,
+      "max_c1_p95_ms": 87.82,
+      "max_c5_p95_ms": 214.31,
+      "all_targets_met": true
+    },
+    {
+      "slice": 9,
+      "runtime": "attempt-04/slice09/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "models": 300,
+        "units": 1500,
+        "historical_bookings": 5000,
+        "large_wallet_ledger_entries": 20000,
+        "refund_requests": 24,
+        "transaction_benchmark_accounts": 100
+      },
+      "checks": 153,
+      "measurements": 12,
+      "max_c1_p95_ms": 111.61,
+      "max_c5_p95_ms": 312.16,
+      "all_targets_met": true
+    },
+    {
+      "slice": 10,
+      "runtime": "attempt-04/slice10/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "sectors": 3,
+        "categories": 30,
+        "models": 300,
+        "units": 1500,
+        "packages": 30,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000,
+        "conversations": 100,
+        "messages": 10000,
+        "reply_benchmark_accounts": 100,
+        "reply_benchmark_conversations": 100,
+        "file_benchmark_conversations": 1,
+        "file_benchmark_images": 2,
+        "accounts": 500
+      },
+      "checks": 93,
+      "measurements": 10,
+      "max_c1_p95_ms": 83.83,
+      "max_c5_p95_ms": 211.83,
+      "all_targets_met": true
+    },
+    {
+      "slice": 11,
+      "runtime": "attempt-04/slice11/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "sectors": 3,
+        "categories": 30,
+        "models": 300,
+        "units": 1500,
+        "packages": 30,
+        "accounts": 500,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000,
+        "conversations": 100,
+        "messages": 10000,
+        "benchmark_notice_pairs": 100,
+        "historical_read_notices_per_account": 10000,
+        "mutation_actors": 120,
+        "mutation_cases_per_run": 120
+      },
+      "checks": 118,
+      "measurements": 12,
+      "max_c1_p95_ms": 67.64,
+      "max_c5_p95_ms": 195.18,
+      "all_targets_met": true
+    },
+    {
+      "slice": 12,
+      "runtime": "attempt-04/slice12/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "models": 300,
+        "units": 1500,
+        "booking_history": 5000,
+        "large_wallet_ledger_entries": 20000,
+        "support_conversations": 100,
+        "support_messages": 10000,
+        "notification_events": 1000,
+        "packages": 30,
+        "categories": 30,
+        "sectors": 3,
+        "published_sectors": 2,
+        "frozen_evaluation_packages": 2
+      },
+      "checks": 364,
+      "measurements": 5,
+      "max_c1_p95_ms": 167.0,
+      "max_c5_p95_ms": 211.34,
+      "all_targets_met": true
+    },
+    {
+      "slice": 13,
+      "runtime": "attempt-04/slice13/runtime.json",
+      "fixture": {
+        "customers": 500,
+        "sectors": 3,
+        "categories": 30,
+        "models": 300,
+        "units": 1500,
+        "packages": 30,
+        "historical_bookings": 5000,
+        "ledger_entries": 20000,
+        "conversations": 100,
+        "messages": 10000
+      },
+      "checks": 119,
+      "measurements": 8,
+      "max_c1_p95_ms": 68.55,
+      "max_c5_p95_ms": 150.1,
+      "all_targets_met": true
+    }
+  ],
+  "limits": "Existing domain-specific fixed fixtures, not every route on final full fixture. C1/C5 20warmups/100samples;12 explicit slow-fake stress case C1. Functional Nginx/timed Gunicorn. Includes lock wait, none subtracted. No real provider or production SLA.",
+  "supplemental_measurements": [
+    {
+      "route": "avatar link",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 18.18,
+      "p95_ms": 20.43,
+      "target_p95_ms": 250
+    },
+    {
+      "route": "avatar clear",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 16.77,
+      "p95_ms": 18.68,
+      "target_p95_ms": 250
+    },
+    {
+      "route": "avatar link",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 36.48,
+      "p95_ms": 42.44,
+      "target_p95_ms": 250
+    },
+    {
+      "route": "avatar clear",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 34.22,
+      "p95_ms": 41.53,
+      "target_p95_ms": 250
+    },
+    {
+      "route": "settlement publication commit",
+      "concurrency": 1,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 95.99,
+      "p95_ms": 119.46,
+      "target_p95_ms": 1000
+    },
+    {
+      "route": "settlement publication commit",
+      "concurrency": 5,
+      "warmup": 20,
+      "samples": 100,
+      "p50_ms": 198.66,
+      "p95_ms": 321.78,
+      "target_p95_ms": 1000
+    }
+  ],
+  "supplemental_fixture": {
+    "customers": 500,
+    "sectors": 3,
+    "categories": 30,
+    "models": 300,
+    "units": 1500,
+    "packages": 30,
+    "historical_bookings": 5000,
+    "ledger_entries": 20000,
+    "conversations": 100,
+    "messages": 10000,
+    "avatar_benchmark_accounts": 40,
+    "additional_inspected_bookings": 240,
+    "settlement_publications": 240,
+    "finance_benchmark_accounts": 24
+  },
+  "avatar_pipeline": {
+    "source_dimensions": [
+      700,
+      350
+    ],
+    "normalized_dimensions": [
+      512,
+      256
+    ],
+    "upload_response_ms": 248.64,
+    "upload_to_ready_observed_ms": 389.94,
+    "download_ms": 16.6,
+    "local_client_decode_ms": 22.999,
+    "scope": "One actual Nginx upload/Celery normalization/private download; ready timing includes polling, not isolated worker CPU time or a p95/browser decode claim."
+  },
+  "accepted_total_measurements": 99
+}

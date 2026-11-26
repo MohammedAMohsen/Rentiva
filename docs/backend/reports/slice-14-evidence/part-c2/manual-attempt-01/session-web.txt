@@ -1,0 +1,43 @@
+[2026-11-24 12:38:54 +0200] [94169] [INFO] Starting gunicorn 26.2.0
+[2026-11-24 12:38:54 +0200] [94169] [INFO] Listening at: http://127.0.0.1:47603 (94169)
+[2026-11-24 12:38:54 +0200] [94169] [INFO] Using worker: sync
+[2026-11-24 12:38:54 +0200] [94175] [INFO] Booting worker with pid: 94175
+[2026-11-24 12:38:54 +0200] [94176] [INFO] Booting worker with pid: 94176
+[2026-11-24 12:38:54 +0200] [94177] [INFO] Booting worker with pid: 94177
+[2026-11-24 12:38:54 +0200] [94169] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [24/Nov/2026:10:38:55 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [24/Nov/2026:10:38:55 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [24/Nov/2026:10:38:55 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:55 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1456 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:56 +0000] "POST /api/v1/auth/users/ HTTP/1.0" 201 77 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:56 +0000] "GET /api/v1/profile/me/ HTTP/1.0" 401 64 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:56 +0000] "POST /api/v1/auth/users/activation/ HTTP/1.0" 204 0 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:56 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "POST /api/v1/auth/jwt/create/ HTTP/1.0" 200 314 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "GET /api/v1/cart/ HTTP/1.0" 200 1431 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "PATCH /api/v1/profile/me/ HTTP/1.0" 200 119 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "GET /api/v1/auth/csrf/ HTTP/1.0" 200 80 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "PATCH /api/v1/cart/ HTTP/1.0" 200 1522 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "POST /api/v1/auth/jwt/create/ HTTP/1.0" 200 314 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:57 +0000] "GET /api/v1/cart/ HTTP/1.0" 200 1706 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/cart/quote/ HTTP/1.0" 409 1799 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 409 1799 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 200 2165 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/cart/merge/ HTTP/1.0" 200 2165 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/cart/quote/ HTTP/1.0" 201 2180 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "GET /api/v1/quotes/091d3dbd-64e7-41e2-9e26-45be34d1daf8/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/bookings/ HTTP/1.0" 409 107 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/files/ HTTP/1.0" 202 207 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "GET /api/v1/files/816c44c4-e11b-43f1-963a-b297b7261e39/ HTTP/1.0" 200 205 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/topups/ HTTP/1.0" 409 91 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/topups/ HTTP/1.0" 201 258 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/topups/ HTTP/1.0" 200 258 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "GET /api/v1/topups/11578d29-f213-4aae-96c3-78cf85d6e4e3/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/staff/topups/11578d29-f213-4aae-96c3-78cf85d6e4e3/approve/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/staff/topups/11578d29-f213-4aae-96c3-78cf85d6e4e3/approve/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [24/Nov/2026:10:38:58 +0000] "POST /api/v1/staff/topups/11578d29-f213-4aae-96c3-78cf85d6e4e3/match/ HTTP/1.0" 200 978 "-" "curl/8.18.0"
+[2026-11-24 12:38:59 +0200] [94169] [INFO] Handling signal: term
+[2026-11-24 10:38:59 +0000] [94175] [INFO] Worker exiting (pid: 94175)
+[2026-11-24 10:38:59 +0000] [94176] [INFO] Worker exiting (pid: 94176)
+[2026-11-24 10:38:59 +0000] [94177] [INFO] Worker exiting (pid: 94177)
+[2026-11-24 12:38:59 +0200] [94169] [INFO] Shutting down: Master

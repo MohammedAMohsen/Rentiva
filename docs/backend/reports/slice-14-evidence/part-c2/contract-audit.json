@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-24",
+  "actor": "implementer",
+  "status": "passed",
+  "c1_manifest_count": 339,
+  "c1_existing_source_changes": [],
+  "new_source": "backend/scripts/manual_slice14.py",
+  "new_source_sha256": "e1988a407b364289bfda6352aa3e81e72d541fee144eb3783caca01cf7c3ca0e",
+  "openapi_semantic_match_c1": true,
+  "paths": 165,
+  "operations": 204,
+  "postman_journey_requests": 112,
+  "document_links_checked": 33,
+  "explicit_source_paths_checked": 40,
+  "named_tests_checked": 18,
+  "missing": [],
+  "jwt_shaped_evidence_files": [],
+  "runtime_log_counts": [
+    {
+      "file": "session-web.txt",
+      "tracebacks": 130,
+      "http500": 0
+    },
+    {
+      "file": "session-nginx-error.txt",
+      "tracebacks": 0,
+      "http500": 0
+    },
+    {
+      "file": "session-worker.txt",
+      "tracebacks": 8,
+      "http500": 0
+    },
+    {
+      "file": "console.txt",
+      "tracebacks": 0,
+      "http500": 0
+    }
+  ],
+  "log_interpretation": "Accepted attempt04: injected outage produces Redis/cache/dependency-health errors; console only has deliberate inactive-token warning. Earlier attempt03 result-consumer cleanup error was repaired and is not final acceptance.",
+  "final_marker_exists": false,
+  "product_diff": [],
+  "manual_accepted_evidence": "manual-attempt-04/result.json",
+  "cleanup_repair": "Release consumed task handles; collect result consumers before stopping recovered Redis."
+}

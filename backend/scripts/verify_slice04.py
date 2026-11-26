@@ -16,7 +16,7 @@ from verify_slice01 import BACKEND, Client, run, wait_until
 from verify_slice02 import matches_example, resolve
 
 
-def curl(request, variables, *, receipt=None):
+def curl(request, variables, *, receipt=None, cookie_jar=None):
     url = resolve(request["url"], variables)
     config = [
         f"url = {json.dumps(url)}",
@@ -26,6 +26,13 @@ def curl(request, variables, *, receipt=None):
         "max-time = 15",
         'dump-header = "-"',
     ]
+    if cookie_jar is not None:
+        config.extend(
+            [
+                f"cookie = {json.dumps(str(cookie_jar))}",
+                f"cookie-jar = {json.dumps(str(cookie_jar))}",
+            ]
+        )
     headers = []
     if request["auth"]["type"] == "bearer":
         token = resolve(request["auth"]["bearer"][0]["value"], variables)

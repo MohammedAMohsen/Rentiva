@@ -1,0 +1,22 @@
+[
+  {
+    "check": "ruff",
+    "command": [
+      "backend/.venv/bin/ruff",
+      "check",
+      "backend"
+    ],
+    "exit_code": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "check": "whitespace",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  }
+]

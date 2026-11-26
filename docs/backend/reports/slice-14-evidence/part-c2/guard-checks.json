@@ -1,0 +1,13 @@
+[
+  {
+    "case": "existing output refused before setup",
+    "exit": 1,
+    "passed": true,
+    "diagnostic": "Use a fresh output report."
+  },
+  {
+    "case": "unknown database refused before connection",
+    "exit": 1,
+    "passed": true
+  }
+]

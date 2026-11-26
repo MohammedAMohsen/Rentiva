@@ -1,0 +1,32 @@
+{
+  "paused_at_owner_request_utc": "2026-11-26T11:31:49.950861+00:00",
+  "status": "OWNER REQUESTED STOP: no further work until explicit continuation",
+  "source_files": 342,
+  "source_manifest": "pause-source-sha256.json",
+  "current_source_matches_independent_gate_benchmarks_journeys": true,
+  "independent_gate": "docs/backend/reviews/slice-14-review-1-evidence/gate-01/results.json",
+  "gate_passed_commands": 10,
+  "tests_per_axes_mode": 635,
+  "default_inherited_skips": 2,
+  "axes_enabled_skips": 0,
+  "strict_audit_passed": true,
+  "audit_transport": "Command-local positive PyPI DNS cache; TLS/requirements/strict/dependency scope unchanged. Failed implementer audits preserved.",
+  "independent_main_benchmarks": 93,
+  "independent_supplement_benchmarks_reported": 6,
+  "independent_journey_assertions": 1436,
+  "independent_manual_requests_checks": [
+    112,
+    374
+  ],
+  "independent_runserver_requests_checks": [
+    112,
+    433
+  ],
+  "review_report": "docs/backend/reviews/slice-14-review-1.md",
+  "final_review_verdict": "NOT ISSUED, confirmed by independent reviewer; resume latest implementer handoff reading and final report/verdict with \u00a76.4/A1\u2013A17 links.",
+  "owner_boundary": "Do not startD/FINAL/commit/push/publication/UX/06",
+  "next": "Light restart: currentPROGRESS/BUILD-PLAN/report/ARCHITECTURE-CHANGES/Git; compare342 saved hashes, read reviewer pause checkpoint/final report state, finish only remaining final C4 verification/report if pending. Do not rerun accepted tests/benchmarks solely due pause. STOP beforeD unless owner changes scope.",
+  "reviewer_pause_checkpoint": "docs/backend/reviews/slice-14-review-1-checkpoint.md",
+  "all_owned_jobs_services_stopped": true,
+  "cleanup": "pause-cleanup.json"
+}

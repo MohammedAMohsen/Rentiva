@@ -10265,9 +10265,11 @@ components:
         version:
           type: integer
         daily_minor:
-          type: integer
+          type: string
+          readOnly: true
         deposit_minor:
-          type: integer
+          type: string
+          readOnly: true
         currency:
           type: string
           readOnly: true
@@ -10289,13 +10291,9 @@ components:
           type: integer
           readOnly: true
         daily_minor:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
+          type: string
         deposit_minor:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
+          type: string
         effective_at:
           type: string
           format: date-time
@@ -10309,13 +10307,9 @@ components:
       type: object
       properties:
         daily_minor:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
+          type: string
         deposit_minor:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
+          type: string
       required:
       - daily_minor
       - deposit_minor

@@ -1,0 +1,31 @@
+{
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpu_model": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+  "logical_cpus": 8,
+  "host_memory": "MemTotal:        7445584 kB",
+  "packages": {
+    "Django": "6.0.8",
+    "djangorestframework": "3.18.3",
+    "psycopg": "3.3.5",
+    "gunicorn": "26.2.0",
+    "celery": "5.6.3",
+    "redis": "8.0.1",
+    "Pillow": "13.0.0"
+  },
+  "tools": {
+    "nginx": {
+      "exit_code": 0,
+      "version": "nginx version: nginx/1.28.3 (Ubuntu)"
+    },
+    "redis": {
+      "exit_code": 0,
+      "version": "Redis server v=8.0.5 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d47fc40702b1fad8"
+    },
+    "curl": {
+      "exit_code": 0,
+      "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10"
+    }
+  }
+}

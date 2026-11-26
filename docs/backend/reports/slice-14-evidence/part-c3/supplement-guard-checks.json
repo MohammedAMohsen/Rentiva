@@ -1,0 +1,14 @@
+[
+  {
+    "check": "supplement-existing-output",
+    "exit_code": 2,
+    "passed": true,
+    "expected": "Use a fresh runtime output path"
+  },
+  {
+    "check": "supplement-wrong-database",
+    "exit_code": 1,
+    "passed": true,
+    "expected": "requires the documented local development connection"
+  }
+]

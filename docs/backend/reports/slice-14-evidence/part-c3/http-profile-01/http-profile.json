@@ -1,0 +1,1272 @@
+[
+  {
+    "total_ms": 179.718,
+    "sql_ms": [
+      1.727,
+      0.852,
+      0.92,
+      1.647,
+      44.005,
+      43.905
+    ],
+    "status": 200,
+    "functions": [
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py",
+        "line": 52,
+        "function": "inner",
+        "calls": 12,
+        "self_ms": 0.067,
+        "cumulative_ms": 171.193
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/corsheaders/middleware.py",
+        "line": 46,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.015,
+        "cumulative_ms": 171.184
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/deprecation.py",
+        "line": 302,
+        "function": "__call__",
+        "calls": 7,
+        "self_ms": 0.07,
+        "cumulative_ms": 171.042
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/languages.py",
+        "line": 24,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.041,
+        "cumulative_ms": 170.946
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/middleware.py",
+        "line": 23,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.01,
+        "cumulative_ms": 170.655
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/silk/middleware.py",
+        "line": 86,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.012,
+        "cumulative_ms": 170.165
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/base.py",
+        "line": 175,
+        "function": "_get_response",
+        "calls": 1,
+        "self_ms": 0.036,
+        "cumulative_ms": 170.103
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/decorators/csrf.py",
+        "line": 64,
+        "function": "_view_wrapper",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 169.275
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/generic/base.py",
+        "line": 98,
+        "function": "view",
+        "calls": 1,
+        "self_ms": 0.028,
+        "cumulative_ms": 169.269
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/views.py",
+        "line": 490,
+        "function": "dispatch",
+        "calls": 1,
+        "self_ms": 0.04,
+        "cumulative_ms": 169.232
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 202,
+        "function": "get",
+        "calls": 1,
+        "self_ms": 0.008,
+        "cumulative_ms": 148.239
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/mixins.py",
+        "line": 37,
+        "function": "list",
+        "calls": 1,
+        "self_ms": 0.04,
+        "cumulative_ms": 148.231
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py",
+        "line": 1594,
+        "function": "execute_sql",
+        "calls": 6,
+        "self_ms": 0.126,
+        "cumulative_ms": 138.918
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 169,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.011,
+        "cumulative_ms": 123.606
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/pagination.py",
+        "line": 188,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.035,
+        "cumulative_ms": 123.588
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/cursor.py",
+        "line": 100,
+        "function": "execute",
+        "calls": 7,
+        "self_ms": 0.045,
+        "cumulative_ms": 93.787
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py",
+        "line": 476,
+        "function": "wait",
+        "calls": 8,
+        "self_ms": 90.717,
+        "cumulative_ms": 93.757
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 120,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.064,
+        "cumulative_ms": 93.63
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 78,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.055,
+        "cumulative_ms": 93.27
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 88,
+        "function": "_execute_with_wrappers",
+        "calls": 6,
+        "self_ms": 0.068,
+        "cumulative_ms": 93.215
+      },
+      {
+        "module": "/tmp/rentiva-slice01-etpzca56/operations_probe.py",
+        "line": 16,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.058,
+        "cumulative_ms": 93.147
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 94,
+        "function": "_execute",
+        "calls": 6,
+        "self_ms": 0.046,
+        "cumulative_ms": 93.033
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 1998,
+        "function": "_fetch_all",
+        "calls": 6,
+        "self_ms": 0.081,
+        "cumulative_ms": 82.904
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 89,
+        "function": "__iter__",
+        "calls": 8,
+        "self_ms": 0.227,
+        "cumulative_ms": 82.821
+      },
+      {
+        "module": "~",
+        "line": 0,
+        "function": "<built-in method builtins.len>",
+        "calls": 805,
+        "self_ms": 0.285,
+        "cumulative_ms": 78.856
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 371,
+        "function": "__len__",
+        "calls": 4,
+        "self_ms": 0.012,
+        "cumulative_ms": 78.647
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 318,
+        "function": "__len__",
+        "calls": 1,
+        "self_ms": 0.002,
+        "cumulative_ms": 65.032
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py",
+        "line": 39,
+        "function": "__get__",
+        "calls": 310,
+        "self_ms": 0.416,
+        "cumulative_ms": 61.213
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 175,
+        "function": "page",
+        "calls": 1,
+        "self_ms": 0.013,
+        "cumulative_ms": 58.44
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 159,
+        "function": "validate_number",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 58.269
+      }
+    ]
+  },
+  {
+    "total_ms": 218.158,
+    "sql_ms": [
+      1.773,
+      0.771,
+      0.79,
+      1.837,
+      48.68,
+      68.916
+    ],
+    "status": 200,
+    "functions": [
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py",
+        "line": 52,
+        "function": "inner",
+        "calls": 12,
+        "self_ms": 0.044,
+        "cumulative_ms": 205.596
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/corsheaders/middleware.py",
+        "line": 46,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.01,
+        "cumulative_ms": 205.592
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/deprecation.py",
+        "line": 302,
+        "function": "__call__",
+        "calls": 7,
+        "self_ms": 0.068,
+        "cumulative_ms": 205.46
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/languages.py",
+        "line": 24,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.043,
+        "cumulative_ms": 205.37
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/middleware.py",
+        "line": 23,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.013,
+        "cumulative_ms": 205.068
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/silk/middleware.py",
+        "line": 86,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.014,
+        "cumulative_ms": 204.571
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/base.py",
+        "line": 175,
+        "function": "_get_response",
+        "calls": 1,
+        "self_ms": 0.035,
+        "cumulative_ms": 204.511
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/decorators/csrf.py",
+        "line": 64,
+        "function": "_view_wrapper",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 203.323
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/generic/base.py",
+        "line": 98,
+        "function": "view",
+        "calls": 1,
+        "self_ms": 0.021,
+        "cumulative_ms": 203.317
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/views.py",
+        "line": 490,
+        "function": "dispatch",
+        "calls": 1,
+        "self_ms": 0.043,
+        "cumulative_ms": 203.286
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 202,
+        "function": "get",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 185.746
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/mixins.py",
+        "line": 37,
+        "function": "list",
+        "calls": 1,
+        "self_ms": 0.026,
+        "cumulative_ms": 185.74
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py",
+        "line": 1594,
+        "function": "execute_sql",
+        "calls": 6,
+        "self_ms": 0.125,
+        "cumulative_ms": 171.043
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 169,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.009,
+        "cumulative_ms": 158.676
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/pagination.py",
+        "line": 188,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.025,
+        "cumulative_ms": 158.663
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/cursor.py",
+        "line": 100,
+        "function": "execute",
+        "calls": 7,
+        "self_ms": 0.043,
+        "cumulative_ms": 123.694
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py",
+        "line": 476,
+        "function": "wait",
+        "calls": 8,
+        "self_ms": 120.465,
+        "cumulative_ms": 123.658
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 120,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.068,
+        "cumulative_ms": 123.332
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 78,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.035,
+        "cumulative_ms": 122.939
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 88,
+        "function": "_execute_with_wrappers",
+        "calls": 6,
+        "self_ms": 0.055,
+        "cumulative_ms": 122.905
+      },
+      {
+        "module": "/tmp/rentiva-slice01-etpzca56/operations_probe.py",
+        "line": 16,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.055,
+        "cumulative_ms": 122.849
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 94,
+        "function": "_execute",
+        "calls": 6,
+        "self_ms": 0.048,
+        "cumulative_ms": 122.743
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 1998,
+        "function": "_fetch_all",
+        "calls": 6,
+        "self_ms": 0.092,
+        "cumulative_ms": 111.317
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 89,
+        "function": "__iter__",
+        "calls": 8,
+        "self_ms": 0.246,
+        "cumulative_ms": 111.223
+      },
+      {
+        "module": "~",
+        "line": 0,
+        "function": "<built-in method builtins.len>",
+        "calls": 781,
+        "self_ms": 0.328,
+        "cumulative_ms": 106.837
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 371,
+        "function": "__len__",
+        "calls": 4,
+        "self_ms": 0.011,
+        "cumulative_ms": 106.607
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 318,
+        "function": "__len__",
+        "calls": 1,
+        "self_ms": 0.001,
+        "cumulative_ms": 95.585
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py",
+        "line": 39,
+        "function": "__get__",
+        "calls": 309,
+        "self_ms": 0.445,
+        "cumulative_ms": 66.061
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 175,
+        "function": "page",
+        "calls": 1,
+        "self_ms": 0.016,
+        "cumulative_ms": 62.968
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 159,
+        "function": "validate_number",
+        "calls": 1,
+        "self_ms": 0.005,
+        "cumulative_ms": 62.75
+      }
+    ]
+  },
+  {
+    "total_ms": 255.977,
+    "sql_ms": [
+      2.257,
+      1.075,
+      1.194,
+      2.569,
+      69.556,
+      58.192
+    ],
+    "status": 200,
+    "functions": [
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py",
+        "line": 52,
+        "function": "inner",
+        "calls": 12,
+        "self_ms": 0.047,
+        "cumulative_ms": 242.183
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/corsheaders/middleware.py",
+        "line": 46,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.011,
+        "cumulative_ms": 242.179
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/deprecation.py",
+        "line": 302,
+        "function": "__call__",
+        "calls": 7,
+        "self_ms": 0.063,
+        "cumulative_ms": 242.028
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/languages.py",
+        "line": 24,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.049,
+        "cumulative_ms": 241.936
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/middleware.py",
+        "line": 23,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.012,
+        "cumulative_ms": 241.579
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/silk/middleware.py",
+        "line": 86,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.01,
+        "cumulative_ms": 241.038
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/base.py",
+        "line": 175,
+        "function": "_get_response",
+        "calls": 1,
+        "self_ms": 0.033,
+        "cumulative_ms": 240.98
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/decorators/csrf.py",
+        "line": 64,
+        "function": "_view_wrapper",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 239.871
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/generic/base.py",
+        "line": 98,
+        "function": "view",
+        "calls": 1,
+        "self_ms": 0.017,
+        "cumulative_ms": 239.865
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/views.py",
+        "line": 490,
+        "function": "dispatch",
+        "calls": 1,
+        "self_ms": 0.044,
+        "cumulative_ms": 239.839
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 202,
+        "function": "get",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 216.628
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/mixins.py",
+        "line": 37,
+        "function": "list",
+        "calls": 1,
+        "self_ms": 0.03,
+        "cumulative_ms": 216.621
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py",
+        "line": 1594,
+        "function": "execute_sql",
+        "calls": 6,
+        "self_ms": 0.145,
+        "cumulative_ms": 196.987
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 169,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.008,
+        "cumulative_ms": 179.676
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/pagination.py",
+        "line": 188,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.029,
+        "cumulative_ms": 179.662
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/cursor.py",
+        "line": 100,
+        "function": "execute",
+        "calls": 7,
+        "self_ms": 0.048,
+        "cumulative_ms": 135.908
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py",
+        "line": 476,
+        "function": "wait",
+        "calls": 8,
+        "self_ms": 132.379,
+        "cumulative_ms": 135.867
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 120,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.119,
+        "cumulative_ms": 135.558
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 78,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.036,
+        "cumulative_ms": 135.068
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 88,
+        "function": "_execute_with_wrappers",
+        "calls": 6,
+        "self_ms": 0.069,
+        "cumulative_ms": 135.032
+      },
+      {
+        "module": "/tmp/rentiva-slice01-etpzca56/operations_probe.py",
+        "line": 16,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.097,
+        "cumulative_ms": 134.963
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 94,
+        "function": "_execute",
+        "calls": 6,
+        "self_ms": 0.062,
+        "cumulative_ms": 134.799
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 1998,
+        "function": "_fetch_all",
+        "calls": 6,
+        "self_ms": 0.125,
+        "cumulative_ms": 110.472
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 89,
+        "function": "__iter__",
+        "calls": 8,
+        "self_ms": 0.294,
+        "cumulative_ms": 110.345
+      },
+      {
+        "module": "~",
+        "line": 0,
+        "function": "<built-in method builtins.len>",
+        "calls": 781,
+        "self_ms": 0.429,
+        "cumulative_ms": 104.327
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 371,
+        "function": "__len__",
+        "calls": 4,
+        "self_ms": 0.013,
+        "cumulative_ms": 103.998
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py",
+        "line": 39,
+        "function": "__get__",
+        "calls": 309,
+        "self_ms": 0.626,
+        "cumulative_ms": 94.142
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 175,
+        "function": "page",
+        "calls": 1,
+        "self_ms": 0.013,
+        "cumulative_ms": 90.34
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 159,
+        "function": "validate_number",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 90.125
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 192,
+        "function": "num_pages",
+        "calls": 1,
+        "self_ms": 0.008,
+        "cumulative_ms": 90.109
+      }
+    ]
+  },
+  {
+    "total_ms": 215.482,
+    "sql_ms": [
+      2.156,
+      1.073,
+      1.044,
+      2.461,
+      53.853,
+      51.576
+    ],
+    "status": 200,
+    "functions": [
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py",
+        "line": 52,
+        "function": "inner",
+        "calls": 12,
+        "self_ms": 0.038,
+        "cumulative_ms": 206.142
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/corsheaders/middleware.py",
+        "line": 46,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.009,
+        "cumulative_ms": 206.137
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/deprecation.py",
+        "line": 302,
+        "function": "__call__",
+        "calls": 7,
+        "self_ms": 0.068,
+        "cumulative_ms": 206.003
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/languages.py",
+        "line": 24,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.041,
+        "cumulative_ms": 205.909
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/middleware.py",
+        "line": 23,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.01,
+        "cumulative_ms": 205.602
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/silk/middleware.py",
+        "line": 86,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.008,
+        "cumulative_ms": 205.115
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/base.py",
+        "line": 175,
+        "function": "_get_response",
+        "calls": 1,
+        "self_ms": 0.041,
+        "cumulative_ms": 205.061
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/decorators/csrf.py",
+        "line": 64,
+        "function": "_view_wrapper",
+        "calls": 1,
+        "self_ms": 0.004,
+        "cumulative_ms": 204.122
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/generic/base.py",
+        "line": 98,
+        "function": "view",
+        "calls": 1,
+        "self_ms": 0.015,
+        "cumulative_ms": 204.117
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/views.py",
+        "line": 490,
+        "function": "dispatch",
+        "calls": 1,
+        "self_ms": 0.043,
+        "cumulative_ms": 204.094
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 202,
+        "function": "get",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 182.981
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/mixins.py",
+        "line": 37,
+        "function": "list",
+        "calls": 1,
+        "self_ms": 0.024,
+        "cumulative_ms": 182.975
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py",
+        "line": 1594,
+        "function": "execute_sql",
+        "calls": 6,
+        "self_ms": 0.136,
+        "cumulative_ms": 164.098
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 169,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 148.046
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/pagination.py",
+        "line": 188,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.028,
+        "cumulative_ms": 148.032
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/cursor.py",
+        "line": 100,
+        "function": "execute",
+        "calls": 7,
+        "self_ms": 0.047,
+        "cumulative_ms": 113.145
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py",
+        "line": 476,
+        "function": "wait",
+        "calls": 8,
+        "self_ms": 110.108,
+        "cumulative_ms": 113.108
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 120,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.067,
+        "cumulative_ms": 112.727
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 78,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.029,
+        "cumulative_ms": 112.341
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 88,
+        "function": "_execute_with_wrappers",
+        "calls": 6,
+        "self_ms": 0.054,
+        "cumulative_ms": 112.312
+      },
+      {
+        "module": "/tmp/rentiva-slice01-etpzca56/operations_probe.py",
+        "line": 16,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.061,
+        "cumulative_ms": 112.258
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 94,
+        "function": "_execute",
+        "calls": 6,
+        "self_ms": 0.053,
+        "cumulative_ms": 112.138
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 1998,
+        "function": "_fetch_all",
+        "calls": 6,
+        "self_ms": 0.093,
+        "cumulative_ms": 95.527
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 89,
+        "function": "__iter__",
+        "calls": 8,
+        "self_ms": 0.234,
+        "cumulative_ms": 95.432
+      },
+      {
+        "module": "~",
+        "line": 0,
+        "function": "<built-in method builtins.len>",
+        "calls": 781,
+        "self_ms": 0.421,
+        "cumulative_ms": 89.757
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 371,
+        "function": "__len__",
+        "calls": 4,
+        "self_ms": 0.012,
+        "cumulative_ms": 89.442
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 318,
+        "function": "__len__",
+        "calls": 1,
+        "self_ms": 0.002,
+        "cumulative_ms": 76.168
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py",
+        "line": 39,
+        "function": "__get__",
+        "calls": 309,
+        "self_ms": 0.562,
+        "cumulative_ms": 74.852
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 175,
+        "function": "page",
+        "calls": 1,
+        "self_ms": 0.011,
+        "cumulative_ms": 71.752
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 159,
+        "function": "validate_number",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 71.578
+      }
+    ]
+  },
+  {
+    "total_ms": 197.791,
+    "sql_ms": [
+      1.922,
+      0.876,
+      0.919,
+      1.946,
+      48.972,
+      51.754
+    ],
+    "status": 200,
+    "functions": [
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py",
+        "line": 52,
+        "function": "inner",
+        "calls": 12,
+        "self_ms": 0.041,
+        "cumulative_ms": 187.832
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/corsheaders/middleware.py",
+        "line": 46,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.012,
+        "cumulative_ms": 187.828
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/deprecation.py",
+        "line": 302,
+        "function": "__call__",
+        "calls": 7,
+        "self_ms": 0.058,
+        "cumulative_ms": 187.682
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/languages.py",
+        "line": 24,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.052,
+        "cumulative_ms": 187.598
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/config/middleware.py",
+        "line": 23,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.011,
+        "cumulative_ms": 187.285
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/silk/middleware.py",
+        "line": 86,
+        "function": "__call__",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 186.813
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/handlers/base.py",
+        "line": 175,
+        "function": "_get_response",
+        "calls": 1,
+        "self_ms": 0.027,
+        "cumulative_ms": 186.771
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/decorators/csrf.py",
+        "line": 64,
+        "function": "_view_wrapper",
+        "calls": 1,
+        "self_ms": 0.005,
+        "cumulative_ms": 185.935
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/views/generic/base.py",
+        "line": 98,
+        "function": "view",
+        "calls": 1,
+        "self_ms": 0.016,
+        "cumulative_ms": 185.93
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/views.py",
+        "line": 490,
+        "function": "dispatch",
+        "calls": 1,
+        "self_ms": 0.054,
+        "cumulative_ms": 185.907
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 202,
+        "function": "get",
+        "calls": 1,
+        "self_ms": 0.007,
+        "cumulative_ms": 167.694
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/mixins.py",
+        "line": 37,
+        "function": "list",
+        "calls": 1,
+        "self_ms": 0.023,
+        "cumulative_ms": 167.687
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py",
+        "line": 1594,
+        "function": "execute_sql",
+        "calls": 6,
+        "self_ms": 0.116,
+        "cumulative_ms": 152.9
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/generics.py",
+        "line": 169,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.006,
+        "cumulative_ms": 139.508
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/rest_framework/pagination.py",
+        "line": 188,
+        "function": "paginate_queryset",
+        "calls": 1,
+        "self_ms": 0.023,
+        "cumulative_ms": 139.497
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/cursor.py",
+        "line": 100,
+        "function": "execute",
+        "calls": 7,
+        "self_ms": 0.041,
+        "cumulative_ms": 107.28
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/psycopg/connection.py",
+        "line": 476,
+        "function": "wait",
+        "calls": 8,
+        "self_ms": 104.591,
+        "cumulative_ms": 107.245
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 120,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.06,
+        "cumulative_ms": 106.891
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 78,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.027,
+        "cumulative_ms": 106.547
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 88,
+        "function": "_execute_with_wrappers",
+        "calls": 6,
+        "self_ms": 0.047,
+        "cumulative_ms": 106.52
+      },
+      {
+        "module": "/tmp/rentiva-slice01-etpzca56/operations_probe.py",
+        "line": 16,
+        "function": "execute",
+        "calls": 6,
+        "self_ms": 0.055,
+        "cumulative_ms": 106.474
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/backends/utils.py",
+        "line": 94,
+        "function": "_execute",
+        "calls": 6,
+        "self_ms": 0.048,
+        "cumulative_ms": 106.364
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 1998,
+        "function": "_fetch_all",
+        "calls": 6,
+        "self_ms": 0.108,
+        "cumulative_ms": 90.968
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 89,
+        "function": "__iter__",
+        "calls": 8,
+        "self_ms": 0.244,
+        "cumulative_ms": 90.859
+      },
+      {
+        "module": "~",
+        "line": 0,
+        "function": "<built-in method builtins.len>",
+        "calls": 781,
+        "self_ms": 0.329,
+        "cumulative_ms": 86.245
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/db/models/query.py",
+        "line": 371,
+        "function": "__len__",
+        "calls": 4,
+        "self_ms": 0.011,
+        "cumulative_ms": 86.001
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 318,
+        "function": "__len__",
+        "calls": 1,
+        "self_ms": 0.002,
+        "cumulative_ms": 74.512
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/utils/functional.py",
+        "line": 39,
+        "function": "__get__",
+        "calls": 309,
+        "self_ms": 0.487,
+        "cumulative_ms": 67.818
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 175,
+        "function": "page",
+        "calls": 1,
+        "self_ms": 0.01,
+        "cumulative_ms": 64.885
+      },
+      {
+        "module": "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/lib/python3.14/site-packages/django/core/paginator.py",
+        "line": 159,
+        "function": "validate_number",
+        "calls": 1,
+        "self_ms": 0.005,
+        "cumulative_ms": 64.726
+      }
+    ]
+  }
+]

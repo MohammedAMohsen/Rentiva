@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from django.db.models import F, Q
+from django.db.models import Exists, F, Q
 from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, mixins, viewsets
@@ -21,7 +21,7 @@ from .closures import (
     saved_pickup_window,
 )
 from .inspection_photos import download_inspection_photo, inspection_photo_descriptor
-from .models import Allocation, Booking, CapacityDemand, OperationalIssue, Unit
+from .models import Allocation, Booking, CapacityDemand, EmergencyClosure, OperationalIssue, Unit
 from .operation_serializers import (
     CalendarQuerySerializer,
     ClosureSerializer,
@@ -91,6 +91,12 @@ def scheduled_bookings(now):
         )
     )
     issues = OperationalIssue.objects.filter(closed_at__isnull=True).order_by().values("booking_id")
+    # An uncorrelated guard avoids checking an empty closure table for every booking.
+    # Keep it in the same SQL statement so a new closure is never hidden by a cached read.
+    closure_risk = Exists(EmergencyClosure.objects.all()) & (
+        (Q(state__in=OPEN_BOOKINGS) & overlaps_saved_pickup())
+        | (Q(state__in=(*OPEN_BOOKINGS, *EXTENDABLE_BOOKINGS)) & overlaps_saved_return())
+    )
     return (
         Booking.objects.filter(current_revision__isnull=False)
         .select_related("current_revision")
@@ -99,8 +105,7 @@ def scheduled_bookings(now):
             at_risk=(
                 Q(pk__in=threatened)
                 | Q(pk__in=issues)
-                | (Q(state__in=OPEN_BOOKINGS) & overlaps_saved_pickup())
-                | (Q(state__in=(*OPEN_BOOKINGS, *EXTENDABLE_BOOKINGS)) & overlaps_saved_return())
+                | closure_risk
             )
         )
         .order_by("current_revision__pickup_at", "pk")

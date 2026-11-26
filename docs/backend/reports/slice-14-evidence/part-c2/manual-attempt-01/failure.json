@@ -1,0 +1,5 @@
+{
+  "status": "not_passed",
+  "reason": "External reproduction driver omitted required noauth request metadata for ready/health probe; corrected driver only, no product or manual helper change.",
+  "cleanup": "Interactive stdin closed; session report confirms database removed; temporary directory removed by helper."
+}

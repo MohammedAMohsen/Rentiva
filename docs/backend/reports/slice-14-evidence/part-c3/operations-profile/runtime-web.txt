@@ -1,0 +1,17 @@
+[2026-11-26 12:10:09 +0200] [30118] [INFO] Starting gunicorn 26.2.0
+[2026-11-26 12:10:09 +0200] [30118] [INFO] Listening at: http://127.0.0.1:53941 (30118)
+[2026-11-26 12:10:09 +0200] [30118] [INFO] Using worker: sync
+[2026-11-26 12:10:09 +0200] [30125] [INFO] Booting worker with pid: 30125
+[2026-11-26 12:10:09 +0200] [30128] [INFO] Booting worker with pid: 30128
+[2026-11-26 12:10:09 +0200] [30132] [INFO] Booting worker with pid: 30132
+[2026-11-26 12:10:09 +0200] [30118] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [26/Nov/2026:10:10:10 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:10:10:11 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [26/Nov/2026:10:10:11 +0000] "GET /api/v1/staff/bookings/bc0720d7-ce04-4bfb-ad20-ba28402f06d8/ HTTP/1.0" 200 1011 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:10:10:11 +0000] "POST /api/v1/staff/bookings/bc0720d7-ce04-4bfb-ad20-ba28402f06d8/prepare/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [26/Nov/2026:10:10:11 +0000] "POST /api/v1/files/ HTTP/1.0" 400 59 "-" "curl/8.18.0"
+[2026-11-26 12:10:12 +0200] [30118] [INFO] Handling signal: term
+[2026-11-26 10:10:12 +0000] [30128] [INFO] Worker exiting (pid: 30128)
+[2026-11-26 10:10:12 +0000] [30132] [INFO] Worker exiting (pid: 30132)
+[2026-11-26 10:10:12 +0000] [30125] [INFO] Worker exiting (pid: 30125)
+[2026-11-26 12:10:13 +0200] [30118] [INFO] Shutting down: Master
