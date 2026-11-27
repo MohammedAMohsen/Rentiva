@@ -124,7 +124,7 @@ def verify_postman(proxy_port, manager, check):
                 time.sleep(0.15)
             check(item["name"], code, example["code"])
             if example["body"]:
-                expected = json.loads(example["body"])
+                expected = json.loads(resolve(example["body"], variables))
                 check(
                     f"{item['name']} response fields",
                     matches_example(
@@ -138,6 +138,21 @@ def verify_postman(proxy_port, manager, check):
                 variables[CAPTURE_IDS[title]] = decoded["id"]
             if title == "Poll ready catalog image":
                 variables["catalog_preview_reference"] = decoded["preview"]["download_reference"]
+            if title == "Read card image from catalog list":
+                code, content = curl_postman(
+                    {
+                        "method": "GET",
+                        "url": decoded["results"][0]["card_image"]["url"],
+                        "auth": {"type": "noauth"},
+                        "header": [],
+                    },
+                    variables,
+                    image,
+                )
+                check("Returned card image URL is fetchable", code, 200)
+                check(
+                    "Returned card image URL is normalized WebP", content.startswith(b"RIFF"), True
+                )
             if title in ("Preview verified image privately", "Download published WebP"):
                 check(f"{title} returns normalized WebP", content.startswith(b"RIFF"), True)
 
@@ -244,6 +259,51 @@ def seed_benchmark_catalog():
     for item, revision in zip(packages, versions, strict=True):
         item.current_version = revision
     Package.objects.bulk_update(packages, ["current_version"])
+    return equipment
+
+
+def seed_benchmark_images(equipment):
+    from django.core.files.base import ContentFile
+
+    from apps.catalog.models import ModelImage
+    from apps.files.models import FileObject
+    from apps.files.services import open_verified_image
+    from apps.files.storage import private_storage
+
+    template = FileObject.objects.get(
+        purpose=FileObject.Purpose.CATALOG_IMAGE, state=FileObject.State.READY
+    )
+    with open_verified_image(template) as handle:
+        image_bytes = handle.read()
+    storage = private_storage()
+    images = FileObject.objects.bulk_create(
+        [
+            FileObject(
+                owner=template.owner,
+                purpose=template.purpose,
+                state=template.state,
+                source_key=f"benchmark/{item.pk}-{position}.upload",
+                storage_key=storage.save(
+                    f"benchmark/{item.pk}-{position}.webp", ContentFile(image_bytes)
+                ),
+                verified_type=template.verified_type,
+                bytes=template.bytes,
+                checksum=template.checksum,
+                expires_at=template.expires_at,
+            )
+            for item in equipment
+            for position in range(3)
+        ]
+    )
+    ModelImage.objects.bulk_create(
+        [
+            ModelImage(
+                model=equipment[number // 3], file=image, position=number % 3,
+                labels={"ar": "صورة تجريبية", "en": "Fixture image"},
+            )
+            for number, image in enumerate(images)
+        ]
+    )
 
 
 def benchmark_catalog(web_port, report):
@@ -252,13 +312,14 @@ def benchmark_catalog(web_port, report):
     from apps.accounts.models import User
     from apps.catalog.queries import model_cards, search_models
 
-    seed_benchmark_catalog()
+    seed_benchmark_images(seed_benchmark_catalog())
     report["fixture"]["catalog_benchmark"] = {
         "sectors": 3,
         "categories": 30,
         "models": 300,
         "units": 1500,
         "packages": 30,
+        "ready_catalog_images": 900,
     }
     filters = {"sector": "sector-0", "q": "fixture"}
     plan = search_models(model_cards(), filters)[:10].explain(analyze=True, format="json")

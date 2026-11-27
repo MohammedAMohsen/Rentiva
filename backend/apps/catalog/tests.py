@@ -16,7 +16,7 @@ from apps.files.storage import private_storage
 from apps.files.tests import image_upload
 from apps.rentals.models import Unit
 
-from .models import Category, EquipmentModel, Package, Sector
+from .models import CatalogStatus, Category, EquipmentModel, ModelImage, Package, Sector
 from .services import set_model_status
 
 CATALOG = "/api/v1/catalog/"
@@ -233,6 +233,85 @@ class CatalogTests(TestCase):
         )
         self.assertEqual(self.public.get(f"{CATALOG}sectors/").data["count"], 1)
         self.assertEqual(self.public.get(f"{CATALOG}categories/").data["count"], 1)
+
+    def add_model_image(self, model_id, position, **file_values):
+        key = f"catalog-test/{model_id}/{position}"
+        item = FileObject.objects.create(
+            owner=self.manager,
+            source_key=f"{key}.upload",
+            storage_key=f"{key}.webp",
+            expires_at=timezone.now() + timedelta(hours=1),
+            **{
+                "purpose": FileObject.Purpose.CATALOG_IMAGE,
+                "state": FileObject.State.READY,
+                **file_values,
+            },
+        )
+        return ModelImage.objects.create(
+            model_id=model_id, file=item, position=position,
+            labels={"ar": f"صورة {position}", "en": f"Image {position}"},
+        )
+
+    def test_card_image_uses_first_eligible_link_or_null_and_matches_detail(self):
+        model_id = self.create_model("camera")
+        other_id = self.create_model("other-camera")
+        self.add_model_image(model_id, 0, state=FileObject.State.PENDING)
+        self.add_model_image(model_id, 1, purpose=FileObject.Purpose.AVATAR)
+        self.add_model_image(model_id, 2, state=FileObject.State.REJECTED)
+        self.add_model_image(model_id, 3, state=FileObject.State.PURGED)
+        for path in (
+            CATALOG, f"{CATALOG}camera/", f"{CATALOG}compare/?models=camera,other-camera"
+        ):
+            response = self.public.get(path)
+            data = response.data
+            item = data[0] if isinstance(data, list) else data.get("results", [data])[0]
+            self.assertIsNone(item["card_image"])
+
+        later = self.add_model_image(model_id, 9)
+        first = self.add_model_image(model_id, 7)
+        self.add_model_image(other_id, 0)
+        response = self.public.get(CATALOG, {"q": "camera", "category": "camera"})
+        card = next(item for item in response.data["results"] if item["slug"] == "camera")
+        expected = {
+            "position": 7, "labels": first.labels,
+            "url": f"http://testserver{CATALOG}images/{first.file.public_id}/",
+        }
+        self.assertEqual(card["card_image"], expected)
+        self.assertIn("no-store", response["Cache-Control"])
+        detail = self.public.get(f"{CATALOG}camera/").data
+        compared = self.public.get(f"{CATALOG}compare/?models=camera,other-camera").data[0]
+        self.assertEqual(detail["card_image"], detail["images"][0])
+        self.assertEqual(compared["card_image"], expected)
+        self.assertEqual([item["position"] for item in detail["images"]], [7, 9])
+        ModelImage.objects.filter(pk=first.pk).delete()
+        self.assertEqual(self.public.get(f"{CATALOG}camera/").data["card_image"]["position"], 9)
+        FileObject.objects.filter(pk=later.file_id).update(state=FileObject.State.REJECTED)
+        self.assertIsNone(self.public.get(f"{CATALOG}camera/").data["card_image"])
+
+    def test_card_image_visibility_follows_parent_even_for_staff_readers(self):
+        model_id = self.create_model("camera")
+        self.add_model_image(model_id, 1)
+        for status in (CatalogStatus.DRAFT, CatalogStatus.SUSPENDED, CatalogStatus.ARCHIVED):
+            EquipmentModel.objects.filter(pk=model_id).update(status=status)
+            for client in (self.public, self.staff):
+                with self.subTest(status=status, client=client):
+                    self.assertEqual(client.get(CATALOG).data["count"], 0)
+        EquipmentModel.objects.filter(pk=model_id).update(status=CatalogStatus.PUBLISHED)
+        Category.objects.filter(pk=self.category.pk).update(archived=True)
+        self.assertEqual(self.public.get(CATALOG).data["count"], 0)
+        Category.objects.filter(pk=self.category.pk).update(archived=False)
+        Sector.objects.filter(pk=self.sector.pk).update(published=False)
+        self.assertEqual(self.public.get(CATALOG).data["count"], 0)
+
+    def test_card_images_keep_list_queries_bounded_as_page_grows(self):
+        for number in range(10):
+            model_id = self.create_model(f"camera-{number}")
+            self.add_model_image(model_id, 1)
+            if number in (0, 9):
+                with self.assertNumQueries(2):
+                    response = self.public.get(CATALOG)
+                self.assertEqual(len(response.data["results"]), number + 1)
+                self.assertTrue(all(item["card_image"] for item in response.data["results"]))
 
     def test_public_search_and_comparison_share_search_scope(self):
         self.create_model("first")
@@ -472,6 +551,10 @@ class CatalogTests(TestCase):
         detail = self.public.get(f"{CATALOG}camera/")
         self.assertEqual(detail.status_code, 200)
         self.assertTrue(detail.data["images"][0]["url"].endswith(public_path))
+        self.assertEqual(
+            self.public.get(CATALOG).data["results"][0]["card_image"],
+            detail.data["images"][0],
+        )
         image = self.public.get(public_path)
         self.assertEqual(image.status_code, 200)
         self.assertEqual(image["Cache-Control"], "public, max-age=0, must-revalidate")
@@ -497,6 +580,7 @@ class CatalogTests(TestCase):
         self.assertEqual(
             self.public.get(public_path, HTTP_IF_NONE_MATCH=image["ETag"]).status_code, 404
         )
+        self.assertEqual(self.public.get(CATALOG).data["count"], 0)
 
     def test_bad_image_cannot_replace_ready_link(self):
         with (

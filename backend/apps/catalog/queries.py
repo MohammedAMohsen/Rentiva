@@ -43,8 +43,25 @@ def with_prices(queryset):
     )
 
 
+def model_image_data():
+    return ModelImage.objects.filter(
+        model_id=OuterRef("pk"),
+        file__purpose=FileObject.Purpose.CATALOG_IMAGE,
+        file__state=FileObject.State.READY,
+    ).order_by("position", "pk").values(
+        data=JSONObject(
+            file_id=F("file__public_id"),
+            position=F("position"),
+            labels=F("labels"),
+        )
+    )
+
+
 def model_cards():
-    return with_prices(published_models().select_related("category__sector", "brand"))
+    # Keep image metadata in the same publication snapshot as its parent.
+    return with_prices(published_models().select_related("category__sector", "brand")).annotate(
+        public_card_image=Subquery(model_image_data()[:1]),
+    )
 
 
 def model_details():
@@ -53,11 +70,6 @@ def model_details():
     accessories = ModelAccessory.objects.filter(
         model_id=OuterRef("pk"),
         accessory_model__in=published_models().order_by(),
-    )
-    images = ModelImage.objects.filter(
-        model_id=OuterRef("pk"),
-        file__purpose=FileObject.Purpose.CATALOG_IMAGE,
-        file__state=FileObject.State.READY,
     )
     # A later SELECT could pick up draft metadata after the parent is suspended.
     return (
@@ -100,15 +112,7 @@ def model_details():
                     )
                 )
             ),
-            public_images=ArraySubquery(
-                images.values(
-                    data=JSONObject(
-                        file_id=F("file__public_id"),
-                        position=F("position"),
-                        labels=F("labels"),
-                    )
-                )
-            ),
+            public_images=ArraySubquery(model_image_data()),
         )
     )
 

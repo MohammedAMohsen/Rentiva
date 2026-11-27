@@ -17,6 +17,16 @@ reports remain historical. C4 final independent document audit/verdict is PASS;
 D code publication and CI passed. [Publication](PUBLICATION.md#slice14) preserves
 actual evidence. Stop before05-ux-ui/06; later-stage obligations remain open.
 
+## NEED-001 post-delivery follow-up —2026-11-27
+
+Owner-approved catalog-card projection is additive to the completed01–14 scope.
+Current evidence and independent judgment belong to [need-001](reports/need-001.md)
+and [its review](reviews/need-001-review-1.md); the original342-source checkpoint
+above remains historical. Tests cover eligible order/null, parent visibility,
+fixed page query count and concurrent suspension; the existing real-image test
+also compares list/gallery and old-URL revocation. Postman30a/30b/33a exercise the
+current contract; no new campaign, variant, browser or launch claim is made.
+
 ## Current workflow addendum —2026-11-26
 
 IndependentR14-02 identified the later reference workflow update:

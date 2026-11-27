@@ -319,3 +319,16 @@ See [FINAL](docs/backend/reports/FINAL.md). Closing metadata changes documentati
 verified against live main/CI at delivery. No new architecture, dependency,
 migration or operating policy is introduced. Stop before05-ux-ui/06; deployment,
 real-provider/spend and commercial activation remain outside this delivery.
+
+
+## 2026-11-27 — approved NEED-001 catalog card image follow-up
+
+Catalog list/detail/comparison add a nullable read-only card_image projection
+using the existing public-image serializer, normalized derivative and publication
+checks. The first READY catalog-purpose linked image is selected in the parent's
+SQL snapshot with no per-card query. OpenAPI/Postman/manual/UX contracts follow.
+The new actual-URL check exposed a pre-existing test-proxy Host port loss; the
+local verifier now preserves authority and downloads the returned WebP URL.
+No production proxy, migration, dependency, campaign, product variant or design
+was introduced. [Current report](docs/backend/reports/need-001.md) records actual
+verification/review/CI; earlier slice14 source proofs stay historical.

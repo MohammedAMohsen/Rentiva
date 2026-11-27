@@ -7022,6 +7022,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/Price'
           readOnly: true
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/PublicImage'
+          readOnly: true
+          nullable: true
         availability:
           type: string
           readOnly: true
@@ -7069,6 +7074,7 @@ components:
       - availability
       - availability_checked_at
       - brand
+      - card_image
       - category
       - description
       - guide
@@ -7110,6 +7116,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/Price'
           readOnly: true
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/PublicImage'
+          readOnly: true
+          nullable: true
         availability:
           type: string
           readOnly: true
@@ -7127,6 +7138,7 @@ components:
       - availability
       - availability_checked_at
       - brand
+      - card_image
       - category
       - names
       - price

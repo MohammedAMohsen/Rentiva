@@ -1,0 +1,9 @@
+{
+  "current_source_files": 342,
+  "matches_final_implementer_gate": true,
+  "strict_schema_semantic_match": true,
+  "canonical_schema_sha256": "fce00c0ffab8a99b2f0a93c203e1e5d17432407e5163e8e96b78cababae7ac6b",
+  "paths": 165,
+  "operations": 204,
+  "product_source_frozen_after_fixture_fix": true
+}

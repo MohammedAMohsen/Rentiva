@@ -2179,7 +2179,7 @@
             "method": "GET",
             "header": [],
             "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
-            "description": "Exact normalized SKU precedes the prefix. Amounts use minor units.",
+            "description": "Exact normalized SKU precedes the prefix. Amounts use minor units. card_image is null until a READY catalog-purpose image is linked.",
             "auth": {
               "type": "noauth"
             }
@@ -2204,7 +2204,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\"\n    },\n    {\n      \"slug\": \"alpha-70\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\",\n      \"card_image\": null\n    },\n    {\n      \"slug\": \"alpha-70\",\n      \"card_image\": null\n    }\n  ]\n}"
             }
           ]
         },
@@ -2214,7 +2214,7 @@
             "method": "GET",
             "header": [],
             "url": "{{base_url}}/api/v1/catalog/compare/?models=alpha-70,alpha-7",
-            "description": "Comparison includes public specifications and marks availability not_checked.",
+            "description": "Comparison includes public specifications and marks availability not_checked. card_image is null until a READY catalog-purpose image is linked.",
             "auth": {
               "type": "noauth"
             }
@@ -2239,7 +2239,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"slug\": \"alpha-70\",\n    \"availability\": \"not_checked\"\n  },\n  {\n    \"slug\": \"alpha-7\"\n  }\n]"
+              "body": "[\n  {\n    \"slug\": \"alpha-70\",\n    \"availability\": \"not_checked\",\n    \"card_image\": null\n  },\n  {\n    \"slug\": \"alpha-7\",\n    \"card_image\": null\n  }\n]"
             }
           ]
         },
@@ -3032,6 +3032,76 @@
           ]
         },
         {
+          "name": "30a Read card image from catalog list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+            "description": "NEED-001: home/search/category cards use this nullable read-only projection without per-card detail requests. First READY linked catalog image by position, then id. labels are plain bilingual text; url is the existing publication-checked normalized WebP route. JSON remains no-store.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+                "description": "NEED-001: home/search/category cards use this nullable read-only projection without per-card detail requests. First READY linked catalog image by position, then id. labels are plain bilingual text; url is the existing publication-checked normalized WebP route. JSON remains no-store.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\",\n      \"card_image\": {\n        \"position\": 1,\n        \"labels\": {\n          \"ar\": \"منظر أمامي\",\n          \"en\": \"Front view\"\n        },\n        \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n      }\n    },\n    {\n      \"slug\": \"alpha-70\",\n      \"card_image\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "30b Read matching detail image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/alpha-7/",
+            "description": "card_image matches images[0] in this response. Detail and comparison inherit the additive field; the existing images gallery is unchanged.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/alpha-7/",
+                "description": "card_image matches images[0] in this response. Detail and comparison inherit the additive field; the existing images gallery is unchanged.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"slug\": \"alpha-7\",\n  \"card_image\": {\n    \"position\": 1,\n    \"labels\": {\n      \"ar\": \"منظر أمامي\",\n      \"en\": \"Front view\"\n    },\n    \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n  },\n  \"images\": [\n    {\n      \"position\": 1,\n      \"labels\": {\n        \"ar\": \"منظر أمامي\",\n        \"en\": \"Front view\"\n      },\n      \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
           "name": "31 Download published WebP",
           "request": {
             "method": "GET",
@@ -3154,6 +3224,41 @@
           ]
         },
         {
+          "name": "33a Archived card disappears from list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+            "description": "Archiving removes the parent and its image metadata from public lists. The old public image URL returns404 even with an old ETag. Use a bundled placeholder for null or failed image loading; no private preview or extra detail request.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E",
+                "description": "Archiving removes the parent and its image metadata from public lists. The old public image URL returns404 even with an old ETag. Use a bundled placeholder for null or failed image loading; no private preview or extra detail request.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"results\": [\n    {\n      \"slug\": \"alpha-70\",\n      \"card_image\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
           "name": "34 Package with archived component is unavailable",
           "request": {
             "method": "GET",
@@ -3226,7 +3331,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"availability\": \"available\",\n  \"price\": {\n    \"currency\": \"USD\",\n    \"currency_exponent\": 2\n  }\n}"
+              "body": "{\n  \"availability\": \"available\",\n  \"price\": {\n    \"currency\": \"USD\",\n    \"currency_exponent\": 2\n  },\n  \"card_image\": null\n}"
             },
             {
               "name": "Bad Request",
@@ -21084,7 +21189,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"slug\": \"luma-p7\"\n}"
+              "body": "{\n  \"slug\": \"luma-p7\",\n  \"card_image\": null\n}"
             }
           ]
         },

@@ -1,10 +1,22 @@
 # Backend handoff — Stage05 complete
 
-Updated2026-11-26. Backend01–14 passed independent whole-system acceptance and
+Updated2026-11-27. Backend01–14 passed independent whole-system acceptance and
 D publication. [FINAL](reports/FINAL.md) records the delivered scope and
 [PUBLICATION](PUBLICATION.md#slice14) links successful code CI and source proofs.
 This handoff supplies contracts and later-stage obligations. It authorizes no
 next-stage start, production deployment or real-provider activation.
+
+## NEED-001 UX/UI handoff —2026-11-27
+
+Owner approved the additive catalog-list card image. The current
+[card contract](FRONTEND-CONTRACT.md#catalog-card-image--need-001), strict OpenAPI
+and executable Postman30a/30b/33a are the data source for home/search/category
+cards. `card_image` is nullable and reuses published detail image metadata;
+plan null/image-load-error fallback and plain bilingual labels without per-card
+detail requests. Current verification/publication status is in
+[the follow-up report](reports/need-001.md) and [PROGRESS](PROGRESS.md), not the
+historical342-source C4 checkpoint. NEED-002/003 remain undecided. No design or
+frontend section is started or approved by this Backend change.
 
 ## Design and implementation order
 

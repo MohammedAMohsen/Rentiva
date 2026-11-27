@@ -1,6 +1,6 @@
 # Stage 05 publication
 
-Updated 2026-11-26. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
+Updated 2026-11-27. The owner explicitly authorized publishing slice 01 and automatically publishing each future successful stage 05 slice to the existing private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository, branch `main`. This instruction continues across sessions/agents in BUILD-PLAN.md and PROGRESS.md. Stop before the next slice until the owner requests it.
 
 ## Slice 01
 
@@ -341,3 +341,15 @@ records successful code CI and final handoff. Its own CI/live main and clean
 worktree are verified at delivery; use current Git/Actions for that closing SHA
 and result. All342 reviewed sources remain unchanged. Stop before05-ux-ui/06.
 No deployment, provider/spend or commercial activation occurred.
+
+
+## NEED-001 —2026-11-27
+
+The owner explicitly approved the additive catalog card image follow-up and its
+independent reviewed commit/push/CI. Baseline private main8346dff/CI45881801662
+was verified. Implementation/final implementer gate639 tests/mode and affected
+actual runtime/4 targets passed. Fresh independent review PASS:own gate10/10/639 per Axes mode,
+Gunicorn80 checks/4 targets and runserver80 checks; no critical/error/quality
+finding remains. Publication/new CI remain pending; ordinary scoped commit/push
+is next. [Current report](reports/need-001.md) owns the result.
+No design, frontend, provider or deployment work is authorized by this publication.

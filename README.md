@@ -11,6 +11,11 @@ The [handoff](docs/backend/HANDOFF.md) maps apps/APIs and06/07 obligations;
 [connected Postman setup](docs/backend/SLICE-14-LOCAL.md#manual-postman-setup)
 for isolated checks. Deployment readiness belongs to the later launch stage.
 
+The owner approved the post-delivery NEED-001 catalog-card image follow-up on
+2026-11-27. See the [nullable card image contract](docs/backend/FRONTEND-CONTRACT.md#catalog-card-image--need-001)
+and [current report](docs/backend/reports/need-001.md) for its own review/CI state.
+Historical slice14 counts/source proofs remain the original delivered checkpoint.
+
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
 **A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next slice still requires the owner's instruction.

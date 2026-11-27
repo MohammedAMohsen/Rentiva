@@ -167,6 +167,12 @@ class CatalogReviewTests(TestCase):
 
 class CatalogPublicationRaceTests(TransactionTestCase):
     def test_detail_cannot_read_image_linked_after_suspension(self):
+        self.check_publication_snapshot("camera/")
+
+    def test_list_cannot_read_image_linked_after_suspension(self):
+        self.check_publication_snapshot("")
+
+    def check_publication_snapshot(self, suffix):
         sector = Sector.objects.create(
             slug="tools", labels={"ar": "أدوات", "en": "Tools"}, published=True
         )
@@ -215,7 +221,7 @@ class CatalogPublicationRaceTests(TransactionTestCase):
                 return result
 
             with connection.execute_wrapper(write_after_detail_select):
-                response = APIClient().get(f"{CATALOG}{model.slug}/")
+                response = APIClient().get(f"{CATALOG}{suffix}")
 
         self.assertTrue(crossed_boundary)
         self.assertIn(response.status_code, (200, 404))

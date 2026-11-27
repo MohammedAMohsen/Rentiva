@@ -1123,3 +1123,56 @@ CI, live main and clean worktree are checked at delivery. Backend05 is complete
 within the approved isolated scope. Stop before05-ux-ui/06 and await owner
 assignment. After06/before final07 readiness, real-assistant approval/integration/
 evaluation remains required; no production, provider or commercial activation.
+
+
+## NEED-001 — catalog card image follow-up, 2026-11-27
+
+Owner explicitly approved a product card image in the catalog list for home,
+search and category cards, including the simplest existing-image implementation,
+absence/publication/permission handling, contracts/examples/docs and the reference
+BACKEND-NEEDS.md result. Independent review, scoped commit/push and CI follow-up
+are explicitly authorized. No campaign system, variants, design or frontend.
+Start: clean main8346dff568b5b12cd9c96a915bab118556c32f8c (635 tests/mode).
+
+Reading: CODE-STYLE, current PROGRESS/HANDOFF/FRONTEND-CONTRACT, architecture
+02-access-and-security,03-data-model,05-files-and-storage,12-search-ai-i18n-pwa,
+13-frontend-contract (affected sections), idea/decisions and existing image
+amendments in ARCHITECTURE-CHANGES. This additive post-delivery change does not
+reopen the completed01–14 full-system review or start UX/UI.
+
+Implementation/acceptance checkpoints:
+1. Reuse existing normalized public images: read-only nullable `card_image` with
+   `{position, labels, url}`; first READY catalog-purpose linked image ordered by
+   position/pk. No image gives null. Parent publication/category/sector and public
+   image endpoint checks remain authoritative; no private previews/storage keys.
+   Select metadata in the parent's SQL snapshot, bounded queries, no migration,
+   new dependency, resized asset or independently managed cover flag.
+2. Regression tests: image order/absence, non-ready/wrong-purpose/private/unlinked
+   exclusions, publication changes and old URL/ETag revocation, same-statement
+   snapshot safety and fixed list query count; detail/comparison compatibility.
+   Update strict OpenAPI/Postman examples and connected curl/worker checks;
+   measure affected catalog/search/comparison C1/C5 against existing400ms target.
+3. Implementer full ten-command gate plus affected actual HTTP/worker/benchmark
+   flow. One independent reviewer starts with fork_turns:none, reads sources,
+   scope/diff and the exact Backend §6.4 protocol, runs its own full gate and
+   affected real-server/Postman/benchmark checks, audits the draft report. Main
+   agent builds/fixes; reviewer writes tests/review evidence only. One reviewer
+   suffices for this small shared-serializer/query extension. Avoid simultaneous
+   measured/heavy test windows. No periodic whole-reference audit is due.
+4. Close findings, record actual verification and NEED-001/handoff result, scoped
+   ordinary main commit/push to existing private origin and monitor CI. Stop
+   before design/Frontend. Historical FINAL/C4 runs stay clearly historical;
+   current follow-up report/contract supersedes their source-count checkpoint.
+
+Reports: reports/need-001.md, reviews/need-001-review-1.md;
+evidence: reports/need-001-evidence/, reviews/need-001-review-1-evidence/.
+
+
+NEED-001 local acceptance: implementer finalgate-02 PASS10/10/639 per mode,
+runtime76 checks/4 targets; fresh-context reviewer
+`/root/need001_independent_review` PASS with own10-command gate/639 per mode,
+Gunicorn80/4 and runserver80, unchanged342 source hashes, strict audit/schema
+and cleanup. RNEED-01 report interview notes closed; no material finding remains.
+Initial stripped-Host URL failures remain failed evidence; only test proxy Host
+was corrected, with returned-URL download validation. Current report/publication
+record owns the remaining scoped commit/push/CI and UX/UI receipt.

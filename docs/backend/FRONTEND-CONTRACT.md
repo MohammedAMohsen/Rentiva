@@ -8,7 +8,7 @@ obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend C3/C
 and the independent final verdict passed; D delivery/code CI is complete.
 [FINAL](reports/FINAL.md) and [publication](PUBLICATION.md#slice14) own closure
 evidence. Stop before05-ux-ui/06; browser and launch duties remain open.
-The current implementer measurement summary records99 passed local targets;
+The historical slice14 implementer measurement summary records99 passed local targets;
 see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
 
 ## Approved design prerequisite
@@ -21,6 +21,35 @@ package, with approval/version/checksum verification. `working/` and unapproved
 candidates are not implementation sources. The [handoff](HANDOFF.md#design-and-implementation-order)
 links the design contract and Backend-needs register. These API contracts remain
 the data/behavior basis; they authorize neither design nor frontend work.
+
+## Catalog card image — NEED-001
+
+`GET /api/v1/catalog/` (home/search/category filters) adds required read-only
+`card_image`: either `null` or `{ "position": 1, "labels": { "ar": "منظر أمامي",
+"en": "Front view" }, "url": "https://<api-host>/api/v1/catalog/images/<uuid>/" }`.
+The shape reuses the existing detail `images[]` projection. The first linked
+READY catalog-purpose image by ascending position, then link id, is selected;
+other states/purposes and unlinked files are excluded. Gaps in positions are valid.
+No usable image means explicit null, not an omitted field or a placeholder URL.
+Detail and comparison inherit the additive field; their gallery remains unchanged
+and `card_image == images[0]` when the gallery is nonempty. Snapshot stays unchanged.
+
+Metadata is selected with the parent's publication query: unpublished/suspended/
+archived models, archived categories and unpublished sectors stay hidden even to
+staff using the public API. The URL is the existing anonymous normalized WebP
+route, with current publication/link/purpose/state and verified-byte checks on
+every request. No private preview, download token, original file or storage key
+is exposed. Old URLs become404 after unpublishing/unlinking, including requests
+with an old ETag; authorized storage failures retain the existing503 behavior.
+List/detail/comparison JSON remains no-store; image200/304 remains public,
+max-age=0,must-revalidate. Do not fetch one detail resource per card.
+
+UX/UI uses the field for home/search/category cards, treats bilingual labels as
+plain text, and plans a bundled image fallback for null and failed image loading.
+It does not infer stock/price from an image or cached content. No dimensions,
+thumbnail variants, campaign ranking or new cover-management control is added;
+existing editor image order controls selection. See [Postman30a/30b/33a](SLICE-02-LOCAL.md#need-001-card-image-follow-up)
+and [follow-up report/UX handoff](reports/need-001.md). This contract does not start design.
 
 ## Portal data
 

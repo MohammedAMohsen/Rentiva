@@ -223,3 +223,16 @@ Independent performance remains the99 local targets above, not a shared-runner
 latency claim. [FINAL](reports/FINAL.md) closes Backend within the approved scope.
 The documentation-only closing commit's own CI/live ref/clean status is checked
 at delivery. Stop before05-ux-ui/06; no production/provider activation.
+
+
+## NEED-001 post-delivery verification —2026-11-27
+
+The approved catalog-card projection has its own [report](reports/need-001.md),
+[source/schema proof](reports/need-001-evidence/source-and-schema-check.json)
+and fresh [independent review](reviews/need-001-review-1.md). Implementer final
+gate-02 passed10/10,639 tests per Axes mode and strict audit/schema; runtime-03
+passed76 checks and4 existing400ms targets on900 normalized linked images.
+Initial sandbox connection denial and actual-URL failures remain separate failed
+attempts. The only proxy change preserves Host/port in the disposable verifier,
+not production. Current review/publication status belongs to PROGRESS/report;
+the frozen slice14 checks above remain historical, not a rerun on this new source.

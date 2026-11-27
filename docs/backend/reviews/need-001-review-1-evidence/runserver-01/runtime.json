@@ -1,0 +1,458 @@
+{
+  "gate_status": "passed",
+  "started_at_utc": "2026-11-27T18:19:12.396249+00:00",
+  "environment": "disposable PostgreSQL/Redis/Nginx/Django runserver/Celery; fake mail",
+  "fixture": {
+    "customers": 500
+  },
+  "checks": [
+    {
+      "check": "01 Publish sector",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "01 Publish sector response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "02 Create category",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "02 Create category response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "03 Create brand",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "03 Create brand response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "04 Create tag",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "04 Create tag response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "05 Define filterable specification",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "05 Define filterable specification response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "06 Draft first model",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "06 Draft first model response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "07 Draft second model",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "07 Draft second model response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "08 Draft is absent publicly",
+      "result": "passed",
+      "status": 404
+    },
+    {
+      "check": "08 Draft is absent publicly response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "09 Publish price",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "09 Publish price response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "10 Repeat identical price",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "10 Repeat identical price response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "11 Publish second price",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "11 Publish second price response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "12 Publish first model",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "12 Publish first model response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "13 Publish second model",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "13 Publish second model response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "14 Search mixed script and specification",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "14 Search mixed script and specification response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "15 Compare in requested order",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "15 Compare in requested order response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "16 Create package",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "16 Create package response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "17 Publish package",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "17 Publish package response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "18 Read public package",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "18 Read public package response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "19 Publish terms and pickup",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "19 Publish terms and pickup response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "20 Read public policy",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "20 Read public policy response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "21 Register unit",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "21 Register unit response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "22 Schedule unit maintenance",
+      "result": "passed",
+      "status": 201
+    },
+    {
+      "check": "22 Schedule unit maintenance response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "23 Cancel maintenance block",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "23 Cancel maintenance block response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "24 Reject customer catalog edit",
+      "result": "passed",
+      "status": 403
+    },
+    {
+      "check": "24 Reject customer catalog edit response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "25 Upload invalid image",
+      "result": "passed",
+      "status": 202
+    },
+    {
+      "check": "25 Upload invalid image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "26 Poll rejected image",
+      "result": "passed",
+      "status": 422
+    },
+    {
+      "check": "26 Poll rejected image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "27 Upload valid catalog image",
+      "result": "passed",
+      "status": 202
+    },
+    {
+      "check": "27 Upload valid catalog image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "28 Poll ready catalog image",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "28 Poll ready catalog image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "29 Preview verified image privately",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Preview verified image privately returns normalized WebP",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "30 Link verified image",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "30 Link verified image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "30a Read card image from catalog list",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "30a Read card image from catalog list response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Independent public image decodes as WebP",
+      "result": "passed",
+      "status": "WEBP"
+    },
+    {
+      "check": "Independent public image stays within 512px",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Returned card image URL is fetchable",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Returned card image URL is normalized WebP",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "30b Read matching detail image",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "30b Read matching detail image response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "Independent public image decodes as WebP",
+      "result": "passed",
+      "status": "WEBP"
+    },
+    {
+      "check": "Independent public image stays within 512px",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "31 Download published WebP",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "Download published WebP returns normalized WebP",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "32 Archive first model",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "32 Archive first model response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "33 Archived image is unavailable",
+      "result": "passed",
+      "status": 404
+    },
+    {
+      "check": "33 Archived image is unavailable response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "33a Archived card disappears from list",
+      "result": "passed",
+      "status": 200
+    },
+    {
+      "check": "33a Archived card disappears from list response fields",
+      "result": "passed",
+      "status": true
+    },
+    {
+      "check": "34 Package with archived component is unavailable",
+      "result": "passed",
+      "status": 404
+    },
+    {
+      "check": "34 Package with archived component is unavailable response fields",
+      "result": "passed",
+      "status": true
+    }
+  ],
+  "benchmarks": [],
+  "python": "3.14.4",
+  "hardware": {
+    "logical_cpus": 8,
+    "machine": "x86_64"
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "load_average_start": [
+    1.60888671875,
+    1.6328125,
+    1.52392578125
+  ],
+  "postgresql": "18.6 (Ubuntu 18.6-1.pgdg26.04+2)",
+  "independent_public_image_decodes": [
+    {
+      "format": "WEBP",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "format": "WEBP",
+      "width": 512,
+      "height": 256
+    }
+  ],
+  "benchmarks_skipped": true,
+  "service_logs": {
+    "web": "runtime-web.txt",
+    "worker": "runtime-worker.txt",
+    "nginx-error": "runtime-nginx-error.txt"
+  },
+  "disposable_database_removed": true,
+  "load_average_end": [
+    1.79443359375,
+    1.66796875,
+    1.537109375
+  ],
+  "finished_at_utc": "2026-11-27T18:19:29.001144+00:00",
+  "actor": "independent reviewer /root/need001_independent_review",
+  "actual_web_commands": [
+    [
+      "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
+      "manage.py",
+      "runserver",
+      "127.0.0.1:34455",
+      "--noreload"
+    ]
+  ]
+}

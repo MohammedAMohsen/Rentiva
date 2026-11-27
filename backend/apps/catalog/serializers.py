@@ -140,11 +140,26 @@ class PriceSerializer(serializers.Serializer):
     )
 
 
+class PublicImageSerializer(serializers.Serializer):
+    position = serializers.IntegerField(read_only=True)
+    labels = serializers.JSONField(read_only=True)
+    url = serializers.SerializerMethodField()
+
+    @extend_schema_field(serializers.URLField)
+    def get_url(self, instance):
+        return reverse(
+            "catalog-image",
+            kwargs={"file_id": instance["file_id"]},
+            request=self.context["request"],
+        )
+
+
 class CatalogModelSerializer(serializers.ModelSerializer):
     category = serializers.SlugField(source="category.slug", read_only=True)
     sector = serializers.SlugField(source="category.sector.slug", read_only=True)
     brand = serializers.SlugField(source="brand.slug", read_only=True)
     price = PriceSerializer(source="*", read_only=True)
+    card_image = PublicImageSerializer(source="public_card_image", read_only=True, allow_null=True)
     availability = serializers.CharField(read_only=True, default="not_checked")
     verified_quantity = serializers.IntegerField(read_only=True, default=None, allow_null=True)
     availability_checked_at = serializers.DateTimeField(
@@ -161,6 +176,7 @@ class CatalogModelSerializer(serializers.ModelSerializer):
             "category",
             "brand",
             "price",
+            "card_image",
             "availability",
             "availability_checked_at",
             "verified_quantity",
@@ -182,20 +198,6 @@ class PublicAccessorySerializer(serializers.Serializer):
     names = serializers.JSONField(read_only=True)
     relation = serializers.CharField(read_only=True)
     quantity = serializers.IntegerField(read_only=True)
-
-
-class PublicImageSerializer(serializers.Serializer):
-    position = serializers.IntegerField(read_only=True)
-    labels = serializers.JSONField(read_only=True)
-    url = serializers.SerializerMethodField()
-
-    @extend_schema_field(serializers.URLField)
-    def get_url(self, instance):
-        return reverse(
-            "catalog-image",
-            kwargs={"file_id": instance["file_id"]},
-            request=self.context["request"],
-        )
 
 
 class CatalogDetailSerializer(CatalogModelSerializer):

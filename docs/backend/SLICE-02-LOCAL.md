@@ -22,3 +22,24 @@ Prerequisites are the existing Python environment, PostgreSQL with permission to
 6. Run 32–34. The model remains readable in staff history while the old public image and the package become unavailable. Use a fresh database to repeat the complete create sequence.
 
 Public prices are illustrative integer minor-unit values with `currency: null` until O-01. Catalog reads report `availability: not_checked` while dated capacity awaits slice 03. No sample settings authorize commercial operations.
+
+
+## NEED-001 card image follow-up
+
+After30 links the verified image, run30a and30b before31.30a returns the two
+search cards: alpha-7 has `{position:1, labels:{ar,en}, url}`; alpha-70 has
+`card_image:null`.30b shows the same projection in detail and `images[0]`.
+Request33a after archiving: only alpha-70/null remains;33 still verifies the old
+image URL404. Request14/comparison15 demonstrate null before image linking.
+The existing curl verifier resolves example URL placeholders from the actual
+upload/base URL, validates all three requests and downloads the returned card URL
+itself as normalized WebP. Its Nginx fixture preserves the original Host including
+the disposable port. An initial failure with stripped Host is retained in the
+follow-up evidence; no production proxy configuration was changed.
+
+The measured02 fixture now includes three normalized images per benchmark model
+(900 READY linked images) copied from the actually processed synthetic upload in
+that invocation's private temporary storage. Only the02 image benchmark opts in;
+shared fixtures used by other verifiers retain their existing content. Search and
+comparison keep the400ms p95 target,20 warmups/100 samples, C1/C5. This measures
+API responses with card metadata, not browser rendering or image-network latency.

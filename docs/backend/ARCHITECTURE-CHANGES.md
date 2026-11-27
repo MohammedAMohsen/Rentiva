@@ -1,6 +1,6 @@
 # Backend architecture decisions and amendments
 
-Updated 2026-11-26. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
+Updated 2026-11-27. The approved reference architecture remains read-only. Record only owner-approved amendments here; draft implementation choices stay in [BUILD-PLAN.md](BUILD-PLAN.md).
 
 ## Existing owner-approved account amendment — A-01R
 
@@ -383,3 +383,16 @@ See [FINAL](reports/FINAL.md). Closing metadata changes documentation/evidence o
 verified against live main/CI at delivery. No new architecture, dependency,
 migration or operating policy is introduced. Stop before05-ux-ui/06; deployment,
 real-provider/spend and commercial activation remain outside this delivery.
+
+
+## 2026-11-27 — owner-approved NEED-001 catalog card image
+
+Owner explicitly approved a card image in catalog-list responses for home,
+search and categories, using the simplest existing-image contract and respecting
+absence/publication/permissions. It is an additive nullable read-only projection
+of the first eligible image by current image order; existing detail/gallery,
+verified-file pipeline, publication checks and cache policy remain authoritative.
+No migration, dependency, original/preview exposure, image variant, campaign or
+product variant is introduced. The owner requested contracts/examples/docs,
+BACKEND-NEEDS.md result, independent review and normal commit/push/CI, followed
+by UX/UI handoff only; stop before design and frontend.

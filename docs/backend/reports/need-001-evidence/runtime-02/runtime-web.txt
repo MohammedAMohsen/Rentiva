@@ -1,0 +1,47 @@
+[2026-11-27 20:04:06 +0200] [155201] [INFO] Starting gunicorn 26.2.0
+[2026-11-27 20:04:06 +0200] [155201] [INFO] Listening at: http://127.0.0.1:60869 (155201)
+[2026-11-27 20:04:06 +0200] [155201] [INFO] Using worker: sync
+[2026-11-27 20:04:06 +0200] [155207] [INFO] Booting worker with pid: 155207
+[2026-11-27 20:04:06 +0200] [155208] [INFO] Booting worker with pid: 155208
+[2026-11-27 20:04:06 +0200] [155209] [INFO] Booting worker with pid: 155209
+[2026-11-27 20:04:06 +0200] [155201] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+127.0.0.1 - - [27/Nov/2026:18:04:07 +0000] "GET /api/ready/ HTTP/1.1" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [27/Nov/2026:18:04:07 +0000] "GET /api/ready/ HTTP/1.0" 200 19 "-" "Python-urllib/3.14"
+127.0.0.1 - - [27/Nov/2026:18:04:07 +0000] "POST /api/v1/staff/catalog/sectors/ HTTP/1.0" 201 88 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/categories/ HTTP/1.0" 201 115 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/brands/ HTTP/1.0" 201 67 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/tags/ HTTP/1.0" 201 79 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/specifications/ HTTP/1.0" 201 144 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/ HTTP/1.0" 201 424 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/ HTTP/1.0" 201 449 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/catalog/alpha-7/ HTTP/1.0" 404 50 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/1/prices/ HTTP/1.0" 201 100 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/1/prices/ HTTP/1.0" 201 100 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/2/prices/ HTTP/1.0" 201 100 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/1/status/ HTTP/1.0" 200 428 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/2/status/ HTTP/1.0" 200 453 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E HTTP/1.0" 200 744 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/catalog/compare/?models=alpha-70,alpha-7 HTTP/1.0" 200 1640 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/packages/ HTTP/1.0" 201 364 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/catalog/packages/1/status/ HTTP/1.0" 200 368 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/catalog/packages/photo-kit/ HTTP/1.0" 200 340 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/settings/ HTTP/1.0" 201 310 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/policies/current/ HTTP/1.0" 200 245 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/units/ HTTP/1.0" 201 102 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/units/1/blocks/ HTTP/1.0" 201 162 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/staff/units/1/blocks/1/cancel/ HTTP/1.0" 200 187 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "PATCH /api/v1/staff/catalog/1/ HTTP/1.0" 403 106 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "POST /api/v1/files/ HTTP/1.0" 202 206 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:08 +0000] "GET /api/v1/files/3f29b825-6c78-433f-9966-b1c4b101e64d/ HTTP/1.0" 200 206 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "GET /api/v1/files/3f29b825-6c78-433f-9966-b1c4b101e64d/ HTTP/1.0" 422 219 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "POST /api/v1/files/ HTTP/1.0" 202 206 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "GET /api/v1/files/04385886-2dd6-42dd-8130-51165a97001f/ HTTP/1.0" 200 206 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "GET /api/v1/files/04385886-2dd6-42dd-8130-51165a97001f/ HTTP/1.0" 200 463 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "GET /api/v1/files/04385886-2dd6-42dd-8130-51165a97001f/preview/ HTTP/1.0" 200 0 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "PUT /api/v1/staff/catalog/1/images/1/ HTTP/1.0" 200 135 "-" "curl/8.18.0"
+127.0.0.1 - - [27/Nov/2026:18:04:09 +0000] "GET /api/v1/catalog/?q=AX-%D9%A7&spec_key=mount&spec_value=E HTTP/1.0" 200 895 "-" "curl/8.18.0"
+[2026-11-27 20:04:10 +0200] [155201] [INFO] Handling signal: term
+[2026-11-27 18:04:10 +0000] [155207] [INFO] Worker exiting (pid: 155207)
+[2026-11-27 18:04:10 +0000] [155208] [INFO] Worker exiting (pid: 155208)
+[2026-11-27 18:04:10 +0000] [155209] [INFO] Worker exiting (pid: 155209)
+[2026-11-27 20:04:10 +0200] [155201] [INFO] Shutting down: Master

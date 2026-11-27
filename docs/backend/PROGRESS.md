@@ -1,8 +1,27 @@
 # Stage 05 progress
 
-Updated 2026-11-26.
+Updated 2026-11-27.
 
-## Current checkpoint —14-D Backend delivered, 2026-11-26
+## Current checkpoint — NEED-001 approved follow-up, 2026-11-27
+
+The owner approved catalog card images in the list plus contracts, Postman,
+documentation, NEED-001 and independent reviewed Git publication/CI. Baseline
+main8346dff is clean; Backend01–14 delivery below remains historical acceptance.
+Plan/acceptance: [NEED-001](BUILD-PLAN.md#need-001--catalog-card-image-follow-up-2026-11-27).
+Reuse the public image pipeline with a nullable card projection in the same SQL
+snapshot. No campaign/variants, design or frontend scope. Implementation and both implementer ten-command gates passed639 tests/mode;
+final gate-02 strict audit/schema and342 stable source hashes PASS. Actual
+Postman/worker/image runtime-03 passed76 checks and all4 search/comparison
+C1/C5 targets on900 images (p95 C5=110.41/135.30ms, target400ms). Initial
+URL mismatch/diagnostic failures are preserved; fixed only the test Nginx Host
+authority and added returned-URL download checks. Fresh independent reviewer
+/root/need001_independent_review issued PASS: own gate10/10/639 per Axes mode,
+Gunicorn80 checks/4 targets and runserver80 checks,342 unchanged source hashes,
+strict audit/schema and cleanup verified. RNEED-01 documentation finding closed;
+no critical/error/quality remains. [Review](reviews/need-001-review-1.md).
+Publication/CI remains pending; scoped preflight/commit/push is next.
+
+## Historical checkpoint —14-D Backend delivered, 2026-11-26
 
 Owner explicitly authorized the last part after C3/C4 PASS. Final reports and
 scoped ordinary publication are complete at code0373c17ee43dfb1fdaa47ab97cb29afa1836eec8.
