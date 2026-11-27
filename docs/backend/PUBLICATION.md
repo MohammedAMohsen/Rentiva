@@ -350,6 +350,15 @@ independent reviewed commit/push/CI. Baseline private main8346dff/CI45881801662
 was verified. Implementation/final implementer gate639 tests/mode and affected
 actual runtime/4 targets passed. Fresh independent review PASS:own gate10/10/639 per Axes mode,
 Gunicorn80 checks/4 targets and runserver80 checks; no critical/error/quality
-finding remains. Publication/new CI remain pending; ordinary scoped commit/push
-is next. [Current report](reports/need-001.md) owns the result.
+finding remains. Ordinary main push published
+[0930b0a](https://github.com/MohammedAMohsen/Rentiva/commit/0930b0ae3953d686c7e211e86e4dd561d5db9029)
+on retry after a transient DNS failure, without SSH/config/identity changes.
+All342 committed sources match review. [Code CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855)
+passed every step:639 tests per Axes mode,1444 checks across all14 journeys,
+oracle10/local evaluation/strict audit/schema. [Run/steps](reports/need-001-evidence/github-code-ci.json),
+[log](reports/need-001-evidence/github-code-ci-log.txt) and
+[summary](reports/need-001-evidence/github-code-ci-summary.json) preserve actual results.
+The following documentation-only closing commit records that result and final UX/UI
+receipt; its own CI/live main/clean worktree are verified at delivery. Use current
+Git/Actions for that closing SHA/result. No reviewed product source changes. [Current report](reports/need-001.md) owns the result.
 No design, frontend, provider or deployment work is authorized by this publication.

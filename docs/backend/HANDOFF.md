@@ -11,7 +11,9 @@ next-stage start, production deployment or real-provider activation.
 Owner approved the additive catalog-list card image. The current
 [card contract](FRONTEND-CONTRACT.md#catalog-card-image--need-001), strict OpenAPI
 and executable Postman30a/30b/33a are the data source for home/search/category
-cards. `card_image` is nullable and reuses published detail image metadata;
+cards. Code0930b0a and [CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855)
+passed after independent acceptance; the follow-up report owns actual evidence.
+`card_image` is nullable and reuses published detail image metadata;
 plan null/image-load-error fallback and plain bilingual labels without per-card
 detail requests. Current verification/publication status is in
 [the follow-up report](reports/need-001.md) and [PROGRESS](PROGRESS.md), not the

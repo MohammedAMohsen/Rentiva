@@ -1,6 +1,6 @@
 # NEED-001 — catalog card image
 
-Updated2026-11-27. **Implementation/verification and independent review PASS; publication/CI pending.**
+Updated2026-11-27. **Delivered: implementation, verification, independent review, code publication and CI PASS.**
 Owner approval: current message authorizes the list card image, simplest existing
 image behavior, absence/publication/permissions, contracts/examples/docs and
 BACKEND-NEEDS.md result, independent review and ordinary commit/push/CI.
@@ -35,7 +35,7 @@ acceptance and agent roles: [BUILD-PLAN](../BUILD-PLAN.md#need-001--catalog-card
   Benchmark opts into900 normalized READY linked images,300 models/1500 units,
   3 sectors/30 categories/30 packages.400ms p95 target remains unchanged.
 - Independent fresh-context §6.4 execution:/root/need001_independent_review passed its own10/10 gate (639 tests/mode, strict audit/schema), Gunicorn/Nginx/worker runtime80 checks/4 targets and runserver/Nginx/worker80 checks, with342 unchanged source hashes and owned DB cleanup. It also decoded the returned image URL as WEBP512×256. Independent p95 search C1/C5=48.44/138.59ms; comparison69.51/169.89ms. RNEED-01 (missing interview notes) was fixed and independently confirmed closed. Final independent judgment is PASS; no critical/error/quality finding remains. The report and verdict below record the actual source and scope.
-- Git publication, code CI, closing metadata CI/live ref/clean worktree:pending.
+- Ordinary main push published [code0930b0a](https://github.com/MohammedAMohsen/Rentiva/commit/0930b0ae3953d686c7e211e86e4dd561d5db9029). Initial transient SSH DNS failure succeeded on ordinary retry, without identity/config changes. All342 committed sources match accepted gates/review. [Code CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855) passed every step:639 tests per Axes mode,1444 checks across all14 journeys, oracle10/local evaluation, strict audit/schema. [Actual summary](need-001-evidence/github-code-ci-summary.json) and logs preserve the result. The following documentation-only closing commit records it; its own CI, live main and clean worktree are checked at delivery. Use current Git/Actions for that closing SHA/result.
 
 Evidence: [implementer](need-001-evidence/), independent
 [report](../reviews/need-001-review-1.md) and its evidence directory.

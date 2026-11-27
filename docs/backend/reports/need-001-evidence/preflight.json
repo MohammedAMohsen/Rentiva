@@ -1,12 +1,12 @@
 {
   "reviewed_source_files": 342,
   "all_reviewed_hashes_match": true,
-  "task_files_examined": 94,
+  "task_files_examined": 12,
   "unknown_scope_files": [],
   "privacy_findings": [],
   "broken_local_document_links": [],
   "strict_schema_matches_independent_generation": true,
-  "reference_need_entry_sha256": "3f1e7815d8d2e237f56a6d573830013f3faeeef671b7441684b08947c5fc4a91",
+  "reference_need_entry_sha256": "f1081aecdb8f122a28ae6611cccf15b626b8eabcce7c9c0e3cc017d714a522b5",
   "other_needs_remain_unapproved": true,
   "scope": "NEED-001 only; no design, frontend, provider or deployment"
 }

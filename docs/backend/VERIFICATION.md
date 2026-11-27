@@ -236,3 +236,11 @@ Initial sandbox connection denial and actual-URL failures remain separate failed
 attempts. The only proxy change preserves Host/port in the disposable verifier,
 not production. Current review/publication status belongs to PROGRESS/report;
 the frozen slice14 checks above remain historical, not a rerun on this new source.
+
+
+NEED-001 final acceptance: independent review PASS with own639-test/mode
+gate and strict audit/schema, Gunicorn80 checks/4 targets and runserver80.
+Code0930b0a passed [CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855) with639 tests/mode,
+1444 assertions across01–14, oracle10/local evaluation/strict audit/schema.
+The following metadata-only closing commit is checked against its own CI/live
+main/clean worktree at delivery; no heavy local replay for documentation alone.

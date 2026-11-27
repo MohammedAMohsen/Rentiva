@@ -2,11 +2,11 @@
 
 Updated 2026-11-27.
 
-## Current checkpoint — NEED-001 approved follow-up, 2026-11-27
+## Current checkpoint — NEED-001 delivered, 2026-11-27
 
 The owner approved catalog card images in the list plus contracts, Postman,
 documentation, NEED-001 and independent reviewed Git publication/CI. Baseline
-main8346dff is clean; Backend01–14 delivery below remains historical acceptance.
+at entry was clean main8346dff; Backend01–14 below remains historical acceptance.
 Plan/acceptance: [NEED-001](BUILD-PLAN.md#need-001--catalog-card-image-follow-up-2026-11-27).
 Reuse the public image pipeline with a nullable card projection in the same SQL
 snapshot. No campaign/variants, design or frontend scope. Implementation and both implementer ten-command gates passed639 tests/mode;
@@ -19,7 +19,16 @@ authority and added returned-URL download checks. Fresh independent reviewer
 Gunicorn80 checks/4 targets and runserver80 checks,342 unchanged source hashes,
 strict audit/schema and cleanup verified. RNEED-01 documentation finding closed;
 no critical/error/quality remains. [Review](reviews/need-001-review-1.md).
-Publication/CI remains pending; scoped preflight/commit/push is next.
+Code0930b0ae3953d686c7e211e86e4dd561d5db9029 was pushed normally to private main.
+Initial SSH DNS failure resolved on ordinary retry; Git identity/config unchanged.
+All342 committed sources match accepted gates/review. [Code CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855)
+passed every step:639 tests/mode,1444 journey checks across01–14,oracle10,local
+evaluation and strict audit/schema. [Actual summary](reports/need-001-evidence/github-code-ci-summary.json).
+The following documentation-only closing commit records successful code CI; its
+own CI/live main/clean worktree are checked at delivery. Current Git/Actions
+own that closing SHA/result. NEED-001 is implemented, reviewed and delivered;
+UX/UI receives the nullable card contract/Postman examples and fallback cases.
+NEED-002/003 remain unapproved. STOP before design/Frontend; await owner assignment.
 
 ## Historical checkpoint —14-D Backend delivered, 2026-11-26
 

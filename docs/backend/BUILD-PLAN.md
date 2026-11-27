@@ -1176,3 +1176,11 @@ and cleanup. RNEED-01 report interview notes closed; no material finding remains
 Initial stripped-Host URL failures remain failed evidence; only test proxy Host
 was corrected, with returned-URL download validation. Current report/publication
 record owns the remaining scoped commit/push/CI and UX/UI receipt.
+
+
+NEED-001 publication/delivery: ordinary main code0930b0a and
+[CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855) passed639 tests/mode and all14 journeys/1444
+checks plus oracle/local evaluation/strict audit/schema. NEED-001 reference row
+and the UX/UI contract/handoff are updated;02/03 remain unapproved. Closing
+metadata is documentation/evidence only; its own CI/live main/clean status is
+checked at delivery. Stop before design/Frontend and await owner assignment.
