@@ -238,7 +238,7 @@ with reopen/financial/documented holds. Actual channel dispatch belongs to11.
 |---|---|---|
 | `ISOLATED_NOTIFICATIONS` | `False` | Enables approved local domain-channel dispatch and reminders. Existing account security uses its configured backend and durable intents. |
 | `NOTIFICATION_FAKE_ROOT` | Empty | Private, disposable provider SQLite/0600 mailbox outside Git; requires the isolated switch. Never a public mail route. |
-| `NOTIFICATION_LOGO_URL` | `https://DOMAIN/static/brand/rentiva-logo-light.png` | HTTPS URL for the unchanged bundled approved 03A PNG. Hosting belongs to stage 07. |
+| `NOTIFICATION_LOGO_URL` | `https://DOMAIN/static/brand/rentiva-logo-light.png` | HTTPS URL for the bundled 03A PNG, recolored under UX-BRAND-003 (2026-12-05). Transparent 2400×760; displayed at 160px. Hosting belongs to stage 07. |
 
 Delivery: six attempts total after proven temporary non-acceptance; gaps
 60/300/900/3600/21600 seconds. Scanner every60 seconds, selections100; queue lease120

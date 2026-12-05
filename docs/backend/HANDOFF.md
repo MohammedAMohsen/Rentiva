@@ -192,3 +192,12 @@ scoped code publication and code CI are complete. The documentation-only closing
 commit records that success; its own CI/live main/clean worktree are checked at
 delivery. Stage05 Backend is complete; the explicit later-stage obligations above
 remain open. STOP before05-ux-ui/06 and await owner assignment.
+
+## Local brand follow-up — 2026-12-05
+
+The owner authorized local UX-BRAND-003 logo recoloring after Backend closure.
+See [the follow-up report](BRAND-UPDATE-2026-12-05.md) before interpreting the
+bundled PNG or source hashes. The brand asset, its regression tests and notes are
+authorized for commit/push by the owner after local verification on 2026-12-05.
+API/settings behavior and Backend slice closure are unchanged. Live mail and
+deployment remain outside this authorization.
