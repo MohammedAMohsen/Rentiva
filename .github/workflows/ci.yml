@@ -135,30 +135,24 @@ jobs:
       - run: python -m unittest apps.assistant_evaluation.tests
       - run: python scripts/evaluate_slice12.py --local-outcomes --require-acceptance --no-timings --output /tmp/rentiva-slice12-evaluation
 
-  # Uncomment once the project has a frontend/ directory.
-  #
-  # Not guarded by `if: hashFiles(...)`: a job-level `if` is evaluated before
-  # the repository is checked out, so hashFiles sees an empty workspace and
-  # the job would be skipped even when a front end exists.
-  #
-  # frontend:
-  #   name: Frontend (types, lint, build)
-  #   runs-on: ubuntu-latest
-  #   defaults:
-  #     run:
-  #       working-directory: frontend
-  #
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #
-  #     - uses: actions/setup-node@v4
-  #       with:
-  #         node-version: "20"
-  #         cache: npm
-  #         cache-dependency-path: frontend/package-lock.json
-  #
-  #     - run: npm ci
-  #     - run: npx eslint .
-  #     # tsc -b, then the production build — the same command deploy.sh
-  #     # runs, so a type error or a broken build fails here first.
-  #     - run: npm run build
+  frontend:
+    name: Frontend (types, lint, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run build:prototype
+      - name: Check fixture isolation
+        run: |
+          test -z "$(find dist/assets -name 'data-*.js')"
+          test -n "$(find dist-prototype/assets -name 'data-*.js')"
