@@ -22,25 +22,28 @@ frontend section is started or approved by this Backend change.
 
 ## Design and implementation order
 
-The current reference [README](/home/mohammed/MyFiles/Rentiva/README.md#طريقة-العمل)
-and [UX/UI index](/home/mohammed/MyFiles/Rentiva/05-ux-ui/README.md) place
-**05-backend →05-ux-ui →06-frontend →07-launch**. This Backend contract supports
-the design stage and later implementation; it does not authorize starting either.
-Visual identity and UX/UI decisions belong to05-ux-ui using the approved brand.
-06 may start only after UX/UI section00 approval and explicit owner assignment,
-and implements only green approved sections. Other sections may still be designed.
+**Owner supersession — 2026-12-07:** the separate design stage and its release
+contract were retired. Stage06 now owns visual research, UX/UI, implementation,
+integration and testing as one workflow. See the reference
+[workflow decision](/home/mohammed/MyFiles/Rentiva/06-frontend/WORKFLOW-DECISION.md)
+and [Frontend prompt](/home/mohammed/MyFiles/Rentiva/06-frontend/FRONTEND-PROMPT.md).
 
-The sole design implementation source is the complete immutable approved
-`/home/mohammed/MyFiles/Rentiva/05-ux-ui/releases/<section>/vN/` directory, entered
-through its `index.html`. Verify the recorded version, approval and checksums;
-do not build from `working/` or unapproved candidates. Frontend records delivery
-in the UX/UI `IMPLEMENTATION.md` without editing approved release files. Consult
-[local design contract](/home/mohammed/MyFiles/Rentiva/05-ux-ui/LOCAL-DESIGN-CONTRACT.md)
-and [Backend needs](/home/mohammed/MyFiles/Rentiva/05-ux-ui/BACKEND-NEEDS.md) for
-design handoff and new contract needs. Existing06 browser/PWA/avatar checks and
-the mandatory after06/before07 real-assistant checkpoint below remain required.
-D publication/delivery is authorized and complete; all later stages await owner
-assignment. Stop before05-ux-ui/06.
+The implementer builds a real prototype inside the product frontend for explicit
+owner approval. Once approved, it completes all planned slices autonomously,
+with independent reviews, tests, progress records and successful commit/push/CI;
+there is no routine owner approval after each slice. Only material decisions and
+the final website/production gate require owner involvement. The previous color,
+font, layout, component and section-release decisions are not binding. Preserve
+03A logo geometry; coordinated palette changes across all assets are delegated.
+
+Backend domain/API/security decisions remain binding. Technical follow-up notes
+are in the reference `06-frontend/BACKEND-NOTES.md`; verify each against current
+code and OpenAPI. The implementer may make compatible technical additions under
+the Frontend prompt; business/security/privacy changes need a material decision.
+Real-assistant activation remains after06 and before07 final documentation and
+readiness, with separate provider/cost approval. No deployment/live services are
+authorized by the workflow change. Historical slice evidence below keeps its
+original date and scope and must not reinstate the retired process.
 
 ## Start here
 
@@ -191,7 +194,7 @@ both findings are closed. The owner subsequently authorized14-D: final reports,
 scoped code publication and code CI are complete. The documentation-only closing
 commit records that success; its own CI/live main/clean worktree are checked at
 delivery. Stage05 Backend is complete; the explicit later-stage obligations above
-remain open. STOP before05-ux-ui/06 and await owner assignment.
+remain open. Use the current integrated stage06 prototype/approval gate for subsequent work.
 
 ## Local brand follow-up — 2026-12-05
 

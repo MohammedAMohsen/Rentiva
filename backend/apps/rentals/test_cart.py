@@ -17,8 +17,10 @@ from rest_framework.test import APIClient
 from apps.accounts.models import Profile, StaffAccess, User
 from apps.accounts.operating import publish_operating_version
 from apps.accounts.tokens import activation_token
-from apps.catalog.models import Package
+from apps.catalog.models import EquipmentModel, Package
+from apps.catalog.views import MAX_AVAILABILITY_SEARCH_MODELS
 
+from .availability import Availability
 from .calendar import RentalCalendar
 from .cart import MAX_CART_QUANTITY, digest, link_guest_cart
 from .management.commands.publish_demo_calendar import DEMO_CALENDAR, DEMO_CURRENCY
@@ -349,6 +351,102 @@ class CartTests(TestCase):
         self.item.status = "suspended"
         self.item.save(update_fields=["status"])
         self.assertEqual(self.browser.get("/api/v1/catalog/camera/", query).status_code, 404)
+
+    @patch("apps.catalog.views.timezone.now", return_value=NOW)
+    def test_available_catalog_filters_before_pagination_and_keeps_order(self, _):
+        for index in range(11):
+            make_model(f"candidate-early-{index:02}")
+        available = [make_model(f"candidate-late-{index:02}") for index in range(12)]
+        Unit.objects.bulk_create(
+            Unit(model=model, asset_no=f"AVAILABLE-{model.slug}") for model in available
+        )
+        query = {
+            "start_date": MONDAY,
+            "end_date": MONDAY,
+            "ordering": "slug",
+            "q": "candidate",
+        }
+        ordinary = self.browser.get("/api/v1/catalog/", {**query, "available_only": "false"})
+        self.assertEqual(ordinary.status_code, 200, ordinary.data)
+        self.assertEqual(ordinary.data["count"], 23)
+        self.assertTrue(
+            all(item["availability"] == "unavailable" for item in ordinary.data["results"])
+        )
+
+        query["available_only"] = "true"
+        first = self.browser.get("/api/v1/catalog/", query)
+        second = self.browser.get("/api/v1/catalog/", {**query, "page": 2})
+        expected = [model.slug for model in available]
+        self.assertEqual(first.status_code, 200, first.data)
+        self.assertEqual(second.status_code, 200, second.data)
+        self.assertEqual(first.data["count"], len(expected))
+        self.assertEqual(second.data["count"], len(expected))
+        self.assertIn("available_only=true", first.data["next"])
+        self.assertIsNone(second.data["next"])
+        results = first.data["results"] + second.data["results"]
+        self.assertEqual([item["slug"] for item in results], expected)
+        self.assertTrue(all(item["availability"] == "available" for item in results))
+
+    def test_available_catalog_requires_both_dates(self):
+        for dates in ({}, {"start_date": MONDAY}, {"end_date": MONDAY}):
+            with self.subTest(dates=dates):
+                response = self.browser.get(
+                    "/api/v1/catalog/", {"available_only": "true", **dates}
+                )
+                self.assertEqual(response.status_code, 400, response.data)
+                self.assertIn("dates", response.data)
+
+    @patch("apps.catalog.views.timezone.now", return_value=NOW)
+    def test_available_catalog_rejects_over_cap_before_solver(self, _):
+        EquipmentModel.objects.bulk_create(
+            EquipmentModel(
+                category=self.item.category, brand=self.item.brand,
+                sku=f"CAP-{index}", sku_key=f"cap-{index}", slug=f"cap-{index}",
+                names={"en": "Candidate", "ar": "معدّة"}, status="published",
+            )
+            for index in range(MAX_AVAILABILITY_SEARCH_MODELS - 1)
+        )
+        query = {"available_only": "true", "start_date": MONDAY, "end_date": MONDAY}
+        with patch("apps.rentals.quotes.check_availability") as solver:
+            response = self.browser.get("/api/v1/catalog/", query)
+        self.assertEqual(response.status_code, 400, response.data)
+        self.assertEqual(response.data["code"], "availability_search_too_broad")
+        solver.assert_not_called()
+        narrowed = self.browser.get("/api/v1/catalog/", {**query, "q": "light"})
+        self.assertEqual(narrowed.status_code, 200, narrowed.data)
+        self.assertEqual([item["slug"] for item in narrowed.data["results"]], [self.light.slug])
+
+    @patch("apps.catalog.views.timezone.now", return_value=NOW)
+    def test_available_catalog_reports_unverified_instead_of_partial_results(self, _):
+        query = {"start_date": MONDAY, "end_date": MONDAY}
+        statuses = {
+            self.item.pk: Availability("available", 1),
+            self.light.pk: Availability("verification_unavailable"),
+        }
+        with patch("apps.rentals.quotes.check_availability", return_value=statuses):
+            ordinary = self.browser.get("/api/v1/catalog/", query)
+            filtered = self.browser.get(
+                "/api/v1/catalog/", {**query, "available_only": "true"}
+            )
+        self.assertEqual(ordinary.status_code, 200, ordinary.data)
+        self.assertEqual(
+            [item["availability"] for item in ordinary.data["results"]],
+            ["available", "verification_unavailable"],
+        )
+        self.assertEqual(filtered.status_code, 503, filtered.data)
+        self.assertEqual(filtered.data["code"], "availability_verification_unavailable")
+        self.assertNotIn("count", filtered.data)
+        self.assertNotIn("results", filtered.data)
+
+    @patch("apps.catalog.views.current_operating_version", return_value=None)
+    def test_available_catalog_reports_missing_calendar(self, _):
+        query = {"start_date": MONDAY, "end_date": MONDAY}
+        ordinary = self.browser.get("/api/v1/catalog/", query)
+        filtered = self.browser.get("/api/v1/catalog/", {**query, "available_only": "true"})
+        self.assertEqual(ordinary.status_code, 503, ordinary.data)
+        self.assertEqual(ordinary.data["code"], "rental_settings_unavailable")
+        self.assertEqual(filtered.status_code, 503, filtered.data)
+        self.assertEqual(filtered.data["code"], "availability_verification_unavailable")
 
     def test_merged_quantity_can_round_trip_through_edit(self):
         full = {"model": "camera", "quantity": MAX_CART_QUANTITY}

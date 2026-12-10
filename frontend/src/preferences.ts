@@ -7,9 +7,11 @@ export const themes: Theme[] = ['system', 'light', 'dark']
 export const Preferences = createContext<{
   locale: Locale
   theme: Theme
+  stillBanner: boolean
   setLocale: (locale: Locale) => void
   setTheme: (theme: Theme) => void
-}>({ locale: 'ar', theme: 'system', setLocale: () => {}, setTheme: () => {} })
+  setStillBanner: (stillBanner: boolean) => void
+}>({ locale: 'ar', theme: 'system', stillBanner: false, setLocale: () => {}, setTheme: () => {}, setStillBanner: () => {} })
 
 export function usePreferences() {
   return useContext(Preferences)

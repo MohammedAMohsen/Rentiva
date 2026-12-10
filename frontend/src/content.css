@@ -1,0 +1,65 @@
+.public-info {
+  max-inline-size: 860px;
+  padding-block-end: 30px;
+  overflow-wrap: anywhere;
+}
+.public-info h1 { margin-block: 4px 14px; }
+.info-intro { max-inline-size: 65ch; margin-block-end: 14px; color: var(--muted); }
+.info-paper {
+  padding: clamp(14px, 2.3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.info-paper h2 { margin-block-end: 10px; font-size: 1.4rem; }
+.info-prose { white-space: pre-wrap; color: var(--ink); line-height: 1.8; }
+.info-published {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-block-end: 14px;
+  color: var(--muted);
+}
+.info-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.info-list-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  min-block-size: 50px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  font-weight: 650;
+}
+.info-list-link:hover { background: var(--surface-soft); border-color: var(--line-control); }
+.info-list-link svg { color: var(--accent); }
+.info-list-link .forward { margin-inline-start: auto; }
+.pickup-facts { margin: 0; }
+.pickup-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding-block: 7px;
+  border-block-end: 1px solid var(--line);
+}
+.pickup-facts > div:last-child { border-block-end: 0; }
+.pickup-facts dt { font-weight: 650; color: var(--muted); }
+.pickup-facts dd { margin: 0; white-space: pre-wrap; }
+.info-email {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 50px;
+  max-inline-size: 100%;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pickup-holidays { margin-block-start: 14px; }
+.pickup-holidays summary { min-block-size: 50px; }
+.pickup-holidays ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px 14px; margin: 0; padding-inline-start: 32px; }
+@media (max-width: 540px) {
+  .pickup-facts > div { grid-template-columns: minmax(0, 1fr); }
+}

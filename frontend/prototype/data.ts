@@ -6,8 +6,9 @@ import speaker from './imagery/speaker.webp'
 import tent from './imagery/tent.webp'
 import light from './imagery/light.webp'
 import saw from './imagery/saw.webp'
+import { previewCameraGuide, readPublicInfoFixture } from './public-info'
 
-const sectors: Sector[] = [
+const sectors: Omit<Sector, 'id'>[] = [
   { slug: 'photo', labels: { ar: 'التصوير والإنتاج', en: 'Photo & video' }, photo: camera },
   { slug: 'tools', labels: { ar: 'أدوات العمل', en: 'Tools & DIY' }, photo: drill },
   { slug: 'events', labels: { ar: 'الصوت والفعاليات', en: 'Sound & events' }, photo: speaker },
@@ -67,6 +68,18 @@ const examples: Example[] = [
   },
 ]
 
+const kits = [{
+  slug: 'interview-kit',
+  current_version: {
+    version: 1,
+    labels: { ar: 'حزمة تصوير مقابلة', en: 'Interview kit' },
+    description: { ar: 'كاميرا ولوحة إضاءة لتصوير مقابلة.', en: 'A camera and a light for an interview shoot.' },
+    components: examples.filter((example) => ['frame-c4', 'beam-l60'].includes(example.slug)).map((example) => ({
+      model: example.slug, names: example.names, quantity: 1, essential: example.slug === 'frame-c4',
+    })),
+  },
+}]
+
 function pageOf<T>(items: T[]): Page<T> {
   return { results: items, count: items.length, next: null, previous: null }
 }
@@ -89,7 +102,7 @@ function equipment(example: Example, params: URLSearchParams): EquipmentDetail {
     verified_quantity: dated ? Math.min(requested, example.quantity) : null,
     availability_checked_at: null,
     description: example.description,
-    guide: {},
+    guide: example.slug === 'frame-c4' ? previewCameraGuide : {},
     specifications: [{ definition: { key: 'specification', labels: example.spec, unit: '' }, value: example.value }],
     accessories: [],
   }
@@ -98,19 +111,50 @@ function equipment(example: Example, params: URLSearchParams): EquipmentDetail {
 export function readPrototype(path: string) {
   const url = new URL(path, 'https://preview.invalid/')
   const params = url.searchParams
+  const publicInfo = readPublicInfoFixture(url.pathname)
+  if (publicInfo !== undefined) return publicInfo
   if (url.pathname === '/operating-status/') return { rentals_enabled: false }
-  if (url.pathname === '/catalog/sectors/') return pageOf(sectors)
+  if (url.pathname === '/catalog/sectors/') return pageOf(sectors.map((sector, i) => ({ ...sector, id: i + 1 })))
+  if (url.pathname === '/catalog/categories/') return pageOf(sectors.map((sector, i) => ({
+    id: i + 1, sector: i + 1, slug: sector.slug, labels: sector.labels, parent: null,
+  })).filter((sector) => !params.has('sector') || sector.slug === params.get('sector')))
+  if (url.pathname === '/catalog/brands/') return pageOf([{ slug: 'prototype', labels: { ar: 'معدات المعاينة', en: 'Preview gear' } }])
+  if (url.pathname === '/catalog/tags/') return pageOf([])
+  if (url.pathname === '/catalog/specifications/') return pageOf([])
+  if (url.pathname === '/catalog/compare/') {
+    const slugs = params.get('models')?.split(',') ?? []
+    if (slugs.length < 2 || slugs.length > 10 || new Set(slugs).size !== slugs.length) throw new CatalogError(400)
+    return slugs.map((slug) => {
+      const model = examples.find((example) => example.slug === slug)
+      if (!model) throw new CatalogError(404)
+      return equipment(model, params)
+    })
+  }
+  if (url.pathname === '/catalog/packages/') return pageOf(kits)
+  if (url.pathname.startsWith('/catalog/packages/')) {
+    const kit = kits.find(({ slug }) => url.pathname === `/catalog/packages/${slug}/`)
+    if (!kit) throw new CatalogError(404)
+    return kit
+  }
   if (url.pathname === '/catalog/') {
     const query = (params.get('q') ?? '').trim().toLowerCase()
     const sector = params.get('sector')
+    const category = params.get('category')
+    const brand = params.get('brand')
+    const min = Number(params.get('price_min') ?? 0)
+    const max = Number(params.get('price_max') ?? 2147483647)
     const ordering = params.get('ordering')
     const matches = examples.filter((item) => {
       const content = [item.sku, ...Object.values(item.names), ...Object.values(item.description)].join(' ').toLowerCase()
-      return (!sector || sector === item.sector) && query.split(/\s+/).every((term) => content.includes(term))
+      return (!sector || sector === item.sector) && (!category || category === item.sector)
+        && (!brand || brand === 'prototype') && !params.has('tag')
+        && item.daily >= min && item.daily <= max
+        && query.split(/\s+/).every((term) => content.includes(term))
     })
     if (ordering === 'price') matches.sort((a, b) => a.daily - b.daily)
     if (ordering === '-price') matches.sort((a, b) => b.daily - a.daily)
-    return pageOf(matches.map((item) => equipment(item, params)))
+    const results = matches.map((item) => equipment(item, params))
+    return pageOf(params.get('available_only') === 'true' ? results.filter((item) => item.availability === 'available') : results)
   }
 
   const example = examples.find((item) => url.pathname === `/catalog/${item.slug}/`)

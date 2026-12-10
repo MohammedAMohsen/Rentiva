@@ -7,20 +7,23 @@ The [handoff](HANDOFF.md) consolidates app/API/config pointers and06/07
 obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend C3/C4
 and the independent final verdict passed; D delivery/code CI is complete.
 [FINAL](reports/FINAL.md) and [publication](PUBLICATION.md#slice14) own closure
-evidence. Stop before05-ux-ui/06; browser and launch duties remain open.
+evidence. Stage06 follows the integrated workflow below; browser and launch duties remain open.
 The historical slice14 implementer measurement summary records99 passed local targets;
 see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
 
-## Approved design prerequisite
+## Current design and implementation workflow
 
-The current [reference workflow](/home/mohammed/MyFiles/Rentiva/README.md#طريقة-العمل)
-places05-ux-ui between Backend and06. Identity/UX/UI is decided there;06 starts
-only after section00 approval and explicit owner assignment, and implements only
-green approved sections from their immutable `05-ux-ui/releases/<section>/vN/`
-package, with approval/version/checksum verification. `working/` and unapproved
-candidates are not implementation sources. The [handoff](HANDOFF.md#design-and-implementation-order)
-links the design contract and Backend-needs register. These API contracts remain
-the data/behavior basis; they authorize neither design nor frontend work.
+The owner replaced the separate design contract on 2026-12-07. Stage06 researches,
+designs and implements the site from a new visual direction, presents a working
+prototype for owner approval, then completes the site autonomously. No prior
+design release or separate component-foundations approval is required. Read the
+[current handoff](HANDOFF.md#design-and-implementation-order) and reference
+[Frontend prompt](/home/mohammed/MyFiles/Rentiva/06-frontend/FRONTEND-PROMPT.md).
+
+These API contracts still govern data, money, permissions, state and caching.
+Compatible technical completions are delegated within stage06; material domain,
+security, privacy, breaking-contract or production changes remain owner decisions.
+The workflow change does not alter any endpoint or implemented Backend behavior.
 
 ## Catalog card image — NEED-001
 
@@ -50,6 +53,30 @@ It does not infer stock/price from an image or cached content. No dimensions,
 thumbnail variants, campaign ranking or new cover-management control is added;
 existing editor image order controls selection. See [Postman30a/30b/33a](SLICE-02-LOCAL.md#need-001-card-image-follow-up)
 and [follow-up report/UX handoff](reports/need-001.md). This contract does not start design.
+
+## Catalog availability filter
+
+`GET /api/v1/catalog/?available_only=true&start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`
+returns published equipment verified available for both dates and the requested
+`quantity` (default 1). Other filters and ordering narrow the candidate set before
+verification. The standard pagination envelope contains only verified available
+models. Its count and page links reflect the filtered set.
+
+- Both dates are required. The existing headquarters calendar rules and
+  field-level validation errors apply.
+- At most 50 matching models can be checked together. A broader search returns
+  HTTP 400 with `code=availability_search_too_broad`. Narrow the search with
+  existing catalog filters before retrying.
+- If the rental calendar is unavailable or any candidate cannot be verified,
+  HTTP 503 returns `code=availability_verification_unavailable` without a count
+  or partial results. Keep this state distinct from a successful empty list.
+- Omitting `available_only` or setting it to `false` keeps the existing behavior.
+  Dates then annotate the requested page with availability. This catalog check is
+  informational. A later quote or confirmation still checks the requested dates
+  and quantities against current inventory.
+
+The [Postman collection](../../postman/Rentiva.postman_collection.json) includes
+example 03/01a for filtering and the missing-dates response.
 
 ## Portal data
 

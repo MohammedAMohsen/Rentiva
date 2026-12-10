@@ -3,7 +3,7 @@
 Owner-approved UX-BRAND-003 recolors the existing 03A — Balanced mark; shape,
 wordmark paths, proportions, safe space, asset names and API contracts are preserved.
 Reference: `/home/mohammed/MyFiles/Rentiva/02-brand/_ABOUT.md`.
-Detailed evidence: `/home/mohammed/MyFiles/Rentiva/05-ux-ui/working/foundation-discussion/logo-color-v1/admin-update/REPORT.md`.
+Detailed evidence: `/home/mohammed/MyFiles/Rentiva/02-brand/history/2026-12-05/logo-color-v1/admin-update/REPORT.md`.
 
 - Light: name/top/left `#19243B`; right face `#FF592E`.
 - Dark: name/top/left `#E6ECF1`; right face `#FF754C`.
@@ -26,3 +26,10 @@ subsequently authorized commit/push on 2026-12-05. No deployment or real mail
 was performed, and no production or development database was changed. Existing
 Backend closure and historical source hashes describe their original revisions;
 this follow-up does not rewrite that evidence or reopen a completed slice.
+
+## Workflow supersession — 2026-12-07
+
+The owner retained the 03A logo while retiring the separate design workflow.
+Stage06 may recolor the logo consistently with its new prototype direction,
+including reference assets and the existing mail consumer. Geometry, dimensions,
+transparent formats and the public mail/static contract remain preserved.

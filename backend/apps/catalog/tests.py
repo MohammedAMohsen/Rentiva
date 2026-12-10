@@ -4,8 +4,9 @@ from datetime import timedelta
 from django.contrib import admin
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
+from drf_spectacular.generators import SchemaGenerator
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.test import APIClient
 
@@ -22,6 +23,35 @@ from .services import set_model_status
 CATALOG = "/api/v1/catalog/"
 STAFF = "/api/v1/staff/catalog/"
 UNITS = "/api/v1/staff/units/"
+
+
+class CatalogSchemaTests(SimpleTestCase):
+    def test_available_only_has_boolean_parameter_and_failure_responses(self):
+        catalog = SchemaGenerator().get_schema(public=True)["paths"][CATALOG]["get"]
+        params = {parameter["name"]: parameter for parameter in catalog["parameters"]}
+        self.assertEqual(params["available_only"]["schema"], {"type": "boolean", "default": False})
+        self.assertIn("availability_search_too_broad", catalog["responses"]["400"]["description"])
+        result = catalog["responses"]["503"]["content"]["application/json"]["schema"]
+        self.assertIn("availability_verification_unavailable", result["properties"]["code"]["enum"])
+
+    def test_public_comparison_array_and_facet_parameters(self):
+        paths = SchemaGenerator().get_schema(public=True)["paths"]
+        compare = paths[f"{CATALOG}compare/"]["get"]
+        response = compare["responses"]["200"]["content"]["application/json"]["schema"]
+        self.assertEqual(
+            response,
+            {"type": "array", "items": {"$ref": "#/components/schemas/CatalogDetail"}},
+        )
+        self.assertNotIn("page", {parameter["name"] for parameter in compare["parameters"]})
+
+        for resource, name in (("categories", "sector"), ("specifications", "category")):
+            with self.subTest(resource=resource):
+                read = paths[f"{CATALOG}{resource}/"]["get"]
+                parameters = {parameter["name"]: parameter for parameter in read["parameters"]}
+                self.assertIn("page", parameters)
+                self.assertEqual(parameters[name]["in"], "query")
+                self.assertEqual(parameters[name]["schema"]["type"], "string")
+                self.assertFalse(parameters[name].get("required", False))
 
 
 class CatalogTests(TestCase):

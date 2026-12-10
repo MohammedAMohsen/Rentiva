@@ -118,6 +118,8 @@ celerybeat-schedule
 # Local only
 ###############################################################################
 
+/backend/.storefront-preview/
+
 # Editor / assistant configuration
 .claude/
 

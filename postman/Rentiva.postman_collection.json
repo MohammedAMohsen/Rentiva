@@ -2214,7 +2214,7 @@
             "method": "GET",
             "header": [],
             "url": "{{base_url}}/api/v1/catalog/compare/?models=alpha-70,alpha-7",
-            "description": "Comparison includes public specifications and marks availability not_checked. card_image is null until a READY catalog-purpose image is linked.",
+            "description": "Returns an unpaginated array in the order of the two to ten distinct model slugs. Availability is not_checked without dates. card_image is null until a READY catalog-purpose image is linked.",
             "auth": {
               "type": "noauth"
             }
@@ -2226,7 +2226,7 @@
                 "method": "GET",
                 "header": [],
                 "url": "{{base_url}}/api/v1/catalog/compare/?models=alpha-70,alpha-7",
-                "description": "Comparison includes public specifications and marks availability not_checked.",
+                "description": "Returns an unpaginated array in the order of the two to ten distinct model slugs. Availability is not_checked without dates.",
                 "auth": {
                   "type": "noauth"
                 }
@@ -2240,6 +2240,76 @@
                 }
               ],
               "body": "[\n  {\n    \"slug\": \"alpha-70\",\n    \"availability\": \"not_checked\",\n    \"card_image\": null\n  },\n  {\n    \"slug\": \"alpha-7\",\n    \"card_image\": null\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "15a List categories in a sector",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/categories/?sector=photo",
+            "description": "Pass a published sector slug to filter the paginated public categories.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/categories/?sector=photo",
+                "description": "Pass a published sector slug to filter the paginated public categories.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"results\": [\n    {\n      \"slug\": \"cameras\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "15b List filterable specifications for a category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/specifications/?category=cameras",
+            "description": "Pass a category slug to read its filterable specifications for published equipment.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/specifications/?category=cameras",
+                "description": "Pass a category slug to read its filterable specifications for published equipment.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 1,\n  \"results\": [\n    {\n      \"key\": \"mount\",\n      \"filterable\": true\n    }\n  ]\n}"
             }
           ]
         },
@@ -3340,6 +3410,69 @@
                 "header": [],
                 "url": "{{base_url}}/api/v1/catalog/alpha-7/?start_date={{cart_account_date}}&end_date={{cart_account_date}}",
                 "description": "Public. Uses the configured HQ calendar and currency. Supply both dates.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"dates\": [\n    \"Provide both pickup and return dates.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "01a List only verified available equipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=alpha&available_only=true&start_date={{cart_account_date}}&end_date={{cart_account_date}}&quantity=2",
+            "description": "Public. The count and page links include only models verified available for both dates and the requested quantity. Narrow a search matching more than 50 models. An inconclusive check returns 503 without partial results.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=alpha&available_only=true&start_date={{cart_account_date}}&end_date={{cart_account_date}}&quantity=2",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 1,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\",\n      \"availability\": \"available\",\n      \"verified_quantity\": 2\n    }\n  ]\n}"
+            },
+            {
+              "name": "Both dates are required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/catalog/?available_only=true",
                 "auth": {
                   "type": "noauth"
                 }

@@ -1445,7 +1445,17 @@ paths:
   /api/v1/catalog/:
     get:
       operationId: catalog_list
+      description: With available_only=true, verify up to 50 matching models, then
+        paginate those verified available. Both dates are required. An incomplete
+        verification does not return a count or partial results.
       parameters:
+      - in: query
+        name: available_only
+        schema:
+          type: boolean
+          default: false
+        description: Return only models verified available for the supplied dates
+          and quantity.
       - in: query
         name: brand
         schema:
@@ -1554,6 +1564,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedCatalogModelList'
           description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+          description: Invalid query fields, or {detail, code} with code=availability_search_too_broad.
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - detail
+                - code
+                properties:
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                    enum:
+                    - availability_verification_unavailable
+                    - rental_settings_unavailable
+          description: Availability filtering or date annotation was inconclusive.
   /api/v1/catalog/{slug}/:
     get:
       operationId: catalog_retrieve
@@ -1625,6 +1658,13 @@ paths:
         description: رقم الصفحة ضمن النتائج المقسمة.
         schema:
           type: integer
+      - in: query
+        name: sector
+        schema:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        description: Return categories in the published sector with this slug.
       tags:
       - catalog
       security:
@@ -1655,12 +1695,6 @@ paths:
           maxLength: 809
         description: Two to ten comma-separated model slugs.
         required: true
-      - name: page
-        required: false
-        in: query
-        description: رقم الصفحة ضمن النتائج المقسمة.
-        schema:
-          type: integer
       - in: query
         name: quantity
         schema:
@@ -1683,7 +1717,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedCatalogDetailList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/CatalogDetail'
           description: ''
   /api/v1/catalog/images/{file_id}/:
     get:
@@ -1804,6 +1840,13 @@ paths:
     get:
       operationId: catalog_specifications_list
       parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        description: Return filterable specifications for the category with this slug.
       - name: page
         required: false
         in: query
@@ -9239,29 +9282,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Brand'
-    PaginatedCatalogDetailList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/CatalogDetail'
     PaginatedCatalogModelList:
       type: object
       required:

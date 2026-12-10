@@ -67,8 +67,9 @@ export function EquipmentPhoto({ photo, description = '', eager = false }: {
   return <img src={url} alt={description} width="512" height="512" loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
 }
 
-export function EquipmentCard({ item, sector, dates, eager, showAvailability = true }: {
-  item: Equipment; sector?: Sector; dates?: Partial<DateRange>; eager?: boolean; showAvailability?: boolean
+export function EquipmentCard({ item, sector, dates, eager, catalogSearch, showAvailability = true, actions }: {
+  item: Equipment; sector?: Sector; dates?: Partial<DateRange>; eager?: boolean; catalogSearch?: string; showAvailability?: boolean
+  actions?: ReactNode
 }) {
   const { locale } = usePreferences()
   const t = copy[locale]
@@ -76,7 +77,7 @@ export function EquipmentCard({ item, sector, dates, eager, showAvailability = t
   const availability = isPrototype ? t.sampleAvailability : t.availability
   return (
     <article className="equipment-card">
-      <Link className="equipment-link" to={`/equipment/${item.slug}${queryString(dates ?? {})}`}>
+      <Link className="equipment-link" to={`/equipment/${item.slug}${queryString(dates ?? {})}`} state={catalogSearch === undefined ? undefined : { catalogSearch }}>
         <div className="equipment-image"><EquipmentPhoto key={item.card_image?.url} photo={item.card_image} eager={eager} /></div>
         <div className="equipment-copy">
           {sector && <span className="equipment-sector" dir="auto">{localText(sector.labels, locale)}</span>}
@@ -89,6 +90,7 @@ export function EquipmentCard({ item, sector, dates, eager, showAvailability = t
           </div>
         </div>
       </Link>
+      {actions}
     </article>
   )
 }
@@ -104,7 +106,7 @@ export function FetchState({ error, retry, children }: { error?: Error | null; r
   )
 }
 
-export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, onDirtyChange }: {
+export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, onDirtyChange, children }: {
   dates: Partial<DateRange>
   quantity?: number
   onSubmit: (dates: DateRange, quantity?: number) => void
@@ -112,6 +114,7 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
   compact?: boolean
   pending?: boolean
   onDirtyChange?: (dirty: boolean) => void
+  children?: ReactNode
 }) {
   const { locale } = usePreferences()
   const t = copy[locale]
@@ -150,6 +153,7 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
           <input type="number" min="1" max="10000" step="1" required value={units} onChange={(e) => edit('units', e.target.value)} />
         </label>
       )}
+      {children}
       <button className="button button-primary date-submit" disabled={pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
       {invalidOrder && <span className="field-error" role="alert">{t.orderDates}</span>}
     </form>

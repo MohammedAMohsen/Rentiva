@@ -88,6 +88,11 @@ class CatalogDatesSerializer(serializers.Serializer):
 
 
 class CatalogQuerySerializer(CatalogDatesSerializer):
+    available_only = serializers.BooleanField(
+        required=False,
+        default=False,
+        help_text="Return only models verified available for the supplied dates and quantity.",
+    )
     q = serializers.CharField(max_length=150, allow_blank=True, required=False)
     sector = serializers.SlugField(max_length=80, required=False)
     category = serializers.SlugField(max_length=80, required=False)
@@ -103,6 +108,8 @@ class CatalogQuerySerializer(CatalogDatesSerializer):
 
     def validate(self, values):
         values = super().validate(values)
+        if values["available_only"] and "start_date" not in values:
+            raise serializers.ValidationError({"dates": "Provide both pickup and return dates."})
         key = search_key(values.get("q", ""))
         if len(key.split()) > 8:
             raise serializers.ValidationError({"q": "Use at most eight search terms."})

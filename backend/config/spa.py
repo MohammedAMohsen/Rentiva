@@ -1,24 +1,22 @@
-"""Serve the built single-page front end from Django.
-
-Only needed when the front end is deployed on the same domain as the API.
-Nginx serves the real files and sends every other path here — without which
-/activate/<uid>/<token> is a Django 404 and nobody can activate an account
-from the mail we just sent.
-
-The file is read once per build, keyed on its mtime.
-
-If shared links need their own title and preview image (WhatsApp, X, Facebook
-run no JavaScript), this is where to swap the <head> per page.
-"""
+"""Serve the built SPA with HTTP status and indexing rules for public routes."""
 
 import os
+import re
 
 from django.conf import settings
 from django.http import HttpResponse, HttpResponseNotFound
 from django.views.decorators.cache import cache_control
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
+
+from apps.catalog.content_views import public_pages
+from apps.catalog.queries import published_models, published_packages
 
 _cache = {"mtime": None, "html": None}
+_PUBLIC_PAGES = {
+    "/", "/equipment", "/categories", "/packages", "/info", "/pickup", "/rental-policy",
+}
+_PUBLIC_DETAIL_PREFIXES = ("/equipment/", "/packages/", "/guides/", "/info/")
+_PUBLISHED_PATH = re.compile(r"/(equipment|guides|packages|info)/([A-Za-z0-9_-]{1,80})")
 
 
 def _shell():
@@ -33,7 +31,26 @@ def _shell():
     return _cache["html"]
 
 
-@require_GET
+def _public_status(path):
+    if path in _PUBLIC_PAGES:
+        return True
+    if path == "/equipment/compare":
+        return None
+    match = _PUBLISHED_PATH.fullmatch(path)
+    if match is None:
+        return False if path.startswith(_PUBLIC_DETAIL_PREFIXES) else None
+    collection, slug = match.groups()
+    if collection == "info":
+        return any(page["slug"] == slug for page in public_pages())
+    if collection == "packages":
+        return published_packages().filter(slug=slug).exists()
+    models = published_models().filter(slug=slug)
+    if collection == "guides":
+        return models.exclude(guide={}).exists()
+    return models.exists()
+
+
+@require_safe
 # "Revalidate before reusing", not "never store": a deploy must not leave a
 # visitor on an old index.html pointing at asset names that are gone.
 @cache_control(no_cache=True)
@@ -44,4 +61,12 @@ def app_shell(request):
             "The front end has not been built. Run `npm run build` in frontend/, "
             "or point SPA_INDEX at the built index.html."
         )
-    return HttpResponse(html)
+    path = request.path_info.rstrip("/") or "/"
+    public = _public_status(path)
+    response = HttpResponse(html, status=404 if public is False else 200)
+    query = set(request.GET)
+    if path == "/equipment":
+        query -= {"sector", "category"}
+    if not public or query:
+        response["X-Robots-Tag"] = "noindex, follow" if public else "noindex, nofollow"
+    return response

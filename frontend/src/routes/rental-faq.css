@@ -1,0 +1,47 @@
+.rental-faq {
+  padding-inline: clamp(0px, 1.3vw, 16px);
+}
+
+.rental-faq h2 {
+  margin-block-end: 12px;
+  padding-inline: 9px;
+}
+
+.rental-faq .faq-questions {
+  border-block-start: 1px solid var(--line);
+}
+
+.rental-faq .disclosure {
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.rental-faq summary {
+  min-block-size: 52px;
+  gap: 12px;
+  padding-inline: 9px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.rental-faq summary > svg { color: var(--muted); }
+
+.rental-faq summary:hover,
+.rental-faq details[open] > summary {
+  color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.rental-faq details[open] > summary svg { color: var(--accent); }
+.rental-faq summary:focus-visible { outline-offset: -2px; }
+
+.rental-faq .disclosure-content {
+  padding: 3px 9px 13px;
+}
+
+.rental-faq .disclosure-content p {
+  max-inline-size: 70ch;
+  margin: 0;
+  font-size: .95rem;
+}

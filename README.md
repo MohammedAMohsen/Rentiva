@@ -18,7 +18,7 @@ Historical slice14 counts/source proofs remain the original delivered checkpoint
 
 The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
 
-**A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next slice still requires the owner's instruction.
+**A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next stage05 Backend slice still requires the owner's instruction; the current stage06 autonomy follows its own prompt.
 
 ## Local development
 
@@ -36,12 +36,15 @@ python manage.py runserver
 
 Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`; there is no live mail, payment or AI provider configuration. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
 
-The current reference places `05-ux-ui` after Backend and before06. Identity/UX
-is decided there;06 requires approved section00 and explicit owner assignment,
-then implements only green approved immutable release packages. See the
-[handoff order](docs/backend/HANDOFF.md#design-and-implementation-order).
-The owner authorized14-D publication and delivery. Stop before05-ux-ui/06; await
-the owner's next-stage assignment. Real-provider activation remains after06 and
+The owner replaced the separate design workflow on 2026-12-07. Stage06 now owns
+visual research, UX/UI, frontend implementation and Backend integration together.
+It presents one real running prototype for explicit owner approval, then completes
+the planned slices autonomously with review, tests and Git/CI publication. Previous
+design releases are no longer implementation prerequisites. The 03A logo geometry
+is preserved; recoloring all brand assets consistently is delegated to Frontend.
+See the [current handoff](docs/backend/HANDOFF.md#design-and-implementation-order).
+The owner authorized14-D publication and delivery. The current stage06 assignment
+starts with a real prototype; full implementation follows explicit prototype approval. Real-provider activation remains after06 and
 before final07 readiness approval, under its separate approval/evaluation gate.
 
 ## Current API contract
@@ -292,5 +295,5 @@ C3 measurements passed99 targets; the independent whole-system execution passed
 C4 final independent handoff audit/verdict passed; D code publication and
 [CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697) passed.
 [FINAL](docs/backend/reports/FINAL.md) closes Backend within the approved isolated
-scope. Stop before05-ux-ui/stage06. Real-assistant activation remains after06 and
+scope. Subsequent work follows the current stage06 prototype gate. Real-assistant activation remains after06 and
 before07 final documentation/readiness approval, with separate approval/evaluation.
