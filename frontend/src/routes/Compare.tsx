@@ -3,8 +3,8 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { CalendarDays, X } from 'lucide-react'
 import { copy } from '../copy'
 import { usePreferences } from '../preferences'
-import { CatalogError, dateParams, formatMoney, isPrototype, localText, queryString, useRead } from '../catalog/api'
-import type { DateRange, EquipmentDetail } from '../catalog/api'
+import { CatalogError, dateParams, formatMoney, isPrototype, localText, queryString, useLastCheckedPrices, useRead } from '../catalog/api'
+import type { DateRange, EquipmentDetail, Price } from '../catalog/api'
 import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
 import { discoveryCopy } from '../discovery/copy'
 import { comparisonLimit, useComparison } from '../discovery/selection'
@@ -15,10 +15,10 @@ function validSlugs(slugs: string[]) {
     && slugs.every((slug) => /^[A-Za-z0-9_-]{1,80}$/.test(slug))
 }
 
-function PriceCell({ item, field }: { item: EquipmentDetail; field: 'daily_minor' | 'deposit_minor' }) {
+function PriceCell({ price, field }: { price: Price; field: 'daily_minor' | 'deposit_minor' }) {
   const { locale } = usePreferences()
-  const price = formatMoney(item.price, field, locale)
-  return price ? <bdi className="amount" dir="ltr">{price}</bdi> : <span>{copy[locale].priceOnRequest}</span>
+  const amount = formatMoney(price, field, locale)
+  return amount ? <bdi className="amount" dir="ltr">{amount}</bdi> : <span>{copy[locale].priceOnRequest}</span>
 }
 
 type ComparableSpec = EquipmentDetail['specifications'][number]
@@ -32,10 +32,11 @@ function SpecCell({ spec }: { spec?: ComparableSpec }) {
   return <bdi>{value}{definition.unit ? ` ${definition.unit}` : ''}</bdi>
 }
 
-function ComparisonTable({ items, dates, catalogSearch, availability, remove }: {
+function ComparisonTable({ items, dates, catalogSearch, checkedItems, availability, remove }: {
   items: EquipmentDetail[]
   dates: Partial<DateRange>
   catalogSearch: string
+  checkedItems?: EquipmentDetail[]
   availability?: EquipmentDetail[]
   remove: (slug: string) => void
 }) {
@@ -45,6 +46,7 @@ function ComparisonTable({ items, dates, catalogSearch, availability, remove }: 
   const statuses = isPrototype ? t.sampleAvailability : t.availability
   const specifications = new Map(items.flatMap((item) =>
     item.specifications.map((spec) => [specKey(spec, item), spec.definition.labels] as const)))
+  const prices = new Map(checkedItems?.map(({ slug, price }) => [slug, price] as const))
 
   return (
     <div className="comparison-scroll" role="region" tabIndex={0} aria-label={d.compare}>
@@ -69,10 +71,10 @@ function ComparisonTable({ items, dates, catalogSearch, availability, remove }: 
         </tr></thead>
         <tbody>
           <tr><th scope="row">{t.dailyRate}</th>
-            {items.map((item) => <td key={item.slug}><PriceCell item={item} field="daily_minor" /></td>)}
+            {items.map((item) => <td key={item.slug}><PriceCell price={prices.get(item.slug) ?? item.price} field="daily_minor" /></td>)}
           </tr>
           <tr><th scope="row">{t.deposit}</th>
-            {items.map((item) => <td key={item.slug}><PriceCell item={item} field="deposit_minor" /></td>)}
+            {items.map((item) => <td key={item.slug}><PriceCell price={prices.get(item.slug) ?? item.price} field="deposit_minor" /></td>)}
           </tr>
           {availability && <tr><th scope="row">{d.comparisonAvailability}</th>
             {items.map((item) => {
@@ -119,6 +121,7 @@ export default function Compare() {
   const dated = useRead<EquipmentDetail[]>(
     `catalog/compare/${queryString({ models, ...dates })}`, runnable && Boolean(dates.start_date) && Boolean(base.data),
   )
+  const checkedItems = useLastCheckedPrices(`${locale}:${models}`, dates.start_date && !dated.isPlaceholderData ? dated.data : undefined)
   const missingItem = base.error instanceof CatalogError && base.error.status === 404
   if (catalog.get('start_date') !== (dates.start_date ?? null) || catalog.get('end_date') !== (dates.end_date ?? null)) {
     catalog.delete('page')
@@ -191,7 +194,7 @@ export default function Compare() {
           <p className="muted">{isPrototype ? t.previewNote : t.checkNote}</p>
         </section>
         {!dirty && dated.isError && <FetchState error={dated.error} retry={() => { void dated.refetch() }} />}
-        <ComparisonTable items={base.data} dates={dates} catalogSearch={catalogSearch}
+        <ComparisonTable items={base.data} dates={dates} catalogSearch={catalogSearch} checkedItems={checkedItems}
           availability={dates.start_date && !dirty && !dated.isFetching && !dated.isError ? dated.data : undefined}
           remove={(slug) => choose(slugs.filter((entry) => entry !== slug))} />
       </> : <FetchState />}

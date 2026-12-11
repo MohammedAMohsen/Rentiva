@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { Locale } from '../copy'
 import { usePreferences } from '../preferences'
@@ -141,6 +142,14 @@ export const useCatalog = (filters: Filters) => useRead<Page<Equipment>>(`catalo
 export const useEquipment = (slug: string, search: string) =>
   useRead<EquipmentDetail>(`catalog/${encodeURIComponent(slug)}/${search}`)
 export const useOperatingStatus = () => useRead<{ rentals_enabled: boolean }>('operating-status/')
+
+export function useLastCheckedPrices<T>(scope: string, checkedPrices: T | undefined) {
+  const [previous, setPrevious] = useState({ scope, prices: checkedPrices })
+  // Keep the last confirmed amounts while a different date range is being checked.
+  const prices = checkedPrices ?? (previous.scope === scope ? previous.prices : undefined)
+  if (previous.scope !== scope || previous.prices !== prices) setPrevious({ scope, prices })
+  return prices
+}
 
 export function photoSource(url: string | undefined) {
   if (!url) return undefined

@@ -4,7 +4,7 @@ import { BookOpen, CalendarDays, ChevronDown, CircleCheck, Clock3, Info, ShieldC
 import { NotFound } from '../App'
 import { copy } from '../copy'
 import { usePreferences } from '../preferences'
-import { CatalogError, dateParams, formatMoney, isPrototype, localText, queryString, useEquipment, useSectors } from '../catalog/api'
+import { CatalogError, dateParams, formatMoney, isPrototype, localText, queryString, useEquipment, useLastCheckedPrices, useSectors } from '../catalog/api'
 import type { DateRange, EquipmentDetail } from '../catalog/api'
 import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
 import PageMeta from '../PageMeta'
@@ -54,6 +54,7 @@ function Details({ slug }: { slug: string }) {
   if (draft.search !== search) setDraft({ search, dirty: false })
   const dirty = draft.search === search && draft.dirty
   const dated = useEquipment(slug, search)
+  const checkedPrice = useLastCheckedPrices(locale, search && !dated.isPlaceholderData ? dated.data?.price : undefined)
   const sectors = useSectors()
   const item = base.data ?? dated.data
   if (!item && base.error instanceof CatalogError && base.error.status === 404) return <NotFound />
@@ -61,8 +62,9 @@ function Details({ slug }: { slug: string }) {
 
   const name = localText(item.names, locale)
   const sector = sectors.data?.find((entry) => entry.slug === item.sector)
-  const daily = formatMoney(item.price, 'daily_minor', locale)
-  const deposit = formatMoney(item.price, 'deposit_minor', locale)
+  const price = checkedPrice ?? item.price
+  const daily = formatMoney(price, 'daily_minor', locale)
+  const deposit = formatMoney(price, 'deposit_minor', locale)
   const description = localText(item.description, locale)
   const guide = localText(item.guide, locale).trim()
   const hasInformation = Boolean(description || guide || item.specifications.length || item.accessories.length)
