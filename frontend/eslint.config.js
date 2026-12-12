@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint'
 export default defineConfig([
   globalIgnores(['dist/**', 'dist-prototype/**']),
   {
-    files: ['**/*.{ts,tsx}', 'public/preload-home.js'],
+    files: ['**/*.{ts,tsx}', 'public/preload-storefront.js'],
     extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },

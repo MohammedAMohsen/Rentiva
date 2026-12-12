@@ -1,3 +1,4 @@
+from collections import defaultdict
 from datetime import timedelta
 from hashlib import sha256
 from secrets import token_urlsafe
@@ -61,8 +62,9 @@ def cart_lines(cart):
     return list(cart.lines.select_related("model", "package_version__package"))
 
 
-def line_snapshot(line):
-    return {
+def line_snapshot(line, presentation):
+    version = line.package_version
+    snapshot = {
         "id": line.public_id,
         "model": line.model.slug if line.model_id else None,
         "package": line.package_version.package.slug if line.package_version_id else None,
@@ -70,21 +72,47 @@ def line_snapshot(line):
         "excluded_optional": line.excluded_optional,
         "quantity": line.quantity,
     }
+    if presentation is not None:
+        components, names = presentation
+        snapshot["labels"] = version.labels if version else names.get(line.model_id)
+        snapshot["components"] = [
+            {
+                "model": part.model.slug,
+                "names": names.get(part.model_id),
+                "quantity": part.quantity,
+                "essential": part.essential,
+            }
+            for part in components.get(line.package_version_id, ())
+        ]
+    return snapshot
 
 
-def cart_contents(cart, lines):
+def cart_contents(cart, lines, presentation=None):
     return {
         "revision": cart.revision if cart else 0,
         "start_date": cart.start_date if cart else None,
         "end_date": cart.end_date if cart else None,
-        "lines": [line_snapshot(line) for line in lines],
+        "lines": [line_snapshot(line, presentation) for line in lines],
     }
+
+
+def line_presentation(lines):
+    components = defaultdict(list)
+    model_ids = {line.model_id for line in lines if line.model_id}
+    version_ids = {line.package_version_id for line in lines if line.package_version_id}
+    for part in PackageComponent.objects.filter(
+        package_version_id__in=version_ids
+    ).select_related("model"):
+        components[part.package_version_id].append(part)
+        model_ids.add(part.model_id)
+    names = dict(published_models().filter(pk__in=model_ids).values_list("pk", "names"))
+    return components, names
 
 
 def cart_snapshot(cart, lines=None, *, merge_page=1):
     if lines is None:
         lines = cart_lines(cart) if cart else []
-    snapshot = cart_contents(cart, lines)
+    snapshot = cart_contents(cart, lines, line_presentation(lines))
     snapshot["expires_at"] = cart.expires_at if cart else None
     snapshot.update(merges=[], merge_count=0, next_merge_page=None)
     if cart and cart.owner_id:
@@ -159,14 +187,18 @@ def resolve_lines(inputs, existing):
             package = packages.get(item["package"])
             if package is None:
                 raise ValidationError({"lines": "Choose a published package."})
+            version = package.current_version
+            if item.get("package_version", version.version) != version.version:
+                raise ValidationError({"lines": "The package changed. Review its current version."})
             excluded = sorted(set(item.get("excluded_optional", [])))
             optional = {row["model"] for row in package.public_components if not row["essential"]}
             if set(excluded) - optional:
                 raise ValidationError(
                     {"lines": "Only optional package components can be excluded."}
                 )
+            version.package = package
             line = CartLine(
-                package_version=package.current_version,
+                package_version=version,
                 quantity=quantity,
                 excluded_optional=excluded,
             )
@@ -207,13 +239,18 @@ def replace_lines(cart, choices):
 
 @transaction.atomic
 def update_cart(
-    actor, token, revision, *, start_date=None, end_date=None, set_dates=False, lines=None
+    actor, token, revision, *, start_date=None, end_date=None, set_dates=False,
+    lines=None, expected_line_ids=None
 ):
     if actor.is_authenticated:
         lock_cart_owner(actor)
     cart = find_cart(actor, token)
     if revision != (cart.revision if cart else 0):
         raise CartConflict(cart)
+    current = cart_lines(cart) if cart else []
+    if expected_line_ids is not None:
+        if set(expected_line_ids) != {line.public_id for line in current}:
+            raise CartConflict(cart)
     if cart is None:
         if actor.is_authenticated:
             cart = Cart.objects.create(owner=actor)
@@ -226,7 +263,6 @@ def update_cart(
         cart.expires_at = timezone.now() + timedelta(seconds=settings.GUEST_CART_SECONDS)
     cart.revision += 1
     cart.save()
-    current = cart_lines(cart)
     if lines is not None:
         current = replace_lines(cart, normalized_lines(cart, resolve_lines(lines, current)))
     return cart_snapshot(cart, current), cart, current, token if cart.guest_digest else ""

@@ -11,6 +11,7 @@ class CartLineWriteSerializer(serializers.Serializer):
     id = serializers.UUIDField(required=False)
     model = serializers.SlugField(max_length=80, required=False)
     package = serializers.SlugField(max_length=80, required=False)
+    package_version = serializers.IntegerField(min_value=1, max_value=2147483647, required=False)
     quantity = serializers.IntegerField(min_value=1, max_value=MAX_CART_QUANTITY)
     excluded_optional = serializers.ListField(
         child=serializers.SlugField(max_length=80), max_length=100, required=False
@@ -21,11 +22,16 @@ class CartLineWriteSerializer(serializers.Serializer):
             raise serializers.ValidationError("Provide one line ID, model or package.")
         if "excluded_optional" in values and "model" in values:
             raise serializers.ValidationError("Only package components can be excluded.")
+        if "package_version" in values and "package" not in values:
+            raise serializers.ValidationError("A version can only guard a new package choice.")
         return values
 
 
 class CartWriteSerializer(serializers.Serializer):
     revision = serializers.IntegerField(min_value=0, max_value=9223372036854775807)
+    expected_line_ids = serializers.ListField(
+        child=serializers.UUIDField(), max_length=MAX_CART_LINES, required=False
+    )
     start_date = serializers.DateField(allow_null=True, required=False)
     end_date = serializers.DateField(allow_null=True, required=False)
     lines = CartLineWriteSerializer(many=True, max_length=MAX_CART_LINES, required=False)
@@ -43,6 +49,13 @@ class CartWriteSerializer(serializers.Serializer):
         return values
 
 
+class CartComponentSerializer(serializers.Serializer):
+    model = serializers.CharField()
+    names = serializers.JSONField(allow_null=True)
+    quantity = serializers.IntegerField()
+    essential = serializers.BooleanField()
+
+
 class CartLineSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     model = serializers.CharField(allow_null=True)
@@ -50,6 +63,8 @@ class CartLineSerializer(serializers.Serializer):
     package_version = serializers.IntegerField(allow_null=True)
     quantity = serializers.IntegerField()
     excluded_optional = serializers.ListField(child=serializers.CharField())
+    labels = serializers.JSONField(allow_null=True, required=False)
+    components = CartComponentSerializer(many=True, required=False)
 
 
 class CartContentsSerializer(serializers.Serializer):

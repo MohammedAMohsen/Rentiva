@@ -61,6 +61,8 @@ django=(env -i "PATH=$PATH" "LANG=C.UTF-8" PYTHON_DOTENV_DISABLED=1
   "SECRET_KEY=$(<"$lab/django-key")" DEBUG=True ALLOWED_HOSTS=127.0.0.1,localhost
   PYTEST_VERSION=rentiva-storefront-preview "DB_NAME=$db" "DB_USER=$(id -un)"
   "DB_HOST=$lab" "DB_PORT=$port" "PRIVATE_MEDIA_ROOT=$lab/private"
+  ISOLATED_ASSISTANT=True
+  'ASSISTANT_ACCOUNTING={"input_token_units":1,"output_token_units":4,"daily_budget_units":100000000,"schema_version":"local-v1"}'
   "$python" "$backend/manage.py")
 "${django[@]}" migrate --noinput
 "${django[@]}" shell < "$backend/scripts/seed_storefront_preview.py"

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query'
 import type { Locale } from '../copy'
 import { usePreferences } from '../preferences'
 
@@ -95,12 +96,24 @@ async function read<T>(path: string, locale: Locale, signal: AbortSignal): Promi
   return response.json() as Promise<T>
 }
 
+function publicReadOptions<T>(path: string, locale: Locale) {
+  return {
+    queryKey: ['public-read', path, locale] as const,
+    queryFn: ({ signal }: { signal: AbortSignal }) => read<T>(path, locale, signal),
+  }
+}
+
+export function prefetchPackageDetail(client: QueryClient, slug: string, locale: Locale) {
+  const options = publicReadOptions(`catalog/packages/${slug}/`, locale)
+  client.setQueryDefaults(options.queryKey, { staleTime: 5_000, gcTime: 5_000 })
+  return client.prefetchQuery(options)
+}
+
 export function useRead<T>(path: string, enabled = true) {
   const { locale } = usePreferences()
   return useQuery({
-    queryKey: ['public-read', path, locale],
+    ...publicReadOptions<T>(path, locale),
     enabled,
-    queryFn: ({ signal }) => read<T>(path, locale, signal),
     // Public text is bilingual. Keep the same resource mounted while its language request refreshes.
     placeholderData: (previous, query) => query?.queryKey[1] === path ? previous : undefined,
   })

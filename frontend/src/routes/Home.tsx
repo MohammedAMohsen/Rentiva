@@ -8,6 +8,7 @@ import { EquipmentCard, FetchState, Forward, HowToRent, SectorTile } from '../ca
 import { PickupSummary } from '../content/summary'
 import PageMeta from '../PageMeta'
 import Hero from './Hero'
+import { AssistantLink } from '../rental/links'
 import './rental-faq.css'
 
 function LoadingTiles({ type, label }: { type: 'sector' | 'equipment'; label: string }) {
@@ -54,7 +55,7 @@ export default function Home() {
       </section>
 
       <section className="home-section featured" aria-labelledby="featured-heading">
-        <div className="section-header"><h2 id="featured-heading">{t.featuredHeading}</h2></div>
+        <div className="section-header"><h2 id="featured-heading">{t.featuredHeading}</h2><AssistantLink /></div>
         {equipment.isPending && <LoadingTiles type="equipment" label={t.loading} />}
         {equipment.isError && <FetchState error={equipment.error} retry={() => { void equipment.refetch() }} />}
         {equipment.data?.count === 0 && <FetchState>{t.empty}</FetchState>}

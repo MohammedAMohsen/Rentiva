@@ -1,30 +1,17 @@
+import { lazy, Suspense, useState } from 'react'
 import { Layers3, PackageOpen } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { CatalogError, dateParams, localText, queryString, useRead } from '../catalog/api'
-import type { Bilingual, Page } from '../catalog/api'
+import { CatalogError, dateParams, isPrototype, localText, queryString, useRead } from '../catalog/api'
+import type { Page } from '../catalog/api'
 import { FetchState, Forward } from '../catalog/ui'
 import { copy } from '../copy'
 import { discoveryCopy } from '../discovery/copy'
 import { usePreferences } from '../preferences'
 import PageMeta from '../PageMeta'
+import type { EquipmentPackage } from '../rental/api'
 import '../discovery/discovery.css'
 
-type Component = {
-  model: string
-  names: Bilingual
-  quantity: number
-  essential: boolean
-}
-
-type EquipmentPackage = {
-  slug: string
-  current_version: {
-    version: number
-    labels: Bilingual
-    description: Bilingual
-    components: Component[]
-  }
-}
+const PackageBuilder = lazy(() => import('../rental/PackageBuilder'))
 
 export default function Packages() {
   const { locale } = usePreferences()
@@ -65,7 +52,7 @@ export default function Packages() {
                 <p className="package-description" dir="auto">{localText(version.description, locale)}</p>
                 {version.components.length > 0 && <ul className="package-tags" aria-label={d.components}>
                   {version.components.slice(0, 3).map((item) =>
-                    <li key={item.model}><bdi>{localText(item.names, locale)}</bdi></li>,
+                    <li key={item.model}><bdi>{item.names ? localText(item.names, locale) : item.model}</bdi></li>,
                   )}
                   {version.components.length > 3 && <li>{d.moreComponents(number.format(version.components.length - 3))}</li>}
                 </ul>}
@@ -87,11 +74,11 @@ export default function Packages() {
   )
 }
 
-export function PackageDetail() {
+function PackageDetails({ slug }: { slug: string }) {
   const { locale } = usePreferences()
   const t = copy[locale]
   const d = discoveryCopy[locale]
-  const { slug = '' } = useParams()
+  const [open, setOpen] = useState(false)
   const [params] = useSearchParams()
   const dates = dateParams(params)
   const result = useRead<EquipmentPackage>(`catalog/packages/${encodeURIComponent(slug)}/`)
@@ -119,14 +106,19 @@ export function PackageDetail() {
           <h1><bdi>{name}</bdi></h1>
           {description && <p dir="auto">{description}</p>}
         </header>
-        <section className="package-components" aria-labelledby="package-components-title">
+        {!isPrototype && <p><button className="button button-primary" type="button" aria-expanded={open}
+          aria-controls="package-builder" onClick={() => setOpen(!open)}>{t.customizePackage}</button></p>}
+        <div id="package-builder">
+          {open && <Suspense fallback={<FetchState />}><PackageBuilder key={version.version} slug={slug} version={version} dates={dates} /></Suspense>}
+        </div>
+        {!open && <section className="package-components" aria-labelledby="package-components-title">
           <h2 id="package-components-title">{d.components}</h2>
           <p className="muted">{d.packagePrices}</p>
           <ul>
             {version.components.map((item) => (
               <li key={item.model}>
                 <Link to={`/equipment/${item.model}${queryString(dates)}`} className="package-component-link">
-                  <span><bdi>{localText(item.names, locale)}</bdi><Forward /></span>
+                  <span><bdi>{item.names ? localText(item.names, locale) : item.model}</bdi><Forward /></span>
                   <span className={`package-kind${item.essential ? ' package-kind-essential' : ''}`}>
                     {item.essential ? d.essential : d.optional}
                   </span>
@@ -135,8 +127,13 @@ export function PackageDetail() {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
       </>}
     </div>
   )
+}
+
+export function PackageDetail() {
+  const { slug = '' } = useParams()
+  return <PackageDetails key={slug} slug={slug} />
 }

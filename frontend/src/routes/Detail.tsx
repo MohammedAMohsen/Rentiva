@@ -9,6 +9,11 @@ import type { DateRange, EquipmentDetail } from '../catalog/api'
 import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
 import PageMeta from '../PageMeta'
 import { CompareToggle } from '../discovery/selection'
+import { formatMinorMoney } from '../rental/api'
+import { rentalCopy } from '../rental/copy'
+import { AssistantLink } from '../rental/links'
+import { AddToCart, UnitAmount } from '../rental/selection'
+import '../rental/rental.css'
 
 function Gallery({ item }: { item: EquipmentDetail }) {
   const { locale } = usePreferences()
@@ -32,6 +37,7 @@ function Gallery({ item }: { item: EquipmentDetail }) {
 function Details({ slug }: { slug: string }) {
   const { locale } = usePreferences()
   const t = copy[locale]
+  const r = rentalCopy[locale]
   const [params, setParams] = useSearchParams()
   const dates = dateParams(params)
   const state = useLocation().state as { catalogSearch?: string } | null
@@ -72,9 +78,18 @@ function Details({ slug }: { slug: string }) {
   const Icon = availability === 'available' ? CircleCheck : availability === 'not_checked' ? Clock3 : Info
   const verified = dated.data?.verified_quantity
   const texts = isPrototype ? t.sampleAvailability : t.availability
-  const days = dates.start_date && dates.end_date
-    ? (Date.parse(dates.end_date) - Date.parse(dates.start_date)) / 86_400_000 + 1
+  const range = dates.start_date && dates.end_date ? { start_date: dates.start_date, end_date: dates.end_date } : undefined
+  const days = range
+    ? (Date.parse(range.end_date) - Date.parse(range.start_date)) / 86_400_000 + 1
     : 0
+  const verifiedPrice = range && !dirty && !dated.isFetching && !dated.isError && !dated.isPlaceholderData ? dated.data?.price : undefined
+  const ready = verifiedPrice && availability === 'available' && range
+  const number = new Intl.NumberFormat(locale)
+  function estimatedAmount(field: 'daily_minor' | 'deposit_minor', multiplier: number) {
+    const raw = verifiedPrice?.[field]
+    if (!verifiedPrice || !raw || !/^\d+$/.test(raw)) return null
+    return formatMinorMoney(String(BigInt(raw) * BigInt(multiplier)), verifiedPrice.currency, verifiedPrice.currency_exponent, locale)
+  }
 
   function check(range: DateRange, units = 1) {
     setDraft({ search, dirty: false })
@@ -110,13 +125,25 @@ function Details({ slug }: { slug: string }) {
                 ) : availability && (
                   <p className={`availability availability-${availability}`}><Icon size={18} aria-hidden="true" />{texts[availability]}</p>
                 )}
-                {!dirty && days > 0 && <p className="detail-help">{t.incl(days)}</p>}
+                {!dirty && days > 0 && (isPrototype || !verifiedPrice) && <p className="detail-help">{t.incl(days)}</p>}
                 {availability === 'unavailable' && typeof verified === 'number' && <p className="detail-help">{t.enough(verified)}</p>}
               </div>
               <p className="detail-help">{isPrototype ? t.previewNote : t.checkNote}</p>
             </div>
+            {!isPrototype && <div className="detail-estimate">
+              {verifiedPrice && days > 0 && <dl className="rental-totals">
+                <div><dt>{r.days}</dt><dd><bdi>{number.format(days)}</bdi></dd></div>
+                <div><dt>{t.quantity}</dt><dd><bdi>{number.format(quantity)}</bdi></dd></div>
+                <div><dt>{r.rentalTotal}</dt><dd><UnitAmount amount={estimatedAmount('daily_minor', days * quantity)} /></dd></div>
+                <div><dt>{r.depositTotal}</dt><dd><UnitAmount amount={estimatedAmount('deposit_minor', quantity)} /></dd></div>
+              </dl>}
+              {ready ? <AddToCart key={search} lines={[{ model: item.slug, quantity }]} dates={range} label={r.add} />
+                : !verifiedPrice && <p className="detail-help">{r.checkFirst}</p>}
+            </div>}
           </section>
-          <div className="detail-compare"><CompareToggle item={item} placement="detail" /></div>
+          <div className="detail-compare"><CompareToggle item={item} placement="detail" />
+            <AssistantLink dates={dates} query={item.sku} sector={item.sector} />
+          </div>
         </div>
         {hasInformation && <section className="detail-information" aria-labelledby="detail-information-heading">
           <h2 id="detail-information-heading">{t.description}</h2>
@@ -128,7 +155,10 @@ function Details({ slug }: { slug: string }) {
           {item.specifications.length > 0 && <>
             <h3>{t.specs}</h3>
             <dl className="specs">{item.specifications.map(({ definition, value }) => (
-              <div key={definition.key}><dt dir="auto">{localText(definition.labels, locale)}</dt><dd><bdi>{String(value)} {definition.unit}</bdi></dd></div>
+              <div key={definition.key}>
+                <dt dir="auto">{localText(definition.labels, locale)} <bdi className="muted"><code>{definition.key}</code></bdi></dt>
+                <dd><bdi>{String(value)} {definition.unit}</bdi></dd>
+              </div>
             ))}</dl>
           </>}
           {item.accessories.length > 0 && <>

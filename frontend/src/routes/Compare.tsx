@@ -8,6 +8,7 @@ import type { DateRange, EquipmentDetail, Price } from '../catalog/api'
 import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
 import { discoveryCopy } from '../discovery/copy'
 import { comparisonLimit, useComparison } from '../discovery/selection'
+import { AssistantLink } from '../rental/links'
 import PageMeta from '../PageMeta'
 
 function validSlugs(slugs: string[]) {
@@ -165,6 +166,7 @@ export default function Compare() {
       <header className="discovery-intro">
         <h1 ref={heading} tabIndex={-1}>{d.compare}</h1>
         <p>{d.compareIntro}</p>
+        <AssistantLink dates={dates} />
       </header>
       {!runnable ? (
         <FetchState>

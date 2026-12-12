@@ -6863,6 +6863,22 @@ components:
       - preview
       - revision
       - start_date
+    CartComponent:
+      type: object
+      properties:
+        model:
+          type: string
+        names:
+          nullable: true
+        quantity:
+          type: integer
+        essential:
+          type: boolean
+      required:
+      - essential
+      - model
+      - names
+      - quantity
     CartConflict:
       type: object
       properties:
@@ -6919,6 +6935,12 @@ components:
           type: array
           items:
             type: string
+        labels:
+          nullable: true
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartComponent'
       required:
       - excluded_optional
       - id
@@ -6942,6 +6964,10 @@ components:
           minLength: 1
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
+        package_version:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
         quantity:
           type: integer
           maximum: 2147483647
@@ -9938,6 +9964,12 @@ components:
           maximum: 9223372036854775807
           minimum: 0
           format: int64
+        expected_line_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
         start_date:
           type: string
           format: date

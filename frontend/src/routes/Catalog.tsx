@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { CalendarDays, Check, ChevronRight, SlidersHorizontal, X } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { copy } from '../copy'
+import { AssistantLink } from '../rental/links'
 import { usePreferences } from '../preferences'
 import { CatalogError, dateParams, localText, useCatalog, useCategoryOptions, useFacet, useSectors, useSpecifications } from '../catalog/api'
 import type { Facet, Filters } from '../catalog/api'
@@ -173,6 +174,7 @@ export default function Catalog() {
               </select>
             </label>
           </div>
+          <AssistantLink dates={dates} query={filters.q} sector={filters.sector} />
           {items.isError && (availabilityError ? <FetchState error={items.error}>
             {availabilityError}
             <button type="button" className="button button-secondary" onClick={() => update({ available_only: '' })}>{t.showAllAvailability}</button>

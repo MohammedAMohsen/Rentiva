@@ -5,7 +5,8 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css'
 import './styles.css'
-import { App } from './App'
+import { App, initialRentalRoutes } from './App'
+import { prefetchPackageDetail } from './catalog/api'
 import { readLocale, readTheme } from './preferences'
 
 document.documentElement.lang = readLocale()
@@ -18,12 +19,18 @@ const client = new QueryClient({
   },
 })
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={client}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </QueryClientProvider>
-  </StrictMode>,
-)
+const pathname = window.location.pathname
+const packageSlug = /^\/packages\/([A-Za-z0-9_-]{1,80})\/?$/.exec(pathname)?.[1]
+if (packageSlug) void prefetchPackageDetail(client, packageSlug, readLocale())
+
+void initialRentalRoutes(pathname).catch(() => ({ failedPath: pathname })).then((initial) => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <QueryClientProvider client={client}>
+        <BrowserRouter>
+          <App initial={initial} />
+        </BrowserRouter>
+      </QueryClientProvider>
+    </StrictMode>,
+  )
+})

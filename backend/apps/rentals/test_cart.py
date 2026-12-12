@@ -178,6 +178,76 @@ class CartTests(TestCase):
         self.assertEqual(cleanup_guest_carts(), 1)
         self.assertFalse(Cart.objects.filter(pk=cart.pk).exists())
 
+    def test_cart_can_review_and_edit_components_of_its_pinned_package(self):
+        added = self.browser.patch(
+            CART,
+            {
+                "revision": 0,
+                "lines": [{
+                    "package": "kit",
+                    "package_version": 1,
+                    "quantity": 1,
+                    "excluded_optional": ["light"],
+                }],
+            },
+            format="json",
+            **self.csrf(),
+        )
+        self.assertEqual(added.status_code, 200, added.data)
+        version = self.package.versions.create(version=2, labels={"en": "Replacement"})
+        version.components.create(model=self.item, quantity=2, essential=True)
+        self.package.current_version = version
+        self.package.save(update_fields=["current_version"])
+        self.light.status = "suspended"
+        self.light.save(update_fields=["status"])
+
+        cart = self.browser.get(CART).data
+        line = cart["lines"][0]
+        self.assertIsNone(cart["preview"])
+        self.assertEqual(line["package_version"], 1)
+        self.assertEqual(line["labels"]["en"], "Kit")
+        self.assertEqual(line["excluded_optional"], ["light"])
+        self.assertEqual(
+            [(part["model"], part["quantity"], part["essential"]) for part in line["components"]],
+            [("camera", 1, True), ("light", 1, False)],
+        )
+        self.assertIsNone(line["components"][1]["names"])
+        self.assertEqual(self.other_client.get(CART).data["lines"], [])
+
+        stale = self.edit(
+            self.browser, revision=cart["revision"],
+            lines=[{"package": "kit", "package_version": 1, "quantity": 1}], **self.csrf(),
+        )
+        self.assertEqual(stale.status_code, 400)
+        self.assertEqual(self.browser.get(CART).data["revision"], cart["revision"])
+        restored = self.edit(
+            self.browser, revision=cart["revision"],
+            lines=[{"id": str(line["id"]), "quantity": 1, "excluded_optional": []}], **self.csrf(),
+        )
+        self.assertEqual(restored.status_code, 200, restored.data)
+        self.assertEqual(restored.data["lines"][0]["package_version"], 1)
+        self.assertEqual(restored.data["lines"][0]["excluded_optional"], [])
+
+    def test_guest_edit_checks_saved_line_ids_when_revision_is_reused(self):
+        original = self.edit(self.browser, **self.csrf()).data
+        Cart.objects.filter(owner__isnull=True).update(expires_at=timezone.now() - timedelta(1))
+        newer = self.edit(self.browser, **self.csrf()).data
+        self.assertEqual(newer["revision"], original["revision"])
+        stale = self.browser.patch(
+            CART,
+            {
+                "revision": original["revision"],
+                "expected_line_ids": [str(original["lines"][0]["id"])],
+                "lines": [],
+            },
+            format="json",
+            **self.csrf(),
+        )
+        self.assertEqual(stale.status_code, 409, stale.data)
+        current = self.browser.get(CART).data
+        self.assertEqual(current["lines"], newer["lines"])
+        self.assertEqual(current["revision"], newer["revision"])
+
     def test_same_period_replay_and_shared_device_isolation(self):
         self.assertEqual(self.edit(self.owner_client).status_code, 200)
         self.assertEqual(self.edit(self.browser, **self.csrf()).status_code, 200)

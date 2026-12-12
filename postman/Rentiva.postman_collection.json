@@ -3796,13 +3796,13 @@
               }
             ],
             "url": "{{base_url}}/api/v1/cart/",
-            "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is removed. Keep the cookie jar.",
+            "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is excluded and remains editable in the saved version. The optional version and line IDs guard the reviewed package and cart. Keep the cookie jar.",
             "auth": {
               "type": "noauth"
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
+              "raw": "{\n  \"revision\": 0,\n  \"expected_line_ids\": [],\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"package_version\": 1,\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3826,13 +3826,13 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is removed. Keep the cookie jar.",
+                "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is excluded and remains editable in the saved version. The optional version and line IDs guard the reviewed package and cart. Keep the cookie jar.",
                 "auth": {
                   "type": "noauth"
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
+                  "raw": "{\n  \"revision\": 0,\n  \"expected_line_ids\": [],\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"package_version\": 1,\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3850,7 +3850,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"revision\": 1\n}"
+              "body": "{\n  \"revision\": 1,\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"package_version\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ],\n      \"components\": [\n        {\n          \"model\": \"alpha-7\",\n          \"quantity\": 1,\n          \"essential\": true\n        },\n        {\n          \"model\": \"alpha-70\",\n          \"quantity\": 2,\n          \"essential\": false\n        }\n      ]\n    }\n  ]\n}"
             },
             {
               "name": "Forbidden",
@@ -3867,13 +3867,13 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is removed. Keep the cookie jar.",
+                "description": "Guest. Essential alpha-7 stays. Optional alpha-70 is excluded and remains editable in the saved version. The optional version and line IDs guard the reviewed package and cart. Keep the cookie jar.",
                 "auth": {
                   "type": "noauth"
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"revision\": 0,\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
+                  "raw": "{\n  \"revision\": 0,\n  \"expected_line_ids\": [],\n  \"start_date\": \"{{cart_guest_date}}\",\n  \"end_date\": \"{{cart_guest_date}}\",\n  \"lines\": [\n    {\n      \"package\": \"photo-kit\",\n      \"package_version\": 1,\n      \"quantity\": 1,\n      \"excluded_optional\": [\n        \"alpha-70\"\n      ]\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"

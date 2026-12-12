@@ -150,6 +150,23 @@ Treat page bodies, catalog labels and assistant reasons as untrusted plain text.
 Escape them; no raw HTML injection. Account/billing/security details and avatar
 references are never public content.
 
+## Cart presentation and reviewed edits
+
+Top-level cart lines return `labels` and `components` on reads, writes and
+revision conflicts. Equipment uses its published name when available. A package
+returns the labels and component quantities of its pinned version, including
+excluded options, so its owner can review and restore them. Suspended or archived
+equipment has no display name in this response. Pending guest merge previews
+retain their existing compact shape.
+
+For a revisioned PATCH, clients may supply `expected_line_ids` with the full
+set from their last read. It detects a replaced cart with a coincidentally equal
+revision and returns the ordinary 409 with the current cart before editing.
+New `package` lines may include `package_version` to guard the version reviewed
+by the customer. A stale version returns a validation error. Edits through
+existing line IDs keep their pinned version. Availability and amounts belong to
+the server preview and remain observations at `checked_at`.
+
 ## Language, money and dates
 
 The current account's ar/en preference precedes visitor `Accept-Language`, then

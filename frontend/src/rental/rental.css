@@ -1,0 +1,120 @@
+.rental-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 28px);
+  align-items: start;
+}
+.rental-stack, .rental-surface, .assistant-form, .assistant-facts, .assistant-specs[open], .assistant-review {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+}
+.rental-surface {
+  padding: clamp(14px, 2.25vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.rental-actions, .cart-line-actions, .cart-line-title, .rental-component-main, .detail-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.rental-actions .button, .rental-page .button, .cart-add .button { min-block-size: 44px; }
+.rental-empty { justify-items: start; }
+.cart-lines, .rental-components { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cart-lines { margin-block-start: 10px; }
+.cart-line-title { justify-content: space-between; align-items: flex-start; }
+.cart-line-title h3 { flex: 1 1 12rem; margin: 0; }
+.cart-line-title a:hover, .rental-components a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cart-line-edit { display: grid; gap: 12px; }
+.cart-quantity { min-inline-size: 7rem; max-inline-size: 9rem; }
+.cart-quantity input { inline-size: 100%; }
+.rental-components li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface-soft);
+}
+.rental-component-main { min-block-size: 44px; }
+.rental-checkbox {
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  inline-size: 44px;
+  block-size: 44px;
+}
+.rental-checkbox input {
+  margin: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--accent);
+}
+.rental-component-main .package-kind { white-space: normal; }
+.line-pricing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-block: 4px; }
+.line-pricing .availability { margin: 0; }
+.cart-feedback { margin-block-start: 12px; }
+.cart-feedback > p:empty { display: none; }
+.rental-totals { display: grid; gap: 0; margin: 0; }
+.rental-totals > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 7px;
+  border-block-end: 1px solid var(--line);
+}
+.rental-totals dt { color: var(--muted); }
+.rental-totals dd { margin: 0; font-weight: 700; }
+.detail-estimate { display: grid; gap: 12px; padding-block-start: 9px; }
+.cart-add { display: grid; gap: 6px; justify-items: start; }
+.rental-notice {
+  display: grid;
+  gap: 8px;
+  inline-size: 100%;
+  padding: 12px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--control-radius);
+  background: var(--surface-soft);
+}
+.rental-notice .text-link { justify-self: start; }
+.assistant-dates, .assistant-fact {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.assistant-fact .button { justify-self: start; }
+.rental-field { display: grid; gap: 4px; color: var(--ink); }
+.rental-field input, .rental-field textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.rental-field textarea { resize: vertical; }
+.assistant-specs summary { min-block-size: 44px; padding: 10px 0; cursor: pointer; font-weight: 650; }
+.assistant-facts {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface-soft);
+}
+.assistant-facts legend { padding-inline: 4px; }
+.assistant-facts > .button { justify-self: start; }
+.assistant-review .text-link { justify-self: start; }
+@media (max-width: 740px) {
+  .rental-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .assistant-fact { grid-template-columns: minmax(0, 1fr); }
+  .cart-line-title h3 { flex-basis: 9rem; }
+}

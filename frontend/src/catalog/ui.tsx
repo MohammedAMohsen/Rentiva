@@ -106,13 +106,14 @@ export function FetchState({ error, retry, children }: { error?: Error | null; r
   )
 }
 
-export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, onDirtyChange, children }: {
+export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, disabled, onDirtyChange, children }: {
   dates: Partial<DateRange>
   quantity?: number
   onSubmit: (dates: DateRange, quantity?: number) => void
   submitLabel: string
   compact?: boolean
   pending?: boolean
+  disabled?: boolean
   onDirtyChange?: (dirty: boolean) => void
   children?: ReactNode
 }) {
@@ -141,20 +142,20 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
     <form className={compact ? 'date-form date-form-compact' : 'date-form'} onSubmit={submit}>
       <label className="date-field">
         <span>{t.pickup}</span>
-        <input type="date" required value={start} onChange={(e) => edit('start', e.target.value)} />
+        <input type="date" required disabled={disabled} value={start} onChange={(e) => edit('start', e.target.value)} />
       </label>
       <label className="date-field">
         <span>{t.returnDate}</span>
-        <input type="date" required value={end} min={start || undefined} onChange={(e) => edit('end', e.target.value)} aria-invalid={invalidOrder || undefined} />
+        <input type="date" required disabled={disabled} value={end} min={start || undefined} onChange={(e) => edit('end', e.target.value)} aria-invalid={invalidOrder || undefined} />
       </label>
       {quantity !== undefined && (
         <label className="date-field quantity-field">
           <span>{t.quantity}</span>
-          <input type="number" min="1" max="10000" step="1" required value={units} onChange={(e) => edit('units', e.target.value)} />
+          <input type="number" min="1" max="10000" step="1" required disabled={disabled} value={units} onChange={(e) => edit('units', e.target.value)} />
         </label>
       )}
       {children}
-      <button className="button button-primary date-submit" disabled={pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
+      <button className="button button-primary date-submit" disabled={disabled || pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
       {invalidOrder && <span className="field-error" role="alert">{t.orderDates}</span>}
     </form>
   )

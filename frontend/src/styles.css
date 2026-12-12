@@ -135,11 +135,28 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 }
 .header-status { display: flex; align-items: center; gap: 6px; min-block-size: 26px; padding-block: 3px; color: var(--muted); font-size: .84rem; }
 .header-status > span { flex: none; inline-size: 6px; block-size: 6px; background: var(--action); border-radius: 50%; }
-.header-tools { justify-self: end; }
+.header-tools { display: flex; align-items: center; gap: 7px; justify-self: end; }
 .account-control { position: relative; }
 .account-trigger { display: grid; place-items: center; inline-size: 46px; block-size: 46px; padding: 0; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface-soft); color: var(--ink); transition: background-color 150ms, border-color 150ms, color 150ms; }
 .account-trigger:hover { border-color: var(--line-control); background: var(--surface); }
 .account-trigger[aria-expanded='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.header-cart { position: relative; text-decoration: none; }
+.header-cart[aria-current='page'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.header-cart-count {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: -4px;
+  min-inline-size: 19px;
+  border: 1px solid var(--surface);
+  border-radius: 100px;
+  padding-inline: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.assistant-link svg { flex: none; }
 .account-panel { position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + 10px); z-index: 5; inline-size: min(304px, calc(100vw - 32px)); padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 14px 46px #0d1b3730; animation: menu-enter 150ms ease-out both; }
 @keyframes menu-enter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
 .account-panel-title { display: flex; align-items: center; gap: 7px; padding: 0 7px 6px; border-block-end: 1px solid var(--line); margin-block-end: 5px; }

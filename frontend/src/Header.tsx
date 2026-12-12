@@ -8,6 +8,7 @@ import { dateParams, isPrototype, queryString, useOperatingStatus } from './cata
 import { themes, usePreferences } from './preferences'
 import type { Theme } from './preferences'
 import { CompareLink } from './discovery/selection'
+import { CartLink } from './rental/links'
 
 export function Logo({ id }: { id?: string }) {
   const { locale } = usePreferences()
@@ -182,7 +183,7 @@ export function Header() {
       <div className="wrap header-inner">
         <Logo id="site-home-link" />
         <StoreSearch query={query} onSearch={search} />
-        <div className="header-tools"><AccountPreferences key={location.pathname} /></div>
+        <div className="header-tools"><CartLink /><AccountPreferences key={location.pathname} /></div>
       </div>
       <div className="navigation-bar">
         <div className="wrap header-navigation">

@@ -38,6 +38,8 @@ class StorefrontIndexingTests(TestCase):
             ("/equipment/missing", 404, False),
             ("/info/draft", 404, False),
             ("/account", 200, False),
+            ("/cart", 200, False),
+            ("/assistant", 200, False),
             ("/activate/encoded/token", 200, False),
         ):
             with self.subTest(path=path):
