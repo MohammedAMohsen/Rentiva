@@ -61,8 +61,8 @@ def local_api(input_data, context):
     setup = context["case_setup"]
     race = {"after_search_capacity_changed": False, "search_preceded_capacity_change": False}
 
-    def searched(arguments):
-        results = original_search(arguments)
+    def searched(arguments, *, include_pricing=False):
+        results = original_search(arguments, include_pricing=include_pricing)
         if setup.get("capacity_phase") == "after_search_before_final_validation":
             race["search_preceded_capacity_change"] = any(
                 item["model"] in setup["unavailable"] for item in results
