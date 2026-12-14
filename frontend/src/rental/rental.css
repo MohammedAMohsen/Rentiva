@@ -16,7 +16,7 @@
   background: var(--surface);
   overflow-wrap: anywhere;
 }
-.rental-actions, .cart-line-actions, .cart-line-title, .rental-component-main, .detail-compare {
+.rental-actions, .rental-component-main, .detail-compare {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -24,14 +24,8 @@
 }
 .rental-actions .button, .rental-page .button, .cart-add .button { min-block-size: 44px; }
 .rental-empty { justify-items: start; }
-.cart-lines, .rental-components { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.cart-lines { margin-block-start: 10px; }
-.cart-line-title { justify-content: space-between; align-items: flex-start; }
-.cart-line-title h3 { flex: 1 1 12rem; margin: 0; }
-.cart-line-title a:hover, .rental-components a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cart-line-edit { display: grid; gap: 12px; }
-.cart-quantity { min-inline-size: 7rem; max-inline-size: 9rem; }
-.cart-quantity input { inline-size: 100%; }
+.rental-components { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rental-components a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .rental-components li {
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -81,7 +75,7 @@
   background: var(--surface-soft);
 }
 .rental-notice .text-link { justify-self: start; }
-.assistant-dates, .assistant-fact {
+.assistant-fact {
   display: grid;
   gap: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -116,5 +110,4 @@
 }
 @media (max-width: 420px) {
   .assistant-fact { grid-template-columns: minmax(0, 1fr); }
-  .cart-line-title h3 { flex-basis: 9rem; }
 }

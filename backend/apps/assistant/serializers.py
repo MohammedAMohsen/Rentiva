@@ -41,6 +41,10 @@ class OwnedEquipmentSerializer(serializers.Serializer):
 class SuggestionRequestSerializer(serializers.Serializer):
     session_id = serializers.UUIDField(required=False)
     task = serializers.CharField(max_length=600)
+    earlier_requests = serializers.ListField(
+        child=serializers.CharField(max_length=600), max_length=4, required=False,
+    )
+    previous_question = serializers.CharField(max_length=360, required=False)
     query = serializers.CharField(max_length=150, required=False, allow_blank=True)
     language = serializers.ChoiceField(choices=("ar", "en"), default="ar")
     sector = serializers.SlugField(max_length=80, required=False)
@@ -55,6 +59,10 @@ class SuggestionRequestSerializer(serializers.Serializer):
     def validate(self, values):
         if set(self.initial_data) - set(self.fields):
             raise serializers.ValidationError("Unknown task fields are not accepted.")
+        if len(values["task"]) + sum(map(len, values.get("earlier_requests", []))) > 600:
+            raise serializers.ValidationError(
+                "Limit the message and earlier requests to 600 characters."
+            )
         if ("start_date" in values) != ("end_date" in values):
             raise serializers.ValidationError("Provide both dates.")
         if "start_date" in values and values["end_date"] < values["start_date"]:
@@ -84,6 +92,13 @@ class SuggestionResponseSerializer(serializers.Serializer):
     session_id = serializers.UUIDField(allow_null=True)
     status = serializers.CharField()
     code = serializers.CharField()
+    reply = serializers.CharField(required=False)
+    next_question = serializers.CharField(required=False)
+    follow_ups = serializers.ListField(
+        child=serializers.CharField(max_length=80), required=False, max_length=3,
+    )
+    project_changed = serializers.BooleanField(required=False)
+    limit_window = serializers.CharField(required=False)
     items = SuggestedItemSerializer(many=True)
     questions = serializers.ListField(child=serializers.CharField())
     limitations = serializers.ListField(child=serializers.CharField())

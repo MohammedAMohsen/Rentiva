@@ -167,6 +167,19 @@ by the customer. A stale version returns a validation error. Edits through
 existing line IDs keep their pinned version. Availability and amounts belong to
 the server preview and remain observations at `checked_at`.
 
+Cart reads, writes, and revision conflicts include nullable `card_image` on
+equipment lines and pinned package components. It contains `position`, `labels`,
+and a same-origin `url` for the first ready published catalog image. Missing
+images and unpublished equipment return `null`. Package lines use the image of
+an essential component in the storefront when one exists. Nested guest merge
+previews keep their compact shape.
+
+Applying an assistant suggestion in either chat view requires the visitor to
+review pickup and return dates and each item or package quantity. The form
+displays the inclusive rental duration and published headquarters hours. Only
+explicit confirmation sends the revisioned cart edit. A different rental period
+for an existing cart requires a separate confirmation for the whole cart.
+
 ## Language, money and dates
 
 The current account's ar/en preference precedes visitor `Accept-Language`, then

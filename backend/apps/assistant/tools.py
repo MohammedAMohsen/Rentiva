@@ -1,17 +1,25 @@
+import re
 from collections import Counter
 from datetime import date
 
+from django.db.models import F, Q, Value
+from django.db.models.functions import Concat, StrIndex
 from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
 from apps.accounts.operating import current_operating_version
-from apps.catalog.queries import model_details, published_packages, search_models
+from apps.catalog.models import Category
+from apps.catalog.queries import model_details, published_models, published_packages, search_models
 from apps.catalog.validation import search_key
 from apps.rentals.availability import Availability
 from apps.rentals.quotes import date_availability
 
 TOOL_NAMES = ("search", "package", "compatibility", "estimate")
+AUDIO_SEARCH_ALIASES = {
+    "صوت", "الصوت", "صوتيات", "الصوتيات", "نظام صوت", "نظام صوتي",
+    "نظام الصوت", "سماعة", "سماعات", "sound", "sound system", "pa system",
+}
 
 
 def public_models(slugs):
@@ -23,8 +31,34 @@ def public_models(slugs):
     return models
 
 
-def catalog_search(arguments):
-    if set(arguments) - {"query", "sector"}:
+def category_words(value):
+    words = re.findall(r"\w+", search_key(value))
+    return " ".join(word.removeprefix("ال") if len(word) > 3 else word for word in words)
+
+
+def matching_category(task, sector):
+    task_words = f" {category_words(task)} "
+    categories = Category.objects.filter(pk__in=published_models().values("category_id"))
+    if sector:
+        categories = categories.filter(sector__slug=sector)
+    matches = []
+    for category_id, labels in categories.values_list("pk", "labels").iterator(chunk_size=100):
+        for label in labels.values():
+            key = category_words(label)
+            if len(key) >= 3 and f" {key} " in task_words:
+                matches.append(category_id)
+                break
+            if re.fullmatch(r"[a-z]{4,}s", key) and f" {key[:-1]} " in task_words:
+                matches.append(category_id)
+                break
+        if len(matches) > 1:
+            return None
+    return matches[0] if matches else None
+
+
+def catalog_search(arguments, *, include_pricing=False):
+    allowed = {"query", "sector", "models", "alternate_query", "mentioned_in", "category_in"}
+    if set(arguments) - allowed:
         raise ValidationError("Unsupported search argument.")
     query = serializers.CharField(max_length=150, allow_blank=True).run_validation(
         arguments.get("query", "")
@@ -34,10 +68,51 @@ def catalog_search(arguments):
     filters = {"q": query}
     if "sector" in arguments:
         filters["sector"] = serializers.SlugField(max_length=80).run_validation(arguments["sector"])
-    return [
-        {"model": model.slug, "names": model.names, "specifications": model.public_specifications}
-        for model in search_models(model_details(), filters)[:5]
-    ]
+    catalog = model_details()
+    if "category_in" in arguments:
+        task = serializers.CharField(max_length=600).run_validation(arguments["category_in"])
+        category_id = matching_category(task, filters.get("sector"))
+        if category_id is None:
+            return []
+        catalog = catalog.filter(category_id=category_id)
+    if "mentioned_in" in arguments:
+        task = serializers.CharField(max_length=600).run_validation(arguments["mentioned_in"])
+        words = search_key(re.sub(r"[،؛.!؟?,:]", " ", task))
+        matches = Q()
+        for field in ("name_ar_key", "name_en_key", "sku_key"):
+            alias = f"mentioned_{field}"
+            catalog = catalog.alias(**{
+                alias: StrIndex(Value(f" {words} "), Concat(Value(" "), F(field), Value(" "))),
+            })
+            matches |= Q(**{f"{alias}__gt": 0}) & ~Q(**{field: ""})
+        catalog = catalog.filter(matches)
+    if "models" in arguments:
+        selected = serializers.ListField(
+            child=serializers.SlugField(max_length=80), min_length=1, max_length=5,
+        ).run_validation(arguments["models"])
+        catalog = catalog.filter(slug__in=selected)
+    alternate = serializers.CharField(max_length=150, allow_blank=True).run_validation(
+        arguments.get("alternate_query", "")
+    )
+    if len(search_key(alternate).split()) > 8:
+        raise ValidationError("Use at most eight alternate search terms.")
+    models = list(search_models(catalog, filters)[:5])
+    if not models and alternate and search_key(alternate) != search_key(query):
+        models = list(search_models(catalog, {**filters, "q": alternate})[:5])
+    if not models and search_key(query) in AUDIO_SEARCH_ALIASES:
+        models = list(search_models(catalog, {**filters, "q": "speaker"})[:5])
+    results = []
+    for model in models:
+        result = {
+            "model": model.slug,
+            "names": model.names,
+            "specifications": model.public_specifications,
+        }
+        if include_pricing:
+            result["daily_minor"] = str(model.daily_minor) if model.price_version else None
+            result["category"] = model.category.labels
+        results.append(result)
+    return results
 
 
 def package_contents(arguments):
@@ -129,7 +204,11 @@ def estimate(items, context):
 
 
 def validate_selection(result, context):
-    if not isinstance(result, dict) or set(result) - {"items", "package", "reason"}:
+    allowed_fields = {
+        "items", "package", "reason", "next_question", "guidance", "needs_details", "follow_ups",
+        "catalog_options",
+    }
+    if not isinstance(result, dict) or set(result) - allowed_fields:
         raise ValidationError("Invalid suggestion structure.")
     items = result.get("items")
     if not isinstance(items, list) or len(items) > 8:
@@ -168,11 +247,11 @@ def validate_selection(result, context):
     return normalized
 
 
-def run_tool(name, arguments, context):
+def run_tool(name, arguments, context, *, include_pricing=False):
     if not isinstance(arguments, dict):
         raise ValidationError("Tool arguments must be an object.")
     if name == "search":
-        return catalog_search(arguments)
+        return catalog_search(arguments, include_pricing=include_pricing)
     if name == "package":
         return package_contents(arguments)
     if name in ("compatibility", "estimate"):
@@ -190,4 +269,16 @@ def grounded_reason(language):
         "اختيار من الكتالوج المنشور؛ راجع المواصفات والتاريخ قبل إضافته للسلة."
         if language == "ar"
         else "Published catalog selection; review specifications and dates before adding it."
+    )
+
+
+def grounded_summary(items, language):
+    if len(items) > 1:
+        return (
+            "أقترح هذه المعدات من كتالوج Rentiva."
+            if language == "ar" else "I suggest these items from the Rentiva catalog."
+        )
+    label = items[0]["names"].get(language) or items[0]["model"]
+    return f"أقترح «{label}» من كتالوج Rentiva." if language == "ar" else (
+        f"I suggest {label} from the Rentiva catalog."
     )

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft, Check, ChevronRight, Globe2, MapPin, Monitor, Moon, Palette, Search, Sun, UserRound, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Globe2, MapPin, Monitor, Moon, Palette, Search, Sparkles, Sun, UserRound, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { flushSync } from 'react-dom'
 import { copy } from './copy'
@@ -145,7 +145,7 @@ function StoreSearch({ query, onSearch }: { query: string; onSearch: (query: str
 
   return (
     <form className="store-search" role="search" onSubmit={submit}>
-      <div className="search-field">
+      <div className="search-field field-shell">
         <Search className="search-icon" size={20} strokeWidth={1.8} aria-hidden="true" />
         <input ref={input} type="search" aria-label={t.search} value={draft.text} onChange={(event) => setDraft({ query, text: event.target.value })}
           placeholder={t.searchPlaceholder} maxLength={150} dir={draft.text ? 'auto' : undefined} />
@@ -183,7 +183,14 @@ export function Header() {
       <div className="wrap header-inner">
         <Logo id="site-home-link" />
         <StoreSearch query={query} onSearch={search} />
-        <div className="header-tools"><CartLink /><AccountPreferences key={location.pathname} /></div>
+        <div className="header-tools">
+          {!isPrototype && <NavLink className="account-trigger header-assistant" to="/assistant"
+            aria-label={t.assistantName} title={t.assistantName}>
+            <Sparkles size={21} strokeWidth={1.75} aria-hidden="true" />
+          </NavLink>}
+          <CartLink />
+          <AccountPreferences key={location.pathname} />
+        </div>
       </div>
       <div className="navigation-bar">
         <div className="wrap header-navigation">

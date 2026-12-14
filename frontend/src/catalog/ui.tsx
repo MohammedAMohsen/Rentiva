@@ -106,7 +106,7 @@ export function FetchState({ error, retry, children }: { error?: Error | null; r
   )
 }
 
-export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, disabled, onDirtyChange, children }: {
+export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, disabled, onDirtyChange, showDuration, children }: {
   dates: Partial<DateRange>
   quantity?: number
   onSubmit: (dates: DateRange, quantity?: number) => void
@@ -115,6 +115,7 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
   pending?: boolean
   disabled?: boolean
   onDirtyChange?: (dirty: boolean) => void
+  showDuration?: boolean
   children?: ReactNode
 }) {
   const { locale } = usePreferences()
@@ -125,6 +126,7 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
   if (draft.revision !== revision) setDraft({ revision, ...submitted })
   const { start, end, units } = draft
   const invalidOrder = Boolean(start && end && end < start)
+  const days = start && end && !invalidOrder ? (Date.parse(end) - Date.parse(start)) / 86_400_000 + 1 : 0
 
   function edit(field: 'start' | 'end' | 'units', value: string) {
     const next = { ...draft, [field]: value }
@@ -140,21 +142,22 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
 
   return (
     <form className={compact ? 'date-form date-form-compact' : 'date-form'} onSubmit={submit}>
-      <label className="date-field">
+      <label className="date-field field-shell">
         <span>{t.pickup}</span>
         <input type="date" required disabled={disabled} value={start} onChange={(e) => edit('start', e.target.value)} />
       </label>
-      <label className="date-field">
+      <label className="date-field field-shell">
         <span>{t.returnDate}</span>
         <input type="date" required disabled={disabled} value={end} min={start || undefined} onChange={(e) => edit('end', e.target.value)} aria-invalid={invalidOrder || undefined} />
       </label>
       {quantity !== undefined && (
-        <label className="date-field quantity-field">
+        <label className="date-field field-shell quantity-field">
           <span>{t.quantity}</span>
           <input type="number" min="1" max="10000" step="1" required disabled={disabled} value={units} onChange={(e) => edit('units', e.target.value)} />
         </label>
       )}
       {children}
+      {showDuration && <p className="date-form-duration muted" role="status">{days > 0 ? t.incl(days) : ''}</p>}
       <button className="button button-primary date-submit" disabled={disabled || pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
       {invalidOrder && <span className="field-error" role="alert">{t.orderDates}</span>}
     </form>

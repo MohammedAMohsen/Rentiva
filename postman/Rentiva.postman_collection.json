@@ -4015,7 +4015,7 @@
             "method": "GET",
             "header": [],
             "url": "{{base_url}}/api/v1/cart/",
-            "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables.",
+            "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Top-level equipment lines and package components include card_image when the catalog has a published image, otherwise null.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -4034,7 +4034,7 @@
                 "method": "GET",
                 "header": [],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables.",
+                "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Top-level equipment lines and package components include card_image when the catalog has a published image, otherwise null.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -4056,7 +4056,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"revision\": 2\n}"
+              "body": "{\n  \"revision\": 2,\n  \"lines\": [{\n    \"model\": \"alpha-7\",\n    \"quantity\": 1,\n    \"card_image\": null\n  }]\n}"
             },
             {
               "name": "Unauthorized",

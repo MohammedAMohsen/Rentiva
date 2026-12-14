@@ -1,6 +1,6 @@
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isPrototype } from '../catalog/api'
-import type { Bilingual, DateRange } from '../catalog/api'
+import type { Bilingual, DateRange, EquipmentImage } from '../catalog/api'
 import type { Locale } from '../copy'
 import { usePreferences } from '../preferences'
 
@@ -9,7 +9,8 @@ export type PackageVersion = { version: number; labels: Bilingual; description: 
 export type EquipmentPackage = { slug: string; current_version: PackageVersion }
 export type CartLine = {
   id: string; model: string | null; package: string | null; package_version: number | null
-  quantity: number; excluded_optional: string[]; labels: Bilingual | null; components: PackageComponent[]
+  quantity: number; excluded_optional: string[]; labels: Bilingual | null; card_image?: EquipmentImage | null
+  components: (PackageComponent & { card_image?: EquipmentImage | null })[]
 }
 type CartItemPreview = {
   cart_line: string; model: string; quantity: number; availability: 'available' | 'unavailable' | 'verification_unavailable'

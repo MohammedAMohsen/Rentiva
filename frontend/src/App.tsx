@@ -9,6 +9,8 @@ import { Header, Logo } from './Header'
 import PageMeta from './PageMeta'
 import { ComparisonProvider } from './discovery/selection'
 import { BackToTop, PublicFooterLinks } from './content/summary'
+import AssistantWidget from './rental/AssistantWidget'
+import type { AssistantChatProps } from './rental/AssistantWidget'
 
 const Catalog = lazy(() => import('./routes/Catalog'))
 const Detail = lazy(() => import('./routes/Detail'))
@@ -16,7 +18,6 @@ const Directory = lazy(() => import('./routes/Directory'))
 const Compare = lazy(() => import('./routes/Compare'))
 const Packages = lazy(() => import('./routes/Packages'))
 const Cart = lazy(() => import('./rental/CartPage'))
-const Assistant = lazy(() => import('./rental/AssistantPage'))
 const PackageDetail = lazy(() => import('./routes/Packages').then((module) => ({ default: module.PackageDetail })))
 const ContentIndex = lazy(() => import('./routes/PublicInfo').then((module) => ({ default: module.ContentIndex })))
 const ContentPage = lazy(() => import('./routes/PublicInfo').then((module) => ({ default: module.ContentPage })))
@@ -27,7 +28,7 @@ const RentalPolicy = lazy(() => import('./routes/PublicInfo').then((module) => (
 type InitialRentalRoutes = {
   failedPath?: string
   cart?: ComponentType
-  assistant?: ComponentType
+  assistant?: ComponentType<AssistantChatProps>
   packages?: ComponentType
   packageDetail?: ComponentType
 }
@@ -54,7 +55,6 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
   const { pathname, hash } = useLocation()
   const previousPath = useRef(pathname)
   const CartRoute = initial.cart ?? Cart
-  const AssistantRoute = initial.assistant ?? Assistant
   const PackagesRoute = initial.packages ?? Packages
   const PackageDetailRoute = initial.packageDetail ?? PackageDetail
 
@@ -85,7 +85,7 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
             <Route path="/packages" element={<PackagesRoute />} />
             <Route path="/packages/:slug" element={<PackageDetailRoute />} />
             <Route path="/cart" element={<CartRoute />} />
-            <Route path="/assistant" element={<AssistantRoute />} />
+            <Route path="/assistant" element={null} />
             <Route path="/info" element={<ContentIndex />} />
             <Route path="/info/:slug" element={<ContentPage />} />
             <Route path="/guides/:slug" element={<EquipmentGuide />} />
@@ -94,6 +94,7 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
             <Route path="*" element={<NotFound />} />
           </Routes>}
         </Suspense>
+        <AssistantWidget initialChat={initial.assistant} initialFailed={initial.failedPath === pathname} />
       </main>
       <footer className="site-footer">
         <div className="wrap footer-inner">

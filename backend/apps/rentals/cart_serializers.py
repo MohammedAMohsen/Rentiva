@@ -49,9 +49,16 @@ class CartWriteSerializer(serializers.Serializer):
         return values
 
 
+class CartImageSerializer(serializers.Serializer):
+    position = serializers.IntegerField()
+    labels = serializers.JSONField()
+    url = serializers.CharField(help_text="Same-origin public catalog image path.")
+
+
 class CartComponentSerializer(serializers.Serializer):
     model = serializers.CharField()
     names = serializers.JSONField(allow_null=True)
+    card_image = CartImageSerializer(allow_null=True, required=False)
     quantity = serializers.IntegerField()
     essential = serializers.BooleanField()
 
@@ -64,6 +71,7 @@ class CartLineSerializer(serializers.Serializer):
     quantity = serializers.IntegerField()
     excluded_optional = serializers.ListField(child=serializers.CharField())
     labels = serializers.JSONField(allow_null=True, required=False)
+    card_image = CartImageSerializer(allow_null=True, required=False)
     components = CartComponentSerializer(many=True, required=False)
 
 

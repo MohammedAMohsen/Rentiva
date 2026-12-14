@@ -8,13 +8,14 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
 from apps.accounts.models import User
 from apps.catalog.models import PackageComponent
-from apps.catalog.queries import published_models, published_packages
+from apps.catalog.queries import model_cards, published_models, published_packages
 
 from .models import Cart, CartLine, MergeIntent
 
@@ -73,12 +74,15 @@ def line_snapshot(line, presentation):
         "quantity": line.quantity,
     }
     if presentation is not None:
-        components, names = presentation
-        snapshot["labels"] = version.labels if version else names.get(line.model_id)
+        components, models = presentation
+        missing = {"names": None, "card_image": None}
+        model = models.get(line.model_id, missing)
+        snapshot["labels"] = version.labels if version else model["names"]
+        snapshot["card_image"] = model["card_image"]
         snapshot["components"] = [
             {
                 "model": part.model.slug,
-                "names": names.get(part.model_id),
+                **models.get(part.model_id, missing),
                 "quantity": part.quantity,
                 "essential": part.essential,
             }
@@ -105,8 +109,20 @@ def line_presentation(lines):
     ).select_related("model"):
         components[part.package_version_id].append(part)
         model_ids.add(part.model_id)
-    names = dict(published_models().filter(pk__in=model_ids).values_list("pk", "names"))
-    return components, names
+    models = {}
+    rows = model_cards().filter(pk__in=model_ids).values_list("pk", "names", "public_card_image")
+    for model_id, names, image in rows:
+        if image:
+            image = {
+                "position": image["position"],
+                "labels": image["labels"],
+                "url": reverse("catalog-image", kwargs={
+                    "version": settings.REST_FRAMEWORK["DEFAULT_VERSION"],
+                    "file_id": image["file_id"],
+                }),
+            }
+        models[model_id] = {"names": names, "card_image": image}
+    return components, models
 
 
 def cart_snapshot(cart, lines=None, *, merge_page=1):

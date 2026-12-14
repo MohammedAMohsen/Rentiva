@@ -103,7 +103,7 @@ export default function Catalog() {
     <div className="wrap inner-page">
       <PageMeta title={title} noIndex={items.isError || [...params.keys()].some((key) => !['sector', 'category'].includes(key))} />
       <div className="breadcrumbs"><Link to="/">{t.home}</Link><Forward /><span>{t.catalog}</span></div>
-      <section className="catalog-intro" aria-labelledby="catalog-heading">
+      <header className="catalog-intro">
         <h1 id="catalog-heading">{title}</h1>
         {filtered && <div className="active-filters" role="group" aria-label={t.activeFilters}>
           {filters.q && <button type="button" className="filter-tag" aria-label={`${t.clearSearch} «${filters.q}»`} onClick={() => update({ q: '' })}>
@@ -130,7 +130,7 @@ export default function Catalog() {
           {availableOnly && <button type="button" className="filter-tag" aria-label={`${t.showAllAvailability} · ${t.availableOnly}`}
             onClick={() => update({ available_only: '' })}>{t.availableOnly}<X size={16} aria-hidden="true" /></button>}
         </div>}
-      </section>
+      </header>
       <div className="catalog-layout">
         <aside className="catalog-filter-rail" aria-labelledby="filters-heading">
           <h2 id="filters-heading">{t.filters}</h2>

@@ -1,0 +1,130 @@
+.assistant-surface {
+  --chat-accent: var(--accent);
+  --chat-halo: light-dark(#19325324, #02061191);
+}
+.assistant-surface [hidden] { display: none; }
+#root > main:has(> .assistant-surface-full),
+.assistant-surface-full,
+.assistant-surface-full .assistant-frame {
+  display: flex;
+  flex-direction: column;
+}
+#root > main:has(> .assistant-surface-full) + .site-footer { margin-block-start: 12px; }
+.assistant-surface-full { flex: 1 0 auto; padding-block-start: 6px; }
+.assistant-surface-full .assistant-page,
+.assistant-surface-full .assistant-frame {
+  inline-size: min(calc(100% - 28px), 800px);
+  margin-inline: auto;
+}
+.assistant-surface-full .assistant-frame { flex: 1 0 auto; }
+.assistant-frame { min-inline-size: 0; }
+.assistant-frame-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 56px;
+}
+.assistant-frame-heading { display: flex; align-items: center; gap: 10px; min-inline-size: 0; }
+.assistant-frame-mark {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  color: var(--chat-accent);
+  background: var(--accent-soft);
+  border-radius: 12px;
+  flex: none;
+}
+.assistant-surface-full .assistant-frame-header {
+  flex-wrap: wrap;
+  padding: 4px 12px 9px;
+  border-block-end: 1px solid var(--line);
+}
+.assistant-surface-full .assistant-frame-header h1 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+.assistant-dock {
+  --chat-offset: max(clamp(12px, 2.2vw, 30px), env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 12;
+  inset-inline-end: max(clamp(12px, 2.2vw, 30px), env(safe-area-inset-left), env(safe-area-inset-right));
+  inset-block-end: var(--chat-offset);
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  pointer-events: none;
+}
+.assistant-dock > * { pointer-events: auto; }
+.assistant-dock .assistant-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  inline-size: min(440px, calc(100vi - 32px));
+  block-size: min(635px, calc(100dvh - 100px));
+  block-size: min(635px, calc(100dvh / var(--site-density) - var(--chat-offset) - 78px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 18px 52px var(--chat-halo);
+}
+.assistant-dock .assistant-frame[hidden] { display: none; }
+.assistant-dock .assistant-frame:focus { outline: none; }
+.assistant-dock .assistant-frame-header {
+  padding-block: 8px;
+  padding-inline: 12px 10px;
+  border-block-end: 1px solid var(--line);
+}
+.assistant-dock .assistant-frame-header h2 { font-size: 1rem; letter-spacing: 0; }
+.assistant-frame-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+.assistant-header-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.assistant-header-tools:empty { display: none; }
+.assistant-window-button,
+.assistant-launcher {
+  display: grid;
+  place-items: center;
+  inline-size: 50px;
+  block-size: 50px;
+  padding: 0;
+  border: 0;
+}
+.assistant-window-button {
+  color: var(--muted);
+  background: transparent;
+  border-radius: 9px;
+}
+.assistant-window-button:hover:not(:disabled) { color: var(--ink); background: var(--surface-soft); }
+.assistant-window-button.assistant-new-chat { inline-size: 44px; block-size: 44px; }
+.assistant-new-chat:disabled { cursor: default; opacity: .65; }
+.assistant-launcher {
+  inline-size: 62px;
+  block-size: 62px;
+  color: var(--on-action);
+  background: var(--action);
+  border: 1px solid light-dark(#cc795f, #ffbb9c);
+  border-radius: 50%;
+  box-shadow: 0 7px 24px var(--chat-halo);
+  transition: background 160ms, transform 160ms;
+}
+.assistant-launcher:hover { background: var(--action-hover); transform: translateY(-2px); }
+.assistant-shell-state {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-block-size: 160px;
+  padding: 16px;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .assistant-surface-full .assistant-frame-header { gap: 4px 10px; padding-inline: 4px; }
+  .assistant-surface-full .assistant-frame-actions { flex-basis: 100%; margin-inline-start: 0; }
+}
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .assistant-dock { display: none; }
+}

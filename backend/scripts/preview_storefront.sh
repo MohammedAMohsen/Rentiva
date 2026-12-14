@@ -8,6 +8,18 @@ lab="$backend/.storefront-preview"
 pg_bin=$(pg_config --bindir)
 db=rentiva_storefront_preview
 port=55437
+assistant=()
+launcher=("$python")
+if [[ $# == 1 && $1 == --groq ]]; then
+  assistant=(GROQ_ASSISTANT_ENABLED=True)
+  launcher+=("$backend/scripts/assistant_preview_env.py" groq)
+elif [[ $# == 2 && $1 == --claude && $2 =~ ^[1-9][0-9]{0,5}$ ]]; then
+  assistant=(CLAUDE_ASSISTANT_ENABLED=True "CLAUDE_ASSISTANT_DAILY_USD_CENTS=$2")
+  launcher+=("$backend/scripts/assistant_preview_env.py" claude)
+elif [[ $# != 0 ]]; then
+  printf 'Usage: %s [--groq | --claude DAILY_USD_CENTS]\n' "$0" >&2
+  exit 2
+fi
 
 if [[ ! -x "$python" || ! -x "$pg_bin/initdb" ]]; then
   printf 'Rentiva preview needs backend/.venv and PostgreSQL server tools.\n' >&2
@@ -59,11 +71,10 @@ fi
 
 django=(env -i "PATH=$PATH" "LANG=C.UTF-8" PYTHON_DOTENV_DISABLED=1
   "SECRET_KEY=$(<"$lab/django-key")" DEBUG=True ALLOWED_HOSTS=127.0.0.1,localhost
+  ASSISTANT_LOOPBACK_PREVIEW=True
   PYTEST_VERSION=rentiva-storefront-preview "DB_NAME=$db" "DB_USER=$(id -un)"
   "DB_HOST=$lab" "DB_PORT=$port" "PRIVATE_MEDIA_ROOT=$lab/private"
-  ISOLATED_ASSISTANT=True
-  'ASSISTANT_ACCOUNTING={"input_token_units":1,"output_token_units":4,"daily_budget_units":100000000,"schema_version":"local-v1"}'
-  "$python" "$backend/manage.py")
+  "${assistant[@]}" "${launcher[@]}" "$backend/manage.py")
 "${django[@]}" migrate --noinput
 "${django[@]}" shell < "$backend/scripts/seed_storefront_preview.py"
 "${django[@]}" runserver 127.0.0.1:8031 --noreload 9>&- &

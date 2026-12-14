@@ -9,6 +9,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 
 from apps.accounts.models import User
 
+from . import adapter
 from .models import (
     AccountingLock,
     AssistantSession,
@@ -20,8 +21,9 @@ from .models import (
 
 
 class AssistantError(APIException):
-    def __init__(self, code, detail, status=503):
+    def __init__(self, code, detail, status=503, *, limit_window=None):
         self.status_code = status
+        self.limit_window = limit_window
         super().__init__({"code": code, "detail": detail})
 
 
@@ -80,8 +82,30 @@ def deadline_queries(deadline_at):
 
 
 def accounting_config():
+    mode = adapter.mode()
+    if mode == "groq":
+        if not settings.GROQ_API_KEY:
+            raise AssistantError("assistant_unavailable", "Groq is not configured.")
+        return {
+            "input_token_units": 0,
+            "output_token_units": 0,
+            "daily_budget_units": None,
+            "schema_version": "groq-qwen3.8-27b-v1",
+        }
+    if mode == "claude":
+        budget_cents = settings.CLAUDE_ASSISTANT_DAILY_USD_CENTS
+        if not settings.ANTHROPIC_API_KEY or budget_cents <= 0:
+            raise AssistantError("assistant_unavailable", "Claude is not configured.")
+        # Haiku 5.5 standard short-context rates in tenths of a microdollar.
+        return {
+            "input_token_units": 1,
+            "output_token_units": 5,
+            "daily_budget_units": budget_cents * 100_000,
+            "schema_version": "claude-haiku-5-5-v1",
+        }
+
     config = getattr(settings, "ASSISTANT_ACCOUNTING", None)
-    if not getattr(settings, "ISOLATED_ASSISTANT", False) or not isinstance(config, dict):
+    if mode != "local_fake" or not isinstance(config, dict):
         raise AssistantError("assistant_unavailable", "Local assistant accounting is unavailable.")
     for name in ("input_token_units", "output_token_units", "daily_budget_units"):
         if type(config.get(name)) is not int or config[name] <= 0:
@@ -130,14 +154,35 @@ def claim_quota(key, window, now, maximum):
         defaults={"expires_at": start + timedelta(hours=47)},
     )
     if bucket.turns >= maximum:
-        raise AssistantError("assistant_quota", "The local assistant limit was reached.", 429)
+        raise AssistantError(
+            "assistant_quota", "The local assistant limit was reached.", 429, limit_window=window,
+        )
     bucket.turns += 1
     bucket.save(update_fields=["turns"])
+
+
+def is_unmetered_groq_preview():
+    return settings.DEBUG and settings.ASSISTANT_LOOPBACK_PREVIEW and adapter.mode() == "groq"
+
+
+def claim_turn_quota(principal, session, now):
+    if session.turn_count >= 10:
+        raise AssistantError("assistant_session_limit", "Start a new task session.", 429)
+    if principal.kind == "guest":
+        if not principal.ip_key:
+            raise AssistantError("assistant_unavailable", "Guest accounting is unavailable.")
+        claim_quota(principal.key, "minute", now, 3)
+        claim_quota(principal.key, "day", now, 10)
+        claim_quota(principal.ip_key, "day", now, 20)
+    else:
+        claim_quota(principal.key, "minute", now, 5)
+        claim_quota(principal.key, "day", now, 50)
 
 
 def validate_context(context):
     allowed = {
         "task",
+        "earlier_requests",
         "query",
         "language",
         "sector",
@@ -214,17 +259,8 @@ def begin_locked_turn(principal, session_id, context, config, deadline_at):
         ).first()
         if session is None or not session.active:
             raise AssistantError("assistant_session_expired", "Start a new task session.", 409)
-    if session.turn_count >= 10:
-        raise AssistantError("assistant_session_limit", "Start a new task session.", 429)
-    if principal.kind == "guest":
-        if not principal.ip_key:
-            raise AssistantError("assistant_unavailable", "Guest accounting is unavailable.")
-        claim_quota(principal.key, "minute", now, 3)
-        claim_quota(principal.key, "day", now, 10)
-        claim_quota(principal.ip_key, "day", now, 20)
-    else:
-        claim_quota(principal.key, "minute", now, 5)
-        claim_quota(principal.key, "day", now, 50)
+    if not is_unmetered_groq_preview():
+        claim_turn_quota(principal, session, now)
     session.turn_count += 1
     session.last_active_at = now
     if context is not None:
@@ -282,14 +318,17 @@ def reserve_locked_round(turn_id, owner_id, config, input_bound, output_bound):
         raise AssistantError("assistant_turn_expired", "The local assistant turn has ended.", 409)
     if turn.round_count >= 2:
         raise AssistantError("assistant_round_limit", "The local round limit was reached.", 429)
-    if session.input_tokens + input_bound > 40000 or session.output_tokens + output_bound > 8000:
+    if not is_unmetered_groq_preview() and (
+        session.input_tokens + input_bound > 40000 or session.output_tokens + output_bound > 8000
+    ):
         raise AssistantError(
             "assistant_token_limit", "The local session token limit was reached.", 429
         )
     units = input_bound * config["input_token_units"] + output_bound * config["output_token_units"]
     budget, _ = DailyBudget.objects.get_or_create(day=now.date())
-    if budget.units + units > config["daily_budget_units"]:
-        raise AssistantError("assistant_budget", "The simulated local budget was reached.", 429)
+    daily_limit = config["daily_budget_units"]
+    if daily_limit is not None and budget.units + units > daily_limit:
+        raise AssistantError("assistant_budget", "The local assistant budget was reached.", 429)
     budget.units += units
     budget.save(update_fields=["units"])
     session.input_tokens += input_bound
@@ -313,16 +352,16 @@ def reserve_locked_round(turn_id, owner_id, config, input_bound, output_bound):
     )
 
 
-def reconcile_round(reservation_id, usage=None, deadline_at=None):
+def reconcile_round(reservation_id, usage=None, deadline_at=None, *, authority="local_fake"):
     if usage is None:
         return False
     if (
         not isinstance(usage, dict)
-        or usage.get("authority") != "local_fake"
+        or usage.get("authority") != authority
         or type(usage.get("input_tokens")) is not int
         or type(usage.get("output_tokens")) is not int
     ):
-        raise ValidationError("Authoritative local simulated usage is required.")
+        raise ValidationError("Authoritative assistant usage is required.")
     # Authoritative late usage is still admissible; it cannot gain an unbounded
     # cleanup wait or turn an unknown reservation into a blind refund.
     cleanup_deadline = timezone.now() + timedelta(seconds=1)

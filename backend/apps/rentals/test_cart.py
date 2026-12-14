@@ -17,8 +17,9 @@ from rest_framework.test import APIClient
 from apps.accounts.models import Profile, StaffAccess, User
 from apps.accounts.operating import publish_operating_version
 from apps.accounts.tokens import activation_token
-from apps.catalog.models import EquipmentModel, Package
+from apps.catalog.models import EquipmentModel, ModelImage, Package
 from apps.catalog.views import MAX_AVAILABILITY_SEARCH_MODELS
+from apps.files.models import FileObject
 
 from .availability import Availability
 from .calendar import RentalCalendar
@@ -177,6 +178,40 @@ class CartTests(TestCase):
         self.assertEqual(self.browser.get(CART).data["lines"], [])
         self.assertEqual(cleanup_guest_carts(), 1)
         self.assertFalse(Cart.objects.filter(pk=cart.pk).exists())
+
+    def test_cart_reuses_public_catalog_images_for_equipment_and_package_components(self):
+        for position, state in [(1, FileObject.State.PENDING), (2, FileObject.State.READY)]:
+            file = FileObject.objects.create(
+                owner=self.manager, purpose=FileObject.Purpose.CATALOG_IMAGE, state=state,
+                storage_key=f"cart/{position}.webp", source_key=f"cart/{position}.source",
+                expires_at=timezone.now() + timedelta(days=1),
+            )
+            ModelImage.objects.create(
+                model=self.item, file=file, position=position, labels={"en": "Camera view"},
+            )
+        expected = {
+            "position": 2, "labels": {"en": "Camera view"},
+            "url": f"/api/v1/catalog/images/{file.public_id}/",
+        }
+        lines = [{"model": "camera", "quantity": 1}, {"package": "kit", "quantity": 1}]
+        written = self.edit(self.browser, lines=lines, start=None, end=None, **self.csrf())
+        self.assertEqual(written.status_code, 200, written.data)
+        reread = self.browser.get(CART)
+        conflict = self.edit(self.browser, lines=lines, **self.csrf())
+        self.assertEqual(conflict.status_code, 409)
+        for cart in (written.data, reread.data, conflict.data["cart"]):
+            by_type = {bool(line["package"]): line for line in cart["lines"]}
+            self.assertEqual(by_type[False]["card_image"], expected)
+            self.assertIsNone(by_type[True]["card_image"])
+            self.assertEqual(by_type[True]["components"][0]["card_image"], expected)
+            self.assertIsNone(by_type[True]["components"][1]["card_image"])
+        self.assertEqual(self.other_client.get(CART).data["lines"], [])
+
+        EquipmentModel.objects.filter(pk=self.item.pk).update(status="suspended")
+        for line in self.browser.get(CART).data["lines"]:
+            self.assertIsNone(line["card_image"])
+            for component in line["components"]:
+                self.assertIsNone(component["card_image"])
 
     def test_cart_can_review_and_edit_components_of_its_pinned_package(self):
         added = self.browser.patch(

@@ -1,9 +1,109 @@
 # Assistant activation handoff
 
+## Groq chat in Frontend slice 02
+
+The owner selected Groq Free for the local provider trial on 2026-12-13.
+Create a key in [Groq Console](https://console.groq.com/keys) and save it as
+`GROQ_API_KEY` in the Git-ignored `backend/.env`. The operator keeps the Groq
+account on Free. Rentiva does not inspect or change the provider's billing plan.
+Run `bash backend/scripts/preview_storefront.sh --groq` from the product root.
+The launcher uses the isolated PostgreSQL preview and sends only the selected
+provider credential to Django. The regular preview keeps live providers disabled.
+
+Groq receives minimized briefs and up to five published search candidates, or
+the bounded public components of the requested package. The server calls
+`qwen/qwen3.8-27b` through the Chat Completions API and requests strict structured
+output. Rentiva owns all catalog reads, price and availability checks, and
+explicit cart requests. The live contract is `assistant-catalog-v1` with
+`mode=groq`. Groq enforces the account's Free plan limits. One assistant turn
+uses up to two provider requests. Rentiva applies its visitor and session quotas
+outside the isolated Groq preview. The local preview skips the minute, day,
+session turn, and accumulated session token quotas. Execution deadlines and
+session ownership apply in both environments. A provider throttle uses the
+existing busy state. Testing uses synthetic rental briefs and data.
+
+The browser sends the newest message in `task` and up to four preceding user
+messages in `earlier_requests`, newest first. The combined limit is 600
+characters. Groq uses the history and the session's latest verified public
+selection for follow-ups. An explicit request for a different item takes
+priority. A search may try an alternate equipment name when the original query
+finds nothing. Rentiva greets the visitor before any search. Audio terms such as
+`صوت` or `نظام صوت` can fall back to a published speaker search.
+When Groq asks for the task again or its search finds no candidate, Rentiva can
+match a single published category directly from the current message, within the
+requested sector. This applies to ordinary equipment searches. If Groq cannot
+confirm a recommendation, `catalog_options` shows up to three verified catalog
+listings for review without a combined total or a cart suggestion. Each listing
+keeps its server-verified rate and date-dependent availability status.
+Django writes the recommendation summary from the validated items. Verified
+prices, availability, and compatibility come from Django. Open-ended jobs
+get a clarification or planning reply. When a clear request has no catalog
+match, the reply can still suggest how to refine the request.
+An explicit project pivot scopes the next turn to the new request and clears
+obsolete selection context. The browser preserves the transcript and limits
+history for the next request at the new project boundary. Groq may supply a
+short question about a missing project detail and up to three clickable
+`follow_ups`. Choosing one submits it as the next user message. The browser can
+pass the last clarification as `previous_question` for short answers. Django
+minimizes this field, uses it only within the current project, and omits it from
+stored session context. Rentiva guides common open-ended home, furniture and
+event projects before searching. Verified price and availability continue to
+come from Django. Explicit pickup, rental-policy and store-help questions use
+their published Rentiva pages directly.
+When quotas are enabled in a loopback storefront preview, the IP counter is scoped
+per browser to separate observers and smoke tests.
+The response identifies minute versus daily application limits in `limit_window`
+when it returns `assistant_quota`. Session limits have separate machine codes.
+
+[Groq Free limits](https://console.groq.com/docs/rate-limits) ·
+[Structured output](https://console.groq.com/docs/structured-outputs) ·
+[Data controls](https://console.groq.com/docs/your-data).
+
+## Claude chat in Frontend slice 02
+
+Rentiva renders the chat in `/assistant` and sends each bounded brief to Django.
+The storefront also offers a floating chat. The dock and full page use the same
+mounted conversation for in-app navigation, with no browser storage of messages.
+When Claude is enabled, the server uses Anthropic Messages with
+`claude-haiku-5-5` to identify search terms, ask supported clarifying questions,
+and select from the published candidates returned by Rentiva. The server
+rechecks the model, dates, availability, rental price and deposit. Applying a
+selection is still a separate explicit cart write.
+Live responses use `assistant-catalog-v1` with `mode=claude`. A successful
+recommendation may include a bounded plain-text `reply` alongside the verified
+item data.
+
+Configure a Developer API key from [Claude Console](https://platform.claude.com/docs/en/get-api-key)
+as `ANTHROPIC_API_KEY` in the server environment. Set
+`CLAUDE_ASSISTANT_ENABLED=True` and `CLAUDE_ASSISTANT_DAILY_USD_CENTS` to the approved
+positive daily limit. The isolated simulator and Claude cannot run together.
+The credential remains on the server and is passed to the bounded HTTPS
+subprocess in its input pipe. The integration makes requests only to the
+[Anthropic Messages API](https://platform.claude.com/docs/en/api/messages/create).
+Model terms and applicable retention remain subject to the account's
+[data controls](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
+
+The local review launcher accepts `bash backend/scripts/preview_storefront.sh --claude DAILY_USD_CENTS`
+once the owner has approved an external trial and saved the key in
+`backend/.env`. Replace `DAILY_USD_CENTS` with the approved amount in US cents.
+It loads only the key from that file and continues to use the isolated preview
+database. Perform the first external smoke check with synthetic rental
+descriptions. Test credentials, billing, response quality, latency and actual
+usage before approval of a wider rollout. The regular launcher keeps external
+requests disabled.
+
+Claude turns reserve usage before each request using the documented
+[short-context text rates](https://platform.claude.com/docs/en/about-claude/pricing)
+and reconcile when authoritative token counts are available. The application
+budget is an admission limit calculated from those rates. Account billing and
+token overhead still need verification in the approved external trial.
+
+## Historical Backend slice 12 handoff
+
 Slice 12 implements the `assistant-local-v1` contract with a local deterministic
 simulator. The application can test this boundary and develop the stage 06 UI
-without choosing a provider, installing an SDK or possessing a key. No external
-client or model-selection path exists; a key alone cannot activate one.
+without network access. The live Claude configuration above was added during
+Frontend slice 02. A key alone still does not activate the integration.
 
 ## Current replacement boundary
 
@@ -88,21 +188,18 @@ only, not a future provider's acceptance, billing or deletion behavior.
 
 ## Required real-provider checkpoint
 
-The owner scheduled integration **after completion of 06-frontend and before
-final documentation/readiness approval and publication in 07-launch**. Backend14
-and the 06 handoff must carry this unfinished checkpoint. Local acceptance cannot
-close it. At that point:
+The original plan put the real-provider integration after stage 06. Work on
+the Claude integration moved into slice 02 at the owner's direction. Before
+external trial and eventual production acceptance, apply the applicable
+checks below:
 
 1. Select/approve the provider, model/settings, current costs and spending limits,
    account/region access, current data/retention terms and exact dependencies.
    Recheck primary provider documentation and obtain the owner's access/cost
    approval before any external connection, even a free synthetic trial.
-2. Implement the replacement adapter explicitly. Future configuration placeholders
-   such as `ASSISTANT_PROVIDER=<approved-provider>`,
-   `ASSISTANT_MODEL=<approved-model>` and
-   `ASSISTANT_PROVIDER_SECRET=<secret-reference>` describe requirements only:
-   they are not active settings in slice 12. Add explicit enable/disable controls,
-   secret handling and validated timeout/schema/tool/error/usage contracts.
+2. Verify the explicitly configured adapter, its secret handling, and the
+   timeout, schema, error, tool and usage contracts. Record the effective model
+   and current regional and account availability.
 3. Verify real tokenization/context accounting, reservation/unknown-outcome
    reconciliation, approved tariffs/billing/budgets, refusal/partial/429/5xx/
    network failure handling and rollback/disable recovery. Recheck permitted

@@ -64,7 +64,12 @@ def resolve_guest_principal(request):
 
 def guest_identity(request, identifier, cookie):
     # Date-scoping prevents an IP digest becoming a durable visitor identifier.
-    ip_key = private_key("ip", f"{timezone.now().date()}:{client_address(request)}")
+    address = client_address(request)
+    scope = f"{timezone.now().date()}:{address}"
+    if settings.ASSISTANT_LOOPBACK_PREVIEW and ip_address(address).is_loopback:
+        # In the local preview, every browser connects through the same loopback address.
+        scope = f"{scope}:{identifier}"
+    ip_key = private_key("ip", scope)
     return Principal("guest", private_key("guest", identifier), ip_key=ip_key, cookie_value=cookie)
 
 

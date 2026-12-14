@@ -43,7 +43,10 @@ class SuggestionView(generics.GenericAPIView):
             data = suggest(principal, serializer.validated_data, guest=guest)
             response = Response(SuggestionResponseSerializer(data).data)
         except AssistantError as error:
-            response = Response(fallback(str(error.detail["code"])), status=error.status_code)
+            data = fallback(str(error.detail["code"]))
+            if error.limit_window is not None:
+                data["limit_window"] = error.limit_window
+            response = Response(data, status=error.status_code)
         except DatabaseError:
             response = Response(fallback("accounting_unavailable"), status=503)
         apply_guest_cookie(response, principal)

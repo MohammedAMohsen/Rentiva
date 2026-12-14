@@ -126,8 +126,17 @@ INSTALLED_APPS = [
     'apps.assistant',
 ]
 
-# This enables only the local contract simulator. No setting or key selects a live provider.
+# Enable at most one assistant backend.
 ISOLATED_ASSISTANT = env_bool('ISOLATED_ASSISTANT')
+CLAUDE_ASSISTANT_ENABLED = env_bool('CLAUDE_ASSISTANT_ENABLED')
+GROQ_ASSISTANT_ENABLED = env_bool('GROQ_ASSISTANT_ENABLED')
+GROQ_API_KEY = os.getenv('GROQ_API_KEY', '').strip()
+ASSISTANT_LOOPBACK_PREVIEW = DEBUG and env_bool('ASSISTANT_LOOPBACK_PREVIEW')
+ANTHROPIC_API_KEY = os.getenv('ANTHROPIC_API_KEY', '').strip()
+try:
+    CLAUDE_ASSISTANT_DAILY_USD_CENTS = int(os.getenv('CLAUDE_ASSISTANT_DAILY_USD_CENTS', '0'))
+except ValueError:
+    CLAUDE_ASSISTANT_DAILY_USD_CENTS = 0
 ASSISTANT_ACCOUNTING = None
 if ISOLATED_ASSISTANT:
     import json

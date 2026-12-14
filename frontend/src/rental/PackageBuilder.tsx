@@ -23,10 +23,11 @@ export default function PackageBuilder({ slug, version, dates }: {
   const cart = useCart()
   const initialDates = dates.start_date ? dates : cartDates(cart.data)
   const [selection, setSelection] = useState<{ dates: DateRange; quantity: number }>()
+  const [draftBase, setDraftBase] = useState<Partial<DateRange>>()
   const [dirty, setDirty] = useState(false)
   const [excluded, setExcluded] = useState<string[]>([])
   const number = new Intl.NumberFormat(locale)
-  const currentDates = selection?.dates ?? initialDates
+  const currentDates = selection?.dates ?? draftBase ?? initialDates
 
   return <section className="rental-surface rental-stack" aria-labelledby="package-builder-heading">
     <h2 id="package-builder-heading">{g.customizePackage}</h2>
@@ -46,7 +47,10 @@ export default function PackageBuilder({ slug, version, dates }: {
         </li>
       })}
     </ul>
-    <DateForm compact dates={currentDates} quantity={selection?.quantity ?? 1} onDirtyChange={setDirty} submitLabel={t.reviewDates}
+    <DateForm compact dates={currentDates} quantity={selection?.quantity ?? 1} onDirtyChange={(changed) => {
+      if (changed && !selection && !draftBase) setDraftBase(currentDates)
+      setDirty(changed)
+    }} submitLabel={t.reviewDates}
       onSubmit={(dates, quantity = 1) => { setSelection({ dates, quantity }); setDirty(false) }} />
     {selection && !dirty && <AddToCart key={JSON.stringify([selection, excluded])} dates={selection.dates} label={t.addPackage}
       lines={[{ package: slug, package_version: version.version, quantity: selection.quantity, excluded_optional: excluded }]} />}

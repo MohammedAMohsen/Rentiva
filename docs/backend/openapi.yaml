@@ -6870,6 +6870,10 @@ components:
           type: string
         names:
           nullable: true
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/CartImage'
+          nullable: true
         quantity:
           type: integer
         essential:
@@ -6914,6 +6918,19 @@ components:
       - lines
       - revision
       - start_date
+    CartImage:
+      type: object
+      properties:
+        position:
+          type: integer
+        labels: {}
+        url:
+          type: string
+          description: Same-origin public catalog image path.
+      required:
+      - labels
+      - position
+      - url
     CartLine:
       type: object
       properties:
@@ -6936,6 +6953,10 @@ components:
           items:
             type: string
         labels:
+          nullable: true
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/CartImage'
           nullable: true
         components:
           type: array
@@ -12773,6 +12794,17 @@ components:
           type: string
           minLength: 1
           maxLength: 600
+        earlier_requests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 600
+          maxItems: 4
+        previous_question:
+          type: string
+          minLength: 1
+          maxLength: 360
         query:
           type: string
           maxLength: 150
@@ -12830,6 +12862,21 @@ components:
         status:
           type: string
         code:
+          type: string
+        reply:
+          type: string
+        next_question:
+          type: string
+        follow_ups:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+          maxItems: 3
+        project_changed:
+          type: boolean
+        limit_window:
           type: string
         items:
           type: array

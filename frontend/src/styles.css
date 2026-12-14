@@ -32,6 +32,8 @@
   --action-hover: #ffb39d;
   --on-action: #19243b;
   --focus: light-dark(#325ca0, #9cbfff);
+  --scroll-thumb: light-dark(#7688a0, #8398b3);
+  --scroll-track: light-dark(#eef3f9, #202e42);
   --positive: light-dark(#236045, #a8dfc7);
   --negative: light-dark(#a0362e, #ffb4af);
   --media-mat: #d6cec7;
@@ -39,6 +41,20 @@
   --control-radius: 10px;
   --font-body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+:where(*) { scrollbar-width: thin; }
+@supports not (scrollbar-color: auto) {
+  @media not (forced-colors: active) {
+    ::-webkit-scrollbar { inline-size: 8px; block-size: 8px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 2px solid var(--scroll-track); border-radius: 8px; }
+    ::-webkit-scrollbar-button { display: none; }
+  }
+}
+@media (forced-colors: active) {
+  :root { scrollbar-color: auto; }
+  :where(*) { scrollbar-width: auto; }
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -65,6 +81,20 @@ button, input, select { min-inline-size: 0; }
 svg { flex: none; }
 a, button, input, select { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+:is(input:not([type='checkbox'], [type='radio']), textarea, select):focus,
+.field-shell:has(> :is(input, textarea, select):focus) {
+  border-color: var(--focus);
+  outline: 1px solid var(--focus);
+  outline-offset: -2px;
+}
+.field-shell > :is(input, textarea, select):focus { outline: none; }
+@media (forced-colors: active) {
+  :is(input:not([type='checkbox'], [type='radio']), textarea, select):focus,
+  .field-shell:has(> :is(input, textarea, select):focus) {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+}
 main:focus { outline: none; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { overflow-wrap: anywhere; }
@@ -95,9 +125,9 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 }
 .store-search { display: flex; min-inline-size: 0; inline-size: 100%; gap: 7px; }
 .search-field { display: flex; align-items: center; flex: 1; min-inline-size: 0; min-block-size: 46px; gap: 10px; padding-inline: 13px 6px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface-soft); transition: background-color 150ms, border-color 150ms; }
-.search-field:focus-within { border-color: var(--focus); background: var(--surface); }
+.search-field:focus-within { background: var(--surface); }
 .search-icon { color: var(--muted); }
-.search-field input { appearance: none; min-inline-size: 0; align-self: stretch; flex: 1; padding: 0; border: 0; background: transparent; outline: none; }
+.search-field input { appearance: none; min-inline-size: 0; align-self: stretch; flex: 1; padding: 0; border: 0; background: transparent; }
 .search-field input::placeholder { color: var(--muted); }
 .search-field input::-webkit-search-cancel-button { appearance: none; }
 .search-clear { display: grid; place-items: center; flex: none; inline-size: 34px; block-size: 34px; padding: 0; border: 0; border-radius: 6px; color: var(--muted); background: transparent; }
@@ -141,7 +171,8 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .account-trigger:hover { border-color: var(--line-control); background: var(--surface); }
 .account-trigger[aria-expanded='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .header-cart { position: relative; text-decoration: none; }
-.header-cart[aria-current='page'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.header-assistant { color: var(--accent); }
+:is(.header-cart, .header-assistant)[aria-current='page'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .header-cart-count {
   position: absolute;
   inset-block-start: -5px;
@@ -250,8 +281,6 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .date-field { display: flex; flex-direction: column; justify-content: center; padding: 5px 10px; gap: 1px; min-block-size: 52px; border: 1px solid var(--line-control); border-radius: var(--control-radius); background: var(--surface); }
 .date-field span { color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.25; }
 .date-field input { border: 0; padding: 0; background: transparent; inline-size: 100%; min-block-size: 25px; }
-.date-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-.date-field input:focus-visible { outline: none; }
 .date-field input[type='date'] { direction: ltr; text-align: start; font-family: system-ui, sans-serif; font-size: 1rem; }
 .date-submit { padding-inline: 12px; }
 .field-error { grid-column: 1 / -1; color: var(--negative); font-size: .95rem; }
