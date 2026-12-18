@@ -89,6 +89,29 @@ def preview_customer(root):
         )
 
 
+def preview_owner(root):
+    email = "rentiva-preview-owner@example.invalid"
+    credentials = root / "owner-login.txt"
+    if User.objects.filter(email=email).exists():
+        return
+
+    if not credentials.exists():
+        descriptor = os.open(
+            credentials, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
+        )
+        with os.fdopen(descriptor, "w") as stream:
+            stream.write(
+                f"URL: http://127.0.0.2:8032/admin/\n"
+                f"Email: {email}\nPassword: {token_urlsafe(32)}\n"
+            )
+    with os.fdopen(os.open(credentials, os.O_RDONLY | os.O_NOFOLLOW)) as stream:
+        password = stream.read().split("Password: ", 1)[1].strip()
+    User.objects.create_superuser(
+        email=email, username="preview-owner", password=password,
+        first_name="Rentiva", last_name="Owner",
+    )
+
+
 def seed_operating_version():
     if current_operating_version() is not None:
         return
@@ -254,6 +277,8 @@ def seed_catalog(actor):
 preview_root, accounts_preview = require_isolated_preview()
 with transaction.atomic():
     preview_admin(preview_root, accounts_preview)
+    if accounts_preview:
+        preview_owner(preview_root)
     if accounts_preview or settings.GROQ_ASSISTANT_ENABLED:
         preview_customer(preview_root)
     seed_operating_version()

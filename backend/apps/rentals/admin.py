@@ -1,20 +1,72 @@
 from django.contrib import admin
 
-from apps.accounts.access import has_grant
+from config.admin_inspection import ReadOnlyInspectionAdmin
 
-from .models import Unit, UnitBlock
+from .models import (
+    Allocation,
+    Booking,
+    BookingChange,
+    BookingLine,
+    CapacityDemand,
+    Cart,
+    CartLine,
+    EmergencyClosure,
+    Inspection,
+    InspectionPhoto,
+    MergeIntent,
+    OperationalIssue,
+    OperationIntent,
+    PickupCode,
+    PriceSegment,
+    Quote,
+    RentalSlot,
+    ReturnRecord,
+    Revision,
+    Unit,
+    UnitBlock,
+)
 
 
 @admin.register(Unit, UnitBlock)
-class InventoryAdmin(admin.ModelAdmin):
-    def has_view_permission(self, request, obj=None):
-        return has_grant(request.user, "operations")
+class InventoryAdmin(ReadOnlyInspectionAdmin):
+    view_grant = "operations"
+    inspection_note = "Read-only here. Use Operations to change inventory or availability."
 
-    def has_add_permission(self, request):
-        return False
 
-    def has_change_permission(self, request, obj=None):
-        return False
+@admin.register(
+    Allocation, BookingChange, BookingLine, CapacityDemand, CartLine, EmergencyClosure,
+    Inspection, InspectionPhoto, OperationalIssue, PriceSegment, Quote, RentalSlot,
+    ReturnRecord, Revision,
+)
+class RentalHistoryAdmin(ReadOnlyInspectionAdmin):
+    inspection_note = "Read-only here. Rental workflows validate availability and record changes."
 
-    def has_delete_permission(self, request, obj=None):
-        return False
+
+@admin.register(Booking)
+class BookingAdmin(RentalHistoryAdmin):
+    list_display = ("pk", "customer", "state", "created_at")
+    list_filter = ("state",)
+    search_fields = ("id", "customer__email")
+    list_select_related = ("customer",)
+
+
+@admin.register(Cart)
+class CartAdmin(RentalHistoryAdmin):
+    exclude = ("guest_digest",)
+    list_display = ("pk", "owner", "start_date", "end_date", "expires_at")
+    list_select_related = ("owner",)
+
+
+@admin.register(MergeIntent)
+class MergeIntentAdmin(RentalHistoryAdmin):
+    exclude = ("resolution_digest",)
+
+
+@admin.register(OperationIntent)
+class OperationIntentAdmin(RentalHistoryAdmin):
+    exclude = ("key", "payload_digest")
+
+
+@admin.register(PickupCode)
+class PickupCodeAdmin(RentalHistoryAdmin):
+    exclude = ("digest",)

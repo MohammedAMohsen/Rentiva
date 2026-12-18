@@ -209,7 +209,8 @@ class PrivateAvatarTests(TestCase):
         item = self.upload()
         for prefix in ("/media/", "/private/", "/private-media/"):
             self.assertEqual(self.client.get(prefix + item.storage_key).status_code, 404)
-        self.assertNotIn(FileObject, admin.site._registry)
+        file_admin = admin.site.get_model_admin(FileObject)
+        self.assertTrue({"storage_key", "source_key", "checksum"}.issubset(file_admin.exclude))
         self.assertIn("avatar_file", ProfileAdmin.exclude)
         self.assertIn("avatar_file", ProfileInline.exclude)
 

@@ -1,8 +1,24 @@
+from django.conf import settings
 from django.utils import translation
 from django.utils.cache import patch_vary_headers
 from rest_framework.exceptions import ErrorDetail
 
 from apps.accounts.emails import language_for
+
+
+class AdminLanguageMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        prefix = f"/{settings.ADMIN_URL}"
+        if request.path_info != prefix.rstrip("/") and not request.path_info.startswith(prefix):
+            return self.get_response(request)
+        request.LANGUAGE_CODE = "en"
+        with translation.override("en"):
+            response = self.get_response(request)
+        response["Content-Language"] = "en"
+        return response
 
 
 def translate_errors(value):

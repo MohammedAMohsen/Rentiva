@@ -1,9 +1,16 @@
 from django.contrib import admin
 
-from apps.accounts.access import has_grant
+from config.admin_inspection import ReadOnlyInspectionAdmin
 
 from .models import (
+    Dispute,
+    DisputeReview,
+    FundAllocation,
     FundingPayee,
+    FundingSource,
+    Hold,
+    IndependentSettlement,
+    LedgerEntry,
     RefundAttempt,
     RefundDestination,
     RefundMatch,
@@ -13,34 +20,55 @@ from .models import (
     RefundRequest,
     SettlementCase,
     SettlementDecision,
+    SettlementLine,
+    SettlementMovement,
+    SettlementOperation,
     SettlementRevision,
+    TopUpCorrection,
+    TopUpRequest,
+    TransferReview,
+    VerifiedTransfer,
+    Wallet,
 )
+
+
+class FinancialHistoryAdmin(ReadOnlyInspectionAdmin):
+    inspection_note = "Read-only here. Finance workflows preserve balances and audit history."
 
 
 @admin.register(
-    SettlementCase,
-    SettlementRevision,
-    SettlementDecision,
-    FundingPayee,
-    RefundDestination,
-    RefundPreview,
-    RefundRequest,
-    RefundPart,
-    RefundAttempt,
-    RefundMatch,
-    RefundOperation,
+    SettlementCase, SettlementRevision, SettlementDecision, FundingPayee, RefundDestination,
+    RefundPreview, RefundRequest, RefundPart, RefundAttempt, RefundMatch, RefundOperation,
 )
-class SettlementAdmin(admin.ModelAdmin):
-    list_display = ("pk",)
+class SettlementAdmin(FinancialHistoryAdmin):
+    view_grant = "finance"
 
-    def has_view_permission(self, request, obj=None):
-        return has_grant(request.user, "finance")
 
-    def has_add_permission(self, request):
-        return False
+admin.site.register((
+    Dispute, DisputeReview, FundingSource, FundAllocation, Hold, IndependentSettlement,
+    SettlementLine, SettlementMovement, SettlementOperation, TopUpCorrection, TransferReview,
+    VerifiedTransfer,
+), FinancialHistoryAdmin)
 
-    def has_change_permission(self, request, obj=None):
-        return False
 
-    def has_delete_permission(self, request, obj=None):
-        return False
+@admin.register(Wallet)
+class WalletAdmin(FinancialHistoryAdmin):
+    list_display = ("owner", "currency", "available_minor", "held_minor")
+    list_select_related = ("owner",)
+    search_fields = ("owner__email",)
+
+
+@admin.register(LedgerEntry)
+class LedgerEntryAdmin(FinancialHistoryAdmin):
+    list_display = ("public_id", "wallet", "kind", "delta_available", "delta_held", "created_at")
+    list_select_related = ("wallet",)
+    list_filter = ("kind",)
+    search_fields = ("public_id", "wallet__owner__email")
+
+
+@admin.register(TopUpRequest)
+class TopUpAdmin(FinancialHistoryAdmin):
+    list_display = ("public_id", "wallet", "state", "requested_minor", "created_at")
+    list_select_related = ("wallet",)
+    list_filter = ("state",)
+    search_fields = ("public_id", "wallet__owner__email")

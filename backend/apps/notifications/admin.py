@@ -1,26 +1,42 @@
 from django.contrib import admin
 
-from apps.accounts.access import has_grant
+from config.admin_inspection import ReadOnlyInspectionAdmin
 
-from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
+from .models import (
+    Delivery,
+    DeliveryAttempt,
+    DeliveryReconciliation,
+    Event,
+    Notification,
+    Reminder,
+    SecurityMessage,
+)
 
 
-class NotificationHistoryAdmin(admin.ModelAdmin):
+class NotificationHistoryAdmin(ReadOnlyInspectionAdmin):
+    view_grant = "notifications.review"
+    inspection_note = "Read-only here. Delivery review and retries use the notification workflow."
+
     def has_module_permission(self, request):
-        return has_grant(request.user, "notifications.review")
-
-    def has_view_permission(self, request, obj=None):
-        return has_grant(request.user, "notifications.review")
-
-    def has_add_permission(self, request):
-        return False
-
-    def has_change_permission(self, request, obj=None):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
+        return self.has_view_permission(request)
 
 
-for model in (Delivery, DeliveryAttempt, DeliveryReconciliation):
-    admin.site.register(model, NotificationHistoryAdmin)
+@admin.register(Delivery)
+class DeliveryAdmin(NotificationHistoryAdmin):
+    list_display = ("pk", "notification", "channel", "state", "outcome", "due_at")
+    list_filter = ("channel", "state")
+    list_select_related = ("notification",)
+    exclude = ("queue_token", "payload_digest")
+
+
+admin.site.register((DeliveryAttempt, DeliveryReconciliation), NotificationHistoryAdmin)
+
+
+@admin.register(Event, Notification, Reminder)
+class NotificationRecordAdmin(ReadOnlyInspectionAdmin):
+    inspection_note = NotificationHistoryAdmin.inspection_note
+
+
+@admin.register(SecurityMessage)
+class SecurityMessageAdmin(NotificationRecordAdmin):
+    exclude = ("state_digest", "token_timestamp")

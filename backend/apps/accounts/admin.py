@@ -8,11 +8,29 @@ of nothing, silently locking the account.
 
 from django import forms
 from django.contrib import admin
+from django.contrib.admin.models import LogEntry
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
+from django.contrib.auth.models import Permission
 from rest_framework.exceptions import ValidationError as DRFValidationError
+from rest_framework_simplejwt.token_blacklist.admin import (
+    BlacklistedTokenAdmin,
+    OutstandingTokenAdmin,
+)
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 
-from .models import Profile, User
+from config.admin_inspection import ReadOnlyInspectionAdmin
+
+from .models import (
+    AuditEvent,
+    OperatingState,
+    OperatingVersion,
+    PolicyVersion,
+    Profile,
+    StaffAccess,
+    StaffInvitation,
+    User,
+)
 from .validators.user import validate_name, validate_username
 
 
@@ -67,7 +85,7 @@ class UserAdmin(BaseUserAdmin):
     # Appending, not replacing: replacing drops the permissions and dates
     # sections from the page.
     fieldsets = BaseUserAdmin.fieldsets + (
-        ("Extra fields", {"fields": ("pending_email", "is_banned")}),
+        ("Extra fields", {"fields": ("pending_email", "is_banned", "closed_at")}),
     )
     actions = ["ban_users", "unban_users"]
     add_form = UserCreateForm
@@ -83,15 +101,19 @@ class UserAdmin(BaseUserAdmin):
     list_filter = ("is_staff", "is_active", "is_banned", "date_joined")
     search_fields = ("email", "username", "first_name", "last_name")
     ordering = ("-date_joined",)
-    readonly_fields = ("date_joined", "last_login", "created_at", "updated_at")
+    readonly_fields = ("date_joined", "last_login", "created_at", "updated_at", "closed_at")
     inlines = [ProfileInline]
 
     def has_delete_permission(self, request, obj=None):
         # Maintenance access cannot bypass the future retention workflow.
         return False
 
+    def has_change_permission(self, request, obj=None):
+        if obj is not None and obj.closed_at is not None:
+            return False
+        return super().has_change_permission(request, obj)
 
-    @admin.action(description="Ban selected users")
+    @admin.action(permissions=["change"], description="Ban selected users")
     def ban_users(self, request, queryset):
         """Both flags, in one action.
 
@@ -99,10 +121,10 @@ class UserAdmin(BaseUserAdmin):
         such as Google undoing it. Setting one alone is the mistake this
         action exists to prevent.
         """
-        updated = queryset.update(is_banned=True, is_active=False)
+        updated = queryset.filter(closed_at__isnull=True).update(is_banned=True, is_active=False)
         self.message_user(request, f"{updated} account(s) banned.")
 
-    @admin.action(description="Lift the ban on selected users")
+    @admin.action(permissions=["change"], description="Lift the ban on selected users")
     def unban_users(self, request, queryset):
         """Lifts the ban, and restores only what the ban took away.
 
@@ -111,10 +133,9 @@ class UserAdmin(BaseUserAdmin):
         activation mail; turning it on here would grant a confirmed status
         nobody proved, so the ban lifts and it stays inactive.
         """
-        lifted = queryset.update(is_banned=False)
-        restored = queryset.filter(
-            last_login__isnull=False, closed_at__isnull=True
-        ).update(is_active=True)
+        open_accounts = queryset.filter(closed_at__isnull=True)
+        lifted = open_accounts.update(is_banned=False)
+        restored = open_accounts.filter(last_login__isnull=False).update(is_active=True)
         self.message_user(
             request,
             f"{lifted} ban(s) lifted; {restored} account(s) reactivated. "
@@ -131,9 +152,55 @@ class ProfileAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def has_change_permission(self, request, obj=None):
+        if obj is not None and obj.user.closed_at is not None:
+            return False
+        return super().has_change_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        if obj is not None and obj.user.closed_at is not None:
+            return False
+        return super().has_delete_permission(request, obj)
+
     list_display = ("user", "preferred_language", "created_at")
     list_filter = ("preferred_language",)
     search_fields = ("user__email", "user__username")
     # A plain ForeignKey widget loads every user into a <select>: fine at 50
     # accounts, a page that never renders at 50,000.
     raw_id_fields = ("user",)
+
+
+@admin.register(StaffAccess, StaffInvitation, PolicyVersion, OperatingState, OperatingVersion)
+class AccountAdministrationHistory(ReadOnlyInspectionAdmin):
+    inspection_note = "Read-only here. Team and Operating Settings workflows record changes."
+
+
+@admin.register(AuditEvent)
+class AuditEventAdmin(ReadOnlyInspectionAdmin):
+    list_display = ("action", "object_ref", "actor", "created_at")
+    list_select_related = ("actor",)
+    search_fields = ("action", "object_ref", "actor__email")
+    inspection_note = "Read-only audit history."
+
+
+admin.site.register((LogEntry, Permission), ReadOnlyInspectionAdmin)
+
+
+class TokenHistoryAdmin(ReadOnlyInspectionAdmin):
+    has_module_permission = admin.ModelAdmin.has_module_permission
+    has_view_permission = admin.ModelAdmin.has_view_permission
+    inspection_note = "Read-only session metadata. Token values are private."
+
+
+admin.site.unregister((OutstandingToken, BlacklistedToken))
+
+
+@admin.register(OutstandingToken)
+class OutstandingSessionAdmin(TokenHistoryAdmin, OutstandingTokenAdmin):
+    exclude = ("token",)
+    list_display = OutstandingTokenAdmin.list_display
+
+
+@admin.register(BlacklistedToken)
+class RevokedSessionAdmin(TokenHistoryAdmin, BlacklistedTokenAdmin):
+    list_display = BlacklistedTokenAdmin.list_display

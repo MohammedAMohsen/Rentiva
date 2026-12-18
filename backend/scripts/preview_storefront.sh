@@ -174,7 +174,7 @@ printf '\nStorefront  http://%s:%s/\nDjango Admin  http://%s:%s/admin/\nPreview 
   "$web_host" "$web_port" "$preview_host" "$api_port" "$lab"
 printf 'Assistant mode  %s\n' "$assistant_mode"
 if [[ $web_port == 8042 ]]; then
-  printf 'Sample customer login  %s/customer-login.txt\n' "$lab"
+  printf 'Owner login  %s/owner-login.txt\nSample customer login  %s/customer-login.txt\n' "$lab" "$lab"
   printf 'Worker log  %s/worker.log\nMail delivery  %s\n\n' "$lab" "$mail_delivery"
   wait -n "$django_pid" "$frontend_pid" "$worker_pid" "$redis_pid" "$scanner_pid"
 else

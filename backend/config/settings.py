@@ -156,6 +156,7 @@ except ValueError:
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'config.languages.AdminLanguageMiddleware',
     'config.languages.ApiLanguageMiddleware',
     'config.middleware.NoIndexApiMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
