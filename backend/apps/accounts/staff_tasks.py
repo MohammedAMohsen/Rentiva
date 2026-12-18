@@ -2,10 +2,11 @@ import logging
 from smtplib import SMTPException
 
 from celery import shared_task
-from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.utils import timezone
 from kombu.exceptions import OperationalError
+
+from apps.notifications.branding import BrandedEmail
 
 from .access import has_grant
 from .models import StaffInvitation
@@ -44,7 +45,7 @@ def send_staff_invitation(invitation_id):
     subject, body, html = invitation_message(invitation, reference)
     from django.conf import settings
 
-    message = EmailMultiAlternatives(subject, body, settings.DEFAULT_FROM_EMAIL, [invitation.email])
+    message = BrandedEmail(subject, body, settings.DEFAULT_FROM_EMAIL, [invitation.email])
     message.attach_alternative(html, "text/html")
     try:
         message.send(fail_silently=False)

@@ -25,6 +25,17 @@ Compatible technical completions are delegated within stage06; material domain,
 security, privacy, breaking-contract or production changes remain owner decisions.
 The workflow change does not alter any endpoint or implemented Backend behavior.
 
+## Google sign-in
+
+`GET /api/v1/google/config/` returns `{"client_id": null}` when Google sign-in
+is disabled, or the public Google Web Client ID. The storefront loads the
+official button only when the ID is present. Its popup callback submits the
+ID token as `{"token": "..."}` to `POST /api/v1/google/` using the existing CSRF
+bootstrap and browser session flow, including the guest cart. Only verified
+Gmail or Google Workspace addresses can establish address ownership in this
+flow. For Google accounts with other email hosts, the API returns
+`google_email_not_authoritative` and the storefront offers email sign-in.
+
 ## Catalog card image — NEED-001
 
 `GET /api/v1/catalog/` (home/search/category filters) adds required read-only
@@ -157,7 +168,8 @@ revision conflicts. Equipment uses its published name when available. A package
 returns the labels and component quantities of its pinned version, including
 excluded options, so its owner can review and restore them. Suspended or archived
 equipment has no display name in this response. Pending guest merge previews
-retain their existing compact shape.
+use the same line presentation, including the pinned package's optional items
+and stored exclusions. The owner-only merge list remains paginated.
 
 For a revisioned PATCH, clients may supply `expected_line_ids` with the full
 set from their last read. It detects a replaced cart with a coincidentally equal
@@ -171,14 +183,64 @@ Cart reads, writes, and revision conflicts include nullable `card_image` on
 equipment lines and pinned package components. It contains `position`, `labels`,
 and a same-origin `url` for the first ready published catalog image. Missing
 images and unpublished equipment return `null`. Package lines use the image of
-an essential component in the storefront when one exists. Nested guest merge
-previews keep their compact shape.
+an essential component in the storefront when one exists. This also applies to
+the line and component representations in pending guest carts.
 
-Applying an assistant suggestion in either chat view requires the visitor to
-review pickup and return dates and each item or package quantity. The form
-displays the inclusive rental duration and published headquarters hours. Only
-explicit confirmation sends the revisioned cart edit. A different rental period
-for an existing cart requires a separate confirmation for the whole cart.
+Equipment, packages and assistant selections share the revisioned cart write.
+A write can omit dates. Omitting them keeps the existing period, if any. A
+different period still requires the storefront confirmation for the whole cart.
+Every net increase is checked against aggregate eligible stock, including
+retained lines and included package components. With saved dates, the write
+also checks availability for the period. A rejected increase leaves the cart
+and revision intact. A 400 response may include `code` equal to
+`cart_quantity_unavailable` or `cart_verification_unavailable` and a `models`
+list identifying affected slugs.
+
+Setting dates on an existing cart refreshes the full availability preview
+while keeping selections editable. Without dates this preview is pending.
+Quote creation requires both dates and checks all requested quantities again.
+A cart write or preview holds no stock. The guest-to-account merge keeps the
+previously saved choices for review. A merged cart can need quantity changes
+when the combined demand exceeds capacity. The same quote checks apply.
+
+## Assistant preview
+
+The suggestions and session-end routes require an authenticated account.
+An unauthenticated request returns 401. Both assistant entry points offer
+sign-in and registration and return to the entry point after sign-in.
+
+`POST /api/v1/assistant/suggestions/` retains the request schema.
+Each verified item can include its published `card_image` in the same shape
+as the cart, and a `deposit_per_unit_minor` for display alongside `daily_minor`. Two optional
+fields extend `assistant-catalog-v1` in the Groq preview. `rental_details`
+contains the accepted paired ISO dates and/or integer `budget_minor` with
+`currency`. When parsed from chat, `budget_text` is normalized in major units
+for the editable input. Echo the accepted brief on the next turn. Respect
+`project_changed` even on a failed turn. Reset previous task controls before
+applying any new fields. `related_package` contains a published slug and labels
+for a separate package review link. Never append this link as a cart line.
+
+For example, the following response excerpt represents a synthetic three-day
+estimate above the user's rental budget. The client must not enable Apply.
+
+```json
+{
+  "status": "no_fit", "code": "budget_insufficient",
+  "rental_details": {
+    "start_date": "2027-01-10", "end_date": "2027-01-12",
+    "budget_minor": 2000, "currency": "USD", "budget_text": "20.00"
+  },
+  "rent_minor": "4500", "deposit_minor": "5500", "currency": "USD"
+}
+```
+
+Only the latest unchanged `suggested` response can apply to the cart. Treat
+`catalog_options`, `published_details`, `no_cheaper`, `no_alternative`,
+`package_required`, `invalid_period`, `budget_unclear` and `availability_unknown`
+as non-applicable. A failed verification cannot establish a capacity shortage.
+Do not retry writes automatically. If a cart result is uncertain, direct the
+customer to the cart. Session expiry clears the old context and keeps the
+draft for explicit resubmission. [Preview limits](ASSISTANT-ACTIVATION.md).
 
 ## Language, money and dates
 
@@ -186,6 +248,8 @@ The current account's ar/en preference precedes visitor `Accept-Language`, then
 configured fallback (initially ar). Account preference falls directly to configured
 fallback when unset. JWT authentication selects it before parameterized DRF field
 validation; request scope restores the prior thread language after response.
+Email signup saves the request's resolved Arabic or English language as the new
+account preference before recording activation mail.
 `Content-Language` states the chosen language; private responses vary by
 Authorization/Cookie/Accept-Language. Success notices and the two typed cart preview problems also follow this locale,
 including problem payloads inside200 or409 responses. Customer/support text and
@@ -235,8 +299,10 @@ reset live carts/resources, navigate to signed-out state and fetch identity agai
 Do not render previous account data while fetching the next account. A deep link
 is a location, not permission. Offline UI must show unavailable private content,
 not stale identity/money/availability. SW version upgrades remove obsolete caches.
-These browser scenarios and neutral avatar fallback remain **unexecuted06 work**;
-Backend contract tests establish headers/projections/isolation only.
+Stage06 slice03 implements and checks this behavior for the account, cart and
+assistant. Account pages and mailed deep links have private no-store shell
+responses. Mail links suppress referrers and are omitted from access logs.
+Service Worker caching and update behavior belong to stage06 slice11.
 
 ## Later gates
 

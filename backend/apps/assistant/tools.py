@@ -10,10 +10,19 @@ from rest_framework.exceptions import ValidationError
 
 from apps.accounts.operating import current_operating_version
 from apps.catalog.models import Category
-from apps.catalog.queries import model_details, published_models, published_packages, search_models
+from apps.catalog.queries import (
+    card_image_snapshot,
+    model_details,
+    published_models,
+    published_packages,
+    search_models,
+)
 from apps.catalog.validation import search_key
 from apps.rentals.availability import Availability
 from apps.rentals.quotes import date_availability
+
+from . import setups
+from .conversation import alternative_catalog
 
 TOOL_NAMES = ("search", "package", "compatibility", "estimate")
 AUDIO_SEARCH_ALIASES = {
@@ -56,8 +65,23 @@ def matching_category(task, sector):
     return matches[0] if matches else None
 
 
-def catalog_search(arguments, *, include_pricing=False):
+def mentioned_models(catalog, task):
+    """Match entire public names and SKUs within prose, preserving query visibility."""
+    words = search_key(re.sub(r"[،؛.!؟?,:]", " ", task))
+    matches = Q()
+    for field in ("name_ar_key", "name_en_key", "sku_key"):
+        alias = f"mentioned_{field}"
+        catalog = catalog.alias(**{
+            alias: StrIndex(Value(f" {words} "), Concat(Value(" "), F(field), Value(" "))),
+        })
+        matches |= Q(**{f"{alias}__gt": 0}) & ~Q(**{field: ""})
+    return catalog.filter(matches)
+
+
+def catalog_search(arguments, *, include_pricing=False, excluded=()):
     allowed = {"query", "sector", "models", "alternate_query", "mentioned_in", "category_in"}
+    if include_pricing:
+        allowed.update(("alternative_to", "cheaper", "combine", "setup"))
     if set(arguments) - allowed:
         raise ValidationError("Unsupported search argument.")
     query = serializers.CharField(max_length=150, allow_blank=True).run_validation(
@@ -68,7 +92,10 @@ def catalog_search(arguments, *, include_pricing=False):
     filters = {"q": query}
     if "sector" in arguments:
         filters["sector"] = serializers.SlugField(max_length=80).run_validation(arguments["sector"])
-    catalog = model_details()
+    catalog = model_details().exclude(category__slug__in=excluded)
+    if "alternative_to" in arguments:
+        catalog = alternative_catalog(catalog, arguments["alternative_to"], arguments["cheaper"])
+        filters["ordering"] = "price"
     if "category_in" in arguments:
         task = serializers.CharField(max_length=600).run_validation(arguments["category_in"])
         category_id = matching_category(task, filters.get("sector"))
@@ -77,15 +104,7 @@ def catalog_search(arguments, *, include_pricing=False):
         catalog = catalog.filter(category_id=category_id)
     if "mentioned_in" in arguments:
         task = serializers.CharField(max_length=600).run_validation(arguments["mentioned_in"])
-        words = search_key(re.sub(r"[،؛.!؟?,:]", " ", task))
-        matches = Q()
-        for field in ("name_ar_key", "name_en_key", "sku_key"):
-            alias = f"mentioned_{field}"
-            catalog = catalog.alias(**{
-                alias: StrIndex(Value(f" {words} "), Concat(Value(" "), F(field), Value(" "))),
-            })
-            matches |= Q(**{f"{alias}__gt": 0}) & ~Q(**{field: ""})
-        catalog = catalog.filter(matches)
+        catalog = mentioned_models(catalog, task)
     if "models" in arguments:
         selected = serializers.ListField(
             child=serializers.SlugField(max_length=80), min_length=1, max_length=5,
@@ -96,9 +115,26 @@ def catalog_search(arguments, *, include_pricing=False):
     )
     if len(search_key(alternate).split()) > 8:
         raise ValidationError("Use at most eight alternate search terms.")
+    if "setup" in arguments:
+        if not isinstance(arguments["setup"], str) or arguments["setup"] not in setups.ROLES:
+            raise ValidationError("Unknown setup.")
+        filters["ordering"] = "price"
+        priced = catalog.filter(price_version__isnull=False)
+        return [
+            {"model": model.slug}
+            for role in setups.ROLES[arguments["setup"]]
+            for model in search_models(priced, {**filters, "category": role})[:1]
+        ]
     models = list(search_models(catalog, filters)[:5])
-    if not models and alternate and search_key(alternate) != search_key(query):
-        models = list(search_models(catalog, {**filters, "q": alternate})[:5])
+    primary = set(models)
+    if alternate and search_key(alternate) != search_key(query) and (
+        not models or arguments.get("combine")
+    ):
+        other = list(search_models(catalog, {**filters, "q": alternate})[:5])
+        if arguments.get("combine"):
+            models = list(dict.fromkeys(models[:3] + other[:2]))
+        else:
+            models = other
     if not models and search_key(query) in AUDIO_SEARCH_ALIASES:
         models = list(search_models(catalog, {**filters, "q": "speaker"})[:5])
     results = []
@@ -106,8 +142,11 @@ def catalog_search(arguments, *, include_pricing=False):
         result = {
             "model": model.slug,
             "names": model.names,
-            "specifications": model.public_specifications,
         }
+        if not include_pricing:
+            result["specifications"] = model.public_specifications
+        if arguments.get("combine"):
+            result["secondary"] = model not in primary
         if include_pricing:
             result["daily_minor"] = str(model.daily_minor) if model.price_version else None
             result["category"] = model.category.labels
@@ -187,6 +226,8 @@ def estimate(items, context):
                 "model": model.slug,
                 "quantity": quantity,
                 "names": model.names,
+                "card_image": card_image_snapshot(model.public_card_image),
+                "deposit_per_unit_minor": str(model.deposit_minor) if model.price_version else None,
                 "daily_minor": str(model.daily_minor) if model.price_version else None,
                 "rent_minor": str(line_rent) if line_rent is not None else None,
                 "deposit_minor": str(line_deposit) if line_deposit is not None else None,
@@ -234,6 +275,8 @@ def validate_selection(result, context):
         m.category.sector.slug != context["sector"] for m in models.values()
     ):
         raise ValidationError("The selection is outside the requested sector.")
+    if any(m.category.slug in context.get("excluded", ()) for m in models.values()):
+        raise ValidationError("Excluded category.")
     package_slug = context.get("package") or result.get("package")
     if package_slug:
         package = package_contents({"package": package_slug})
@@ -241,9 +284,18 @@ def validate_selection(result, context):
         allowed = {item["model"] for item in package["items"]}
         if not set(chosen).issubset(allowed):
             raise ValidationError("The package contains unsupported items.")
+        ratios = set()
         for item in package["items"]:
-            if item["essential"] and chosen[item["model"]] < item["quantity"]:
+            quantity = chosen[item["model"]]
+            if item["essential"] and not quantity:
                 raise ValidationError("An essential package component is missing.")
+            if quantity:
+                count, remainder = divmod(quantity, item["quantity"])
+                if remainder:
+                    raise ValidationError("Use whole packages.")
+                ratios.add(count)
+        if len(ratios) != 1:
+            raise ValidationError("Inconsistent package quantities.")
     return normalized
 
 
@@ -251,6 +303,10 @@ def run_tool(name, arguments, context, *, include_pricing=False):
     if not isinstance(arguments, dict):
         raise ValidationError("Tool arguments must be an object.")
     if name == "search":
+        if context.get("excluded"):
+            return catalog_search(
+                arguments, include_pricing=include_pricing, excluded=context["excluded"],
+            )
         return catalog_search(arguments, include_pricing=include_pricing)
     if name == "package":
         return package_contents(arguments)

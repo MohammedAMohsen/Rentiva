@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft, Check, ChevronRight, Globe2, MapPin, Monitor, Moon, Palette, Search, Sparkles, Sun, UserRound, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Globe2, LogIn, MapPin, MessageCircle, Monitor, Moon, Palette, Search, Sparkle, Sun, UserPlus, UserRound, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { flushSync } from 'react-dom'
 import { copy } from './copy'
@@ -9,6 +9,11 @@ import { themes, usePreferences } from './preferences'
 import type { Theme } from './preferences'
 import { CompareLink } from './discovery/selection'
 import { CartLink } from './rental/links'
+import { accountCopy } from './account/copy'
+import { useSession } from './account/session'
+import { useIdentityDetails, usePrivatePhoto, useProfile } from './account/api'
+import BlobImage from './account/BlobImage'
+import SignOutButton from './account/SignOutButton'
 
 export function Logo({ id }: { id?: string }) {
   const { locale } = usePreferences()
@@ -23,14 +28,27 @@ export function Logo({ id }: { id?: string }) {
 type PreferencePanel = 'main' | 'language' | 'appearance'
 const themeIcons = { system: Monitor, light: Sun, dark: Moon }
 
-function AccountPreferences() {
-  const { locale, theme, stillBanner, setLocale, setTheme, setStillBanner } = usePreferences()
+export function AccountPreferences() {
+  const { locale, theme, stillBanner, pending, failed, setLocale, setTheme, setStillBanner } = usePreferences()
   const t = copy[locale]
+  const a = accountCopy[locale]
+  const { status } = useSession()
+  const signedIn = !isPrototype && status === 'active'
+  const identity = useIdentityDetails(locale)
+  const profile = useProfile(locale)
+  const photo = usePrivatePhoto(signedIn ? profile.data?.avatar ?? null : null, locale)
+  const name = identity.data?.full_name.trim()
+  const initial = name?.match(/[\p{L}\p{N}]/u)?.[0]?.toLocaleUpperCase(locale)
+  const avatarFallback = initial ? <bdi>{initial}</bdi> : <UserRound size={18} strokeWidth={1.7} />
+  const { pathname } = useLocation()
+  const cart = pathname === '/cart' ? '?next=cart' : ''
   const [panel, setPanel] = useState<PreferencePanel | null>(null)
+  const accountTitle = signedIn ? name || a.account : t.accountMenu
+  const panelTitle = panel === 'language' ? t.languageName : panel === 'appearance' ? t.preferences : accountTitle
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const back = useRef<HTMLButtonElement>(null)
-  const first = useRef<HTMLButtonElement>(null)
+  const first = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
     if (panel === 'main') first.current?.focus()
@@ -66,6 +84,9 @@ function AccountPreferences() {
     { key: 'language' as const, Icon: Globe2, title: t.languageName, value: locale === 'ar' ? t.arabic : t.english },
     { key: 'appearance' as const, Icon: Palette, title: t.preferences, value: t[theme] },
   ]
+  const entries = isPrototype ? [] : status === 'active'
+    ? [{ to: '/account', Icon: UserRound, name: a.profile }]
+    : status === 'guest' ? [{ to: `/login${cart}`, Icon: LogIn, name: a.login }, { to: `/register${cart}`, Icon: UserPlus, name: a.register }] : []
 
   return (
     <div className="account-control" ref={root} onKeyDown={(event) => {
@@ -76,28 +97,46 @@ function AccountPreferences() {
     }} onBlur={(event) => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPanel(null)
     }}>
-      <button className="account-trigger" ref={trigger} type="button" aria-label={t.accountMenu}
+      <button className="header-tool header-tool-account" data-signed-in={signedIn || undefined} ref={trigger} type="button"
+        aria-label={signedIn ? [a.account, name, a.signedInLabel].filter(Boolean).join(' · ') : t.accountMenu}
+        title={signedIn ? name || a.account : t.headerAccount}
         aria-expanded={panel !== null} aria-controls={panel ? 'account-panel' : undefined}
         onClick={() => setPanel(panel ? null : 'main')}>
-        <UserRound size={22} strokeWidth={1.75} aria-hidden="true" />
+        {signedIn
+          ? <span className="header-tool-avatar" aria-hidden="true">
+            {photo.data ? <BlobImage blob={photo.data} alt="" fallback={avatarFallback} /> : avatarFallback}
+          </span>
+          : <UserRound className="header-tool-guest" size={25} strokeWidth={1.65} aria-hidden="true" />}
       </button>
       {panel && <section id="account-panel" className="account-panel" aria-labelledby="account-panel-heading">
         <div className="account-panel-title">
           {panel !== 'main' && <button type="button" ref={back} className="icon-button back-icon" aria-label={t.previous}
             onClick={() => setPanel('main')}><ArrowLeft size={19} aria-hidden="true" /></button>}
-          <h2 id="account-panel-heading">{panel === 'main' ? t.accountMenu : panel === 'language' ? t.languageName : t.preferences}</h2>
+          <h2 id="account-panel-heading"><bdi>{panelTitle}</bdi></h2>
           <button type="button" className="icon-button close-preferences" aria-label={t.close} onClick={close}>
             <X size={19} aria-hidden="true" />
           </button>
         </div>
+        {panel === 'main' && entries.map(({ to, Icon, name }, index) => (
+          <Link className="preference-row" key={to} to={to} ref={index === 0 ? (element) => { first.current = element } : undefined}
+            onClick={() => setPanel(null)}>
+            <span className="preference-icon"><Icon size={19} aria-hidden="true" /></span>
+            <span className="preference-label"><strong>{name}</strong></span>
+            <ChevronRight className="forward" size={17} aria-hidden="true" />
+          </Link>
+        ))}
         {panel === 'main' && preferences.map(({ key, Icon, title, value }, index) => (
-          <button className="preference-row" type="button" key={key} ref={index === 0 ? first : undefined} onClick={() => setPanel(key)}>
+          <button className="preference-row" type="button" key={key}
+            ref={index === 0 && entries.length === 0 ? (element) => { first.current = element } : undefined} onClick={() => setPanel(key)}>
             <span className="preference-icon"><Icon size={19} aria-hidden="true" /></span>
             <span className="preference-label"><strong>{title}</strong><small>{value}</small></span>
             <ChevronRight className="forward" size={17} aria-hidden="true" />
           </button>
         ))}
-        {panel === 'language' && <fieldset className="preference-options">
+        {panel === 'main' && signedIn && <div className="account-menu-footer">
+          <SignOutButton className="account-menu-exit" onSignedOut={() => setPanel(null)} />
+        </div>}
+        {panel === 'language' && <fieldset className="preference-options" disabled={pending}>
           <legend className="sr-only">{t.languageName}</legend>
           {(['ar', 'en'] as const).map((value) => <label className="preference-row" key={value}>
             <input type="radio" name="locale" value={value} checked={locale === value} onChange={() => setLocale(value)} />
@@ -105,7 +144,7 @@ function AccountPreferences() {
             {locale === value && <Check size={19} className="selection-check" aria-hidden="true" />}
           </label>)}
         </fieldset>}
-        {panel === 'appearance' && <fieldset className="preference-options">
+        {panel === 'appearance' && <fieldset className="preference-options" disabled={pending}>
           <legend className="sr-only">{t.preferences}</legend>
           {themes.map((value) => {
             const Icon = themeIcons[value]
@@ -117,6 +156,8 @@ function AccountPreferences() {
             </label>
           })}
         </fieldset>}
+        {panel !== 'main' && pending && <p className="preference-feedback" role="status">{t.loading}</p>}
+        {panel !== 'main' && failed && <p className="preference-feedback field-error" role="alert">{a.failed}</p>}
         {panel === 'appearance' && <label className="motion-preference">
           <input type="checkbox" checked={stillBanner} onChange={(event) => setStillBanner(event.target.checked)} />
           {t.stillBanner}
@@ -183,10 +224,13 @@ export function Header() {
       <div className="wrap header-inner">
         <Logo id="site-home-link" />
         <StoreSearch query={query} onSearch={search} />
-        <div className="header-tools">
-          {!isPrototype && <NavLink className="account-trigger header-assistant" to="/assistant"
-            aria-label={t.assistantName} title={t.assistantName}>
-            <Sparkles size={21} strokeWidth={1.75} aria-hidden="true" />
+        <div className="header-tools" role="group" aria-label={t.headerTools}>
+          {!isPrototype && <NavLink className="header-tool header-tool-assistant" to="/assistant"
+            aria-label={t.assistantName} title={t.headerAssistant}>
+            <span className="header-tool-message" aria-hidden="true">
+              <MessageCircle size={25} strokeWidth={1.65} />
+              <Sparkle size={12} strokeWidth={1.6} />
+            </span>
           </NavLink>}
           <CartLink />
           <AccountPreferences key={location.pathname} />

@@ -13,6 +13,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.utils.encoding import force_str
 from django.utils.http import urlsafe_base64_decode
+from django.utils.translation import get_language
 from djoser.serializers import (
     SendEmailResetSerializer,
     UidAndTokenSerializer,
@@ -79,6 +80,10 @@ class CustomUserCreateSerializer(UserCreatePasswordRetypeSerializer):
                 user.save(update_fields=["is_active"])
             request = self.context.get("request")
             if request:
+                language = get_language()
+                if language in {"ar", "en"}:
+                    user.profile.preferred_language = language
+                    user.profile.save(update_fields=["preferred_language"])
                 link_guest_cart(user, read_cart_cookie(request), allow_inactive=True)
         return user
 

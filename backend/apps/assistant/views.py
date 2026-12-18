@@ -1,13 +1,11 @@
 from django.db import DatabaseError
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.accounts.sessions import enforce_csrf
-
 from .accounting import AssistantError
-from .identity import apply_guest_cookie, resolve_guest_principal, resolve_principal
+from .identity import resolve_principal
 from .retention import end_session
 from .serializers import (
     SessionEndedSerializer,
@@ -19,7 +17,7 @@ from .services import fallback, suggest
 
 
 class SuggestionView(generics.GenericAPIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
     serializer_class = SuggestionRequestSerializer
     # PostgreSQL quotas remain available independently of cache/broker availability.
     throttle_classes = []
@@ -33,14 +31,11 @@ class SuggestionView(generics.GenericAPIView):
         }
     )
     def post(self, request, **kwargs):
-        if not request.user.is_authenticated:
-            enforce_csrf(request)
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        guest = resolve_guest_principal(request) if request.user.is_authenticated else None
         principal = resolve_principal(request)
         try:
-            data = suggest(principal, serializer.validated_data, guest=guest)
+            data = suggest(principal, serializer.validated_data)
             response = Response(SuggestionResponseSerializer(data).data)
         except AssistantError as error:
             data = fallback(str(error.detail["code"]))
@@ -49,19 +44,16 @@ class SuggestionView(generics.GenericAPIView):
             response = Response(data, status=error.status_code)
         except DatabaseError:
             response = Response(fallback("accounting_unavailable"), status=503)
-        apply_guest_cookie(response, principal)
         return response
 
 
 class SessionEndView(generics.GenericAPIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
     serializer_class = SessionEndSerializer
     throttle_classes = []
 
     @extend_schema(responses={200: SessionEndedSerializer})
     def post(self, request, **kwargs):
-        if not request.user.is_authenticated:
-            enforce_csrf(request)
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         principal = resolve_principal(request)

@@ -6,8 +6,11 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css'
 import './styles.css'
 import { App, initialRentalRoutes } from './App'
-import { prefetchPackageDetail } from './catalog/api'
+import { isPrototype, prefetchPackageDetail } from './catalog/api'
 import { readLocale, readTheme } from './preferences'
+import { startSession } from './account/session'
+
+if (!isPrototype) startSession()
 
 document.documentElement.lang = readLocale()
 document.documentElement.dir = readLocale() === 'ar' ? 'rtl' : 'ltr'

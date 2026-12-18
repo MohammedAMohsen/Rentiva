@@ -21,6 +21,7 @@ ExecStart=/srv/rentiva/app/backend/.venv/bin/gunicorn config.wsgi:application \
     --timeout 60 \
     --max-requests 1000 \
     --max-requests-jitter 100 \
+    --logger-class config.gunicorn_logging.AccountSafeLogger \
     --access-logfile - \
     --error-logfile -
 Restart=always

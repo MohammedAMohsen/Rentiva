@@ -10,6 +10,7 @@ from django.views.decorators.http import require_safe
 
 from apps.catalog.content_views import public_pages
 from apps.catalog.queries import published_models, published_packages
+from config.gunicorn_logging import MAIL_LINK_PREFIXES
 
 _cache = {"mtime": None, "html": None}
 _PUBLIC_PAGES = {
@@ -17,6 +18,10 @@ _PUBLIC_PAGES = {
 }
 _PUBLIC_DETAIL_PREFIXES = ("/equipment/", "/packages/", "/guides/", "/info/")
 _PUBLISHED_PATH = re.compile(r"/(equipment|guides|packages|info)/([A-Za-z0-9_-]{1,80})")
+_PRIVATE_SHELL = re.compile(
+    r"/(?:login|register|forgot-password|resend-activation|account(?:/[^/]+)?|cart|assistant"
+    r"|(?:activate|reset-password|confirm-email)/[^/]+/[^/]+)"
+)
 
 
 def _shell():
@@ -64,6 +69,14 @@ def app_shell(request):
     path = request.path_info.rstrip("/") or "/"
     public = _public_status(path)
     response = HttpResponse(html, status=404 if public is False else 200)
+    if _PRIVATE_SHELL.fullmatch(path):
+        response["Cache-Control"] = "private, no-store"
+    if path.startswith(MAIL_LINK_PREFIXES):
+        response["Referrer-Policy"] = "no-referrer"
+    elif settings.GOOGLE_CLIENT_ID:
+        # Client-side navigation carries the current document's policy into sign-in.
+        response["Cross-Origin-Opener-Policy"] = "same-origin-allow-popups"
+        response["Referrer-Policy"] = "strict-origin-when-cross-origin"
     query = set(request.GET)
     if path == "/equipment":
         query -= {"sector", "category"}

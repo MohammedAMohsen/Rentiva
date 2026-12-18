@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { BookOpen, CalendarDays, ChevronDown, CircleCheck, Clock3, Info, ShieldCheck } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleCheck, Clock3, Info } from 'lucide-react'
 import { NotFound } from '../App'
 import { copy } from '../copy'
 import { usePreferences } from '../preferences'
 import { CatalogError, dateParams, formatMoney, isPrototype, localText, queryString, useEquipment, useLastCheckedPrices, useSectors } from '../catalog/api'
 import type { DateRange, EquipmentDetail } from '../catalog/api'
-import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
+import { EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
 import PageMeta from '../PageMeta'
 import { CompareToggle } from '../discovery/selection'
-import { formatMinorMoney } from '../rental/api'
+import { equipmentQuantityInCart, formatMinorMoney, useCart } from '../rental/api'
 import { rentalCopy } from '../rental/copy'
 import { AssistantLink } from '../rental/links'
-import { AddToCart, UnitAmount } from '../rental/selection'
+import { UnitAmount } from '../rental/selection'
+import { RentalRates, RentalSelection } from '../rental/RentalSelection'
 import '../rental/rental.css'
 
 function Gallery({ item }: { item: EquipmentDetail }) {
@@ -38,6 +39,7 @@ function Details({ slug }: { slug: string }) {
   const { locale } = usePreferences()
   const t = copy[locale]
   const r = rentalCopy[locale]
+  const cart = useCart()
   const [params, setParams] = useSearchParams()
   const dates = dateParams(params)
   const state = useLocation().state as { catalogSearch?: string } | null
@@ -56,13 +58,18 @@ function Details({ slug }: { slug: string }) {
   const quantity = /^\d{1,5}$/.test(rawQuantity) && Number(rawQuantity) >= 1 && Number(rawQuantity) <= 10000 ? Number(rawQuantity) : 1
   const search = queryString({ ...dates, quantity: dates.start_date ? String(quantity) : undefined })
   const base = useEquipment(slug, '')
-  const [draft, setDraft] = useState({ search, dirty: false })
-  if (draft.search !== search) setDraft({ search, dirty: false })
-  const dirty = draft.search === search && draft.dirty
-  const dated = useEquipment(slug, search)
-  const checkedPrice = useLastCheckedPrices(locale, search && !dated.isPlaceholderData ? dated.data?.price : undefined)
+  const savedQuantity = equipmentQuantityInCart(cart.data, slug)
+  // Adding equipment uses one rental period for the whole cart, including its package components.
+  const totalQuantity = quantity + savedQuantity
+  const exceedsCheckLimit = Boolean(search) && totalQuantity > 10000
+  const canCheck = Boolean(search) && !exceedsCheckLimit && (isPrototype || Boolean(cart.data))
+  const availabilitySearch = search ? queryString({ ...dates, quantity: String(totalQuantity) }) : ''
+  const dated = useEquipment(slug, availabilitySearch, canCheck)
+  const checking = Boolean(search) && (dated.isFetching || (!isPrototype && cart.isPending && cart.online))
+  const checked = canCheck && !dated.isFetching && !dated.isError && !dated.isPlaceholderData ? dated.data : undefined
+  const checkedPrice = useLastCheckedPrices(locale, checked?.price)
   const sectors = useSectors()
-  const item = base.data ?? dated.data
+  const item = base.data ?? checked
   if (!item && base.error instanceof CatalogError && base.error.status === 404) return <NotFound />
   if (!item) return <div className="wrap inner-page"><FetchState error={base.error} retry={() => { void base.refetch() }} /></div>
 
@@ -74,16 +81,16 @@ function Details({ slug }: { slug: string }) {
   const description = localText(item.description, locale)
   const guide = localText(item.guide, locale).trim()
   const hasInformation = Boolean(description || guide || item.specifications.length || item.accessories.length)
-  const availability = dirty ? 'not_checked' : (search ? dated.data : item)?.availability
+  const availability = !search ? item.availability
+      : exceedsCheckLimit ? 'verification_unavailable' : checked?.availability
   const Icon = availability === 'available' ? CircleCheck : availability === 'not_checked' ? Clock3 : Info
-  const verified = dated.data?.verified_quantity
+  const verified = checked?.verified_quantity
   const texts = isPrototype ? t.sampleAvailability : t.availability
   const range = dates.start_date && dates.end_date ? { start_date: dates.start_date, end_date: dates.end_date } : undefined
   const days = range
     ? (Date.parse(range.end_date) - Date.parse(range.start_date)) / 86_400_000 + 1
     : 0
-  const verifiedPrice = range && !dirty && !dated.isFetching && !dated.isError && !dated.isPlaceholderData ? dated.data?.price : undefined
-  const ready = verifiedPrice && availability === 'available' && range
+  const verifiedPrice = checked?.price
   const number = new Intl.NumberFormat(locale)
   function estimatedAmount(field: 'daily_minor' | 'deposit_minor', multiplier: number) {
     const raw = verifiedPrice?.[field]
@@ -91,11 +98,11 @@ function Details({ slug }: { slug: string }) {
     return formatMinorMoney(String(BigInt(raw) * BigInt(multiplier)), verifiedPrice.currency, verifiedPrice.currency_exponent, locale)
   }
 
-  function check(range: DateRange, units = 1) {
-    setDraft({ search, dirty: false })
+  function selectPeriod(range?: DateRange, units = quantity) {
     const next = { ...range, quantity: String(units) }
-    if (queryString(next) === search) void dated.refetch()
-    else setParams(next, { state })
+    if (queryString(next) === `?${params.toString()}`) {
+      if (canCheck) void dated.refetch()
+    } else setParams(next, { state, replace: true })
   }
 
   return (
@@ -110,36 +117,29 @@ function Details({ slug }: { slug: string }) {
         </div>
         <div className="detail-gallery"><Gallery item={item} /></div>
         <div className="detail-rental">
-          <section className="rental-panel" aria-labelledby="detail-dates-heading">
-            <div className="detail-price"><span className="rate-label">{t.dailyRate}</span>{daily ? <bdi className="amount" dir="ltr">{daily}</bdi> : <span>{t.priceOnRequest}</span>}</div>
-            {deposit && <div className="deposit">
-              <ShieldCheck size={21} aria-hidden="true" /><div><div className="deposit-title"><strong>{t.deposit}</strong><bdi className="amount" dir="ltr">{deposit}</bdi></div><p>{t.depositText}</p></div>
-            </div>}
-            <div className="detail-availability">
-              <h2 id="detail-dates-heading"><CalendarDays size={21} aria-hidden="true" />{t.when}</h2>
-              <DateForm dates={dates} quantity={quantity} onSubmit={check} submitLabel={t.check} compact pending={!dirty && dated.isFetching}
-                onDirtyChange={(dirty) => setDraft({ search, dirty })} />
-              <div className="rental-status" aria-live="polite" aria-atomic="true">
-                {!dirty && dated.isFetching ? <p>{t.loading}</p> : !dirty && dated.isError ? (
-                  <p className="field-error">{dated.error instanceof CatalogError && dated.error.status === 400 ? t.dateLimit : t.loadError}</p>
-                ) : availability && (
-                  <p className={`availability availability-${availability}`}><Icon size={18} aria-hidden="true" />{texts[availability]}</p>
-                )}
-                {!dirty && days > 0 && (isPrototype || !verifiedPrice) && <p className="detail-help">{t.incl(days)}</p>}
-                {availability === 'unavailable' && typeof verified === 'number' && <p className="detail-help">{t.enough(verified)}</p>}
-              </div>
-              <p className="detail-help">{isPrototype ? t.previewNote : t.checkNote}</p>
-            </div>
-            {!isPrototype && <div className="detail-estimate">
-              {verifiedPrice && days > 0 && <dl className="rental-totals">
-                <div><dt>{r.days}</dt><dd><bdi>{number.format(days)}</bdi></dd></div>
-                <div><dt>{t.quantity}</dt><dd><bdi>{number.format(quantity)}</bdi></dd></div>
-                <div><dt>{r.rentalTotal}</dt><dd><UnitAmount amount={estimatedAmount('daily_minor', days * quantity)} /></dd></div>
-                <div><dt>{r.depositTotal}</dt><dd><UnitAmount amount={estimatedAmount('deposit_minor', quantity)} /></dd></div>
-              </dl>}
-              {ready ? <AddToCart key={search} lines={[{ model: item.slug, quantity }]} dates={range} label={r.add} />
-                : !verifiedPrice && <p className="detail-help">{r.checkFirst}</p>}
-            </div>}
+          <section className="rental-panel" aria-label={r.rentalDates}>
+            <RentalRates daily={daily} deposit={deposit} />
+            {!isPrototype && <RentalSelection line={{ model: item.slug, quantity }} dates={range}
+              key={item.slug} savedQuantity={savedQuantity} canAdd={Boolean(price)} savePeriodToCart
+              onQuantity={(units) => selectPeriod(range, units)} onDates={selectPeriod} status={(changed) => !changed && search && <>
+                <div className="rental-status" aria-live="polite" aria-atomic="true">
+                  {checking ? <p>{t.loading}</p> : canCheck && dated.isError ? (
+                    <p className="field-error">{dated.error instanceof CatalogError && dated.error.status === 400 ? t.dateLimit : t.loadError}</p>
+                  ) : availability && (
+                    <p className={`availability availability-${availability}`}><Icon size={18} aria-hidden="true" />
+                      {availability === 'unavailable' && savedQuantity > 0 ? r.additionalQuantityUnavailable : texts[availability]}
+                    </p>
+                  )}
+                  {availability === 'unavailable' && typeof verified === 'number' && <p className="detail-help">
+                    {savedQuantity > 0 ? r.additionalQuantityVerified(number.format(Math.max(0, verified - savedQuantity))) : t.enough(verified)}
+                  </p>}
+                </div>
+                {verifiedPrice && days > 0 && <dl className="rental-totals">
+                  <div><dt>{r.rentalTotal}</dt><dd><UnitAmount amount={estimatedAmount('daily_minor', days * quantity)} /></dd></div>
+                  <div><dt>{r.depositTotal}</dt><dd><UnitAmount amount={estimatedAmount('deposit_minor', quantity)} /></dd></div>
+                </dl>}
+              </>} />}
+            {isPrototype && <p className="detail-help">{t.previewNote}</p>}
           </section>
           <div className="detail-compare"><CompareToggle item={item} placement="detail" />
             <AssistantLink dates={dates} query={item.sku} sector={item.sector} />

@@ -7,18 +7,19 @@ real behaviour changes are the `if not DEBUG` and `if TESTING` blocks below.
 import os
 import sys
 from datetime import timedelta
+from email.utils import parseaddr
 from pathlib import Path
 
 from celery.schedules import crontab
 from corsheaders.defaults import default_headers
-from django.core.exceptions import ImproperlyConfigured
-from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.core.validators import validate_email
+from dotenv import dotenv_values, load_dotenv
 
 from config.storage import validate_media_roots
 
-load_dotenv()
-
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 def required_env(name):
@@ -68,6 +69,7 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = (*default_headers, 'x-file-reference')
 REFRESH_COOKIE_NAME = 'rentiva_refresh'
 GUEST_CART_COOKIE_NAME = 'rentiva_cart'
+ASSISTANT_GUEST_COOKIE_NAME = 'rentiva_assistant_guest'
 
 # Needs the scheme, unlike ALLOWED_HOSTS.
 CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS')
@@ -238,6 +240,13 @@ DATABASES = {
 }
 
 READY_TIMEOUT_SECONDS = 2
+ACCOUNTS_MAIL_PREVIEW = (
+    DEBUG
+    and TESTING
+    and env_bool('RENTIVA_ACCOUNTS_PREVIEW')
+    and DATABASES['default']['NAME'] == 'rentiva_accounts_preview'
+)
+ACCOUNTS_SMTP_PREVIEW = ACCOUNTS_MAIL_PREVIEW and env_bool('RENTIVA_ACCOUNTS_SMTP')
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -289,19 +298,33 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 # EMAIL_HOST keeps a default on purpose: unset, smtplib is handed None and
 # every send dies with the misleading "please run connect() first".
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
-EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
+email_config = os.environ
+if ACCOUNTS_SMTP_PREVIEW:
+    email_config = dotenv_values(BASE_DIR / '.env', interpolate=False)
+    if not email_config.get('EMAIL_HOST'):
+        raise ImproperlyConfigured("Account preview SMTP requires EMAIL_HOST in backend/.env.")
+    if bool(email_config.get('EMAIL_USER')) != bool(email_config.get('EMAIL_PASS')):
+        raise ImproperlyConfigured("Set EMAIL_USER and EMAIL_PASS together in backend/.env.")
+    sender = email_config.get('DEFAULT_FROM_EMAIL') or email_config.get('EMAIL_USER') or ''
+    try:
+        validate_email(parseaddr(sender)[1])
+    except ValidationError:
+        raise ImproperlyConfigured(
+            "Set DEFAULT_FROM_EMAIL in backend/.env when EMAIL_USER is not an email address."
+        ) from None
+EMAIL_HOST = email_config.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(email_config.get('EMAIL_PORT', 587))
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.getenv('EMAIL_USER')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_PASS')
+EMAIL_HOST_USER = email_config.get('EMAIL_USER')
+EMAIL_HOST_PASSWORD = email_config.get('EMAIL_PASS')
 EMAIL_TIMEOUT = 10
 # Its own variable: with a relay such as Resend the SMTP user is the word
 # "resend", while the sender must be an address on our own domain.
-DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL') or os.getenv('EMAIL_USER') or 'no-reply@localhost'
+DEFAULT_FROM_EMAIL = email_config.get('DEFAULT_FROM_EMAIL') or EMAIL_HOST_USER or 'no-reply@localhost'
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # Print mail instead of needing an SMTP account to read an activation link.
-if DEBUG and not EMAIL_HOST_USER:
+if DEBUG and not EMAIL_HOST_USER and not ACCOUNTS_SMTP_PREVIEW:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
@@ -628,7 +651,7 @@ if SENTRY_DSN and not DEBUG and not TESTING:
         before_send=scrub_assistant_event,
         event_scrubber=EventScrubber(
             denylist=[*DEFAULT_DENYLIST, REFRESH_COOKIE_NAME, GUEST_CART_COOKIE_NAME,
-                      'rentiva_assistant_guest',
+                      ASSISTANT_GUEST_COOKIE_NAME,
                       'x-file-reference',
                       'download_reference', 'reference', 'storage_key', 'source_key'],
             recursive=True,
@@ -654,9 +677,15 @@ if TESTING:
     # user per test.
     PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
 
-    CELERY_TASK_ALWAYS_EAGER = True
-    CELERY_TASK_EAGER_PROPAGATES = True
-    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    CELERY_TASK_ALWAYS_EAGER = not ACCOUNTS_MAIL_PREVIEW
+    CELERY_TASK_EAGER_PROPAGATES = not ACCOUNTS_MAIL_PREVIEW
+    if not ACCOUNTS_SMTP_PREVIEW:
+        EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    if ACCOUNTS_MAIL_PREVIEW:
+        if not ACCOUNTS_SMTP_PREVIEW:
+            EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+            EMAIL_FILE_PATH = BASE_DIR / '.storefront-preview' / 'accounts' / 'mail'
+        LOGGING['loggers']['django.server'] = {'level': 'ERROR'}
 
     # Quiet by default. TEST_LOG=ERROR shows the traceback behind a 500.
     LOGGING['root']['level'] = os.getenv('TEST_LOG', 'CRITICAL')

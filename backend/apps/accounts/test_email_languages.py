@@ -71,3 +71,21 @@ class AccountEmailLanguageTests(TestCase):
         tasks.send_password_changed_email(self.user.pk)
         self.assertEqual(mail.outbox[-1].subject, "Your password was changed")
         self.assertNotIn("http", mail.outbox[-1].body)
+
+    def test_signup_uses_the_visitor_language_for_the_first_activation(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(
+                "/api/v1/auth/users/",
+                {
+                    "email": "english-signup@example.com",
+                    "first_name": "Sample",
+                    "last_name": "Customer",
+                    "password": "sample-secure-password-345",
+                    "re_password": "sample-secure-password-345",
+                },
+                headers={"Accept-Language": "en"},
+            )
+        self.assertEqual(response.status_code, 201)
+        profile = Profile.objects.get(user__email="english-signup@example.com")
+        self.assertEqual(profile.preferred_language, "en")
+        self.assertEqual(mail.outbox[-1].subject, "Activate your account")

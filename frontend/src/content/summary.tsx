@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { ArrowUp, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { usePreferences } from '../preferences'
@@ -40,6 +41,27 @@ export function PublicFooterLinks() {
 
 export function BackToTop() {
   const t = contentCopy[usePreferences().locale]
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    function measure() {
+      const threshold = Math.min(400, window.innerHeight * .55)
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      setVisible(scrollable >= threshold && window.scrollY >= threshold)
+    }
+    const resize = new ResizeObserver(measure)
+    resize.observe(document.body)
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', measure, { passive: true })
+    measure()
+    return () => {
+      resize.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure)
+    }
+  }, [])
+
+  if (!visible) return null
 
   function scrollToTop() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -47,7 +69,7 @@ export function BackToTop() {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
   }
 
-  return <button className="footer-to-top" type="button" onClick={scrollToTop}>
-    <span>{t.backToTop}</span><ArrowUp size={17} aria-hidden="true" />
+  return <button className="back-to-top" type="button" aria-label={t.backToTop} title={t.backToTop} onClick={scrollToTop}>
+    <ArrowUp size={21} aria-hidden="true" />
   </button>
 }

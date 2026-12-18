@@ -16,40 +16,68 @@ the bounded public components of the requested package. The server calls
 output. Rentiva owns all catalog reads, price and availability checks, and
 explicit cart requests. The live contract is `assistant-catalog-v1` with
 `mode=groq`. Groq enforces the account's Free plan limits. One assistant turn
-uses up to two provider requests. Rentiva applies its visitor and session quotas
+uses up to two provider requests. Rentiva applies its account and session quotas
 outside the isolated Groq preview. The local preview skips the minute, day,
 session turn, and accumulated session token quotas. Execution deadlines and
 session ownership apply in both environments. A provider throttle uses the
 existing busy state. Testing uses synthetic rental briefs and data.
 
-The browser sends the newest message in `task` and up to four preceding user
-messages in `earlier_requests`, newest first. The combined limit is 600
-characters. Groq uses the history and the session's latest verified public
-selection for follow-ups. An explicit request for a different item takes
-priority. A search may try an alternate equipment name when the original query
-finds nothing. Rentiva greets the visitor before any search. Audio terms such as
-`صوت` or `نظام صوت` can fall back to a published speaker search.
-When Groq asks for the task again or its search finds no candidate, Rentiva can
-match a single published category directly from the current message, within the
-requested sector. This applies to ordinary equipment searches. If Groq cannot
-confirm a recommendation, `catalog_options` shows up to three verified catalog
-listings for review without a combined total or a cart suggestion. Each listing
-keeps its server-verified rate and date-dependent availability status.
-Django writes the recommendation summary from the validated items. Verified
-prices, availability, and compatibility come from Django. Open-ended jobs
-get a clarification or planning reply. When a clear request has no catalog
-match, the reply can still suggest how to refine the request.
-An explicit project pivot scopes the next turn to the new request and clears
-obsolete selection context. The browser preserves the transcript and limits
-history for the next request at the new project boundary. Groq may supply a
-short question about a missing project detail and up to three clickable
-`follow_ups`. Choosing one submits it as the next user message. The browser can
-pass the last clarification as `previous_question` for short answers. Django
-minimizes this field, uses it only within the current project, and omits it from
-stored session context. Rentiva guides common open-ended home, furniture and
-event projects before searching. Verified price and availability continue to
-come from Django. Explicit pickup, rental-policy and store-help questions use
-their published Rentiva pages directly.
+### Local conversation review, 2026-12-17
+
+The API remains `assistant-catalog-v1`. See the [web review and replay
+cases](../frontend/reports/assistant-preview.md). The accounts launcher uses the
+simulator by default. Add `--groq` after `--accounts` to use the live provider on
+8042 with the accounts preview data. The two previews keep separate databases.
+Never submit personal data to the external preview.
+
+A mounted chat sends `task` and at most four earlier successful user requests
+in reverse order (600 characters shared). It prioritizes recent corrections and
+keeps the project opener when space permits. A previous clarification can be
+sent as `previous_question`. The provider sees a redacted brief, recent validated
+model IDs/quantities, bounded vocabulary from up to 16 published categories,
+up to five public exact name/SKU references, and, if needed, a second turn
+with bounded published choices (names, daily minor rates, category, or kit
+components). It receives no guest/session or account identifiers. The 6,000
+byte transport bound trims optional vocabulary/history first. Redaction is
+not anonymization. No raw prompts or provider responses are logged by this
+flow. The Groq session retains validated model/quantity pairs and category
+exclusions, including across the owned execution lease, without persisting
+a transcript. Dates, budget, query and compatibility facts are resent by the
+UI. New tasks clear the old options, exclusions, history and selection. A
+failed send keeps an editable draft. Identity changes unmount the chat.
+
+Groq identifies intent, queries, units and exclusions. Its second response
+can select only IDs from the current candidate set. Neither round can supply
+display prose, prices, tools, cart writes or policy decisions. Django renders
+localized guidance and validates sector, publication, whole kit multiples,
+explicit compatibility facts, availability and costs. Explicit store questions
+use published page links. The application can refresh a selection without a
+second generation. Alternative search stays in the same category and cheaper
+search requires a strictly lower published daily rate. A missing price is
+not a zero rate. A related package is a separate review link. The amount
+shown for individual items never quotes that package.
+
+For open live music and interview projects, Django can resolve an unqualified
+title locally or use a structured Groq intent. A scoped search takes one priced
+published candidate per role in daily-rate order and applies the usual review
+checks. This is a starting selection, with no claim about coverage, accessory
+inclusion or venue suitability. A short venue or audience reply can reuse a
+validated selection. The pending question supplies conversational context only.
+An unambiguous ownership correction can narrow the selection by category.
+The session storage format is unchanged. Suggestions and session-end requests require an authenticated account.
+
+Use paired ISO dates and a clearly labelled total rental budget, or the
+rental details form. A single labelled pickup or return can amend an existing
+period. An ambiguous endpoint requires clarification. Changes extracted from
+the newest message take precedence over the preceding form snapshot and are
+shown in the next review. The client sends the resulting fields on subsequent
+turns. Read [the response additions](FRONTEND-CONTRACT.md#assistant-preview)
+before implementing another client. Relative dates, unstructured specification
+claims and conversions are not evidence of a verified fit.
+
+The preview changes do not enable production. Account terms, billing/retention,
+provider quality evaluation and the separate production gate below remain open.
+
 When quotas are enabled in a loopback storefront preview, the IP counter is scoped
 per browser to separate observers and smoke tests.
 The response identifies minute versus daily application limits in `limit_window`
@@ -138,7 +166,7 @@ POST `/api/v1/assistant/suggestions/` accepts a bounded task, optional search
 query/sector/package, language, paired dates, paired budget/currency and owned or
 required equipment specification facts. The caller resends the complete brief
 structured context on each turn. An owned `session_id` continues the local task
-budget; a session ID alone grants no access. Guest/account contexts never merge.
+budget; a session ID alone grants no access. The assistant requires an account for suggestions and session-end requests. Guest carts remain supported.
 
 Responses distinguish `suggested`, `clarification`, `no_fit`, `unavailable` and
 `fallback`, with machine codes, questions and limitations. `items` are review
@@ -170,8 +198,7 @@ monitoring strips assistant request data and exception values.
 
 Access expires at 30 idle minutes/two hours absolute, at most ten turns per task.
 End/logout/closure clears context immediately; closure unlinks identity from
-telemetry while retaining unlinked necessary budget aggregates. Guest cookies
-expire at 47 hours; guest/IP quota rows and ended session identifiers have a
+telemetry while retaining unlinked necessary budget aggregates. Legacy guest/IP quota rows and ended session identifiers have a
 47-hour cleanup threshold, and telemetry 29 days 23 hours. These give the
 10-minute sweep headroom below the approved 48-hour/30-day ceilings. Context
 expiry is checked on access; physical purge relies on the scheduled worker or

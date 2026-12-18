@@ -8,14 +8,18 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
 from apps.accounts.models import User
 from apps.catalog.models import PackageComponent
-from apps.catalog.queries import model_cards, published_models, published_packages
+from apps.catalog.queries import (
+    card_image_snapshot,
+    model_cards,
+    published_models,
+    published_packages,
+)
 
 from .models import Cart, CartLine, MergeIntent
 
@@ -112,16 +116,7 @@ def line_presentation(lines):
     models = {}
     rows = model_cards().filter(pk__in=model_ids).values_list("pk", "names", "public_card_image")
     for model_id, names, image in rows:
-        if image:
-            image = {
-                "position": image["position"],
-                "labels": image["labels"],
-                "url": reverse("catalog-image", kwargs={
-                    "version": settings.REST_FRAMEWORK["DEFAULT_VERSION"],
-                    "file_id": image["file_id"],
-                }),
-            }
-        models[model_id] = {"names": names, "card_image": image}
+        models[model_id] = {"names": names, "card_image": card_image_snapshot(image)}
     return components, models
 
 
@@ -143,12 +138,16 @@ def cart_snapshot(cart, lines=None, *, merge_page=1):
         snapshot["merge_count"] = page.paginator.count
         if page.has_next():
             snapshot["next_merge_page"] = page.next_page_number()
+        pending_lines = [(intent, list(intent.guest_cart.lines.all())) for intent in page]
+        guest_presentation = line_presentation(
+            [line for _, guest_lines in pending_lines for line in guest_lines]
+        ) if pending_lines else None
         snapshot["merges"] = [
             {
                 "id": intent.public_id,
-                "guest": cart_contents(intent.guest_cart, intent.guest_cart.lines.all()),
+                "guest": cart_contents(intent.guest_cart, guest_lines, guest_presentation),
             }
-            for intent in page
+            for intent, guest_lines in pending_lines
         ]
     return snapshot
 
@@ -273,6 +272,7 @@ def update_cart(
         else:
             token = token_urlsafe(32)
             cart = Cart(guest_digest=digest(token))
+    original_period = (cart.start_date, cart.end_date)
     if set_dates:
         cart.start_date, cart.end_date = start_date, end_date
     if cart.guest_digest:
@@ -280,7 +280,12 @@ def update_cart(
     cart.revision += 1
     cart.save()
     if lines is not None:
-        current = replace_lines(cart, normalized_lines(cart, resolve_lines(lines, current)))
+        from .quotes import cart_model_quantities, validate_cart_increases
+
+        previous_quantities = cart_model_quantities(current)
+        choices = normalized_lines(cart, resolve_lines(lines, current))
+        validate_cart_increases(cart, choices, previous_quantities, original_period)
+        current = replace_lines(cart, choices)
     return cart_snapshot(cart, current), cart, current, token if cart.guest_digest else ""
 
 

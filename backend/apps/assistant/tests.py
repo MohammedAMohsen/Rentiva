@@ -34,6 +34,13 @@ CONFIG = {
 }
 
 
+def plan(query="", **fields):
+    return {
+        "action": "search", "query": query, "alternate_query": "", "quantity": 0,
+        "alternate_quantity": 0, "exclude": [], "restore": [], "project_changed": False, **fields,
+    }
+
+
 @override_settings(
     ISOLATED_ASSISTANT=True,
     ASSISTANT_ACCOUNTING=CONFIG,
@@ -80,13 +87,18 @@ class AssistantAPITests(TestCase):
         self.assertEqual(other.status_code, 409)
         self.assertEqual(AssistantSession.objects.get().owner, self.owner)
 
-    def test_guest_session_cannot_be_reused_by_another_guest_or_account(self):
-        first, second = APIClient(), APIClient()
-        response = first.post(URL, self.body, format="json")
-        self.assertEqual(response.status_code, 200, response.data)
-        body = {**self.body, "session_id": response.data["session_id"]}
-        self.assertEqual(second.post(URL, body, format="json").status_code, 409)
-        self.assertEqual(self.client.post(URL, body, format="json").status_code, 409)
+    def test_guest_cannot_open_or_end_assistant_session(self):
+        guest = APIClient()
+        reply = guest.post(URL, self.body, format="json")
+        self.assertEqual(reply.status_code, 401)
+        self.assertFalse(AssistantSession.objects.exists())
+        signed_in = self.post()
+        end = guest.post(
+            "/api/v1/assistant/sessions/end/",
+            {"session_id": signed_in.data["session_id"]}, format="json",
+        )
+        self.assertEqual(end.status_code, 401)
+        self.assertTrue(AssistantSession.objects.get().active)
 
     @override_settings(ASSISTANT_LOOPBACK_PREVIEW=True)
     def test_loopback_preview_browsers_keep_separate_ip_buckets(self):
@@ -185,16 +197,16 @@ class AssistantAPITests(TestCase):
             submitted = json.loads(payload["messages"][1]["content"])
             self.assertEqual(submitted["brief"]["query"], "")
             catalog = submitted["catalog"]
-            result = {"query": self.model.sku, "question": "none"}
+            result = plan(self.model.sku)
             if catalog:
                 self.assertEqual(catalog[0]["model"], self.model.slug)
                 self.assertIn("daily_minor", catalog[0])
                 self.assertNotIn("specifications", catalog[0])
-                result = {
-                    "items": [{"model": self.model.slug, "quantity": 1}],
-                    "reply": "This camera is suitable for an interview.",
-                    "guidance": "The camera is in stock and guaranteed compatible.",
-                }
+                result = {"models": [self.model.slug]}
+                self.assertEqual(
+                    set(payload["response_format"]["json_schema"]["schema"]["properties"]),
+                    {"models"},
+                )
             return {
                 "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(result)}}],
                 "usage": {"prompt_tokens": 75, "completion_tokens": 15},
@@ -252,8 +264,7 @@ class AssistantAPITests(TestCase):
         ISOLATED_ASSISTANT=False, GROQ_ASSISTANT_ENABLED=True, GROQ_API_KEY="fixture",
     )
     def test_groq_clarification_uses_the_newest_message_and_handles_greetings(self):
-        greeting = "مرحبًا! كيف يمكنني مساعدتك في اختيار معدات للتأجير؟"
-        result = {"query": "", "question": "task", "reply": greeting}
+        result = plan(action="task")
         with patch("apps.assistant.groq.post_json", return_value={
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(result)}}],
             "usage": {"prompt_tokens": 80, "completion_tokens": 20},
@@ -265,7 +276,7 @@ class AssistantAPITests(TestCase):
             hello = self.post(task="مرحبا", language="ar", session_id=response.data["session_id"])
         self.assertEqual(response.status_code, 200, response.data)
         self.assertEqual(response.data["status"], "clarification")
-        self.assertEqual(response.data["reply"], greeting)
+        self.assertIn("شو حابب", response.data["reply"])
         self.assertFalse(response.data["items"])
         self.assertIn("مرحبًا", hello.data["reply"])
         outbound.assert_called_once()
@@ -279,6 +290,10 @@ class AssistantAPITests(TestCase):
     )
     def test_groq_home_project_guides_before_searching_and_advances_the_dialogue(self):
         EquipmentModel.objects.filter(pk=self.model.pk).update(
+            category=Category.objects.create(
+                sector=self.model.category.sector, slug="drills", label_key="drills",
+                labels={"ar": "مثقاب لاسلكي", "en": "drills"},
+            ),
             names={"ar": "مثقاب لاسلكي", "en": "Cordless drill"},
             name_ar_key="مثقاب لاسلكي", name_en_key="cordless drill",
         )
@@ -308,12 +323,7 @@ class AssistantAPITests(TestCase):
             self.assertEqual(data["brief"]["task"], task)
             self.assertIn("نوع الجدار", data["brief"]["previous_question"])
             self.assertNotIn("alex@example.invalid", data["brief"]["previous_question"])
-            choice = {"query": "مثقاب", "question": "none"} if not data["catalog"] else {
-                "items": [{"model": self.model.slug, "quantity": 1}],
-                "guidance": "المثقاب يساعدك على تجهيز ثقوب تثبيت حوامل الرف.",
-                "next_question": "ممّ صُنع الجدار؟",
-                "follow_ups": ["الجدار من الخرسانة", "الجدار من الجبس", "alex@example.invalid"],
-            }
+            choice = plan("مثقاب") if not data["catalog"] else {"models": [self.model.slug]}
             return {"choices": [{
                 "finish_reason": "stop", "message": {"content": json.dumps(choice)},
             }]}
@@ -335,13 +345,8 @@ class AssistantAPITests(TestCase):
     @override_settings(
         ISOLATED_ASSISTANT=False, GROQ_ASSISTANT_ENABLED=True, GROQ_API_KEY="fixture",
     )
-    def test_groq_empty_search_reports_missing_goal_as_clarification(self):
-        answers = [
-            {"query": "missing-catalog-item", "question": "none"},
-            {"items": [], "needs_details": True, "guidance": "Tell me how far you can carry it.",
-             "next_question": "Will you camp beside your car or hike in?",
-             "follow_ups": ["Camp beside my car", "Hike to the campsite", "alex@example.invalid"]},
-        ]
+    def test_groq_open_camping_plan_clarifies_before_search(self):
+        answers = [plan(action="camping")]
         with patch("apps.assistant.groq.post_json", side_effect=[{
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(answer)}}],
         } for answer in answers]):
@@ -350,7 +355,7 @@ class AssistantAPITests(TestCase):
         self.assertEqual(response.data["status"], "clarification")
         self.assertEqual(response.data["limitations"], [])
         self.assertEqual(
-            response.data["follow_ups"], ["Camp beside my car", "Hike to the campsite"],
+            response.data["follow_ups"], ["A tent for sleeping", "Camp lighting"],
         )
 
     @override_settings(
@@ -372,10 +377,10 @@ class AssistantAPITests(TestCase):
             name_ar_key="لوحة خاصة", name_en_key="unpublished panel",
         )
         answers = iter([
-            {"query": "unmatched lighting hardware", "question": "none"},
-            {"items": [], "guidance": "لا توجد معدات إضاءة متاحة حالياً"},
-            {"query": "", "question": "task", "reply": "ما نوع الإضاءة التي تحتاجها؟"},
-            {"items": [{"model": self.model.slug, "quantity": 1}]},
+            plan("unmatched lighting hardware"),
+            {"models": []},
+            plan(action="task"),
+            {"models": [self.model.slug]},
         ])
 
         def provider(name, key, payload, timeout):
@@ -417,10 +422,8 @@ class AssistantAPITests(TestCase):
     )
     def test_groq_new_project_drops_old_selections_and_anchors_the_follow_up(self):
         answers = [
-            {"query": self.model.sku, "question": "none"},
-            {"items": [{"model": self.model.slug, "quantity": 1}]},
-            {"query": "missing-catalog-item", "question": "none"},
-            {"items": [], "next_question": "هل تحتاج أداة للقص أم لتثبيت القطع؟"},
+            plan(self.model.sku), {"models": [self.model.slug]},
+            plan("missing-catalog-item"),
         ]
         briefs = []
 
@@ -449,20 +452,21 @@ class AssistantAPITests(TestCase):
         self.assertNotIn("previous_selection", briefs[2])
         self.assertEqual(briefs[2]["earlier_requests"], ["ترميم السرير"])
         self.assertEqual(no_fit.data["status"], "no_fit")
-        self.assertTrue(no_fit.data["next_question"].endswith("؟"))
+        self.assertEqual(no_fit.data["code"], "no_matching_items")
 
     @override_settings(
         ISOLATED_ASSISTANT=False, GROQ_ASSISTANT_ENABLED=True, GROQ_API_KEY="fixture",
     )
     def test_clear_woodcutting_operation_keeps_a_published_saw_candidate(self):
         EquipmentModel.objects.filter(pk=self.model.pk).update(
+            category=Category.objects.create(
+                sector=self.model.category.sector, slug="saws", label_key="saws",
+                labels={"ar": "منشار دائري", "en": "saws"},
+            ),
             names={"ar": "منشار دائري", "en": "Circular saw"},
             name_ar_key="منشار دائري", name_en_key="circular saw",
         )
-        outcomes = [
-            {"query": "", "question": "specifications", "reply": ""},
-            {"items": [], "next_question": "هل تحتاج إلى قص لوح كامل أم قطع صغيرة؟"},
-        ]
+        outcomes = [plan("منشار"), {"models": [self.model.slug]}]
         packets = [{
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(outcome)}}],
         } for outcome in outcomes]
@@ -487,13 +491,10 @@ class AssistantAPITests(TestCase):
     @override_settings(
         ISOLATED_ASSISTANT=False, GROQ_ASSISTANT_ENABLED=True, GROQ_API_KEY="fixture",
     )
-    def test_groq_finds_named_equipment_when_dates_are_requested_too_early(self):
+    def test_groq_finds_named_equipment_without_dates(self):
         self.body.pop("start_date")
         self.body.pop("end_date")
-        replies = [
-            {"question": "dates", "query": ""},
-            {"items": [{"model": self.model.slug, "quantity": 1}]},
-        ]
+        replies = [plan(self.model.names["en"]), {"models": [self.model.slug]}]
         with patch("apps.assistant.groq.post_json", side_effect=[{
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(reply)}}],
         } for reply in replies]):
@@ -521,7 +522,7 @@ class AssistantAPITests(TestCase):
             name_ar_key="سماعة فعاليات", name_en_key="pa speaker",
             names={"ar": "سماعة فعاليات", "en": "PA speaker"},
         )
-        choices = [{"query": "", "question": "dates", "reply": ""}, {"items": []}]
+        choices = [plan("نظام صوت"), {"models": [self.model.slug]}]
         replies = [{
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(choice)}}],
             "usage": {"prompt_tokens": 80, "completion_tokens": 20},
@@ -544,13 +545,9 @@ class AssistantAPITests(TestCase):
     )
     def test_groq_follow_up_resolves_to_the_owned_sessions_previous_selection(self):
         answers = [
-            {
-                "query": "missing-catalog-title", "alternate_query": self.model.sku,
-                "question": "none",
-            },
-            {"items": [{"model": self.model.slug, "quantity": 1}]},
-            {"query": "", "question": "task", "use_previous": True},
-            {"items": [{"model": self.model.slug, "quantity": 2}]},
+            plan("missing-catalog-title", alternate_query=self.model.sku),
+            {"models": [self.model.slug]},
+            plan(action="same", quantity=2),
         ]
         payloads = []
 
@@ -575,7 +572,7 @@ class AssistantAPITests(TestCase):
         self.assertEqual(payloads[2]["brief"]["previous_selection"], [
             {"model": self.model.slug, "quantity": 1},
         ])
-        self.assertEqual([row["model"] for row in payloads[3]["catalog"]], [self.model.slug])
+        self.assertEqual(len(payloads), 3)  # No second model call for a known selection.
 
     def test_quota_response_exposes_the_window_that_was_reached(self):
         now = timezone.now()
@@ -604,10 +601,11 @@ class AssistantAPITests(TestCase):
     )
     def test_groq_preview_keeps_the_same_conversation_past_the_usage_quotas(self):
         browser = APIClient()
+        browser.force_authenticate(self.owner)
         now = timezone.now()
         provider_reply = {
             "choices": [{"finish_reason": "stop", "message": {
-                "content": '{"query":"","question":"task","reply":"مرحبًا"}',
+                "content": json.dumps(plan(action="task")),
             }}],
             "usage": {"prompt_tokens": 80, "completion_tokens": 20},
         }
@@ -654,10 +652,6 @@ class AssistantAPITests(TestCase):
             with self.subTest(extra=extra):
                 self.assertEqual(self.post(**extra).status_code, 400)
         self.assertFalse(AssistantSession.objects.exists())
-
-    def test_guest_csrf_is_required(self):
-        response = APIClient(enforce_csrf_checks=True).post(URL, self.body, format="json")
-        self.assertEqual(response.status_code, 403)
 
     def test_tools_never_expose_private_domain_data(self):
         for name in ("wallet", "support", "sql", "http", "booking", "files"):
@@ -950,8 +944,6 @@ class AssistantAPITests(TestCase):
     def test_login_and_logout_clear_actual_browser_task_context(self):
         from django.conf import settings
 
-        from .identity import GUEST_COOKIE
-
         self.owner.set_password("StrongPass123")
         self.owner.save(update_fields=["password"])
         browser = APIClient(enforce_csrf_checks=True)
@@ -961,7 +953,7 @@ class AssistantAPITests(TestCase):
             return {"HTTP_X_CSRFTOKEN": browser.cookies[settings.CSRF_COOKIE_NAME].value}
 
         guest = browser.post(URL, self.body, format="json", **headers())
-        self.assertEqual(guest.status_code, 200, guest.data)
+        self.assertEqual(guest.status_code, 401, guest.data)
         login = browser.post(
             "/api/v1/auth/jwt/create/",
             {
@@ -972,8 +964,7 @@ class AssistantAPITests(TestCase):
             **headers(),
         )
         self.assertEqual(login.status_code, 200, login.data)
-        self.assertEqual(AssistantSession.objects.get(pk=guest.data["session_id"]).context, {})
-        self.assertEqual(login.cookies[GUEST_COOKIE]["max-age"], 0)
+        self.assertEqual(login.cookies[settings.ASSISTANT_GUEST_COOKIE_NAME]["max-age"], 0)
         browser.credentials(HTTP_AUTHORIZATION=f"Bearer {login.data['access']}")
         account = browser.post(URL, self.body, format="json")
         self.assertEqual(account.status_code, 200, account.data)

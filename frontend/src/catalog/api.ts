@@ -152,8 +152,8 @@ export const useFacet = (name: 'brands' | 'tags', enabled: boolean) =>
 export const useSpecifications = (category: Category | undefined, enabled: boolean) =>
   useTaxonomy<Specification>(`catalog/specifications/${queryString({ category: category?.slug })}`, enabled && Boolean(category))
 export const useCatalog = (filters: Filters) => useRead<Page<Equipment>>(`catalog/${queryString(filters)}`)
-export const useEquipment = (slug: string, search: string) =>
-  useRead<EquipmentDetail>(`catalog/${encodeURIComponent(slug)}/${search}`)
+export const useEquipment = (slug: string, search: string, enabled = true) =>
+  useRead<EquipmentDetail>(`catalog/${encodeURIComponent(slug)}/${search}`, enabled)
 export const useOperatingStatus = () => useRead<{ rentals_enabled: boolean }>('operating-status/')
 
 export function useLastCheckedPrices<T>(scope: string, checkedPrices: T | undefined) {

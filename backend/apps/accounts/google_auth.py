@@ -8,9 +8,11 @@ token their own Google app issued. email_verified is the second gate.
 
 from django.conf import settings
 from django.db import transaction
+from google.auth.exceptions import GoogleAuthError, TransportError
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 from rest_framework import serializers
+from rest_framework.exceptions import APIException
 
 from .models import User
 from .services import create_user_with_unique_username
@@ -18,6 +20,12 @@ from .services import create_user_with_unique_username
 # google-auth defaults this network call to 120 seconds — two minutes of a
 # gunicorn worker held on one sign-in.
 GOOGLE_CERTS_TIMEOUT = 10
+
+
+class GoogleVerificationUnavailable(APIException):
+    status_code = 503
+    default_detail = "Google sign-in is temporarily unavailable."
+    default_code = "google_verification_unavailable"
 
 
 class _TimeoutRequest(google_requests.Request):
@@ -37,14 +45,22 @@ def verify_google_token(token):
             _TimeoutRequest(),
             settings.GOOGLE_CLIENT_ID,
         )
-    except ValueError:
-        # Bad signature, expired, wrong audience — one answer for all of
-        # them; saying which would tell an attacker what to fix.
+    except TransportError:
+        raise GoogleVerificationUnavailable() from None
+    except (ValueError, GoogleAuthError):
+        # Use the same response for malformed tokens, bad signatures and rejected claims.
         raise serializers.ValidationError("Invalid or expired Google token.") from None
 
-    if not payload.get("email_verified"):
+    if payload.get("email_verified") is not True or not payload.get("email"):
         raise serializers.ValidationError("This Google email is not verified.")
 
+    # A third-party address can change owners after Google first verifies it.
+    # Only Gmail and Google Workspace establish current control of the address.
+    if not payload["email"].lower().endswith("@gmail.com") and not payload.get("hd"):
+        raise serializers.ValidationError({
+            "code": "google_email_not_authoritative",
+            "detail": "Use email sign-in to prove current control of this address.",
+        })
     return payload
 
 

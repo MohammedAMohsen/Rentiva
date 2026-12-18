@@ -37,13 +37,23 @@ function rentalEntryHints(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const connectedPreview = process.env.RENTIVA_STOREFRONT_PREVIEW === '1'
+  const preview = process.env.RENTIVA_STOREFRONT_PREVIEW
+  const connectedPreview = preview === '1' || preview === '8031' || preview === '8032'
+  const backendHost = preview === '8032' ? '127.0.0.2' : '127.0.0.1'
+  const backendPort = preview === '8032' ? 8032 : connectedPreview ? 8031 : 8000
+  // Match the storefront document policy so Google's popup fallback can deliver its credential.
+  const storefrontHeaders = { 'Cross-Origin-Opener-Policy': 'same-origin-allow-popups' }
   const catalogBackend = {
     // Keep the browser Host so Django can verify same-origin CSRF requests through Vite.
-    '/api': { target: connectedPreview ? 'http://127.0.0.1:8031' : 'http://127.0.0.1:8000' },
+    '/api': { target: `http://${backendHost}:${backendPort}` },
   }
 
   return {
+    define: {
+      'import.meta.env.VITE_RENTIVA_LOCAL_MAIL': JSON.stringify(
+        connectedPreview && process.env.RENTIVA_STOREFRONT_MAIL_DELIVERY !== 'smtp',
+      ),
+    },
     plugins: [react(), rentalEntryHints(), {
       name: 'prototype-robots',
       transformIndexHtml(html) {
@@ -51,7 +61,7 @@ export default defineConfig(({ mode }) => {
           ? html.replace('content="index, follow"', 'content="noindex, nofollow"') : html
       },
     }],
-    server: { proxy: catalogBackend },
-    preview: { proxy: mode === 'prototype' ? {} : catalogBackend },
+    server: { headers: storefrontHeaders, proxy: catalogBackend },
+    preview: { headers: storefrontHeaders, proxy: mode === 'prototype' ? {} : catalogBackend },
   }
 })

@@ -152,25 +152,6 @@
   background: var(--surface);
   font-size: .875rem;
 }
-.chat-application { display: grid; gap: 8px; }
-.chat-cart-selection > summary { cursor: pointer; }
-.chat-cart-selection > summary::-webkit-details-marker { display: none; }
-.chat-rental-form {
-  display: grid;
-  gap: 10px;
-  margin-block-start: 10px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--control-radius);
-  background: var(--surface-soft);
-}
-.chat-rental-form .date-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.chat-rental-form :is(.date-form-duration, .date-submit) { grid-column: 1 / -1; }
-.chat-rental-form .date-form-duration:empty { display: none; }
-.chat-rental-form .date-submit { justify-self: start; }
-.chat-rental-hours { margin: 0; font-size: .85rem; }
-.chat-rental-hours > div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-.chat-rental-hours dd { margin: 0; }
 .chat-pending { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .chat-pending span {
   inline-size: 8px;
@@ -188,35 +169,6 @@
   gap: 5px;
 }
 .assistant-surface-full .assistant-composer { padding-block-end: 0; }
-.assistant-composer-field {
-  display: flex;
-  align-items: end;
-  gap: 6px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 4px;
-  background: var(--surface-soft);
-  transition: border-color 150ms, background-color 150ms;
-}
-.assistant-composer-field:focus-within { background: var(--surface); }
-.assistant-composer-field textarea {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  min-block-size: 44px;
-  max-block-size: 115px;
-  field-sizing: content;
-  resize: none;
-  border: 0;
-  padding: 11px 9px;
-  font: inherit;
-  line-height: 22px;
-  text-align: start;
-  color: var(--ink);
-  background: transparent;
-}
-.assistant-composer-field textarea::placeholder { color: var(--muted); }
-.assistant-composer .chat-send { inline-size: 44px; min-block-size: 44px; flex: none; padding: 0; border-radius: 11px; }
-.assistant-composer .chat-send:disabled { background: var(--surface); color: var(--muted); opacity: 1; }
 .assistant-composer-meta { justify-content: space-between; font-size: .875rem; }
 .assistant-context { font-size: .9rem; }
 .assistant-context a { text-decoration: underline; text-underline-offset: 2px; }
@@ -258,7 +210,7 @@
 .assistant-dock .chat-starter:hover { border-color: var(--accent); }
 .assistant-dock .chat-avatar { inline-size: 27px; block-size: 27px; }
 .assistant-dock .chat-assistant { background: var(--surface); border-radius: 15px; padding: 8px 10px; }
-.assistant-dock .chat-assistant .rental-components li { background: var(--surface-soft); }
+.assistant-dock .chat-assistant .chat-equipment-card { background: var(--surface); }
 .assistant-dock .assistant-composer { padding-block-end: 7px; }
 .assistant-dock .assistant-composer-meta { font-size: .75rem; line-height: 1.35; }
 

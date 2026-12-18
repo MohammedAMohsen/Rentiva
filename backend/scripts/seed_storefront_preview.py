@@ -27,19 +27,22 @@ def labels(ar, en):
 def require_isolated_preview():
     root = settings.BASE_DIR / ".storefront-preview"
     db = connection.settings_dict
+    accounts = db["NAME"] == "rentiva_accounts_preview"
+    lab = root / "accounts" if accounts else root
     if (
         not settings.TESTING
         or not settings.DEBUG
-        or db["NAME"] != "rentiva_storefront_preview"
-        or Path(db["HOST"]) != root
-        or Path(settings.PRIVATE_MEDIA_ROOT) != root / "private"
+        or db["NAME"] not in {"rentiva_storefront_preview", "rentiva_accounts_preview"}
+        or Path(db["HOST"]) != lab
+        or Path(settings.PRIVATE_MEDIA_ROOT) != lab / "private"
     ):
         raise RuntimeError("Run this seed only through scripts/preview_storefront.sh.")
-    return root
+    return lab, accounts
 
 
-def preview_admin(root):
+def preview_admin(root, accounts):
     email = "rentiva-preview-admin@example.invalid"
+    address = "127.0.0.2:8032" if accounts else "127.0.0.1:8031"
     credentials = root / "admin-login.txt"
     if not credentials.exists():
         password = token_urlsafe(32)
@@ -48,7 +51,7 @@ def preview_admin(root):
         )
         with os.fdopen(descriptor, "w") as stream:
             stream.write(
-                f"URL: http://127.0.0.1:8031/admin/\nEmail: {email}\nPassword: {password}\n"
+                f"URL: http://{address}/admin/\nEmail: {email}\nPassword: {password}\n"
             )
     admin = User.objects.filter(email=email).first()
     if admin is None:
@@ -66,6 +69,23 @@ def preview_admin(root):
             *Permission.objects.filter(
                 content_type__app_label="catalog", codename__startswith="view_"
             )
+        )
+
+
+def preview_customer(root):
+    email = "rentiva-preview-customer@example.invalid"
+    credentials = root / "customer-login.txt"
+    if not credentials.exists():
+        descriptor = os.open(
+            credentials, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
+        )
+        with os.fdopen(descriptor, "w") as stream:
+            stream.write(f"Email: {email}\nPassword: {token_urlsafe(24)}\n")
+    if not User.objects.filter(email=email).exists():
+        password = credentials.read_text().split("Password: ", 1)[1].strip()
+        User.objects.create_user(
+            email=email, username="preview-customer", password=password,
+            first_name="ريم", last_name="نصار",
         )
 
 
@@ -231,8 +251,10 @@ def seed_catalog(actor):
     package.save(update_fields=["current_version"])
 
 
-preview_root = require_isolated_preview()
+preview_root, accounts_preview = require_isolated_preview()
 with transaction.atomic():
-    preview_admin(preview_root)
+    preview_admin(preview_root, accounts_preview)
+    if accounts_preview or settings.GROQ_ASSISTANT_ENABLED:
+        preview_customer(preview_root)
     seed_operating_version()
     seed_catalog(current_operating_version().created_by)

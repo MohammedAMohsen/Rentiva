@@ -10,7 +10,6 @@ from django.core import signing
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied
 
-GUEST_COOKIE = "rentiva_assistant_guest"
 GUEST_SALT = "rentiva.assistant.guest.v1"
 KEY_SALT = "rentiva.assistant.keys.v1"
 # Leave one sweep interval of headroom beneath the 48-hour key-retention ceiling.
@@ -54,7 +53,7 @@ def resolve_principal(request):
 
 
 def resolve_guest_principal(request):
-    cookie = request.COOKIES.get(GUEST_COOKIE)
+    cookie = request.COOKIES.get(settings.ASSISTANT_GUEST_COOKIE_NAME)
     try:
         identifier = str(UUID(signing.loads(cookie, salt=GUEST_SALT, max_age=COOKIE_AGE)))
     except (signing.BadSignature, TypeError, ValueError, AttributeError):
@@ -76,7 +75,7 @@ def guest_identity(request, identifier, cookie):
 def apply_guest_cookie(response, principal):
     if principal.kind == "guest" and principal.cookie_value:
         response.set_cookie(
-            GUEST_COOKIE,
+            settings.ASSISTANT_GUEST_COOKIE_NAME,
             principal.cookie_value,
             max_age=COOKIE_AGE,
             httponly=True,
@@ -87,4 +86,4 @@ def apply_guest_cookie(response, principal):
 
 
 def clear_guest_cookie(response):
-    response.delete_cookie(GUEST_COOKIE, path="/api/v1/", samesite="Strict")
+    response.delete_cookie(settings.ASSISTANT_GUEST_COOKIE_NAME, path="/api/v1/", samesite="Strict")

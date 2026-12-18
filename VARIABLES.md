@@ -19,6 +19,7 @@ Every example here is for an imaginary project called **Rentiva** on the domain
 | `DB_NAME` | `rentiva_db` | `rentiva_db` | The database name |
 | `DB_USER` | `rentiva` | your user locally · `rentiva` on the server | The PostgreSQL user |
 | `DB_PASSWORD` | `change-me` | empty locally · a strong one on the server | Local `peer auth` asks for no password |
+| `DB_HOST` | `localhost` in the example | empty for a local Unix socket · `localhost` for local TCP | An empty value lets PostgreSQL use its default Unix socket directory |
 | `FRONTEND_URL` | `localhost:5173` | `localhost:5173` locally · `rentiva.example.invalid` on the server | **No `http://`** — every mailed link is built from it |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1` | `rentiva.example.invalid,www.rentiva.example.invalid` | With `DEBUG=False` the project **refuses to start** if this is empty |
 
@@ -83,6 +84,7 @@ Usernames are internal in Rentiva. Product/system route names remain reserved; p
 | `SENTRY_ENVIRONMENT` | `production` or `staging` — to tell servers apart in the Sentry dashboard |
 | `SENTRY_TRACES_SAMPLE_RATE` | The fraction of requests recorded for timing. `1.0` until traffic is real, then lower it |
 | `EMAIL_HOST` / `EMAIL_USER` / `EMAIL_PASS` | Leave them empty locally: mail is printed to the terminal instead of sent |
+| `ACCOUNTS_PREVIEW_SMTP` | Defaults to `False`. Set it to `True` to enable SMTP for manual commands using `--settings=config.accounts_preview`. The preview launcher takes `--smtp`. |
 | `SERVE_SPA` | `True` only if a front end is served from the same domain |
 | `LOG_LEVEL` | `DEBUG` while chasing a problem, `INFO` otherwise |
 
@@ -238,7 +240,7 @@ with reopen/financial/documented holds. Actual channel dispatch belongs to11.
 |---|---|---|
 | `ISOLATED_NOTIFICATIONS` | `False` | Enables approved local domain-channel dispatch and reminders. Existing account security uses its configured backend and durable intents. |
 | `NOTIFICATION_FAKE_ROOT` | Empty | Private, disposable provider SQLite/0600 mailbox outside Git; requires the isolated switch. Never a public mail route. |
-| `NOTIFICATION_LOGO_URL` | `https://DOMAIN/static/brand/rentiva-logo-light.png` | HTTPS URL for the bundled 03A PNG, recolored under UX-BRAND-003 (2026-12-05). Transparent 2400×760; displayed at 160px. Hosting belongs to stage 07. |
+| `NOTIFICATION_LOGO_URL` | `https://DOMAIN/static/brand/rentiva-logo-light.png` | The default embeds the Rentiva wordmark as a 320×100 PNG with an opaque neutral background, displayed at 160×50. An explicit alternate HTTPS URL serves the custom asset. |
 
 Delivery: six attempts total after proven temporary non-acceptance; gaps
 60/300/900/3600/21600 seconds. Scanner every60 seconds, selections100; queue lease120

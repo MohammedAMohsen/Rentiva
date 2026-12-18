@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { ArrowRight, CalendarDays, Camera, Drill, ImageOff, MapPin, PackageSearch, Speaker, Tent } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { copy } from '../copy'
+import LoadingState from '../LoadingState'
 import { usePreferences } from '../preferences'
 import { CatalogError, formatMoney, isPrototype, localText, photoSource, queryString } from './api'
 import type { DateRange, Equipment, EquipmentImage, Sector } from './api'
@@ -98,19 +99,21 @@ export function EquipmentCard({ item, sector, dates, eager, catalogSearch, showA
 export function FetchState({ error, retry, children }: { error?: Error | null; retry?: () => void; children?: ReactNode }) {
   const { locale } = usePreferences()
   const t = copy[locale]
+  if (!error && children == null) return <LoadingState />
   return (
     <div className="fetch-state" role={error ? 'alert' : 'status'}>
-      {children ?? (error instanceof CatalogError && error.status === 400 ? t.invalidSearch : error ? t.loadError : t.loading)}
+      {children ?? (error instanceof CatalogError && error.status === 400 ? t.invalidSearch : t.loadError)}
       {error && retry && <button type="button" className="button button-secondary" onClick={retry}>{t.retry}</button>}
     </div>
   )
 }
 
-export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pending, disabled, onDirtyChange, showDuration, children }: {
+export function DateForm({ dates, quantity, onSubmit, submitLabel, secondarySubmit, compact, pending, disabled, onDirtyChange, showDuration, children }: {
   dates: Partial<DateRange>
   quantity?: number
   onSubmit: (dates: DateRange, quantity?: number) => void
   submitLabel: string
+  secondarySubmit?: boolean
   compact?: boolean
   pending?: boolean
   disabled?: boolean
@@ -158,7 +161,8 @@ export function DateForm({ dates, quantity, onSubmit, submitLabel, compact, pend
       )}
       {children}
       {showDuration && <p className="date-form-duration muted" role="status">{days > 0 ? t.incl(days) : ''}</p>}
-      <button className="button button-primary date-submit" disabled={disabled || pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
+      <button className={`button ${secondarySubmit ? 'button-secondary' : 'button-primary'} date-submit`}
+        disabled={disabled || pending} type="submit">{pending ? t.loading : submitLabel}<Forward /></button>
       {invalidOrder && <span className="field-error" role="alert">{t.orderDates}</span>}
     </form>
   )

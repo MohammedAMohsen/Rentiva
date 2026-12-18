@@ -3,16 +3,9 @@ import re
 from apps.catalog.validation import search_key
 
 PROJECT_PIVOT = re.compile(
-    r"(?:\b(?:بدل[ًا]?\s+من\s+ذلك|بدل\s+ذلك|بدل\s+هذا|مشروع\s+جديد)\s*[:،,]?\s*"
-    r"|(?:الآن|الان|حاليًا|حاليا|دلوقتي|هلق)\s+(?:أنا\s+)?"
-    r"(?:(?:بحاجة|بحاجه)\s+(?:إلى|الى)|أحتاج|احتاج|أريد|اريد|أبي|بدي)\s+"
-    r"|\b(?:instead[, ]+i\s+(?:need|want)|now\s+i\s+(?:need|want)|new\s+project\s*:?)\s+)",
-    re.IGNORECASE,
-)
-REFERENTIAL_GOAL = re.compile(
-    r"^(?:اثنتين|اثنين|الاثنتين|واحدة|مثله|مثلها|نفس|هذا|هذه|ذلك|تلك|the same|another one)\b"
-    r"|^\d",
-    re.IGNORECASE,
+    r"(?:^|[.!?؟،,]\s*)(?:let['’]s\s+|خلينا\s+)?"
+    r"(?:مشروع جديد|نغير المشروع|new project|switch to another project)\b\s*[:،,]?\s*"
+    r"|^كنت\s+.+?\s+(?:الآن|الان)\s+بحاجة\s+(?:إلى|الى)\s+", re.I,
 )
 GREETINGS = {
     "مرحبا", "اهلا", "اهلا وسهلا", "السلام عليكم", "صباح الخير", "مساء الخير",
@@ -62,44 +55,67 @@ MOUNT_SHELF = re.compile(
     r"|(?:(?:i want to|i need to) )?mount (?:a |the )?(?:wall )?shelf"
 )
 OPEN_EVENT = re.compile(
-    r"\b(?:حفل[هة]|فعالي[هة]|مناسب[هة])\b.*\b(?:ما قررت|لم احدد|ما حددت|مش عارف|كيف ابدا)\b"
-    r"|\b(?:party|event)\b.*\b(?:not sure|haven't decided|where to start)\b"
+    r"(?:(?:عندي|لدي) )?(?:حفل[هة]|فعالي[هة]|مناسب[هة])(?: صغير[هة])?[،, ]+"
+    r"(?:و?ما قررت|لم احدد|ما حددت|مش عارف|كيف ابدا)"
+    r"|(?:i have a |an? )?(?:party|event)[, ]+(?:not sure|haven't decided|where to start)"
 )
 
 
-def minimize_text(value, limit):
+PERIOD = re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?![\w-])")
+
+
+def minimize_text(value, limit, *, rental_fields=False):
     value = re.sub(r"https?://\S+|\b\S+@\S+\b", "[redacted]", value)
     value = re.sub(r"\beyJ[A-Za-z0-9_.-]+|\b[A-Za-z0-9_-]{32,}\b", "[redacted]", value)
-    value = re.sub(r"(?<!\w)\+?\d[\d ()-]{6,}\d(?!\w)", "[redacted]", value)
-    return " ".join(re.sub(r"<[^>]*>", " ", value).split())[:limit]
+    value = re.sub(r"<[^>]*>", " ", value)
+    if rental_fields:
+        # Delimit ISO dates only after removing links, addresses, tokens and markup.
+        value = PERIOD.sub(lambda m: f"[{m.group()}]", value)
+
+    def redact(match):
+        if rental_fields and PERIOD.fullmatch(match.group()):
+            return match.group()
+        return "[redacted]"
+
+    value = re.sub(r"(?<!\w)\+?\d[\d ()-]{6,}\d(?!\w)", redact, value)
+    return " ".join(value.split())[:limit]
 
 
 def latest_project(task):
     matches = list(PROJECT_PIVOT.finditer(task))
-    if not matches:
-        return None
-    goal = task[matches[-1].end():].strip()
-    if goal and not REFERENTIAL_GOAL.match(goal):
-        return goal
+    if matches:
+        return task[matches[-1].end():].strip() or task
     return None
 
 
 def start_new_project(context):
-    context.pop("previous_selection", None)
-    context.pop("earlier_requests", None)
-    context.pop("previous_question", None)
-    context["project_changed"] = True
+    for key in tuple(context):
+        if key not in ("task", "language", "categories", "rental_change", "mentioned_models"):
+            del context[key]
+    context.update(project_changed=True, owned=[], required_specs={}, query="")
+    context.update(context.get("rental_change", {}))
+
+
+def social_intent(text):
+    text = re.sub(r"[^\w ]+", " ", search_key(text))
+    text = " ".join(text.split())
+    if text in IDENTITY_QUESTIONS:
+        return "identity"
+    # A greeting alone can include a conversational lead-in. Keep mixed tasks intact.
+    lead = re.sub(r"^(?:(?:رد علي|بقولك|بقلك|قلت لك|يا زلمة|يا اخي) )+", "", text)
+    return "greeting" if lead in GREETINGS else None
 
 
 def direct_guide(context):
     task = search_key(context["task"]).strip(" .،!؟?")
     language = context["language"]
-    if task in GREETINGS:
-        reply = "مرحبًا! ما المشروع الذي تريد تجهيز معداته؟" if language == "ar" else (
+    social = social_intent(task)
+    if social == "greeting":
+        reply = "مرحبًا! أهلًا وسهلًا، كيف بقدر أساعدك؟" if language == "ar" else (
             "Hello! What project are you preparing equipment for?"
         )
         return "details_required", reply, False, []
-    if task in IDENTITY_QUESTIONS:
+    if social == "identity":
         reply = (
             "أنا مساعد Rentiva. احكِ لي ما الذي تريد إنجازه وسأساعدك في اختيار معدات للتأجير. "
             "يمكنني أيضًا مساعدتك في مراجعة الأجرة والتوافر بعد تحديد المعدّة."
@@ -109,7 +125,7 @@ def direct_guide(context):
         )
         return "details_required", reply, False, []
     for code, phrases in STORE_QUESTIONS.items():
-        if any(phrase in task for phrase in phrases):
+        if any(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", task) for phrase in phrases):
             return code, "", False, []
     broad_home = bool(HOME_PROJECT.fullmatch(task))
     previous_task = (context.get("earlier_requests") or [""])[0]
@@ -133,7 +149,7 @@ def direct_guide(context):
                 "something, repair furniture, or cut a piece of wood."
             )
             options = ["Mount a wall shelf", "Repair a piece of furniture", "Cut a piece of wood"]
-        return "details_required", reply, broad_home, options
+        return "details_required", reply, False, options
     if not context.get("package") and MOUNT_SHELF.fullmatch(task):
         if language == "ar":
             reply = "تمام، لتركيب الرف نبدأ بنوع الجدار لأن طريقة التثبيت تختلف. ممّ صُنع الجدار؟"
@@ -147,7 +163,7 @@ def direct_guide(context):
                 "I’m not sure what the wall is made of",
             ]
         return "details_required", reply, False, options
-    if not context.get("package") and OPEN_EVENT.search(task):
+    if not context.get("package") and OPEN_EVENT.fullmatch(task):
         if language == "ar":
             reply = (
                 "خلّينا نبدأ بما تحتاجه في الفعالية. "
@@ -159,7 +175,7 @@ def direct_guide(context):
                 "Which part of the event do you want to set up first: sound, lighting, or filming?"
             )
             options = ["Set up the sound", "Light the venue", "Film the event"]
-        return "details_required", reply, True, options
+        return "details_required", reply, False, options
     words = set(re.findall(r"\w+", task))
     if words & FURNITURE and words & REPAIR and not words & OPERATIONS:
         reply = (
@@ -172,7 +188,7 @@ def direct_guide(context):
             ["أريد قص قطع خشب", "أريد تثبيت الوصلات", "أريد صنفرة السطح"] if language == "ar"
             else ["Cut replacement pieces", "Fix loose joints", "Sand the surface"]
         )
-        return "details_required", reply, True, options
+        return "details_required", reply, False, options
     return None
 
 
@@ -191,7 +207,7 @@ def task_context(values, *, derive_query=True):
     earlier = []
     for text in values.get("earlier_requests", []):
         text = minimize_text(text, 600)
-        if not text:
+        if not text or (not derive_query and social_intent(text)):
             continue
         if not derive_query and (goal := latest_project(text)):
             earlier.append(goal)

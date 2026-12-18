@@ -1,43 +1,66 @@
-{# Wrapper for every email we send. Tables and inline styles, not flexbox: #}
-{# Outlook renders with Word's engine and ignores most modern CSS. #}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{ lang|default:'en' }}" dir="{{ dir|default:'ltr' }}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-<body style="margin:0;padding:0;background:#f5f6f8;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f6f8;padding:32px 12px;">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:10px;padding:32px;">
-
-        <tr><td style="font-size:18px;font-weight:600;color:#111827;padding-bottom:20px;">
-          {% if logo_url %}<img src="{{ logo_url }}" alt="Rentiva" width="160">{% else %}{{ site_name }}{% endif %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  {% if title %}<title>{{ title }}</title>{% endif %}
+  <style>
+    :root { color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .mail-canvas { background-color:#0c1423 !important; }
+      .mail-card { background-color:#151f30 !important; border-color:#344259 !important; }
+      .mail-title, .mail-brand { color:#f4f6fa !important; }
+      .mail-copy { color:#d9e2ef !important; }
+      .mail-notes { background-color:#1e2b3e !important; border-color:#384961 !important; color:#c1cde0 !important; }
+      .mail-link { color:#b8d2fb !important; }
+    }
+    @media (max-width:480px) {
+      .mail-gutter { padding:18px 10px !important; }
+      .mail-inset { padding-left:17px !important; padding-right:17px !important; }
+      .mail-title { font-size:22px !important; }
+    }
+  </style>
+</head>
+<body class="mail-canvas" style="margin:0;padding:0;background-color:#eef2f8;font-family:Tahoma,Arial,sans-serif;color:#19243b;">
+  <table class="mail-canvas" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eef2f8" style="background-color:#eef2f8;">
+    <tr><td class="mail-gutter" align="center" style="padding:32px 12px;">
+      <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+      <table class="mail-card" role="presentation" dir="{{ dir|default:'ltr' }}" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:560px;background-color:#ffffff;border:1px solid #d8e1ee;border-radius:18px;">
+        <tr><td class="mail-inset" align="{% if dir == 'rtl' %}right{% else %}left{% endif %}" style="padding:24px 28px 0;">
+          {% if logo_url %}
+          <img src="{{ logo_url }}" alt="Rentiva" width="160" height="50" style="display:block;width:160px;height:50px;border:0;border-radius:10px;background-color:#edf0f4;color:#19243b;font:700 19px/50px Tahoma,Arial,sans-serif;text-align:center;" />
+          {% else %}<span class="mail-brand" dir="auto" style="display:inline-block;padding:8px 0;color:#19243b;font-size:21px;font-weight:bold;">{{ site_name }}</span>{% endif %}
         </td></tr>
-
-        <tr><td style="font-size:15px;line-height:1.7;color:#374151;">
-          {% block content %}{% endblock %}
+        <tr><td class="mail-inset" align="{% if dir == 'rtl' %}right{% else %}left{% endif %}" style="padding:19px 28px 26px;">
+          {% if title %}
+          <h1 class="mail-title" style="margin:0 0 10px;font-size:25px;line-height:1.45;color:#19243b;{% if dir == 'rtl' %}border-right:3px solid #ff704c;padding-right:10px;{% else %}border-left:3px solid #ff704c;padding-left:10px;{% endif %}">{{ title }}</h1>
+          {% endif %}
+          <div class="mail-copy" style="font-size:16px;line-height:1.8;color:#40526d;overflow-wrap:anywhere;">{% block content %}{% endblock %}</div>
+          {% if link %}
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;">
+            <tr><td bgcolor="#ffa184" style="border-radius:9px;">
+              <a href="{{ link }}" style="display:inline-block;border:1px solid #ffa184;padding:12px 24px;border-radius:9px;color:#19243b;font-size:15px;line-height:1.5;font-weight:bold;text-decoration:none;">{{ button }}</a>
+            </td></tr>
+          </table>
+          {% endif %}
         </td></tr>
-
-        {% comment %}Security notices without an action have no button.{% endcomment %}
-        {% if link %}
-        <tr><td style="padding:28px 0 8px;">
-          <a href="{{ link }}" style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 26px;border-radius:7px;">
-            {{ button }}
-          </a>
+        <tr><td class="mail-inset" style="padding:0 28px 24px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr><td class="mail-notes" align="{% if dir == 'rtl' %}right{% else %}left{% endif %}" bgcolor="#f5f7fc" style="padding:13px 15px;background-color:#f5f7fc;border:1px solid #e4eaf3;border-radius:11px;color:#52627b;font-size:13px;line-height:1.65;">
+              {% block footer %}
+                {% if link %}
+                  <p style="margin:0;">{{ fallback }}</p>
+                  <p dir="ltr" align="left" style="margin:5px 0 8px;word-break:break-all;overflow-wrap:anywhere;"><a class="mail-link" href="{{ link }}" style="color:#324b73;text-decoration:underline;">{{ link }}</a></p>
+                {% endif %}
+                {% if notice %}<p style="margin:0;">{{ notice }}</p>{% endif %}
+              {% endblock %}
+            </td></tr>
+          </table>
         </td></tr>
-        {% endif %}
-
-        {# Some clients strip links, and some people copy rather than click. #}
-        <tr><td style="font-size:12px;line-height:1.6;color:#6b7280;padding-top:18px;border-top:1px solid #e5e7eb;">
-          {% block footer %}
-            {% if link %}
-              {{ fallback }}<br>
-              <span style="color:#374151;word-break:break-all;">{{ link }}</span>
-            {% else %}
-              {{ notice }}
-            {% endif %}
-          {% endblock %}
-        </td></tr>
-
       </table>
+      <!--[if mso]></td></tr></table><![endif]-->
     </td></tr>
   </table>
 </body>

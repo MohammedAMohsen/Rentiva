@@ -21,6 +21,7 @@ urlpatterns = [
     path("staff/reports/", ReportView.as_view(), name="staff-reports"),
     path("staff/reports/export/", ReportExportView.as_view(), name="staff-report-export"),
     path("google/", views.GoogleAuthAPIView.as_view(), name="google-auth"),
+    path("google/config/", views.GoogleSignInConfigView.as_view(), name="google-sign-in-config"),
     path("profile/me/", views.PrivateProfileView.as_view(), name="profile-me"),
     path("staff/team/", TeamListView.as_view(), name="staff-team"),
     path("staff/team/<int:user_id>/grants/", TeamGrantView.as_view(), name="staff-grants"),

@@ -4,6 +4,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
+from django.db.models import Count, Exists, OuterRef, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
@@ -19,7 +20,7 @@ from .availability import Availability, check_availability
 from .calendar import RentalCalendar, RentalSettingsUnavailable
 from .cart import CartConflict, find_cart, lock_cart_owner, normalized_lines, resolve_lines
 from .closures import validate_open_windows
-from .models import Cart, MergeIntent, Quote
+from .models import Allocation, Cart, MergeIntent, Quote, Unit
 
 
 class QuoteConflict(APIException):
@@ -78,6 +79,71 @@ def expand_lines(lines):
                     )
 
 
+def model_quantities(expanded):
+    quantities = Counter()
+    for _, model_id, _, quantity, _ in expanded:
+        quantities[model_id] += quantity
+    return quantities
+
+
+def cart_model_quantities(lines):
+    return model_quantities(expand_lines(lines))
+
+
+class CartCapacityError(APIException):
+    status_code = 400
+
+    def __init__(self, code, slugs):
+        self.default_code = code
+        super().__init__({
+            "detail": "Review the quantities for these items.",
+            "models": slugs,
+        })
+
+
+def validate_cart_increases(cart, choices, previous, original_period):
+    expanded = list(expand_lines(choices))
+    quantities = model_quantities(expanded)
+    increased = quantities - previous
+    if not increased:
+        return
+    period_changed = (cart.start_date, cart.end_date) != original_period
+    check = quantities.keys() if cart.start_date and period_changed else increased.keys()
+    slugs = {model_id: slug for _, model_id, slug, _, _ in expanded}
+    models = {model.pk: model for model in model_details().filter(pk__in=check)}
+    now = timezone.now()
+    overdue = Allocation.objects.filter(
+        unit_id=OuterRef("pk"), active=True, handed_over_at__isnull=False, due_at__lte=now,
+    )
+    eligible = Unit.objects.filter(model_id__in=check).filter(
+        Q(physical_state=Unit.State.READY)
+        | Q(physical_state=Unit.State.INSPECTION, available_after__gt=now)
+    ).filter(~Exists(overdue))
+    stock = dict(eligible.order_by().values("model_id").annotate(total=Count("pk"))
+                 .values_list("model_id", "total"))
+    blocked = [
+        slugs[pk] for pk in check if pk not in models or models[pk].price_version is None
+        or quantities[pk] > stock.get(pk, 0)
+    ]
+    if blocked:
+        raise CartCapacityError("cart_quantity_unavailable", blocked)
+    if cart.start_date:
+        version = current_operating_version()
+        if not version or "calendar" not in version.configuration:
+            raise RentalSettingsUnavailable()
+        _, _, _, statuses = date_availability(
+            version.configuration, [(models[pk], quantities[pk]) for pk in check],
+            cart.start_date, cart.end_date, now,
+        )
+        for state, code in (
+            ("verification_unavailable", "cart_verification_unavailable"),
+            ("unavailable", "cart_quantity_unavailable"),
+        ):
+            blocked = [slugs[pk] for pk, result in statuses.items() if result.status == state]
+            if blocked:
+                raise CartCapacityError(code, blocked)
+
+
 def price_cart(cart, lines, version, now):
     configuration = version.configuration if version else {}
     currency = configuration.get("currency")
@@ -87,9 +153,7 @@ def price_cart(cart, lines, version, now):
         raise ValidationError({"cart": "Select dates and at least one item."})
 
     expanded = list(expand_lines(lines))
-    quantities = Counter()
-    for _, model_id, _, quantity, _ in expanded:
-        quantities[model_id] += quantity
+    quantities = model_quantities(expanded)
     models = {model.pk: model for model in model_details().filter(pk__in=quantities)}
     eligible = [
         (model, quantities[model.pk])

@@ -259,9 +259,9 @@ def verify_cleanup(port, owner, day, check):
     from django.conf import settings
     from rest_framework_simplejwt.tokens import RefreshToken
 
-    from apps.assistant.identity import GUEST_COOKIE
     from apps.assistant.models import AssistantSession
 
+    guest_cookie = settings.ASSISTANT_GUEST_COOKIE_NAME
     client = client_for(port, owner)
     client.request("GET", "/api/v1/auth/csrf/")
     body = client.request("POST", SUGGEST, task(day))[1]
@@ -288,7 +288,7 @@ def verify_cleanup(port, owner, day, check):
     guest = Client(client.base_url)
     guest.request("GET", "/api/v1/auth/csrf/")
     old = guest.request("POST", SUGGEST, task(day))[1]
-    cookie = next(c.value for c in guest.cookies if c.name == GUEST_COOKIE)
+    cookie = next(c.value for c in guest.cookies if c.name == guest_cookie)
     guest.access = client.access
     guest.request("POST", SUGGEST, task(day))
     check(
@@ -300,7 +300,7 @@ def verify_cleanup(port, owner, day, check):
     late.request("GET", "/api/v1/auth/csrf/")
     csrf = next(c.value for c in late.cookies if c.name == "csrftoken")
     status = late.request(
-        "POST", SUGGEST, task(day), headers={"Cookie": f"csrftoken={csrf}; {GUEST_COOKIE}={cookie}"}
+        "POST", SUGGEST, task(day), headers={"Cookie": f"csrftoken={csrf}; {guest_cookie}={cookie}"}
     )[0]
     check("late logged-out guest cookie cannot restore context", status, 409)
 

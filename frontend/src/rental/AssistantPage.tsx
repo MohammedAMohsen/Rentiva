@@ -5,9 +5,12 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { dateParams, localText, queryString, useRead } from '../catalog/api'
 import { FetchState, Forward } from '../catalog/ui'
-import { useHeadquarters } from '../content/api'
+import { copy } from '../copy'
 import { usePreferences } from '../preferences'
-import { RentalError, rentalWrite } from './api'
+import { useHeadquarters } from '../content/api'
+import { sessionRequest } from '../account/session'
+import { jsonBody, useConnection } from '../requests'
+import { RentalError } from './api'
 import type { EquipmentPackage } from './api'
 import { AssistantOptions, budgetInMinorUnits, toFacts } from './AssistantOptions'
 import type { ChatOptions } from './AssistantOptions'
@@ -25,18 +28,21 @@ function validSlug(value: string | null) {
   return value && /^[A-Za-z0-9_-]{1,80}$/.test(value) ? value : undefined
 }
 
-function isLiveReply(value: unknown): value is Suggestion {
-  return Boolean(value && typeof value === 'object'
-    && 'mode' in value && (value.mode === 'groq' || value.mode === 'claude')
-    && 'contract' in value && value.contract === 'assistant-catalog-v1'
-    && 'items' in value && Array.isArray(value.items)
-    && 'questions' in value && Array.isArray(value.questions))
+function isSuggestion(value: unknown): value is Suggestion {
+  if (!value || typeof value !== 'object') return false
+  const reply = value as Partial<Suggestion>
+  const supported = (reply.mode === 'groq' || reply.mode === 'claude') && reply.contract === 'assistant-catalog-v1'
+    || reply.mode === 'local_fake' && reply.contract === 'assistant-local-v1'
+  return supported && Array.isArray(reply.items) && Array.isArray(reply.questions)
 }
 
 function earlierRequests(turns: Turn[], latest: string) {
   const earlier: string[] = []
   let remaining = taskLimit - Array.from(latest).length
-  for (const { text, review } of turns.slice(-4).reverse()) {
+  const project = turns.filter(({ review }) => review && review.suggestion.status !== 'fallback')
+  // Keep the original goal along with recent corrections within the shared bound.
+  const history = project.length > 4 ? [project[0], ...project.slice(-3)] : project
+  for (const { text, review } of history.reverse()) {
     if (remaining <= 0) break
     const bounded = Array.from(text).slice(0, remaining)
     earlier.push(bounded.join('').trim())
@@ -63,10 +69,12 @@ function readContext(search: string) {
 export default function Chat({ entrySearch, explicitContext, compact, visible, headerTools }: AssistantChatProps) {
   const { locale } = usePreferences()
   const t = rentalCopy[locale]
+  const sendLabel = copy[locale].assistantSend
   const [context, setContext] = useState(() => readContext(entrySearch))
   const [options, setOptions] = useState<ChatOptions>(context.options)
   const [optionsOpen, setOptionsOpen] = useState(false)
   const [draft, setDraft] = useState('')
+  const online = useConnection()
   const [turns, setTurns] = useState<Turn[]>([])
   const [contextStart, setContextStart] = useState(0)
   const [session, setSession] = useState<string>()
@@ -80,8 +88,8 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
   const focusComposerNext = useRef(false)
   const turnId = useRef(0)
   const { sector, packageSlug } = context
-  const hq = useHeadquarters(visible)
   const pack = useRead<EquipmentPackage>(`catalog/packages/${encodeURIComponent(packageSlug ?? '')}/`, visible && Boolean(packageSlug))
+  const hq = useHeadquarters(visible)
   const currency = hq.data?.currency
   if (entrySearch !== context.search && !busy && (explicitContext || (!turns.length && !draft && options === context.options))) {
     const next = readContext(entrySearch)
@@ -91,11 +99,12 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
     setContextStart(turns.length)
   }
   const { query, start, end, budget, owned, required } = options
-  const optionKey = JSON.stringify([options, locale, budget.trim() ? currency?.code : undefined])
+  const keyFor = (value: ChatOptions) => JSON.stringify([value, locale, value.budget.trim() ? currency?.code : undefined])
+  const optionKey = keyFor(options)
   const dates = start && end && end >= start ? { start_date: start, end_date: end } : undefined
   const browse = `/equipment${queryString({ ...dates, q: query.trim(), sector })}`
   const packageVersion = pack.data?.current_version
-  const disabled = Boolean(busy || (packageSlug && !packageVersion))
+  const disabled = Boolean(!online || busy || (packageSlug && !packageVersion))
   const showOptions = !compact && optionsOpen
   const hasChat = Boolean(turns.length || draft || session)
 
@@ -154,7 +163,7 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
     if (fromComposer) setDraft('')
     else focusComposerNext.current = true
     const activeTurns = turns.slice(contextStart)
-    const previous = activeTurns.at(-1)?.review?.suggestion
+    const previous = activeTurns.slice().reverse().find(({ review }) => review && review.suggestion.status !== 'fallback')?.review?.suggestion
     const previousQuestion = previous?.next_question
       || (previous?.code === 'details_required' && /[?؟]$/.test(previous.reply ?? '') ? previous.reply : undefined)
     const body = {
@@ -165,19 +174,54 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
       ...(budgetMinor === undefined ? {} : { budget_minor: budgetMinor, currency: currency?.code }),
       owned: owned.length ? [{ specifications: ownedFacts }] : [], required_specs: requiredFacts, language: locale,
     }
+    function restore(result?: Suggestion) {
+      setDraft((current) => current || text)
+      const expired = result && ['assistant_session_expired', 'session_ended'].includes(result.code)
+      if (expired || result?.project_changed) {
+        if (expired) setSession(undefined)
+        setContextStart(turns.length + 1)
+        const fresh = { ...readContext(''), search: entrySearch }
+        setContext(fresh)
+        setOptions(fresh.options)
+      }
+    }
+    const signal = AbortSignal.timeout(25_000)
     try {
-      const suggestion = await rentalWrite<Suggestion>('assistant/suggestions/', 'POST', body, locale)
-      if (!isLiveReply(suggestion)) {
+      const suggestion = await sessionRequest<Suggestion>('assistant/suggestions/', locale, { ...jsonBody('POST', body), signal })
+      if (!isSuggestion(suggestion)) {
+        restore()
         finishTurn(id, { error: 'assistantUnavailable' })
         return
       }
       if (suggestion.session_id) setSession(suggestion.session_id)
-      finishTurn(id, { review: { suggestion, brief: optionKey, dates, packageVersion } })
+      if (suggestion.status === 'fallback') {
+        restore(suggestion)
+        finishTurn(id, { review: { suggestion, brief: optionKey, dates, packageVersion } })
+        return
+      }
+      let next = options
+      if (suggestion.project_changed) {
+        const fresh = { ...readContext(''), search: entrySearch }
+        setContext(fresh)
+        next = fresh.options
+        setContextStart(turns.length)
+      }
+      const details = suggestion.rental_details
+      if (details?.start_date && details.end_date) {
+        next = { ...next, start: details.start_date, end: details.end_date }
+      }
+      if (details?.budget_text) next = { ...next, budget: details.budget_text }
+      setOptions(next)
+      const period = next.start && next.end ? { start_date: next.start, end_date: next.end } : undefined
+      finishTurn(id, { review: { suggestion, brief: keyFor(next), dates: period,
+        packageVersion: suggestion.project_changed ? undefined : packageVersion } })
     } catch (error) {
-      if (error instanceof RentalError && isLiveReply(error.body)) {
+      if (error instanceof RentalError && isSuggestion(error.body)) {
+        restore(error.body)
         finishTurn(id, { review: { suggestion: error.body, brief: optionKey, dates, packageVersion } })
       } else {
-        finishTurn(id, { error: error instanceof RentalError && error.status === 400 ? 'assistantInvalid' : 'assistantUnavailable' })
+        restore()
+        finishTurn(id, { error: signal.aborted ? 'waitExpired' : error instanceof RentalError && error.status === 400 ? 'assistantInvalid' : 'assistantUnavailable' })
       }
     } finally {
       setBusy(undefined)
@@ -189,7 +233,7 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
     setMessage(undefined)
     setBusy('ending')
     try {
-      if (session) await rentalWrite('assistant/sessions/end/', 'POST', { session_id: session }, locale)
+      if (session) await sessionRequest('assistant/sessions/end/', locale, { ...jsonBody('POST', { session_id: session }), signal: AbortSignal.timeout(25_000) })
       setSession(undefined)
       setTurns([])
       setContextStart(0)
@@ -258,7 +302,7 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
               <span className="chat-avatar"><Sparkles size={16} aria-hidden="true" /></span>
               <div className="chat-message chat-assistant">
                 <span className="sr-only">{t.assistantTitle}</span>
-                {turn.review ? <AssistantReply review={turn.review} currency={currency} hours={hq.data?.hours} packageSlug={packageSlug}
+                {turn.review ? <AssistantReply review={turn.review} currency={currency} packageSlug={packageSlug}
                   latest={index >= contextStart && index === turns.length - 1} busy={Boolean(busy)} currentOptions={turn.review.brief === optionKey}
                   onFollowUp={(text) => { void send(text, false) }} />
                   : turn.error ? <p>{t[turn.error]}</p> : <p className="chat-pending"><span aria-hidden="true" />{t.suggesting}</p>}
@@ -276,20 +320,21 @@ export default function Chat({ entrySearch, explicitContext, compact, visible, h
         {pack.isError && packageSlug && <FetchState error={pack.error} retry={() => { void pack.refetch() }} />}
         <div className="assistant-composer-field field-shell">
           <textarea aria-label={t.chatMessage} aria-describedby="assistant-composer-note" ref={composer} maxLength={taskLimit}
-            rows={1} dir={draft ? 'auto' : undefined} placeholder={turns.length ? t.chatFollowUp : t.taskPlaceholder} value={draft}
+            readOnly={busy === 'ending'} rows={1} dir={draft ? 'auto' : undefined} placeholder={turns.length ? t.chatFollowUp : t.taskPlaceholder} value={draft}
             onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault()
                 if (!disabled && draft.trim()) event.currentTarget.form?.requestSubmit()
               }
             }} />
-          <button type="submit" className="button button-primary chat-send" aria-label={t.chatSend} title={t.chatSend}
+          <button type="submit" className="button button-primary chat-send" aria-label={sendLabel} title={sendLabel}
             disabled={disabled || !draft.trim()}><ArrowUp size={19} aria-hidden="true" /></button>
         </div>
         <div className="assistant-composer-meta">
           <p id="assistant-composer-note" className="muted">{compact ? t.compactPrivacyNote : t.doNotShare}</p>
           {!compact && <Link className="text-link" to={browse}>{t.searchInstead}<Forward /></Link>}
         </div>
+        {!online && <p role="status" className="field-error">{t.offlineChat}</p>}
         {message && !showOptions && <div className="assistant-composer-error">
           <p role="alert" className="field-error">{t[message]}</p>
           {compact && optionsOpen && message !== 'endFailed' && <Link className="text-link" to="/assistant">

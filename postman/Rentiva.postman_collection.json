@@ -378,6 +378,15 @@
           ]
         },
         {
+          "name": "04a Google Sign-In configuration",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "noauth"},
+            "url": "{{base_url}}/api/v1/google/config/",
+            "description": "Returns the public Web Client ID as client_id. A null value keeps the Google button hidden."
+          }
+        },
+        {
           "name": "05 Own private profile",
           "request": {
             "method": "GET",
@@ -4015,7 +4024,7 @@
             "method": "GET",
             "header": [],
             "url": "{{base_url}}/api/v1/cart/",
-            "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Top-level equipment lines and package components include card_image when the catalog has a published image, otherwise null.",
+            "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Equipment lines and package components in both carts include card_image when the catalog has a published image, otherwise null.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -4034,7 +4043,7 @@
                 "method": "GET",
                 "header": [],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Top-level equipment lines and package components include card_image when the catalog has a published image, otherwise null.",
+                "description": "Owner. Copy revision, lines[0].id, merges[0].id and merges[0].guest.lines[0].id to the variables. Equipment lines and package components in both carts include card_image when the catalog has a published image, otherwise null.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -20256,7 +20265,7 @@
     },
     {
       "name": "Slice 12 — Local assistant review and explicit cart application",
-      "description": "Locally contract-tested deterministic fake. No provider, live key, paid use or external trial. Copy session_id from request02; guest CSRF/cookie variables from request12. Quotas persist when a task ends. Use future dates in the approved isolated calendar.",
+      "description": "Locally contract-tested deterministic fake. No provider, live key, paid use or external trial. Copy session_id from request02; guest CSRF/cookie variables from request12. Quotas persist when a task ends. Use future dates in the approved isolated calendar. These examples exercise the simulator. The separate synthetic Groq preview can additionally return rental_details (ISO dates, budget_minor, currency, normalized budget_text) and related_package (slug, labels) for review. Resend the applied structured fields, clear them on project_changed and never apply non-suggested results.",
       "item": [
         {
           "name": "01 Direct search remains available",
@@ -20959,7 +20968,7 @@
           ]
         },
         {
-          "name": "11 Guest mutation requires CSRF",
+          "name": "11 Assistant requires an account",
           "request": {
             "method": "POST",
             "header": [
@@ -21009,15 +21018,15 @@
                   }
                 }
               },
-              "status": "403",
-              "code": 403,
+              "status": "401",
+              "code": 401,
               "header": [
                 {
                   "key": "Content-Type",
                   "value": "application/json"
                 }
               ],
-              "body": "{}"
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
             }
           ]
         },
@@ -21057,7 +21066,7 @@
           ]
         },
         {
-          "name": "13 Guest suggestion with independent cookie",
+          "name": "13 Guest cookies do not grant assistant access",
           "request": {
             "method": "POST",
             "header": [
@@ -21123,15 +21132,15 @@
                   }
                 }
               },
-              "status": "200",
-              "code": 200,
+              "status": "401",
+              "code": 401,
               "header": [
                 {
                   "key": "Content-Type",
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"mode\": \"local_fake\",\n  \"status\": \"suggested\"\n}"
+              "body": "{\n  \"code\": \"not_authenticated\"\n}"
             }
           ]
         },

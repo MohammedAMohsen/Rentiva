@@ -1,7 +1,6 @@
 from datetime import datetime
 
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
 from django.db import connection, transaction
 from django.utils import timezone, translation
 from django.utils.crypto import salted_hmac
@@ -16,6 +15,7 @@ from apps.accounts.emails import (
 )
 from apps.accounts.models import User
 
+from .branding import BrandedEmail
 from .models import Delivery, Event, Notification, SecurityMessage
 
 
@@ -91,7 +91,7 @@ def render_security_message(delivery, language):
             text, html = email_change_requested_message(user, security.new_email)
         else:
             text, html = password_changed_message(user)
-    message = EmailMultiAlternatives(
+    message = BrandedEmail(
         subject, text, settings.DEFAULT_FROM_EMAIL, [security.recipient]
     )
     message.attach_alternative(html, "text/html")

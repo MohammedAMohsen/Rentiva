@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from apps.rentals.cart_serializers import CartImageSerializer
+
 
 def validate_specifications(values):
     if len(values) > 8:
@@ -74,6 +76,8 @@ class SuggestionRequestSerializer(serializers.Serializer):
 
 
 class SuggestedItemSerializer(serializers.Serializer):
+    card_image = CartImageSerializer(allow_null=True, required=False)
+    deposit_per_unit_minor = serializers.CharField(allow_null=True, required=False)
     model = serializers.CharField()
     quantity = serializers.IntegerField()
     names = serializers.JSONField()
@@ -86,7 +90,22 @@ class SuggestedItemSerializer(serializers.Serializer):
     reason = serializers.CharField()
 
 
+class RentalDetailsSerializer(serializers.Serializer):
+    budget_text = serializers.CharField(required=False)
+    start_date = serializers.DateField(required=False)
+    end_date = serializers.DateField(required=False)
+    budget_minor = serializers.IntegerField(required=False)
+    currency = serializers.CharField(required=False)
+
+
+class RelatedPackageSerializer(serializers.Serializer):
+    slug = serializers.SlugField()
+    labels = serializers.DictField(child=serializers.CharField())
+
+
 class SuggestionResponseSerializer(serializers.Serializer):
+    related_package = RelatedPackageSerializer(required=False)
+    rental_details = RentalDetailsSerializer(required=False)
     contract = serializers.CharField()
     mode = serializers.CharField()
     session_id = serializers.UUIDField(allow_null=True)

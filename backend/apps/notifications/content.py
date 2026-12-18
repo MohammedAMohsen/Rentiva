@@ -1,13 +1,13 @@
 import hashlib
 
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils import translation
 from django.utils.translation import gettext, gettext_noop
 
 from apps.accounts.emails import language_for
 
+from .branding import BrandedEmail, email_logo_url
 from .models import Reminder
 from .reminders import reminder_schedule
 
@@ -84,11 +84,12 @@ def render_message(delivery):
             ),
             "lang": language,
             "dir": "rtl" if language == "ar" else "ltr",
-            "logo_url": settings.NOTIFICATION_LOGO_URL,
+            "logo_url": email_logo_url(),
+            "title": subject,
         }
         text = render_to_string("notifications/message.txt", context)
         html = render_to_string("notifications/message.html", context)
-    message = EmailMultiAlternatives(subject, text, settings.DEFAULT_FROM_EMAIL, [user.email])
+    message = BrandedEmail(subject, text, settings.DEFAULT_FROM_EMAIL, [user.email])
     message.attach_alternative(html, "text/html")
     message.extra_headers["Message-ID"] = f"<{delivery.logical_key}@notifications.rentiva.invalid>"
     return message, language

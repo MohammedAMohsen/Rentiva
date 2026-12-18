@@ -24,7 +24,6 @@ paths:
       security:
       - bearerAuth: []
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -52,7 +51,6 @@ paths:
       security:
       - bearerAuth: []
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -2371,6 +2369,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/BrowserAccessToken'
           description: A JWT pair for the signed-in account.
+  /api/v1/google/config/:
+    get:
+      operationId: google_config_retrieve
+      tags:
+      - google
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoogleSignInConfig'
+          description: ''
   /api/v1/guides/{slug}/:
     get:
       operationId: guides_retrieve
@@ -8265,6 +8277,14 @@ components:
           minLength: 1
       required:
       - token
+    GoogleSignInConfig:
+      type: object
+      properties:
+        client_id:
+          type: string
+          nullable: true
+      required:
+      - client_id
     GrantsEnum:
       enum:
       - team.manage
@@ -11470,6 +11490,19 @@ components:
       - count
       - currency
       - state
+    RelatedPackage:
+      type: object
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - labels
+      - slug
     RelationEnum:
       enum:
       - rentable
@@ -11485,6 +11518,21 @@ components:
           type: string
       required:
       - access
+    RentalDetails:
+      type: object
+      properties:
+        budget_text:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        budget_minor:
+          type: integer
+        currency:
+          type: string
     ReportPage:
       type: object
       properties:
@@ -12742,6 +12790,13 @@ components:
     SuggestedItem:
       type: object
       properties:
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/CartImage'
+          nullable: true
+        deposit_per_unit_minor:
+          type: string
+          nullable: true
         model:
           type: string
         quantity:
@@ -12851,6 +12906,10 @@ components:
     SuggestionResponse:
       type: object
       properties:
+        related_package:
+          $ref: '#/components/schemas/RelatedPackage'
+        rental_details:
+          $ref: '#/components/schemas/RentalDetails'
         contract:
           type: string
         mode:
@@ -12871,7 +12930,6 @@ components:
           type: array
           items:
             type: string
-            minLength: 1
             maxLength: 80
           maxItems: 3
         project_changed:

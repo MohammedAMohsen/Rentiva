@@ -1,6 +1,7 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
@@ -8,7 +9,12 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
 from .accounting import AssistantError, begin_turn, finish_turn, reserve_round
-from .identity import GUEST_COOKIE, apply_guest_cookie, resolve_guest_principal, resolve_principal
+from .identity import (
+    apply_guest_cookie,
+    clear_guest_cookie,
+    resolve_guest_principal,
+    resolve_principal,
+)
 from .models import AccountingLock, AssistantSession, AssistantTurn, DailyBudget, QuotaBucket
 from .retention import clear_account, clear_guest, end_session, expire_and_purge
 from .test_accounting import FIXTURE_ACCOUNTING, account_principal, guest_principal
@@ -30,18 +36,35 @@ class PrivacyTests(TestCase):
     def test_signed_guest_cookie_is_isolated_from_cart_and_tampering_rotates_identity(self):
         request = self.request(REMOTE_ADDR="192.0.2.1")
         first = resolve_principal(request)
-        request.COOKIES[GUEST_COOKIE] = first.cookie_value
+        cookie_name = settings.ASSISTANT_GUEST_COOKIE_NAME
+        request.COOKIES[cookie_name] = first.cookie_value
         request.COOKIES["rentiva_guest_cart"] = "different-cart"
         self.assertEqual(resolve_principal(request).key, first.key)
-        request.COOKIES[GUEST_COOKIE] += "tamper"
+        request.COOKIES[cookie_name] += "tamper"
         self.assertNotEqual(resolve_principal(request).key, first.key)
         response = Response()
         apply_guest_cookie(response, first)
-        cookie = response.cookies[GUEST_COOKIE]
+        cookie = response.cookies[cookie_name]
         self.assertTrue(cookie["httponly"])
         self.assertEqual(cookie["samesite"], "Strict")
         self.assertEqual(cookie["path"], "/api/v1/")
         self.assertEqual(int(cookie["max-age"]), 169200)
+
+    def test_named_guest_cookie_ignores_and_preserves_other_storefront_cookie(self):
+        request = self.request(REMOTE_ADDR="192.0.2.1")
+        first = resolve_principal(request)
+        request.COOKIES[settings.ASSISTANT_GUEST_COOKIE_NAME] = first.cookie_value
+        preview_cookie = "test_other_storefront_assistant"
+        with override_settings(ASSISTANT_GUEST_COOKIE_NAME=preview_cookie):
+            self.assertIsNone(resolve_guest_principal(request))
+            response = Response()
+            apply_guest_cookie(response, first)
+            self.assertEqual(list(response.cookies), [preview_cookie])
+            request.COOKIES[preview_cookie] = response.cookies[preview_cookie].value
+            self.assertEqual(resolve_guest_principal(request).key, first.key)
+            clear_guest_cookie(response)
+            self.assertEqual(list(response.cookies), [preview_cookie])
+            self.assertEqual(response.cookies[preview_cookie]["max-age"], 0)
 
     def test_spoofed_forwarded_headers_are_ignored_and_ip_never_stored(self):
         request = self.request(
@@ -64,7 +87,7 @@ class PrivacyTests(TestCase):
         request = self.request(REMOTE_ADDR="192.0.2.1")
         self.assertIsNone(resolve_guest_principal(request))
         first = resolve_principal(request)
-        request.COOKIES[GUEST_COOKIE] = first.cookie_value
+        request.COOKIES[settings.ASSISTANT_GUEST_COOKIE_NAME] = first.cookie_value
         tomorrow = timezone.now() + timedelta(days=1)
         with patch("apps.assistant.identity.timezone.now", return_value=tomorrow):
             second = resolve_principal(request)

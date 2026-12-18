@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarDays, ChevronDown, PackageOpen, RefreshCw, ShoppingCart, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -14,6 +14,9 @@ import type { CartLine, CartPricing } from './api'
 import { rentalCopy } from './copy'
 import { AssistantLink } from './links'
 import { CartEditMessage, DateSpan, UnitAmount } from './selection'
+import { CartMergeReview } from './CartMerge'
+import { accountCopy } from '../account/copy'
+import { restoreSession, useSession } from '../account/session'
 import './rental.css'
 import './cart.css'
 
@@ -32,8 +35,8 @@ function LinePricing({ item, pricing }: { item: CartPricing['items'][number]; pr
   </div>
 }
 
-function CartLineEditor({ line, pricing, locked, dates, onSave, onRemove }: {
-  line: CartLine; pricing?: CartPricing; locked: boolean; dates: Partial<DateRange>
+function CartLineEditor({ line, pricing, locked, dates, error, onSave, onRemove }: {
+  line: CartLine; pricing?: CartPricing; locked: boolean; dates: Partial<DateRange>; error?: Error | null
   onSave: (quantity: number, excludedOptional?: string[]) => void; onRemove: () => void
 }) {
   const { locale } = usePreferences()
@@ -42,6 +45,7 @@ function CartLineEditor({ line, pricing, locked, dates, onSave, onRemove }: {
   const number = new Intl.NumberFormat(locale)
   const [quantity, setQuantity] = useState(String(line.quantity))
   const [excluded, setExcluded] = useState(line.excluded_optional)
+  const errorId = useId()
   const d = discoveryCopy[locale]
   const label = (line.labels && localText(line.labels, locale)) || line.model || line.package
   const changed = Number(quantity) !== line.quantity || JSON.stringify(excluded) !== JSON.stringify(line.excluded_optional)
@@ -69,10 +73,12 @@ function CartLineEditor({ line, pricing, locked, dates, onSave, onRemove }: {
         <div className="cart-line-actions">
           <label className="cart-quantity"><span>{g.quantity}</span>
             <span className="date-field field-shell"><input aria-label={`${g.quantity} ${label}`} type="number" min="1" max="2147483647" step="1" required
+              aria-describedby={error ? errorId : undefined}
               disabled={locked} value={quantity} onChange={(event) => setQuantity(event.target.value)} /></span>
           </label>
           {changed && <button className="button button-secondary" type="submit" disabled={locked}>{t.saveLine}</button>}
         </div>
+        {error && <CartEditMessage error={error} packageChanged={Boolean(line.package)} lineErrorId={errorId} />}
         {line.components.length > 0 && <details className="cart-package">
           <summary>{t.packageContents}<ChevronDown size={16} aria-hidden="true" /></summary>
           <ul className="cart-package-parts">
@@ -105,11 +111,14 @@ export default function CartPage() {
   const { locale } = usePreferences()
   const t = rentalCopy[locale]
   const g = copy[locale]
+  const a = accountCopy[locale]
+  const { status } = useSession()
   const read = useCart()
   const edit = useCartEdit()
   const heading = useRef<HTMLHeadingElement>(null)
   const dateToggle = useRef<HTMLButtonElement>(null)
   const [editingDates, setEditingDates] = useState(false)
+  const [editedLineId, setEditedLineId] = useState<string>()
   const cart = read.data
   const dates = cartDates(cart)
   const preview = cart?.preview
@@ -118,9 +127,12 @@ export default function CartPage() {
   const complete = pricing?.items.every((item) => item.rent_minor !== undefined && item.deposit_minor !== undefined)
   const number = new Intl.NumberFormat(locale)
   const locked = read.busy || read.isError
+  const lineError = edit.error && cart?.lines.some(({ id }) => id === editedLineId) ? edit.error : undefined
 
   function changeDates(dates: DateRange | { start_date: null; end_date: null }) {
-    if (cart && !locked) edit.mutate({ ...cartRevision(cart), ...dates }, {
+    if (!cart || locked) return
+    setEditedLineId(undefined)
+    edit.mutate({ ...cartRevision(cart), ...dates }, {
       onSuccess: (updated) => {
         if (updated.preview && 'code' in updated.preview) return
         setEditingDates(false)
@@ -139,22 +151,23 @@ export default function CartPage() {
       </Link>}
     </header>
     <div className="cart-feedback">
-      {edit.error && <CartEditMessage error={edit.error} />}
-      <p role="status">{read.busy || (read.isFetching && cart) ? t.checking : edit.isSuccess ? t.updated : ''}</p>
+      {edit.error && !lineError && <CartEditMessage error={edit.error} />}
+      <p role="status">{read.busy || (read.isFetching && cart) ? t.checking
+        : edit.isSuccess && previewProblem !== 'invalid_rental_dates' ? t.updated : ''}</p>
     </div>
-    {read.isPending && <FetchState />}
-    {read.isError && <FetchState error={read.error} retry={() => { void read.refetch() }} />}
-    {cart && cart.lines.length === 0 && <section className="rental-surface rental-empty">
-      <span className="cart-period-icon"><ShoppingCart size={23} aria-hidden="true" /></span>
-      <h2>{t.cartEmptyTitle}</h2>
-      <p className="muted">{t.empty}</p>
+    {!read.online ? <FetchState error={new Error(a.failed)} />
+      : status === 'unavailable' ? <FetchState error={new Error(a.failed)} retry={() => { void restoreSession() }} />
+      : read.isPending && <FetchState />}
+    {cart && status === 'active' && <CartMergeReview cart={cart} locked={locked} />}
+    {cart && status === 'guest' && cart.lines.length > 0 && <section className="cart-signin rental-surface">
+      <div><h2>{a.cartGuestTitle}</h2><p className="muted">{a.cartGuestIntro}</p></div>
       <div className="rental-actions">
-        <Link className="button button-primary" to={`/equipment${queryString(dates)}`}>{g.browse}</Link>
-        <Link className="button button-secondary" to={`/packages${queryString(dates)}`}><PackageOpen size={18} aria-hidden="true" />{t.packages}</Link>
-        <AssistantLink dates={dates} />
+        <Link className="button button-primary" to="/login?next=cart">{a.login}</Link>
+        <Link className="button button-secondary" to="/register?next=cart">{a.register}</Link>
       </div>
     </section>}
-    {cart && cart.lines.length > 0 && <>
+    {read.online && read.isError && <FetchState error={read.error} retry={() => { void read.refetch() }} />}
+    {cart && (cart.lines.length > 0 || dates.start_date || editingDates) &&
       <section className="cart-period" aria-labelledby="cart-dates">
         <div className="cart-period-head">
           <span className="cart-period-icon"><CalendarDays size={21} aria-hidden="true" /></span>
@@ -177,6 +190,18 @@ export default function CartPage() {
         </div>
         {previewProblem === 'invalid_rental_dates' && <p role="status" className="cart-period-error field-error">{t.invalidPeriod}</p>}
       </section>
+    }
+    {cart && cart.lines.length === 0 && !cart.merge_count && <section className="rental-surface rental-empty">
+      <span className="cart-period-icon"><ShoppingCart size={23} aria-hidden="true" /></span>
+      <h2>{t.cartEmptyTitle}</h2>
+      <p className="muted">{t.empty}</p>
+      <div className="rental-actions">
+        <Link className="button button-primary" to={`/equipment${queryString(dates)}`}>{g.browse}</Link>
+        <Link className="button button-secondary" to={`/packages${queryString(dates)}`}><PackageOpen size={18} aria-hidden="true" />{t.packages}</Link>
+        <AssistantLink dates={dates} />
+      </div>
+    </section>}
+    {cart && cart.lines.length > 0 && <>
       <div className="rental-body cart-layout">
         <section className="cart-items" aria-labelledby="cart-items-heading">
           <div className="cart-items-title">
@@ -187,15 +212,19 @@ export default function CartPage() {
           </div>
           <ul className="cart-lines">
             {cart.lines.map((line) => <CartLineEditor key={JSON.stringify([line.id, line.quantity, line.excluded_optional])}
-              line={line} pricing={pricing} locked={locked} dates={dates}
+              line={line} pricing={pricing} locked={locked} dates={dates} error={editedLineId === line.id ? lineError : undefined}
               onRemove={() => {
+                setEditedLineId(line.id)
                 edit.mutate({ ...cartRevision(cart), lines: retainedLines(cart.lines.filter(({ id }) => id !== line.id)) }, {
                   onSuccess: () => heading.current?.focus(),
                 })
               }}
-              onSave={(quantity, excluded_optional) => edit.mutate({ ...cartRevision(cart), lines:
-                retainedLines(cart.lines).map((entry) => entry.id === line.id ? { ...entry, quantity, excluded_optional } : entry),
-              }, { onSuccess: () => heading.current?.focus() })} />)}
+              onSave={(quantity, excluded_optional) => {
+                setEditedLineId(line.id)
+                edit.mutate({ ...cartRevision(cart), lines:
+                  retainedLines(cart.lines).map((entry) => entry.id === line.id ? { ...entry, quantity, excluded_optional } : entry),
+                }, { onSuccess: () => heading.current?.focus() })
+              }} />)}
           </ul>
         </section>
         <aside className="rental-surface cart-summary" aria-labelledby="cart-summary">

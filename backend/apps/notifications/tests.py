@@ -229,6 +229,8 @@ class DeliveryTests(TestCase):
         self.assertEqual(delivery.attempts, 1)
 
     def test_arabic_and_english_mail_share_the_approved_logo_and_authorized_link(self):
+        from .branding import LOGO_ID
+
         for locale, direction, expected in (
             ("ar", "rtl", "يوجد تحديث"),
             ("en", "ltr", "An update is available"),
@@ -242,6 +244,8 @@ class DeliveryTests(TestCase):
                 self.assertIn(f'dir="{direction}"', html)
                 self.assertIn(expected, message.body)
                 self.assertIn('alt="Rentiva" width="160"', html)
-                self.assertIn("https://", html)
-                self.assertIn("/static/brand/rentiva-logo-light.png", html)
+                self.assertIn(f"cid:{LOGO_ID}", html)
+                self.assertTrue(any(
+                    part["Content-ID"] == f"<{LOGO_ID}>" for part in message.message().walk()
+                ))
                 self.assertIn("/api/v1/topups/", message.body)

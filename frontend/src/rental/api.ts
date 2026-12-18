@@ -3,6 +3,10 @@ import { isPrototype } from '../catalog/api'
 import type { Bilingual, DateRange, EquipmentImage } from '../catalog/api'
 import type { Locale } from '../copy'
 import { usePreferences } from '../preferences'
+import { jsonBody, RequestError, useConnection } from '../requests'
+import { assertSessionVersion, sessionRequest, sessionWrite, useSession } from '../account/session'
+
+export { RequestError as RentalError }
 
 export type PackageComponent = { model: string; names: Bilingual | null; quantity: number; essential: boolean }
 export type PackageVersion = { version: number; labels: Bilingual; description: Bilingual; components: PackageComponent[] }
@@ -21,8 +25,13 @@ export type CartPricing = {
   checked_at: string; days: number; currency: string; currency_exponent: number; timezone: string
   rent_minor: string; deposit_minor: string; items: CartItemPreview[]
 }
-export type Cart = {
+export type CartContents = {
   revision: number; start_date: string | null; end_date: string | null; lines: CartLine[]
+}
+export type CartMerge = { id: string; guest: CartContents }
+export type MergeSelection = { revision: number; merge_id: string; period: 'account' | 'guest'; keep_lines: string[] }
+export type Cart = CartContents & {
+  merges: CartMerge[]; merge_count: number; next_merge_page: number | null
   preview: CartPricing | { code: string; detail?: string; fields?: unknown } | null
 }
 export type NewLine = { model: string; quantity: number } | {
@@ -34,74 +43,61 @@ type CartEdit = {
   lines?: ({ id: string; quantity: number; excluded_optional?: string[] } | NewLine)[]
 } & (DateRange | { start_date: null; end_date: null } | { start_date?: never; end_date?: never })
 
-export class RentalError extends Error {
-  constructor(readonly status: number, readonly body?: unknown) {
-    super(`Rental response: ${status}`)
-  }
+export function rentalWrite<T>(path: string, method: 'POST' | 'PATCH', body: object, locale: Locale) {
+  return sessionWrite<T>(path, locale, jsonBody(method, body))
 }
 
-export async function rentalRequest<T>(path: string, locale: Locale, options?: RequestInit): Promise<T> {
-  const headers = new Headers(options?.headers)
-  headers.set('Accept', 'application/json')
-  headers.set('Accept-Language', locale)
-  const response = await fetch(`/api/v1/${path}`, { ...options, headers, credentials: 'same-origin', cache: 'no-store' })
-  if (response.status === 204) return undefined as T
-  const body: unknown = await response.json().catch(() => undefined)
-  if (!response.ok || body === undefined) throw new RentalError(response.status, body)
-  return body as T
-}
-
-export async function rentalWrite<T>(path: string, method: 'POST' | 'PATCH', body: object, locale: Locale) {
-  const write = async () => {
-    const bootstrap = () => rentalRequest<{ csrfToken: string }>('auth/csrf/', locale)
-    const { csrfToken } = await (navigator.locks ? navigator.locks.request('rentiva-csrf', bootstrap) : bootstrap())
-    return rentalRequest<T>(path, locale, {
-      method, body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
-    })
-  }
-  // Each resource has its own guest cookie and can progress independently.
-  const resource = path.startsWith('assistant/') ? 'assistant' : 'cart'
-  return navigator.locks ? navigator.locks.request(`rentiva-${resource}-write`, write) : write()
-}
-
-const cartKey = ['rental-cart', 'guest'] as const
-const cartEditKey = ['edit-rental-cart', 'guest'] as const
-
-export function useCart() {
+export function useCart(mergePage = 1) {
   const { locale } = usePreferences()
-  const busy = useIsMutating({ mutationKey: cartEditKey }) > 0
+  const { status, version } = useSession()
+  const online = useConnection()
+  const busy = useIsMutating({ mutationKey: ['edit-rental-cart', version] }) > 0
   const cart = useQuery({
-    queryKey: cartKey, enabled: !isPrototype && !busy, staleTime: 20_000, gcTime: 0, retry: false,
-    refetchOnWindowFocus: 'always',
-    queryFn: ({ signal }) => rentalRequest<Cart>('cart/', locale, { signal }),
+    queryKey: ['rental-cart', version, mergePage],
+    enabled: !isPrototype && !busy && online && (status === 'active' || status === 'guest'),
+    staleTime: 20_000, retry: false, refetchOnWindowFocus: 'always', refetchOnReconnect: 'always',
+    queryFn: ({ signal }) => sessionRequest<Cart>(`cart/?merge_page=${mergePage}`, locale, { signal }, 'optional'),
   })
-  return { ...cart, busy }
+  return { ...cart, data: online && !cart.isError ? cart.data : undefined, busy, online }
+}
+
+function useCartMutation<T>(write: (input: T, locale: Locale) => Promise<Cart>) {
+  const client = useQueryClient()
+  const { locale } = usePreferences()
+  const { version } = useSession()
+  const cartKey = ['rental-cart', version]
+  const firstPage = [...cartKey, 1]
+  return useMutation({
+    mutationKey: ['edit-rental-cart', version],
+    scope: { id: `edit-rental-cart-${version}` },
+    networkMode: 'always', gcTime: 0, retry: false,
+    async mutationFn(input: T) {
+      await client.cancelQueries({ queryKey: cartKey })
+      assertSessionVersion(version)
+      return write(input, locale)
+    },
+    onSuccess: (cart) => {
+      client.setQueriesData({ queryKey: firstPage, exact: true }, cart)
+      void client.invalidateQueries({ predicate: ({ queryKey }) => queryKey[0] === cartKey[0]
+        && queryKey[1] === version && queryKey[2] !== 1 })
+    },
+    onError: (error) => {
+      if (error instanceof RequestError && error.status === 409 && error.body && typeof error.body === 'object'
+        && 'cart' in error.body && error.body.cart && typeof error.body.cart === 'object'
+        && 'lines' in error.body.cart && Array.isArray(error.body.cart.lines)) {
+        client.setQueriesData({ queryKey: firstPage, exact: true }, error.body.cart)
+      }
+      void client.invalidateQueries({ queryKey: cartKey })
+    },
+  })
 }
 
 export function useCartEdit() {
-  const client = useQueryClient()
-  const { locale } = usePreferences()
-  return useMutation({
-    mutationKey: cartEditKey,
-    networkMode: 'always',
-    gcTime: 0,
-    retry: false,
-    async mutationFn(edit: CartEdit) {
-      await client.cancelQueries({ queryKey: cartKey })
-      return rentalWrite<Cart>('cart/', 'PATCH', edit, locale)
-    },
-    onSuccess: (cart) => { client.setQueryData(cartKey, cart) },
-    onError: (error) => {
-      if (error instanceof RentalError && error.status === 409 && error.body && typeof error.body === 'object'
-        && 'cart' in error.body && error.body.cart && typeof error.body.cart === 'object'
-        && 'lines' in error.body.cart && Array.isArray(error.body.cart.lines)) {
-        client.setQueryData(cartKey, error.body.cart)
-      } else {
-        // A lost response may have committed. Refresh before offering another write.
-        void client.invalidateQueries({ queryKey: cartKey })
-      }
-    },
-  })
+  return useCartMutation((input: CartEdit, locale) => rentalWrite<Cart>('cart/', 'PATCH', input, locale))
+}
+
+export function useCartMerge() {
+  return useCartMutation((input: MergeSelection, locale) => rentalWrite<Cart>('cart/merge/', 'POST', input, locale))
 }
 
 export function retainedLines(lines: CartLine[]) {
@@ -112,9 +108,18 @@ export function cartRevision(cart: Cart) {
   return { revision: cart.revision, expected_line_ids: cart.lines.map(({ id }) => id) }
 }
 
-export function cartDates(cart?: Cart): Partial<DateRange> {
+export function cartDates(cart?: CartContents): Partial<DateRange> {
   if (cart?.start_date && cart.end_date) return { start_date: cart.start_date, end_date: cart.end_date }
   return {}
+}
+
+export function equipmentQuantityInCart(cart: CartContents | undefined, model: string) {
+  return cart?.lines.reduce((quantity, line) => {
+    if (line.model === model) return quantity + line.quantity
+    if (line.excluded_optional.includes(model)) return quantity
+    const component = line.components.find((part) => part.model === model)
+    return quantity + (component?.quantity ?? 0) * line.quantity
+  }, 0) ?? 0
 }
 
 export function formatMinorMoney(raw: string | null | undefined, currency: string | null, exponent: number | null, locale: Locale) {

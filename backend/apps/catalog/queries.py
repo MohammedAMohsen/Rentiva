@@ -1,9 +1,11 @@
 from functools import reduce
 from operator import or_
 
+from django.conf import settings
 from django.contrib.postgres.expressions import ArraySubquery
 from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import JSONObject, Replace
+from django.urls import reverse
 
 from apps.accounts.models import OperatingState
 from apps.files.models import FileObject
@@ -55,6 +57,19 @@ def model_image_data():
             labels=F("labels"),
         )
     )
+
+
+def card_image_snapshot(image):
+    if not image:
+        return None
+    return {
+        "position": image["position"],
+        "labels": image["labels"],
+        "url": reverse("catalog-image", kwargs={
+            "version": settings.REST_FRAMEWORK["DEFAULT_VERSION"],
+            "file_id": image["file_id"],
+        }),
+    }
 
 
 def model_cards():

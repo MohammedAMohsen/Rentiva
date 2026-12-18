@@ -20,6 +20,8 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.utils.translation import gettext, gettext_noop
 
+from apps.notifications.branding import email_logo_url
+
 from .tokens import activation_token, email_change_token
 
 # `confirm_email` has its own generator so its tokens cannot be replayed
@@ -85,7 +87,8 @@ def _render(user, template, *, body, button="", page=None, token_timestamp=None,
             f"emails/{template}.html",
             {
                 "site_name": settings.SITE_NAME,
-                "logo_url": settings.NOTIFICATION_LOGO_URL,
+                "logo_url": email_logo_url(),
+                "title": gettext(SUBJECTS[template]),
                 "link": link,
                 "button": button,
                 "body": body,

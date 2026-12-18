@@ -11,6 +11,7 @@
 .cart-heading { flex-wrap: wrap; margin-block: 8px 18px; }
 .cart-heading h1 { font-size: clamp(1.85rem, 3.35vw, 2.7rem); }
 .cart-feedback > p:not(:empty) { margin-block-end: 10px; }
+.cart-merge-confirmation { margin-block: 12px 14px; }
 .cart-period {
   margin-block-end: clamp(14px, 2.3vw, 24px);
   padding: clamp(12px, 2vw, 19px);
@@ -119,3 +120,23 @@
   .cart-date-editor .date-form { grid-template-columns: minmax(0, 1fr); }
   .cart-date-editor :is(.date-form-duration, .date-submit) { grid-row: auto; }
 }
+
+.cart-signin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 13px; margin-block: 12px 17px; }
+.cart-signin h2, .cart-merge h2 { font-size: 1.2rem; }
+.cart-signin p { margin: 4px 0 0; }
+.cart-merge { display: grid; gap: 13px; margin-block: 12px 19px; }
+.merge-form { display: grid; justify-items: start; gap: 12px; }
+.merge-carts { margin: 0; padding: 0; border: 0; min-inline-size: 0; inline-size: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.merge-cart { border: 1px solid var(--line); border-radius: 13px; padding: 11px; }
+.merge-cart h3 { font-size: 1rem; margin: 0 0 4px; }
+.merge-cart ul { list-style: none; margin: 8px 0 0; padding: 7px 0 0; border-block-start: 1px solid var(--line); }
+.merge-choice { display: flex; align-items: start; gap: 8px; min-block-size: 40px; padding: 8px; border-radius: 8px; overflow-wrap: anywhere; cursor: pointer; }
+.merge-choice:has(input[type='radio']:checked) { background: var(--accent-soft); }
+.merge-choice input { flex: none; accent-color: var(--accent); }
+.merge-choice small { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+.merge-choice small bdi { text-decoration: line-through; }
+.merge-pages { display: flex; flex-wrap: wrap; gap: 8px; }
+.merge-pages:empty { display: none; }
+.merge-select { display: flex; align-items: center; gap: 9px; }
+.merge-select select { border: 1px solid var(--line-control); border-radius: 8px; min-block-size: 38px; background: var(--surface); }
+@media (max-width: 540px) { .merge-carts { grid-template-columns: minmax(0, 1fr); } }

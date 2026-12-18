@@ -34,7 +34,31 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`; there is no live mail, payment or AI provider configuration. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
+The ordinary server uses the `DB_*` settings in `backend/.env`. A blank `DB_HOST`
+selects the local PostgreSQL Unix socket. Use `python manage.py createsuperuser`
+for that database.
+
+For the isolated accounts preview, start `bash backend/scripts/preview_storefront.sh --accounts`
+from the repository root. Add `--smtp` to use the SMTP provider configured in
+`backend/.env`. While this preview is running, use
+`python manage.py createsuperuser --settings=config.accounts_preview` from
+`backend/` to add an administrator to the preview database. The launcher and
+Django both read the preview connection from `ACCOUNTS_PREVIEW_DB_*` in
+`backend/.env`. A local
+`ACCOUNTS_PREVIEW_SMTP` value controls mail for manual preview commands.
+Open the accounts preview at [127.0.0.1:8042](http://127.0.0.1:8042/). It uses
+distinct cookie names from the storefront preview on port 8041. For Google
+sign-in, create a Web application client and add `http://127.0.0.1:8042`
+under Authorized JavaScript origins. Leave Authorized
+redirect URIs empty for the JavaScript callback. Put the public Client ID in
+`ACCOUNTS_PREVIEW_GOOGLE_CLIENT_ID` in `backend/.env` and restart the preview.
+Add `--groq` to the accounts launcher to test the live assistant with synthetic
+requests on the same storefront. For SMTP and Groq together, run
+`bash backend/scripts/preview_storefront.sh --accounts --smtp --groq`.
+The accounts preview uses the local simulator without `--groq`.
+A deployed storefront uses its own `GOOGLE_CLIENT_ID` and HTTPS origin.
+
+Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.
 
 The owner replaced the separate design workflow on 2026-12-07. Stage06 now owns
 visual research, UX/UI, frontend implementation and Backend integration together.
@@ -56,6 +80,7 @@ Versioned routes start at `/api/v1/`. Private and live API responses are `Cache-
 | `GET /auth/csrf/` | Anonymous bootstrap: masked `csrfToken` plus CSRF cookie; no-store |
 | `POST /auth/jwt/create/` | Email/password plus `X-CSRFToken`; returns `access`, sets HttpOnly refresh cookie and rotates CSRF |
 | `POST /google/` | Requires CSRF; disabled without client ID. Retains verified-email, ban and safe account-link guards if enabled later |
+| `GET /google/config/` | Public Web Client ID for rendering the Google button, or `null` while disabled |
 | `POST /auth/jwt/refresh/` | Empty JSON body, refresh cookie and current CSRF header; returns access and rotates/blacklists refresh. JSON refresh-token input is rejected |
 | `POST /auth/users/logout/` | Bearer access, empty JSON, owned refresh cookie and CSRF; revokes that session and expires its cookie |
 | `GET/PUT/PATCH /profile/me/` | Owner only: `phone`, `organization_name`, `preferred_language`, `theme`, read-only `avatar` and write-only `avatar_file`. No people list or username lookup |

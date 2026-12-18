@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
-from django.test import RequestFactory, TestCase
+from django.middleware.security import SecurityMiddleware
+from django.test import RequestFactory, TestCase, override_settings
 
 from apps.catalog.models import Brand, Category, EquipmentModel, Package, Sector
 from config.spa import app_shell
@@ -46,6 +47,36 @@ class StorefrontIndexingTests(TestCase):
                 response = app_shell(factory.get(path))
                 self.assertEqual(response.status_code, status)
                 self.assertEqual(response.has_header("X-Robots-Tag"), not indexed)
+
+    @patch("config.spa._shell", return_value="<html>Rentiva</html>")
+    def test_account_shell_protects_private_cache_and_mailed_links(self, _):
+        factory = RequestFactory()
+        for path in (
+            "/register", "/login", "/forgot-password", "/account/security", "/cart",
+            "/activate/encoded/token", "/reset-password/encoded/token",
+            "/confirm-email/encoded/token",
+        ):
+            with self.subTest(path=path):
+                response = app_shell(factory.get(path))
+                self.assertIn("no-store", response["Cache-Control"])
+                self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+                if path.count("/") == 3:
+                    self.assertEqual(response["Referrer-Policy"], "no-referrer")
+
+    @patch("config.spa._shell", return_value="<html>Rentiva</html>")
+    @override_settings(GOOGLE_CLIENT_ID="public-web-client")
+    def test_google_popup_policy_keeps_mail_link_referrers_private(self, _):
+        factory = RequestFactory()
+        storefront = SecurityMiddleware(app_shell)
+        for path in ("/", "/login", "/register"):
+            with self.subTest(path=path):
+                response = storefront(factory.head(path))
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response["Cross-Origin-Opener-Policy"], "same-origin-allow-popups")
+                self.assertFalse(response.has_header("Cross-Origin-Embedder-Policy"))
+        mailed = app_shell(factory.get("/confirm-email/encoded/token"))
+        self.assertEqual(mailed["Referrer-Policy"], "no-referrer")
+        self.assertFalse(mailed.has_header("Cross-Origin-Opener-Policy"))
 
     @patch("config.spa._shell", return_value="<html>Rentiva</html>")
     def test_suspended_equipment_and_its_package_stop_indexing(self, _):

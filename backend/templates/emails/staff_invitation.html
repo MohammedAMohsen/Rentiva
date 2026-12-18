@@ -1,6 +1,6 @@
 {% extends "emails/base.html" %}
 {% block content %}
 <p>{{ body }}</p>
-<p><a href="{{ invitation_link }}">{{ invitation_link }}</a></p>
+<p dir="ltr" style="word-break:break-all;overflow-wrap:anywhere;"><a class="mail-link" href="{{ invitation_link }}" style="color:#324b73;text-decoration:underline;">{{ invitation_link }}</a></p>
 <p dir="ltr" style="word-break:break-all;overflow-wrap:anywhere;font-size:13px;">{{ reference }}</p>
 {% endblock %}

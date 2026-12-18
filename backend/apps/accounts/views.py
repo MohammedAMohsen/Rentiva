@@ -7,6 +7,8 @@
 A view decides who and what; how belongs in services.py.
 """
 
+from django.conf import settings
+from django.contrib.auth.models import update_last_login
 from django.db import transaction
 from django.middleware.csrf import get_token
 from djoser.views import UserViewSet
@@ -339,10 +341,24 @@ class GoogleAuthAPIView(CsrfProtectedSessionMixin, APIView):
         guest_token = read_cart_cookie(request)
         link_guest_cart(user, guest_token)
         refresh = RefreshToken.for_user(user)
+        update_last_login(None, user)
         response = Response({"refresh": str(refresh), "access": str(refresh.access_token)})
         if guest_token:
             clear_cart_cookie(response)
         return response
+
+
+class GoogleSignInConfigView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(responses=inline_serializer(
+        name="GoogleSignInConfig",
+        fields={"client_id": serializers.CharField(allow_null=True)},
+    ))
+    def get(self, request, **kwargs):
+        return Response({"client_id": settings.GOOGLE_CLIENT_ID or None},
+                        headers={"Cache-Control": "no-store"})
 
 
 class CsrfBootstrapView(APIView):

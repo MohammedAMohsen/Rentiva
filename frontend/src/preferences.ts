@@ -8,6 +8,8 @@ export const Preferences = createContext<{
   locale: Locale
   theme: Theme
   stillBanner: boolean
+  pending?: boolean
+  failed?: boolean
   setLocale: (locale: Locale) => void
   setTheme: (theme: Theme) => void
   setStillBanner: (stillBanner: boolean) => void

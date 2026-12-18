@@ -25,7 +25,7 @@ from .availability import Availability
 from .calendar import RentalCalendar
 from .cart import MAX_CART_QUANTITY, digest, link_guest_cart
 from .management.commands.publish_demo_calendar import DEMO_CALENDAR, DEMO_CURRENCY
-from .models import Allocation, CapacityDemand, Cart, MergeIntent, Quote, Unit
+from .models import Allocation, CapacityDemand, Cart, CartLine, MergeIntent, Quote, Unit
 from .tasks import cleanup_guest_carts
 from .test_capacity import make_model
 
@@ -117,6 +117,7 @@ class CartTests(TestCase):
         cls.package.save(update_fields=["current_version"])
 
     def setUp(self):
+        self.enterContext(patch("apps.rentals.quotes.timezone.now", return_value=NOW))
         cache.clear()
         self.addCleanup(cache.clear)
         self.owner_client = APIClient()
@@ -259,9 +260,11 @@ class CartTests(TestCase):
             self.browser, revision=cart["revision"],
             lines=[{"id": str(line["id"]), "quantity": 1, "excluded_optional": []}], **self.csrf(),
         )
-        self.assertEqual(restored.status_code, 200, restored.data)
-        self.assertEqual(restored.data["lines"][0]["package_version"], 1)
-        self.assertEqual(restored.data["lines"][0]["excluded_optional"], [])
+        self.assertEqual(restored.status_code, 400, restored.data)
+        self.assertEqual(restored.data["code"], "cart_quantity_unavailable")
+        saved = self.browser.get(CART).data["lines"][0]
+        self.assertEqual(saved["package_version"], 1)
+        self.assertEqual(saved["excluded_optional"], ["light"])
 
     def test_guest_edit_checks_saved_line_ids_when_revision_is_reused(self):
         original = self.edit(self.browser, **self.csrf()).data
@@ -299,6 +302,25 @@ class CartTests(TestCase):
         self.assertEqual(self.other_client.get(CART).data["lines"], [])
         self.assertEqual(self.owner_client.get(CART).data["lines"][0]["quantity"], 2)
 
+    def test_google_registration_keeps_the_guest_cart_in_the_new_session(self):
+        guest_cart = self.edit(self.browser, **self.csrf())
+        self.assertEqual(guest_cart.status_code, 200, guest_cart.data)
+        claims = {"email": "cart-customer@gmail.com", "email_verified": True}
+        with self.settings(GOOGLE_CLIENT_ID="test-web-client"), patch(
+            "apps.accounts.google_auth.id_token.verify_oauth2_token", return_value=claims,
+        ):
+            response = self.browser.post(
+                "/api/v1/google/", {"token": "test"}, format="json", **self.csrf(),
+            )
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.cookies[settings.GUEST_CART_COOKIE_NAME].value, "")
+        self.assertIn(settings.REFRESH_COOKIE_NAME, response.cookies)
+        cart = self.browser.get(CART, HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
+        self.assertEqual(cart.status_code, 200, cart.data)
+        self.assertEqual(cart.data["lines"], guest_cart.data["lines"])
+        self.assertEqual(cart.data["start_date"], guest_cart.data["start_date"])
+        self.assertEqual(cart.data["merge_count"], 0)
+
     def test_different_period_merge_keeps_choices_and_requires_current_revision(self):
         self.assertEqual(self.edit(self.owner_client).status_code, 200)
         self.assertEqual(
@@ -315,6 +337,8 @@ class CartTests(TestCase):
         snapshot = self.owner_client.get(CART).data
         merge = snapshot["merges"][0]
         self.assertEqual(merge["guest"]["start_date"], THURSDAY)
+        self.assertEqual(merge["guest"]["lines"][0]["labels"], self.package.current_version.labels)
+        self.assertTrue(merge["guest"]["lines"][0]["components"])
         request = {
             "revision": snapshot["revision"] - 1,
             "merge_id": merge["id"],
@@ -420,22 +444,63 @@ class CartTests(TestCase):
 
     @patch("apps.rentals.quotes.timezone.now", return_value=NOW)
     def test_quantity_from_package_and_single_model_share_capacity(self, _):
-        response = self.edit(
-            self.owner_client,
-            lines=[
-                {"model": "camera", "quantity": 2},
-                {"package": "kit", "quantity": 1},
-            ],
-        )
-        self.assertEqual(response.status_code, 200, response.data)
-        self.assertEqual(len(response.data["lines"]), 2)
-        payload = {"revision": response.data["revision"], "agreement": {"kind": "personal"}}
+        original = self.edit(self.owner_client, start=None, end=None, lines=[
+            {"model": "camera", "quantity": 1}, {"package": "kit", "quantity": 1},
+        ])
+        self.assertEqual(original.status_code, 200, original.data)
+        self.assertIsNone(original.data["preview"])
+        lines = [
+            {"id": line["id"], "quantity": line["quantity"]} for line in original.data["lines"]
+        ]
+        excessive = self.owner_client.patch(CART, {
+            "revision": original.data["revision"],
+            "lines": [*lines, {"model": "camera", "quantity": 1}],
+        }, format="json")
+        self.assertEqual(excessive.status_code, 400, excessive.data)
+        self.assertEqual(excessive.data["code"], "cart_quantity_unavailable")
+        self.assertEqual(excessive.data["models"], ["camera"])
+
+        missing_period = self.owner_client.post(QUOTE, {
+            "revision": original.data["revision"], "agreement": {"kind": "personal"},
+        }, format="json")
+        self.assertEqual(missing_period.status_code, 400)
+        Unit.objects.filter(asset_no="A2").update(physical_state=Unit.State.MAINTENANCE)
+        dated = self.owner_client.patch(CART, {
+            "revision": original.data["revision"], "start_date": MONDAY, "end_date": MONDAY,
+        }, format="json")
+        self.assertEqual(dated.status_code, 200, dated.data)
+        failures = [item for item in dated.data["preview"]["items"]
+                    if item["availability"] == "unavailable"]
+        self.assertEqual([item["model"] for item in failures], ["camera", "camera"])
+        payload = {"revision": dated.data["revision"], "agreement": {"kind": "personal"}}
         refused = self.owner_client.post(QUOTE, payload, format="json")
         self.assertEqual(refused.status_code, 409, refused.data)
         self.assertEqual(refused.data["code"], "capacity_unavailable")
-        self.assertEqual(refused.data["preview"]["items"][0]["verified_model_quantity"], 2)
-        self.assertEqual(self.owner_client.get(CART).data["lines"], response.data["lines"])
         self.assertFalse(Quote.objects.exists())
+        reduced = self.owner_client.patch(CART, {
+            "revision": dated.data["revision"], "lines": lines[1:],
+        }, format="json")
+        self.assertEqual(reduced.status_code, 200, reduced.data)
+        self.assertTrue(all(item["availability"] == "available"
+                            for item in reduced.data["preview"]["items"]))
+
+    def test_add_without_explicit_period_uses_saved_dates(self):
+        added = self.edit(self.owner_client)
+        self.assertEqual(added.status_code, 200, added.data)
+        existing = added.data["lines"][0]
+        with patch("apps.rentals.quotes.check_availability", return_value={
+            self.item.pk: Availability("unavailable"),
+        }) as check:
+            refused = self.owner_client.patch(CART, {
+                "revision": added.data["revision"],
+                "lines": [{"id": existing["id"], "quantity": 2}],
+            }, format="json")
+        self.assertEqual(refused.status_code, 400, refused.data)
+        self.assertEqual(refused.data["code"], "cart_quantity_unavailable")
+        check.assert_called_once()
+        saved = self.owner_client.get(CART).data
+        self.assertEqual(saved["start_date"], MONDAY)
+        self.assertEqual(saved["lines"], added.data["lines"])
 
     @patch("apps.rentals.quotes.timezone.now", return_value=NOW)
     def test_dated_catalog_reports_hq_currency_and_never_counts_hidden_inventory(self, _):
@@ -554,8 +619,8 @@ class CartTests(TestCase):
         self.assertEqual(filtered.data["code"], "availability_verification_unavailable")
 
     def test_merged_quantity_can_round_trip_through_edit(self):
-        full = {"model": "camera", "quantity": MAX_CART_QUANTITY}
-        self.assertEqual(self.edit(self.owner_client, lines=[full]).status_code, 200)
+        legacy = Cart.objects.create(owner=self.owner, start_date=MONDAY, end_date=MONDAY)
+        CartLine.objects.create(cart=legacy, model=self.item, quantity=MAX_CART_QUANTITY)
         self.assertEqual(self.edit(self.browser, **self.csrf()).status_code, 200)
         self.assertEqual(self.sign_in(self.owner).status_code, 200)
         snapshot = self.owner_client.get(CART).data

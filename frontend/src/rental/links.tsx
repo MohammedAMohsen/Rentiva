@@ -1,4 +1,4 @@
-import { ShoppingCart, Sparkles } from 'lucide-react'
+import { ShoppingBag, Sparkles } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { isPrototype, queryString } from '../catalog/api'
 import type { DateRange } from '../catalog/api'
@@ -13,8 +13,8 @@ export function CartLink() {
   if (isPrototype) return null
   const count = cart.data?.lines.length ?? 0
   const formatted = new Intl.NumberFormat(locale).format(count)
-  return <NavLink className="account-trigger header-cart" to="/cart" aria-label={count ? t.cartCount(formatted) : t.cart} title={t.cart}>
-    <ShoppingCart size={21} strokeWidth={1.75} aria-hidden="true" />
+  return <NavLink className="header-tool header-tool-cart" to="/cart" aria-label={count ? t.cartCount(formatted) : t.cart} title={t.cart}>
+    <ShoppingBag size={25} strokeWidth={1.65} aria-hidden="true" />
     {count > 0 && <span className="header-cart-count" aria-hidden="true">{formatted}</span>}
   </NavLink>
 }

@@ -2,6 +2,8 @@ from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils import translation
 
+from apps.notifications.branding import email_logo_url
+
 from .emails import language_for
 from .models import User
 
@@ -17,7 +19,8 @@ def invitation_message(invitation, reference):
         body = translation.gettext("Sign in with the invited email, then accept this invitation.")
         context = {
             "site_name": settings.SITE_NAME,
-            "logo_url": settings.NOTIFICATION_LOGO_URL,
+            "logo_url": email_logo_url(),
+            "title": subject,
             "body": body,
             "reference": reference,
             "invitation_link": link,

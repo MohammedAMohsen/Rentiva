@@ -193,9 +193,17 @@ def validate_context(context):
         "currency",
         "owned",
         "required_specs",
+        "excluded",
     }
     if not isinstance(context, dict) or set(context) - allowed:
         raise ValidationError("Only minimized structured task context may be retained.")
+    excluded = context.get("excluded", [])
+    if not isinstance(excluded, list) or len(excluded) > 16 or any(
+        not isinstance(slug, str) or len(slug) > 80 or not slug.replace(
+            "-", "a"
+        ).replace("_", "a").isalnum() for slug in excluded
+    ):
+        raise ValidationError("Only category slugs may be retained as exclusions.")
     try:
         if len(json.dumps(context, ensure_ascii=False, allow_nan=False)) > 16000:
             raise ValidationError("The local task context is too large.")
@@ -423,7 +431,8 @@ def reconcile_locked_round(reservation_id, usage):
 
 
 def finish_turn(
-    turn_id, status, selection=None, elapsed_ms=0, scenario="default", deadline_at=None
+    turn_id, status, selection=None, elapsed_ms=0, scenario="default", deadline_at=None,
+    context=None,
 ):
     accounting_deadline = timezone.now() + timedelta(seconds=1)
     if deadline_at is not None:
@@ -440,7 +449,7 @@ def finish_turn(
                 deadline_at = min(deadline_at, initial.deadline_at)
             with connection.execute_wrapper(deadline_queries(deadline_at)):
                 result = finish_locked_turn(
-                    turn_id, initial.owner_id, status, selection, elapsed_ms, scenario
+                    turn_id, initial.owner_id, status, selection, elapsed_ms, scenario, context
                 )
                 require_time(deadline_at)
             restore_database_timeouts(previous)
@@ -449,7 +458,7 @@ def finish_turn(
         return False
 
 
-def finish_locked_turn(turn_id, owner_id, status, selection, elapsed_ms, scenario):
+def finish_locked_turn(turn_id, owner_id, status, selection, elapsed_ms, scenario, context):
     owner = (
         User.objects.select_for_update(no_key=True).get(pk=owner_id)
         if owner_id is not None
@@ -512,5 +521,8 @@ def finish_locked_turn(turn_id, owner_id, status, selection, elapsed_ms, scenari
     if selection is not None:
         session.selection = selection
     session.last_active_at = now
-    session.save(update_fields=["selection", "last_active_at"])
+    if context is not None:
+        validate_context(context)
+        session.context = context
+    session.save(update_fields=["selection", "last_active_at", "context"])
     return True

@@ -1863,6 +1863,17 @@ class GoogleSignInTests(TestCase):
         user.refresh_from_db()
         self.assertFalse(user.is_active)
 
+    def test_an_account_used_only_with_google_is_not_reactivated_after_disabling(self):
+        self.assertEqual(self.sign_in().status_code, status.HTTP_200_OK)
+        user = User.objects.get(email=self.GOOGLE_PAYLOAD["email"])
+        self.assertIsNotNone(user.last_login)
+        user.is_active = False
+        user.save(update_fields=["is_active"])
+
+        self.assertEqual(self.sign_in().status_code, status.HTTP_401_UNAUTHORIZED)
+        user.refresh_from_db()
+        self.assertFalse(user.is_active)
+
     def test_an_unactivated_account_is_activated_rather_than_refused(self):
         """Google proves the address; activation asks for nothing more.
 
@@ -1880,6 +1891,34 @@ class GoogleSignInTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         user.refresh_from_db()
         self.assertTrue(user.is_active)
+
+    def test_invalid_google_tokens_are_rejected_without_creating_an_account(self):
+        from unittest.mock import patch
+
+        from google.auth.exceptions import GoogleAuthError
+
+        for error in (ValueError("bad signature"), GoogleAuthError("wrong issuer")):
+            with self.subTest(error=type(error).__name__), self.settings(
+                GOOGLE_CLIENT_ID="public-web-client",
+            ), patch("apps.accounts.google_auth.id_token.verify_oauth2_token", side_effect=error) as verify:
+                response = self.client.post("/api/v1/google/", {"token": "bogus"}, format="json")
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(verify.call_args.args[2], "public-web-client")
+                self.assertNotIn(str(error), str(response.data))
+        self.assertFalse(User.objects.exists())
+
+    def test_google_provider_transport_failure_is_retryable(self):
+        from unittest.mock import patch
+
+        from google.auth.exceptions import TransportError
+
+        with self.settings(GOOGLE_CLIENT_ID="public-web-client"), patch(
+            "apps.accounts.google_auth.id_token.verify_oauth2_token",
+            side_effect=TransportError("certificate host unavailable"),
+        ):
+            response = self.client.post("/api/v1/google/", {"token": "irrelevant"}, format="json")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.data["code"], "google_verification_unavailable")
 
     def test_an_unverified_google_address_is_refused(self):
         from unittest.mock import patch
@@ -1902,6 +1941,37 @@ class GoogleSignInTests(TestCase):
         with self.settings(GOOGLE_CLIENT_ID=""):
             with self.assertRaises(ValidationError):
                 verify_google_token("token")
+
+    def test_web_configuration_exposes_only_the_public_client_id(self):
+        with self.settings(GOOGLE_CLIENT_ID=""):
+            self.assertEqual(self.client.get("/api/v1/google/config/").json(), {"client_id": None})
+        with self.settings(GOOGLE_CLIENT_ID="public-web-client"):
+            response = self.client.get("/api/v1/google/config/")
+            self.assertEqual(response.json(), {"client_id": "public-web-client"})
+            self.assertIn("no-store", response["Cache-Control"])
+
+    def test_verified_non_google_address_without_workspace_is_refused(self):
+        from unittest.mock import patch
+
+        payload = {"email": "person@example.com", "email_verified": True}
+        with self.settings(GOOGLE_CLIENT_ID="public-web-client"), patch(
+            "apps.accounts.google_auth.id_token.verify_oauth2_token", return_value=payload,
+        ):
+            response = self.client.post("/api/v1/google/", {"token": "irrelevant"}, format="json")
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(response.json()["code"], "google_email_not_authoritative")
+            self.assertFalse(User.objects.filter(email=payload["email"]).exists())
+
+    def test_verified_google_workspace_address_can_sign_in(self):
+        from unittest.mock import patch
+
+        payload = {"email": "person@example.com", "email_verified": True, "hd": "example.com"}
+        with self.settings(GOOGLE_CLIENT_ID="public-web-client"), patch(
+            "apps.accounts.google_auth.id_token.verify_oauth2_token", return_value=payload,
+        ):
+            response = self.client.post("/api/v1/google/", {"token": "irrelevant"}, format="json")
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(User.objects.get(email=payload["email"]).is_active)
 
 
 class LogoutTests(TestCase):
