@@ -257,14 +257,33 @@ def verify_failures(actors, day, check, report):
 
 def verify_cleanup(port, owner, day, check):
     from django.conf import settings
+    from django.core import signing
+    from django.test import RequestFactory
     from rest_framework_simplejwt.tokens import RefreshToken
 
+    from apps.assistant.accounting import begin_turn, finish_turn
+    from apps.assistant.identity import GUEST_SALT, guest_identity
     from apps.assistant.models import AssistantSession
 
-    guest_cookie = settings.ASSISTANT_GUEST_COOKIE_NAME
+    # Only accounts can open assistant sessions now. Seed a legacy guest brief so
+    # the live HTTP logout check still exercises cleanup of data from older clients.
+    identifier = str(uuid4())
+    cookie = signing.dumps(identifier, salt=GUEST_SALT)
+    guest_principal = guest_identity(RequestFactory().get("/"), identifier, cookie)
+    legacy, turn = begin_turn(guest_principal, context={"task": "Synthetic legacy guest brief"})
+    check("legacy guest fixture completes", finish_turn(turn.pk, "fallback"), True)
+    guest_cookie = f"{settings.ASSISTANT_GUEST_COOKIE_NAME}={cookie}"
+
     client = client_for(port, owner)
     client.request("GET", "/api/v1/auth/csrf/")
     body = client.request("POST", SUGGEST, task(day))[1]
+    guest = Client(client.base_url)
+    check(
+        "guest cookie cannot open an assistant session",
+        guest.request("POST", SUGGEST, task(day), headers={"Cookie": guest_cookie})[0],
+        401,
+    )
+    check("legacy guest context is present before logout", bool(legacy.context), True)
     refresh = RefreshToken.for_user(owner)
     status = client.request(
         "POST",
@@ -274,6 +293,7 @@ def verify_cleanup(port, owner, day, check):
             "Cookie": "; ".join(
                 [
                     f"{settings.REFRESH_COOKIE_NAME}={refresh}",
+                    guest_cookie,
                     *[f"{c.name}={c.value}" for c in client.cookies],
                 ]
             )
@@ -285,25 +305,15 @@ def verify_cleanup(port, owner, day, check):
         AssistantSession.objects.get(pk=body["session_id"]).context,
         {},
     )
-    guest = Client(client.base_url)
-    guest.request("GET", "/api/v1/auth/csrf/")
-    old = guest.request("POST", SUGGEST, task(day))[1]
-    cookie = next(c.value for c in guest.cookies if c.name == guest_cookie)
-    guest.access = client.access
-    guest.request("POST", SUGGEST, task(day))
+    legacy.refresh_from_db()
+    check("HTTP logout clears legacy guest context", legacy.context, {})
     check(
-        "shared-device account request clears guest context",
-        AssistantSession.objects.get(pk=old["session_id"]).context,
-        {},
+        "late logged-out guest cookie cannot restore context",
+        guest.request(
+            "POST", SUGGEST, task(day, session_id=str(legacy.pk)), headers={"Cookie": guest_cookie}
+        )[0],
+        401,
     )
-    late = Client(client.base_url)
-    late.request("GET", "/api/v1/auth/csrf/")
-    csrf = next(c.value for c in late.cookies if c.name == "csrftoken")
-    status = late.request(
-        "POST", SUGGEST, task(day), headers={"Cookie": f"csrftoken={csrf}; {guest_cookie}={cookie}"}
-    )[0]
-    check("late logged-out guest cookie cannot restore context", status, 409)
-
 
 def seed_history(fixture, owner, finance, operations, day, report):
     from apps.catalog.models import EquipmentModel

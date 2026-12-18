@@ -103,7 +103,7 @@ def verify_postman(proxy_port, customer, other, first, second, check):
 
     from rest_framework_simplejwt.tokens import AccessToken
 
-    from apps.rentals.models import Allocation, CapacityDemand, Quote
+    from apps.rentals.models import Allocation, CapacityDemand, Cart, Quote, Unit
 
     password = token_urlsafe(30)
     customer.set_password(password)
@@ -153,11 +153,23 @@ def verify_postman(proxy_port, customer, other, first, second, check):
                     guest["guest"]["start_date"],
                     str(second),
                 )
-            elif number in {"11", "15"}:
+            elif number == "11":
                 variables["cart_revision"] = data["revision"]
             elif number == "12":
                 variables["quote_id"] = data["quote_id"]
                 check("Quote remains non-binding", data["agreement"]["commercial_enabled"], False)
+            elif number == "15":
+                check(
+                    "Rejected quantity leaves the saved cart revision intact",
+                    Cart.objects.get(owner=customer).revision,
+                    variables["cart_revision"],
+                )
+                # Availability can change after the cart is saved. The quote
+                # must check today's stock even without a new cart revision.
+                changed = Unit.objects.filter(asset_no="TEST-ALPHA-2").update(
+                    physical_state=Unit.State.MAINTENANCE
+                )
+                check("One fixture unit became unavailable before quoting", changed, 1)
     check("Exactly one quote survives", Quote.objects.filter(customer=customer).count(), 1)
     check("No demand was reserved", CapacityDemand.objects.exists(), False)
     check("No unit was allocated", Allocation.objects.exists(), False)

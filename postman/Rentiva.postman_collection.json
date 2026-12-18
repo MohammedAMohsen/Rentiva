@@ -4680,7 +4680,7 @@
           ]
         },
         {
-          "name": "15 Save an unavailable quantity",
+          "name": "15 Reject an unavailable quantity",
           "request": {
             "method": "PATCH",
             "header": [
@@ -4690,7 +4690,7 @@
               }
             ],
             "url": "{{base_url}}/api/v1/cart/",
-            "description": "Request three units with only two available. Cart choices are saved. Update cart_revision.",
+            "description": "Request three units with only two available. Keep the saved cart and its revision.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -4713,7 +4713,7 @@
           },
           "response": [
             {
-              "name": "OK",
+              "name": "Bad Request",
               "originalRequest": {
                 "method": "PATCH",
                 "header": [
@@ -4723,7 +4723,7 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Request three units with only two available. Cart choices are saved. Update cart_revision.",
+                "description": "Request three units with only two available. Keep the saved cart and its revision.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -4744,8 +4744,8 @@
                   }
                 }
               },
-              "status": "OK",
-              "code": 200,
+              "status": "Bad Request",
+              "code": 400,
               "_postman_previewlanguage": "json",
               "header": [
                 {
@@ -4754,7 +4754,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"revision\": 4,\n  \"preview\": {\n    \"rent_minor\": \"300\"\n  }\n}"
+              "body": "{\n  \"code\": \"cart_quantity_unavailable\",\n  \"models\": [\n    \"alpha-7\"\n  ]\n}"
             },
             {
               "name": "Conflict",
@@ -4767,7 +4767,7 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/cart/",
-                "description": "Request three units with only two available. Cart choices are saved. Update cart_revision.",
+                "description": "Request three units with only two available. Keep the saved cart and its revision.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -4813,7 +4813,7 @@
               }
             ],
             "url": "{{base_url}}/api/v1/cart/quote/",
-            "description": "Owner. A refusal preserves the cart. It creates neither quote nor reservation.",
+            "description": "Before this request, put fixture unit TEST-ALPHA-2 into maintenance to simulate stock changing after the cart was saved. The refusal preserves the cart and creates neither quote nor reservation.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -4846,7 +4846,7 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/cart/quote/",
-                "description": "Owner. A refusal preserves the cart. It creates neither quote nor reservation.",
+                "description": "Before this request, put fixture unit TEST-ALPHA-2 into maintenance to simulate stock changing after the cart was saved. The refusal preserves the cart and creates neither quote nor reservation.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -21145,18 +21145,10 @@
           ]
         },
         {
-          "name": "14 Unknown public search has no invented result",
+          "name": "14 Unknown authenticated search has no invented result",
           "request": {
             "method": "POST",
             "header": [
-              {
-                "key": "Cookie",
-                "value": "{{assistant_guest_cookies}}"
-              },
-              {
-                "key": "X-CSRFToken",
-                "value": "{{assistant_csrf}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -21165,7 +21157,14 @@
             "url": "{{base_url}}/api/v1/assistant/suggestions/",
             "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{assistant_other_token}}",
+                  "type": "string"
+                }
+              ]
             },
             "body": {
               "mode": "raw",
@@ -21184,14 +21183,6 @@
                 "method": "POST",
                 "header": [
                   {
-                    "key": "Cookie",
-                    "value": "{{assistant_guest_cookies}}"
-                  },
-                  {
-                    "key": "X-CSRFToken",
-                    "value": "{{assistant_csrf}}"
-                  },
-                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -21199,7 +21190,14 @@
                 "url": "{{base_url}}/api/v1/assistant/suggestions/",
                 "description": "Local deterministic fake only. Use synthetic catalog fixtures; review current prices and capacity before explicit cart/booking requests.",
                 "auth": {
-                  "type": "noauth"
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{assistant_other_token}}",
+                      "type": "string"
+                    }
+                  ]
                 },
                 "body": {
                   "mode": "raw",
