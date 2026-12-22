@@ -77,9 +77,20 @@ jobs:
       # was clean last month may not be today.
       # Djoser 2.3.5 permits the patched social-auth chain pinned in
       # requirements.txt. Its old five-CVE exception is no longer needed.
-      # Audit the complete dependency tree without vulnerability exclusions.
+      # Audit the complete dependency tree. The temporary exception below
+      # applies to a single finding on the reviewed Pillow version.
       - run: pip install pip-audit
-      - run: pip-audit --strict -r requirements.txt
+      - name: Audit Python dependencies
+        shell: bash
+        run: |
+          # Rentiva does not use Pillow's ImageMath. See DEPLOY.md.
+          audit_args=(--strict -r requirements.txt)
+          audit_date=$(date -u +%F)
+          if [[ $audit_date < 2027-01-09 ]] && grep -Eq '^pillow==13\.0\.0([[:space:]]*(#.*)?)$' requirements.txt; then
+            printf '%s\n' 'Temporary CI exception for CVE-2026-137940 (expires 2027-01-09 UTC).'
+            audit_args+=(--ignore-vuln CVE-2026-137940)
+          fi
+          pip-audit "${audit_args[@]}"
 
       # Unused imports, undefined names, the things a reader skims past.
       - run: pip install ruff && ruff check .

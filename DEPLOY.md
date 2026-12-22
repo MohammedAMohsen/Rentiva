@@ -300,14 +300,16 @@ Code rollback does not reverse migrations. Stage 07 must verify schema compatibi
 ## Before every deploy
 
 ```bash
-python manage.py test            # 169 tests at stage 04 audit
-pip-audit -r requirements.txt
+python manage.py test
+pip-audit --strict -r requirements.txt
 ```
 
 The second is the only one that finds a hole in a library rather than in your
 code — a class of problem no human review catches.
 
-> The compatible security updates removed the old five vulnerability exclusions. Rentiva CI and local audit are strict. Review the complete gate and stage 07 rehearsal before any deployment approval.
+**Required before production deployment.** Upgrade Pillow to a published version that fixes [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), remove the temporary exception in `.github/workflows/ci.yml`, and run the strict audit without exclusions. Recheck avatar and catalog uploads, transfer receipts, inspection photos, and support images after upgrading. Review the complete gate and stage 07 rehearsal before deployment approval.
+
+The temporary exception applies only to CI, only to this CVE on the reviewed pin `pillow==13.0.0`, and expires at **2027-01-09 00:00 UTC**. Rentiva's [image decoder](backend/apps/accounts/validators/image.py) allows JPEG, PNG and WebP. The [upload worker](backend/apps/files/services.py) uses it for profile and catalog images and for [image evidence](backend/apps/files/transfer_images.py). Those paths decode, orient, convert, resize where needed, and re-encode images. They contain no calls to the affected `PIL.ImageMath` operations or its `_imagingmath` extension. Current models use file references for uploads. The historical Django `ImageField` fields were removed. The exception leaves strict resolution and auditing of the remaining findings in place.
 
 ## After the first deploy
 
