@@ -23,6 +23,58 @@ design release or separate component-foundations approval is required. Read the
 These API contracts still govern data, money, permissions, state and caching.
 Compatible technical completions are delegated within stage06; material domain,
 security, privacy, breaking-contract or production changes remain owner decisions.
+
+## Staff portal passkey verification
+
+The accounts preview enables the feature with `--staff-passkeys` on
+`http://localhost:8042`. The existing account session and staff grants are
+required. `GET /api/v1/staff/me/` remains the eligibility read.
+
+- `GET /api/v1/staff/verification/` returns the configured origin, the expiry,
+  and a state of `disabled`, `login_required`, `enrollment_required`,
+  `locked` or `ready`. The status read does not extend the idle limit.
+- `POST /api/v1/staff/verification/options/` starts `enroll`, `portal` or
+  `action` using the `ceremony` field. Enrollment requires an operator-issued,
+  single-use code. For an action, send the relative API path, HTTP method,
+  and the lowercase SHA-256 digest of the UTF-8 idempotency key (or empty
+  string), a newline, and the exact request body bytes.
+- `POST /api/v1/staff/verification/verify/` accepts the challenge ID and the
+  browser's serialized WebAuthn response. An action verification returns
+  a one-use proof sent as `X-Staff-Action-Proof` on that exact request. The proof
+  expires after one minute and is stored by digest. This applies to top-up
+  approval, combined review and approval, corrections, refund start, report
+  and match, and the receiving-account update.
+- `POST /api/v1/staff/verification/lock/` locks staff access while retaining
+  the ordinary account session. Staff access also expires after ten minutes
+  idle or thirty minutes after verification. Rotation keeps the staff session
+  identifier. Logout, recovery and changes to grants revoke the affected
+  portal sessions.
+- The server returns `staff_verification_required` on protected reads without
+  an active portal session and `staff_action_verification_required` when a
+  protected write needs its own proof. Authentication, existing staff grants,
+  the account's original financial checks and idempotency still apply.
+
+A team manager issues a code after checking staff identity with the
+`staff_passkey_enrollment` management command. Codes expire after fifteen
+minutes. Use a second enrolled authenticator for backup or use the command's
+`--recovery` option through the documented identity check to revoke old
+passkeys and portal sessions and issue a new code. Deliver the code privately.
+
+For the local accounts preview, run the command from `backend/` with the
+preview settings and the responsible manager and employee's account addresses.
+The command prints the enrollment code to the operator's terminal.
+
+```bash
+.venv/bin/python manage.py staff_passkey_enrollment --settings=config.accounts_preview \
+  --operator manager@example.invalid --staff employee@example.invalid
+```
+
+The employee opens the storefront's staff entry on the configured origin.
+The enrollment code is used only when registering a passkey. Subsequent portal
+entries and protected financial confirmations use the registered authenticator.
+In the storefront entry flow, ordinary sign-in renewal and passkey
+registration stay in the same dialog.
+
 The workflow change does not alter any endpoint or implemented Backend behavior.
 
 ## Google sign-in
@@ -310,3 +362,87 @@ After06 completion and before07 final documentation/readiness: separately approv
 provider/model/settings/access/cost, integrate/test the real assistant and obtain
 the owner's website review. The local fake is not that gate.07 still owns A17,
 service installation, launch/backup/rollback rehearsals and commercial approval.
+
+### Refund destination verification before confirmation
+
+When `POST /api/v1/refunds/preview/` returns `needs_review`, it includes an
+`authorization_preview_id` and `authorization_expires_at`. With explicit consent
+for the amount and original funding destinations, the customer posts that ID as
+`preview_id` to `/api/v1/refund-destination-reviews/authorize/`. Retrying an
+accepted preview returns its verification request, including any resulting refund.
+Finance reads pending items under `/api/v1/staff/refund-destination-reviews/`
+and opens the item to find the original funding sources that need review.
+Finance source reads include `topup_id`, the public ID for the staff view of the
+original top-up. The existing refund source destination command records evidence and its version.
+
+The authorization freezes the funding sources, amount per source and any already
+known account. When all the original destinations are verified and the same
+amounts remain available, the wallet transaction creates the refund and reserves
+it exactly once. A newly verified account for a previously unknown destination
+must be the original account recorded for that source. The final request enters
+the existing finance processing workflow. Before verification no amount is held.
+A different account or insufficient funds on the agreed sources returns
+`destination_changed` or `balance_changed` and requires new consent. Additional
+verification evidence on the same available account can be accepted without re-consent.
+
+Customers can list and open their own verification requests. `authorized` shows
+whether a customer explicitly authorized this route. `refund_requested` includes
+`refund_id`. The legacy amount-only `POST /api/v1/refund-destination-reviews/`
+and previous requests remain verification-only. Their `ready` state still leads
+to a fresh preview and customer confirmation.
+
+### Staff refund recipient and original funding
+
+`GET /api/v1/staff/refunds/{refund_id}/` includes the wallet owner's
+`customer_email`. Each staff refund part includes the verified sender's
+`payer_reference`, the original funding transfer's `transfer_reference`
+and `topup_id`, and the part's destination account and version. The part
+continues to show the destination frozen on a started attempt after a newer
+destination is verified for the same source. These fields are finance-only.
+Customer refund details and previews continue to show masked destinations.
+
+### Top-up receiving instructions and one-step review
+
+`GET /api/v1/topups/instructions/` supplies the receiving institution, beneficiary
+and account when isolated top-ups are available. Its `channel` is null when
+top-ups are closed. The legacy test instructions have a null channel ID.
+The top-up form passes the displayed `channel_id` with the evidence and saves
+that snapshot on the request. This also works after the instructions rotate
+for a customer who already transferred to the previous account. Clients that
+omit `channel_id` use the current instructions. Existing top-ups retain their
+legacy test account.
+
+`GET` and `PUT /api/v1/staff/topup-channel/` require `settings.manage`. The
+update includes the last observed `expected_channel_id` (null on first setup).
+The same saved values can be retried. A different edit against a replaced
+version returns `topup_channel_changed`. A previously registered receiving
+account retains its institution code across versions. The display name is
+editable. Currency remains the existing isolated USD configuration.
+
+Finance checks the receipt against the receiving institution's incoming record.
+`POST /api/v1/staff/topups/{topup_id}/review-and-approve/` takes its verified
+reference, minor amount, date and previous review ID. The server takes the
+receiving scope from the request and matches and credits atomically. An
+identical committed approval is replayable without an additional ledger
+entry. Duplicate verified references in the same receiving scope are refused.
+A mismatch returns `needs_matching` without a credit. Documenting customer
+confirmation requires the same recorded transfer details and an internal note.
+Use the existing `match/` action with a note when no complete record is
+available. The customer-facing detail exposes `review_status` without the
+internal note. None of these actions initiates a bank transfer.
+
+### Top-up correction preview
+
+Finance reads `GET /api/v1/staff/topups/{topup_id}/correction-preview/` for an
+approved top-up. The response includes `deductible_minor`, `held_minor` and
+`remainder_minor` for its original funding source. The remainder is the
+portion of the original credit that cannot be deducted immediately, including
+any held portion. All amounts use decimal strings of minor units.
+
+When confirming through `POST .../correct/`, the storefront sends
+`expected_deductible_minor` from the preview with the reason. The server checks
+it while locking the wallet and source. If it changed, the server returns
+`409 topup_correction_changed` without recording the correction. The field is
+optional for earlier API clients. A matching retry returns the saved
+correction. A zero deduction records the unresolved amount without creating a
+balance entry. Any remainder stays separate from the wallet balance.

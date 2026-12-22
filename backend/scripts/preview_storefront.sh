@@ -11,6 +11,7 @@ db=rentiva_storefront_preview
 port=55437
 preview_host=127.0.0.1
 web_host=$preview_host
+web_link_host=$web_host
 api_port=8031
 web_port=8041
 redis_port=
@@ -25,16 +26,27 @@ if [[ ! -x "$python" || ! -x "$pg_bin/initdb" ]]; then
 fi
 
 usage() {
-  printf 'Usage: %s [--accounts [--smtp] [--groq] | --groq | --claude DAILY_USD_CENTS]\n' "$0" >&2
+  printf 'Usage: %s [--finance | --accounts [--smtp] [--groq] [--staff-passkeys] | --groq | --claude DAILY_USD_CENTS]\n' "$0" >&2
   exit 2
 }
 
-if [[ ${1:-} == --accounts ]]; then
+if [[ $# == 1 && $1 == --finance ]]; then
+  lab="$lab/finance"
+  db=rentiva_finance_preview
+  port=55439
+  api_port=8033
+  web_port=8043
+  preview_options+=(
+    DJANGO_SETTINGS_MODULE=config.finance_preview
+    ISOLATED_TOPUPS=True ISOLATED_REFUNDS=True
+  )
+elif [[ ${1:-} == --accounts ]]; then
   assistant_mode=local_fake
   for option in "${@:2}"; do
     case "$option" in
       --smtp) mail_delivery=smtp ;;
       --groq) assistant_mode=groq ;;
+      --staff-passkeys) preview_options+=(STAFF_PORTAL_PASSKEYS=True) ;;
       *) usage ;;
     esac
   done
@@ -47,6 +59,7 @@ if [[ ${1:-} == --accounts ]]; then
   preview_host=127.0.0.2
   api_port=8032
   web_port=8042
+  web_link_host=localhost
   redis_port=56382
   if [[ $mail_delivery == smtp ]]; then
     preview_options+=(RENTIVA_ACCOUNTS_SMTP=True)
@@ -56,6 +69,7 @@ if [[ ${1:-} == --accounts ]]; then
   preview_options+=(
     DJANGO_SETTINGS_MODULE=config.accounts_preview
     ISOLATED_ACCOUNT_CLOSURE=True
+    RENTIVA_ACCOUNTS_FINANCE=True
   )
   if [[ $assistant_mode == local_fake ]]; then
     assistant=(
@@ -85,7 +99,7 @@ mkdir -p "$lab"
 chmod 700 "$lab"
 exec 9>"$lab/run.lock"
 if ! flock -n 9; then
-  printf 'Rentiva preview is already running at http://%s:%s/.\n' "$web_host" "$web_port"
+  printf 'Rentiva preview is already running at http://%s:%s/.\n' "$web_link_host" "$web_port"
   exit 0
 fi
 
@@ -134,6 +148,9 @@ runtime=(env -i "PATH=$PATH" "LANG=C.UTF-8" PYTHON_DOTENV_DISABLED=1
 django=("${runtime[@]}" "$backend/manage.py")
 "${django[@]}" migrate --noinput
 "${django[@]}" shell < "$backend/scripts/seed_storefront_preview.py"
+if [[ $db == rentiva_finance_preview || $db == rentiva_accounts_preview ]]; then
+  "${django[@]}" shell < "$backend/scripts/seed_finance_preview.py"
+fi
 if [[ -n $redis_port ]]; then
   redis-server --bind "$preview_host" --port "$redis_port" --dir "$lab" \
     --save "" --appendonly no --logfile "$lab/redis.log" 9>&- &
@@ -171,14 +188,17 @@ RENTIVA_STOREFRONT_PREVIEW="$api_port" RENTIVA_STOREFRONT_MAIL_DELIVERY="$mail_d
 frontend_pid=$!
 
 printf '\nStorefront  http://%s:%s/\nDjango Admin  http://%s:%s/admin/\nPreview login file  %s/admin-login.txt\n\n' \
-  "$web_host" "$web_port" "$preview_host" "$api_port" "$lab"
+  "$web_link_host" "$web_port" "$preview_host" "$api_port" "$lab"
 printf 'Assistant mode  %s\n' "$assistant_mode"
 if [[ $web_port == 8042 ]]; then
-  printf 'Owner login  %s/owner-login.txt\nSample customer login  %s/customer-login.txt\n' "$lab" "$lab"
+  printf 'Owner login  %s/owner-login.txt\nFinance login  %s/finance-login.txt\nOperations login  %s/operations-login.txt\n' "$lab" "$lab" "$lab"
+  printf 'Sample customer login  %s/customer-login.txt\n' "$lab"
   printf 'Worker log  %s/worker.log\nMail delivery  %s\n\n' "$lab" "$mail_delivery"
   wait -n "$django_pid" "$frontend_pid" "$worker_pid" "$redis_pid" "$scanner_pid"
 else
-  if [[ ${1:-} == --groq ]]; then
+  if [[ $db == rentiva_finance_preview ]]; then
+    printf 'Customer login  %s/customer-login.txt\nFinance login  %s/finance-login.txt\n\n' "$lab" "$lab"
+  elif [[ ${1:-} == --groq ]]; then
     printf 'Sample customer login  %s/customer-login.txt\n' "$lab"
   fi
   wait -n "$django_pid" "$frontend_pid"

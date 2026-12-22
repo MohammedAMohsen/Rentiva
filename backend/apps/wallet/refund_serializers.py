@@ -1,6 +1,14 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .models import RefundAttempt, RefundDestination, RefundPart, RefundRequest
+from .models import (
+    RefundAttempt,
+    RefundDestination,
+    RefundDestinationReview,
+    RefundPart,
+    RefundRequest,
+)
+from .refund_destination_reviews import sources_to_review
 from .serializers import MinorUnitsField, PositiveMinorUnitsField, TransferReferenceField
 
 
@@ -101,9 +109,18 @@ class RefundPartSerializer(serializers.ModelSerializer):
 
 class StaffRefundPartSerializer(RefundPartSerializer):
     destination = RefundDestinationSerializer(read_only=True)
+    payer_reference = serializers.CharField(
+        source="destination.payee.payer_reference", read_only=True,
+    )
+    topup_id = serializers.UUIDField(source="source.transfer.topup.public_id", read_only=True)
+    transfer_reference = serializers.CharField(
+        source="source.transfer.canonical_reference", read_only=True,
+    )
 
     class Meta(RefundPartSerializer.Meta):
-        fields = RefundPartSerializer.Meta.fields + ("destination",)
+        fields = RefundPartSerializer.Meta.fields + (
+            "destination", "payer_reference", "topup_id", "transfer_reference",
+        )
         read_only_fields = fields
 
 
@@ -128,9 +145,10 @@ class RefundDetailSerializer(RefundSerializer):
 
 class StaffRefundDetailSerializer(RefundSerializer):
     parts = StaffRefundPartSerializer(many=True, read_only=True)
+    customer_email = serializers.EmailField(source="wallet.owner.email", read_only=True)
 
     class Meta(RefundSerializer.Meta):
-        fields = RefundSerializer.Meta.fields + ("parts",)
+        fields = RefundSerializer.Meta.fields + ("parts", "customer_email")
         read_only_fields = fields
 
 
@@ -152,9 +170,12 @@ class RefundPreviewSerializer(serializers.Serializer):
     unverified_minor = MinorUnitsField(read_only=True)
     parts = RefundPreviewPartSerializer(many=True, read_only=True)
     expires_at = serializers.DateTimeField(read_only=True, allow_null=True)
+    authorization_preview_id = serializers.UUIDField(read_only=True, allow_null=True)
+    authorization_expires_at = serializers.DateTimeField(read_only=True, allow_null=True)
 
 
 class RefundSourceSerializer(serializers.Serializer):
+    topup_id = serializers.UUIDField(read_only=True)
     source_id = serializers.IntegerField(read_only=True)
     transfer_reference = serializers.CharField(read_only=True)
     available_minor = MinorUnitsField(read_only=True)
@@ -173,3 +194,68 @@ class RefundSummaryRowSerializer(serializers.Serializer):
 class RefundSummarySerializer(serializers.Serializer):
     results = RefundSummaryRowSerializer(many=True, read_only=True)
     reconciled = serializers.BooleanField(read_only=True)
+
+
+class DestinationReviewSerializer(serializers.ModelSerializer):
+    currency = serializers.CharField(source="wallet.currency", read_only=True)
+    exponent = serializers.IntegerField(source="wallet.exponent", read_only=True)
+    amount_minor = MinorUnitsField(read_only=True)
+    state = serializers.ChoiceField(
+        choices=(
+            "needs_review", "ready", "balance_changed", "destination_changed", "refund_requested",
+        ),
+        read_only=True,
+    )
+    authorized = serializers.SerializerMethodField()
+    refund_id = serializers.UUIDField(read_only=True, allow_null=True)
+
+    class Meta:
+        model = RefundDestinationReview
+        fields = (
+            "id", "currency", "exponent", "amount_minor", "state", "authorized", "refund_id",
+            "created_at",
+        )
+        read_only_fields = fields
+
+    def get_authorized(self, review) -> bool:
+        return review.authorization_id is not None
+
+
+class StaffDestinationReviewSerializer(DestinationReviewSerializer):
+    customer_email = serializers.EmailField(source="wallet.owner.email", read_only=True)
+
+    class Meta(DestinationReviewSerializer.Meta):
+        fields = DestinationReviewSerializer.Meta.fields + ("customer_email",)
+        read_only_fields = fields
+
+
+class StaffDestinationReviewDetailSerializer(StaffDestinationReviewSerializer):
+    sources = serializers.SerializerMethodField()
+
+    class Meta(StaffDestinationReviewSerializer.Meta):
+        fields = StaffDestinationReviewSerializer.Meta.fields + ("sources",)
+        read_only_fields = fields
+
+    @extend_schema_field(RefundSourceSerializer(many=True))
+    def get_sources(self, review):
+        sources = sources_to_review(review)
+        destinations = RefundDestination.objects.in_bulk(
+            source.current_destination_id for source in sources if source.current_destination_id
+        )
+        return RefundSourceSerializer(
+            [refund_source_row(source, destinations.get(source.current_destination_id))
+             for source in sources],
+            many=True,
+        ).data
+
+
+def refund_source_row(source, destination):
+    return {
+        "source_id": source.pk,
+        "topup_id": source.transfer.topup.public_id,
+        "transfer_reference": source.transfer.canonical_reference,
+        "available_minor": source.available_minor,
+        "held_minor": source.held_minor,
+        "destination": destination,
+        "state": "verified" if destination and destination.available else "needs_review",
+    }

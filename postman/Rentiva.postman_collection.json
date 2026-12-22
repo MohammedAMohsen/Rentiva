@@ -16,6 +16,143 @@
   },
   "item": [
     {
+      "name": "Slice 04 \u2014 Staff passkey verification",
+      "description": "Local browser integration. Set base_url and staff_origin to http://localhost:8042. The authenticated employee registers or verifies a passkey in the browser. Use an assertion from the same browser ceremony for Verify. Keep enrollment codes, assertions, and action proofs out of shared collection variables.",
+      "item": [
+        {
+          "name": "Read staff verification state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/verification/"
+          },
+          "response": []
+        },
+        {
+          "name": "Start approved passkey enrollment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{staff_origin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/verification/options/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceremony\": \"enroll\",\n  \"code\": \"{{staff_enrollment_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start portal verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{staff_origin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/verification/options/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceremony\": \"portal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start verification for a financial write",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{staff_origin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/verification/options/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceremony\": \"action\",\n  \"target\": {\n    \"method\": \"PUT\",\n    \"path\": \"staff/topup-channel/\",\n    \"binding\": \"{{staff_request_binding}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify browser credential",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{staff_origin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/verification/verify/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"challenge_id\":\"{{staff_challenge_id}}\",\"credential\":{{staff_browser_credential}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lock staff portal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{staff_origin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/verification/lock/"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Slice 01 — private account, team and files",
       "item": [
         {
@@ -4887,6 +5024,99 @@
       "name": "Slice 04 — isolated wallet and manual top-ups",
       "item": [
         {
+          "name": "Receiving account and one-step top-up approval",
+          "item": [
+            {
+              "name": "Read receiving instructions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/topups/instructions/",
+                "description": "Use the displayed channel.id as channel_id when submitting the top-up. Use null for the legacy synthetic instructions.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Read configured receiving account",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/topup-channel/",
+                "description": "Requires a settings.manage token. Read channel.id before saving an update."
+              },
+              "response": []
+            },
+            {
+              "name": "Save isolated receiving account",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topup-channel/",
+                "description": "Requires a settings.manage token. Use null expected_channel_id for first setup; otherwise send the ID from the settings read. Sample data for an isolated preview.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"expected_channel_id\": null,\n  \"institution\": \"preview-provider\",\n  \"institution_name\": \"Preview Bank\",\n  \"receiving_account\": \"sample-123\",\n  \"beneficiary\": \"Rentiva Test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Verify and approve a submitted top-up",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/review-and-approve/",
+                "description": "Requires finance. Verify the values against the institution record. A matching initial review credits the wallet, while a mismatch returns needs_matching. Use the current review ID when updating an existing review.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"previous_review_id\": null,\n  \"reference\": \"000071\",\n  \"amount_minor\": \"12500\",\n  \"transferred_on\": \"2026-11-10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "01 Read empty wallet",
           "request": {
             "auth": {
@@ -6621,6 +6851,26 @@
           ]
         },
         {
+          "name": "21a Preview the deductible part of a top-up",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/correction-preview/",
+            "description": "Read an approved top-up before correction. Use the returned deductible_minor as expected_deductible_minor for confirmation. Zero records the full remainder for review."
+          },
+          "response": []
+        },
+        {
           "name": "21 Correct an erroneous credit",
           "request": {
             "auth": {
@@ -6641,10 +6891,10 @@
               }
             ],
             "url": "{{base_url}}/api/v1/staff/topups/{{topup_id}}/correct/",
-            "description": "Only the original source can fund the reversal.",
+            "description": "Copy deductible_minor from the correction preview to topup_deductible_minor. The reversal affects the original source.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"reason\": \"Synthetic correction exercise\"\n}"
+              "raw": "{\n  \"reason\": \"Synthetic correction exercise\",\n  \"expected_deductible_minor\": \"{{topup_deductible_minor}}\"\n}"
             }
           },
           "response": [
@@ -14052,6 +14302,179 @@
     {
       "name": "Slice 09 — Refunds, matching and closure",
       "item": [
+        {
+          "name": "Finance reads the frozen refund recipient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{finance_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/staff/refunds/{{refund_id}}/",
+            "description": "Requires finance. Details include customer_email and, for each part, the frozen destination account, payer_reference, original transfer_reference and topup_id. Customer refund details show only a masked destination."
+          },
+          "response": []
+        },
+        {
+          "name": "Refund destination verification before confirmation",
+          "item": [
+            {
+              "name": "Authorize the exact refund before Finance verifies the destination",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refund-destination-reviews/authorize/",
+                "description": "Use authorization_preview_id from the needs_review refund preview. Retry the same ID after an interrupted response. Once Finance verifies the account and the exact amount is still available, read refund_id from the verification request.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preview_id\": \"{{refund_authorization_preview_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Request destination verification",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refund-destination-reviews/",
+                "description": "Use a sufficient available balance that lacks verified destinations. Save the returned id as refund_destination_review_id. A repeat of the open request returns the same id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount_minor\": \"120\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List my verification requests",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refund-destination-reviews/",
+                "description": "Returns paginated requests owned by this customer."
+              },
+              "response": []
+            },
+            {
+              "name": "Read status before reviewing the refund",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customer_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/refund-destination-reviews/{{refund_destination_review_id}}/",
+                "description": "After finance verifies the original destination, ready allows a new refund preview and explicit confirmation."
+              },
+              "response": []
+            },
+            {
+              "name": "List verification work awaiting finance",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-destination-reviews/",
+                "description": "Returns the active queue for finance."
+              },
+              "response": []
+            },
+            {
+              "name": "Open verification and identify funding sources",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{finance_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{base_url}}/api/v1/staff/refund-destination-reviews/{{refund_destination_review_id}}/",
+                "description": "Use source_id in the staff refund source destination endpoint. Use topup_id to open the original top-up through the staff top-ups endpoint."
+              },
+              "response": []
+            }
+          ]
+        },
         {
           "name": "01 Preview oldest eligible sources",
           "request": {

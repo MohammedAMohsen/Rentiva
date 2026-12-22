@@ -261,11 +261,11 @@ export function sessionWrite<T>(path: string, locale: Locale, options: RequestIn
   }, locale, options, 'optional')
 }
 
-export function sessionBlob(path: string, locale: Locale, options: RequestInit) {
+export function sessionBlob(path: string, locale: Locale, options: RequestInit, contentType = 'image/webp') {
   return requestForIdentity(async (init) => {
     const response = await apiFetch(path, locale, init)
     if (!response.ok) throw new RequestError(response.status)
-    if (response.headers.get('Content-Type') !== 'image/webp') throw new Error('Unexpected avatar response')
+    if (response.headers.get('Content-Type') !== contentType) throw new Error('Unexpected image response')
     return response.blob()
   }, locale, options)
 }

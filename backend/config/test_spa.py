@@ -64,6 +64,24 @@ class StorefrontIndexingTests(TestCase):
                     self.assertEqual(response["Referrer-Policy"], "no-referrer")
 
     @patch("config.spa._shell", return_value="<html>Rentiva</html>")
+    def test_financial_shells_are_private_and_excluded_from_indexing(self, _):
+        factory = RequestFactory()
+        for path in (
+            "/account/wallet",
+            "/account/wallet/topups/new",
+            "/account/wallet/refunds/record",
+            "/staff",
+            "/staff/login",
+            "/staff/finance",
+            "/staff/finance/refunds/record",
+        ):
+            with self.subTest(path=path):
+                response = app_shell(factory.get(path))
+                self.assertIn("private", response["Cache-Control"])
+                self.assertIn("no-store", response["Cache-Control"])
+                self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+
+    @patch("config.spa._shell", return_value="<html>Rentiva</html>")
     @override_settings(GOOGLE_CLIENT_ID="public-web-client")
     def test_google_popup_policy_keeps_mail_link_referrers_private(self, _):
         factory = RequestFactory()

@@ -28,11 +28,15 @@ def require_isolated_preview():
     root = settings.BASE_DIR / ".storefront-preview"
     db = connection.settings_dict
     accounts = db["NAME"] == "rentiva_accounts_preview"
-    lab = root / "accounts" if accounts else root
+    finance = db["NAME"] == "rentiva_finance_preview"
+    suffix = "accounts" if accounts else "finance" if finance else ""
+    lab = root / suffix
     if (
         not settings.TESTING
         or not settings.DEBUG
-        or db["NAME"] not in {"rentiva_storefront_preview", "rentiva_accounts_preview"}
+        or db["NAME"] not in {
+            "rentiva_storefront_preview", "rentiva_accounts_preview", "rentiva_finance_preview",
+        }
         or Path(db["HOST"]) != lab
         or Path(settings.PRIVATE_MEDIA_ROOT) != lab / "private"
     ):
@@ -43,6 +47,8 @@ def require_isolated_preview():
 def preview_admin(root, accounts):
     email = "rentiva-preview-admin@example.invalid"
     address = "127.0.0.2:8032" if accounts else "127.0.0.1:8031"
+    if root.name == "finance":
+        address = "127.0.0.1:8033"
     credentials = root / "admin-login.txt"
     if not credentials.exists():
         password = token_urlsafe(32)
@@ -279,7 +285,7 @@ with transaction.atomic():
     preview_admin(preview_root, accounts_preview)
     if accounts_preview:
         preview_owner(preview_root)
-    if accounts_preview or settings.GROQ_ASSISTANT_ENABLED:
+    if accounts_preview or preview_root.name == "finance" or settings.GROQ_ASSISTANT_ENABLED:
         preview_customer(preview_root)
     seed_operating_version()
     seed_catalog(current_operating_version().created_by)

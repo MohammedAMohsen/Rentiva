@@ -19,7 +19,8 @@ _PUBLIC_PAGES = {
 _PUBLIC_DETAIL_PREFIXES = ("/equipment/", "/packages/", "/guides/", "/info/")
 _PUBLISHED_PATH = re.compile(r"/(equipment|guides|packages|info)/([A-Za-z0-9_-]{1,80})")
 _PRIVATE_SHELL = re.compile(
-    r"/(?:login|register|forgot-password|resend-activation|account(?:/[^/]+)?|cart|assistant"
+    r"/(?:login|register|forgot-password|resend-activation|account(?:/wallet(?:/[^/]+)*|/[^/]+)?|cart|assistant"
+    r"|(?i:staff)(?:/[^/]+)*"
     r"|(?:activate|reset-password|confirm-email)/[^/]+/[^/]+)"
 )
 

@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft, Check, ChevronRight, Globe2, LogIn, MapPin, MessageCircle, Monitor, Moon, Palette, Search, Sparkle, Sun, UserPlus, UserRound, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Globe2, LogIn, MapPin, MessageCircle, Monitor, Moon, Palette, Search, Sparkle, Sun, UserPlus, UserRound, Wallet, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { flushSync } from 'react-dom'
 import { copy } from './copy'
@@ -14,11 +14,16 @@ import { useSession } from './account/session'
 import { useIdentityDetails, usePrivatePhoto, useProfile } from './account/api'
 import BlobImage from './account/BlobImage'
 import SignOutButton from './account/SignOutButton'
+import { useQueryClient } from '@tanstack/react-query'
+import { checkEntry, prepareStaffEntry, StaffEntryContext } from './staff/entry'
+import { useStaffCapabilities } from './staff/api'
+import { StaffVerificationDialog } from './staff/StaffVerification'
+import PortalSwitchButton from './staff/PortalSwitchButton'
 
-export function Logo({ id }: { id?: string }) {
+export function Logo({ id, to = '/', label }: { id?: string; to?: string; label?: string }) {
   const { locale } = usePreferences()
   return (
-    <Link id={id} to="/" className="wordmark" aria-label={`Rentiva — ${copy[locale].home}`}>
+    <Link id={id} to={to} className="wordmark" aria-label={label ?? `Rentiva — ${copy[locale].home}`}>
       <img className="wordmark-light" src="/brand/rentiva-logo-light.svg" width="144" height="45" alt="" />
       <img className="wordmark-dark" src="/brand/rentiva-logo-dark.svg" width="144" height="45" alt="" />
     </Link>
@@ -85,7 +90,7 @@ export function AccountPreferences() {
     { key: 'appearance' as const, Icon: Palette, title: t.preferences, value: t[theme] },
   ]
   const entries = isPrototype ? [] : status === 'active'
-    ? [{ to: '/account', Icon: UserRound, name: a.profile }]
+    ? [{ to: '/account', Icon: UserRound, name: a.profile }, { to: '/account/wallet', Icon: Wallet, name: a.wallet }]
     : status === 'guest' ? [{ to: `/login${cart}`, Icon: LogIn, name: a.login }, { to: `/register${cart}`, Icon: UserPlus, name: a.register }] : []
 
   return (
@@ -200,10 +205,28 @@ function StoreSearch({ query, onSearch }: { query: string; onSearch: (query: str
 }
 
 export function Header() {
-  const t = copy[usePreferences().locale]
+  const { locale } = usePreferences()
+  const t = copy[locale]
   const location = useLocation()
   const status = useOperatingStatus()
+  const session = useSession()
+  const signedIn = !isPrototype && session.status === 'active'
+  const staff = useStaffCapabilities(locale, signedIn)
+  const showStaffPortal = signedIn && staff.isSuccess && staff.data.grants.length > 0
+  const { setEntry } = useContext(StaffEntryContext)
+  const client = useQueryClient()
   const navigate = useNavigate()
+  const [verifyStaff, setVerifyStaff] = useState(false)
+  const staffTrigger = useRef<HTMLButtonElement>(null)
+  const enterStaff = useCallback(async (_proof: string | undefined, signal: AbortSignal) => {
+    const entry = await prepareStaffEntry(locale, session.version, signal)
+    return () => {
+      checkEntry(entry, signal)
+      client.setQueryData(['staff-capabilities', entry.version], entry.access)
+      setEntry(entry)
+      void navigate(entry.destination)
+    }
+  }, [client, locale, navigate, session.version, setEntry])
   const onCatalog = location.pathname === '/equipment'
   const params = new URLSearchParams(location.search)
   const query = onCatalog ? params.get('q') ?? '' : ''
@@ -234,7 +257,14 @@ export function Header() {
           </NavLink>}
           <CartLink />
           <AccountPreferences key={location.pathname} />
+          {showStaffPortal && <PortalSwitchButton ref={staffTrigger} direction="enter" className="header-staff-link"
+            label={t.staffPortal} shortLabel={t.staffPortalShort} aria-haspopup="dialog" onClick={() => setVerifyStaff(true)} />}
         </div>
+        {verifyStaff && <StaffVerificationDialog onCancel={() => {
+          setVerifyStaff(false)
+          requestAnimationFrame(() => staffTrigger.current?.focus({ preventScroll: true }))
+        }}
+          onVerified={enterStaff} />}
       </div>
       <div className="navigation-bar">
         <div className="wrap header-navigation">

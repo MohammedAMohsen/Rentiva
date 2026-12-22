@@ -7,9 +7,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 
-from verify_slice01 import BACKEND, Client, run, wait_until
+from verify_slice01 import Client, run, wait_until
 from verify_slice02 import matches_example, seed_benchmark_catalog
-from verify_slice04 import curl, seed_large_ledger
+from verify_slice04 import curl, numbered_requests, seed_large_ledger
 from verify_slice05 import seed_booking_history
 
 
@@ -222,14 +222,7 @@ def scenario(proxy_port, web_port, manager, check, report, functional_only):
         ("finance_token", finance),
     ):
         variables[key] = str(AccessToken.for_user(actor))
-    folder = next(
-        row
-        for row in json.loads(
-            (BACKEND.parent / "postman/Rentiva.postman_collection.json").read_text()
-        )["item"]
-        if row["name"].startswith("Slice 09 ")
-    )
-    for number, item in enumerate(folder["item"], start=1):
+    for number, item in numbered_requests("Slice 09 — Refunds, matching and closure", 29):
         error_example = item["response"][1]
         error_status, error_data, _ = curl(error_example["originalRequest"], variables)
         check(f"{number:02} anonymous example status", error_status, error_example["code"])

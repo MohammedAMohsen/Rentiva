@@ -8,7 +8,7 @@ import { accountCopy } from './copy'
 import { describeAccountError } from './forms'
 import { logout } from './session'
 
-export default function SignOutButton({ className, onSignedOut }: { className: string; onSignedOut?: () => void }) {
+export default function SignOutButton({ className, onSignedOut, to = '/login' }: { className: string; onSignedOut?: () => void; to?: string }) {
   const { locale } = usePreferences()
   const t = accountCopy[locale]
   const [pending, setPending] = useState(false)
@@ -25,6 +25,6 @@ export default function SignOutButton({ className, onSignedOut }: { className: s
     }
     notify('success', t.signedOut)
     onSignedOut?.()
-    void navigate('/login', { replace: true })
+    void navigate(to, { replace: true })
   }}><LogOut size={18} aria-hidden="true" />{pending ? copy[locale].loading : t.logout}</button>
 }

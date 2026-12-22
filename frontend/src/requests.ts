@@ -39,7 +39,7 @@ export async function apiRequest<T>(path: string, locale: Locale, options?: Requ
   return body as T
 }
 
-export function jsonBody(method: 'POST' | 'PATCH' | 'DELETE', body?: object): RequestInit {
+export function jsonBody(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', body?: object): RequestInit {
   return body === undefined ? { method } : {
     method, body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' },
   }

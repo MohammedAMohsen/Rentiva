@@ -5,6 +5,12 @@ from django.urls import path
 from . import views
 from .portal_views import DashboardView, StaffCapabilitiesView
 from .report_views import ReportExportView, ReportView
+from .staff_portal_views import (
+    StaffPortalLockView,
+    StaffPortalOptionsView,
+    StaffPortalStatusView,
+    StaffPortalVerifyView,
+)
 from .staff_views import (
     InvitationAcceptView,
     InvitationListView,
@@ -18,6 +24,13 @@ from .staff_views import (
 urlpatterns = [
     path("dashboard/", DashboardView.as_view(), name="customer-dashboard"),
     path("staff/me/", StaffCapabilitiesView.as_view(), name="staff-capabilities"),
+    path("staff/verification/", StaffPortalStatusView.as_view(), name="staff-portal-status"),
+    path(
+        "staff/verification/options/", StaffPortalOptionsView.as_view(),
+        name="staff-portal-options",
+    ),
+    path("staff/verification/verify/", StaffPortalVerifyView.as_view(), name="staff-portal-verify"),
+    path("staff/verification/lock/", StaffPortalLockView.as_view(), name="staff-portal-lock"),
     path("staff/reports/", ReportView.as_view(), name="staff-reports"),
     path("staff/reports/export/", ReportExportView.as_view(), name="staff-report-export"),
     path("google/", views.GoogleAuthAPIView.as_view(), name="google-auth"),

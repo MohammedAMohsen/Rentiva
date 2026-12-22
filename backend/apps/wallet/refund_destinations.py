@@ -113,10 +113,16 @@ def verify_refund_destination(
         reason=reason,
         actor=actor,
     )
-    # Started attempts keep the frozen destination. Only unsent work needs new consent.
+    # The existing consent covers the same account when only its evidence changes.
     parts = RefundPart.objects.filter(source=source, state__in=["requested", "needs_consent"])
     refund_ids = list(parts.values_list("refund_id", flat=True))
-    parts.update(state="needs_consent")
+    if destination.available:
+        same_account = RefundDestination.objects.filter(payee=payee, account=account).values("pk")
+        parts.filter(destination_id__in=same_account).update(state="requested")
+        parts.exclude(destination_id__in=same_account).update(state="needs_consent")
+    else:
+        parts.update(state="needs_consent")
+    from .refund_destination_reviews import complete_wallet_authorizations
     from .refunds import refresh_refund_state
 
     for refund in RefundRequest.objects.filter(pk__in=refund_ids):
@@ -127,4 +133,5 @@ def verify_refund_destination(
         object_ref=str(destination.pk),
         changes={"source_id": source.pk, "version": destination.version},
     )
+    complete_wallet_authorizations(wallet)
     return destination

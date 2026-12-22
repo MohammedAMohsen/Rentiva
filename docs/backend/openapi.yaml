@@ -2702,6 +2702,115 @@ paths:
               schema:
                 $ref: '#/components/schemas/Quote'
           description: ''
+  /api/v1/refund-destination-reviews/:
+    get:
+      operationId: refund_destination_reviews_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - refund-destination-reviews
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDestinationReviewList'
+          description: ''
+    post:
+      operationId: refund_destination_reviews_create
+      tags:
+      - refund-destination-reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundAmountRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationReview'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationReview'
+          description: ''
+  /api/v1/refund-destination-reviews/{id}/:
+    get:
+      operationId: refund_destination_reviews_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refund-destination-reviews
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationReview'
+          description: ''
+  /api/v1/refund-destination-reviews/authorize/:
+    post:
+      operationId: refund_destination_reviews_authorize_create
+      tags:
+      - refund-destination-reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundConfirmRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationReview'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationReview'
+          description: ''
   /api/v1/refunds/:
     get:
       operationId: refunds_list
@@ -4595,6 +4704,50 @@ paths:
               schema:
                 $ref: '#/components/schemas/QuoteConflict'
           description: ''
+  /api/v1/staff/refund-destination-reviews/:
+    get:
+      operationId: staff_refund_destination_reviews_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffDestinationReviewList'
+          description: ''
+  /api/v1/staff/refund-destination-reviews/{id}/:
+    get:
+      operationId: staff_refund_destination_reviews_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffDestinationReviewDetail'
+          description: ''
   /api/v1/staff/refund-parts/{id}/match/:
     post:
       operationId: staff_refund_parts_match_create
@@ -5357,6 +5510,47 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedStaffBookingListList'
           description: ''
+  /api/v1/staff/topup-channel/:
+    get:
+      operationId: staff_topup_channel_retrieve
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUpInstructions'
+          description: ''
+    put:
+      operationId: staff_topup_channel_update
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopUpChannelSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopUpChannelSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopUpChannelSettingsRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUpInstructions'
+          description: ''
   /api/v1/staff/topups/:
     get:
       operationId: staff_topups_list
@@ -5469,13 +5663,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TopUpReasonRequest'
+              $ref: '#/components/schemas/TopUpCorrectionRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/TopUpReasonRequest'
+              $ref: '#/components/schemas/TopUpCorrectionRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/TopUpReasonRequest'
+              $ref: '#/components/schemas/TopUpCorrectionRequest'
         required: true
       security:
       - bearerAuth: []
@@ -5486,6 +5680,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/correction-preview/:
+    get:
+      operationId: staff_topups_correction_preview_retrieve
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUpCorrectionPreview'
           description: ''
   /api/v1/staff/topups/{topup_id}/match/:
     post:
@@ -5544,6 +5760,40 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/TopUpReasonRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTopUpDetail'
+          description: ''
+  /api/v1/staff/topups/{topup_id}/review-and-approve/:
+    post:
+      operationId: staff_topups_review_and_approve_create
+      parameters:
+      - in: path
+        name: topup_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewAndApproveTopUpRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewAndApproveTopUpRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewAndApproveTopUpRequest'
         required: true
       security:
       - bearerAuth: []
@@ -5744,6 +5994,86 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Block'
+          description: ''
+  /api/v1/staff/verification/:
+    get:
+      operationId: staff_verification_retrieve
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortalStatus'
+          description: ''
+  /api/v1/staff/verification/lock/:
+    post:
+      operationId: staff_verification_lock_create
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/staff/verification/options/:
+    post:
+      operationId: staff_verification_options_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BeginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BeginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BeginRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Challenge'
+          description: ''
+  /api/v1/staff/verification/verify/:
+    post:
+      operationId: staff_verification_verify_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Verified'
           description: ''
   /api/v1/support/attachments/{file_id}/:
     get:
@@ -5956,6 +6286,21 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/topups/instructions/:
+    get:
+      operationId: topups_instructions_retrieve
+      tags:
+      - topups
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopUpInstructions'
+          description: ''
   /api/v1/wallet/:
     get:
       operationId: wallet_retrieve
@@ -6049,6 +6394,23 @@ components:
       required:
       - blockers
       - eligible
+    ActionTargetRequest:
+      type: object
+      properties:
+        method:
+          $ref: '#/components/schemas/MethodEnum'
+        path:
+          type: string
+          minLength: 1
+          maxLength: 150
+        binding:
+          type: string
+          minLength: 1
+          pattern: ^[0-9a-f]{64}$
+      required:
+      - binding
+      - method
+      - path
     Activation:
       type: object
       description: |-
@@ -6355,6 +6717,20 @@ components:
       - download_url
       - expires_at
       - file_id
+    BeginRequest:
+      type: object
+      properties:
+        ceremony:
+          $ref: '#/components/schemas/CeremonyEnum'
+        code:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        target:
+          $ref: '#/components/schemas/ActionTargetRequest'
+      required:
+      - ceremony
     BilingualText:
       type: object
       properties:
@@ -7353,6 +7729,28 @@ components:
       - labels
       - sector
       - slug
+    CeremonyEnum:
+      enum:
+      - portal
+      - enroll
+      - action
+      type: string
+      description: |-
+        * `portal` - portal
+        * `enroll` - enroll
+        * `action` - action
+    Challenge:
+      type: object
+      properties:
+        challenge_id:
+          type: string
+          format: uuid
+        public_key:
+          type: object
+          additionalProperties: {}
+      required:
+      - challenge_id
+      - public_key
     ChangeCommitRequest:
       type: object
       properties:
@@ -8141,6 +8539,47 @@ components:
       - oldest_due_at
       - pending
       - unknown
+    DestinationReview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundDestinationReviewState'
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        refund_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount_minor
+      - authorized
+      - created_at
+      - currency
+      - exponent
+      - id
+      - refund_id
+      - state
     Dispute:
       type: object
       properties:
@@ -8941,6 +9380,14 @@ components:
       - before
       - has_more
       - results
+    MethodEnum:
+      enum:
+      - POST
+      - PUT
+      type: string
+      description: |-
+        * `POST` - POST
+        * `PUT` - PUT
     ModelImageWriteRequest:
       type: object
       properties:
@@ -9068,6 +9515,9 @@ components:
           type: boolean
       required:
       - support_email
+    NullEnum:
+      enum:
+      - null
     Operating:
       type: object
       properties:
@@ -9487,6 +9937,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Delivery'
+    PaginatedDestinationReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DestinationReview'
     PaginatedInvitationList:
       type: object
       required:
@@ -9809,6 +10282,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/StaffBookingList'
+    PaginatedStaffDestinationReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffDestinationReview'
     PaginatedStaffList:
       type: object
       required:
@@ -10316,6 +10812,23 @@ components:
       - id
       - published_at
       - terms
+    PortalStatus:
+      type: object
+      properties:
+        state:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        origin:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - expires_at
+      - origin
+      - state
     Preference:
       type: object
       properties:
@@ -11168,6 +11681,20 @@ components:
       - reason
       - transfer_reference
       - verification_reference
+    RefundDestinationReviewState:
+      enum:
+      - needs_review
+      - ready
+      - balance_changed
+      - destination_changed
+      - refund_requested
+      type: string
+      description: |-
+        * `needs_review` - needs_review
+        * `ready` - ready
+        * `balance_changed` - balance_changed
+        * `destination_changed` - destination_changed
+        * `refund_requested` - refund_requested
     RefundDetail:
       type: object
       properties:
@@ -11342,8 +11869,20 @@ components:
           format: date-time
           readOnly: true
           nullable: true
+        authorization_preview_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        authorization_expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
       required:
       - amount_minor
+      - authorization_expires_at
+      - authorization_preview_id
       - currency
       - expires_at
       - exponent
@@ -11409,6 +11948,10 @@ components:
     RefundSource:
       type: object
       properties:
+        topup_id:
+          type: string
+          format: uuid
+          readOnly: true
         source_id:
           type: integer
           readOnly: true
@@ -11435,6 +11978,7 @@ components:
       - held_minor
       - source_id
       - state
+      - topup_id
       - transfer_reference
     RefundState:
       enum:
@@ -11635,6 +12179,42 @@ components:
       - id
       - inspect_by
       - returned_at
+    ReviewAndApproveTopUpRequest:
+      type: object
+      properties:
+        previous_review_id:
+          type: string
+          format: uuid
+          nullable: true
+        reference:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$
+        amount_minor:
+          type: string
+        transferred_on:
+          type: string
+          format: date
+        customer_confirmed:
+          type: boolean
+          default: false
+        note:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - amount_minor
+      - reference
+      - transferred_on
+    ReviewStatusEnum:
+      enum:
+      - waiting_for_transfer
+      - customer_confirmation_required
+      type: string
+      description: |-
+        * `waiting_for_transfer` - waiting_for_transfer
+        * `customer_confirmation_required` - customer_confirmation_required
     SavedAgreement:
       type: object
       properties:
@@ -12368,6 +12948,104 @@ components:
       - due_at
       - pickup_at
       - revision
+    StaffDestinationReview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundDestinationReviewState'
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        refund_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        customer_email:
+          type: string
+          format: email
+          readOnly: true
+      required:
+      - amount_minor
+      - authorized
+      - created_at
+      - currency
+      - customer_email
+      - exponent
+      - id
+      - refund_id
+      - state
+    StaffDestinationReviewDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        exponent:
+          type: integer
+          readOnly: true
+        amount_minor:
+          type: string
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/RefundDestinationReviewState'
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        refund_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        customer_email:
+          type: string
+          format: email
+          readOnly: true
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundSource'
+          readOnly: true
+      required:
+      - amount_minor
+      - authorized
+      - created_at
+      - currency
+      - customer_email
+      - exponent
+      - id
+      - refund_id
+      - sources
+      - state
     StaffImage:
       type: object
       properties:
@@ -12620,11 +13298,16 @@ components:
           items:
             $ref: '#/components/schemas/StaffRefundPart'
           readOnly: true
+        customer_email:
+          type: string
+          format: email
+          readOnly: true
       required:
       - amount_minor
       - closed_at
       - created_at
       - currency
+      - customer_email
       - exponent
       - id
       - parts
@@ -12677,6 +13360,16 @@ components:
           allOf:
           - $ref: '#/components/schemas/RefundDestination'
           readOnly: true
+        payer_reference:
+          type: string
+          readOnly: true
+        topup_id:
+          type: string
+          format: uuid
+          readOnly: true
+        transfer_reference:
+          type: string
+          readOnly: true
       required:
       - amount_minor
       - attempt
@@ -12687,9 +13380,12 @@ components:
       - destination_version
       - id
       - masked_destination
+      - payer_reference
       - reason
       - source_id
       - state
+      - topup_id
+      - transfer_reference
     StaffTopUpDetail:
       type: object
       properties:
@@ -12729,6 +13425,16 @@ components:
           format: date-time
           readOnly: true
           nullable: true
+        channel:
+          allOf:
+          - $ref: '#/components/schemas/TopUpChannel'
+          readOnly: true
+        review_status:
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/ReviewStatusEnum'
+          - $ref: '#/components/schemas/NullEnum'
         proof:
           allOf:
           - $ref: '#/components/schemas/ProofDescriptor'
@@ -12756,6 +13462,7 @@ components:
           readOnly: true
           nullable: true
       required:
+      - channel
       - closed_at
       - correction_reason
       - correction_remainder_minor
@@ -12769,6 +13476,7 @@ components:
       - requested_minor
       - reversed_minor
       - review
+      - review_status
       - state
       - submitted_reference
       - verified_minor
@@ -13103,6 +13811,88 @@ components:
       - state
       - submitted_reference
       - verified_minor
+    TopUpChannel:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        institution:
+          type: string
+          readOnly: true
+        institution_name:
+          type: string
+          readOnly: true
+        receiving_account:
+          type: string
+          readOnly: true
+        beneficiary:
+          type: string
+          readOnly: true
+      required:
+      - beneficiary
+      - id
+      - institution
+      - institution_name
+      - receiving_account
+    TopUpChannelSettingsRequest:
+      type: object
+      properties:
+        expected_channel_id:
+          type: string
+          format: uuid
+          nullable: true
+        institution:
+          type: string
+          minLength: 1
+          pattern: ^[a-z0-9][a-z0-9-]{0,39}$
+        institution_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        receiving_account:
+          type: string
+          minLength: 1
+          pattern: ^[a-z0-9][a-z0-9._/-]{0,39}$
+        beneficiary:
+          type: string
+          minLength: 1
+          maxLength: 120
+      required:
+      - beneficiary
+      - expected_channel_id
+      - institution
+      - institution_name
+      - receiving_account
+    TopUpCorrectionPreview:
+      type: object
+      properties:
+        deductible_minor:
+          type: string
+          readOnly: true
+        held_minor:
+          type: string
+          readOnly: true
+        remainder_minor:
+          type: string
+          readOnly: true
+      required:
+      - deductible_minor
+      - held_minor
+      - remainder_minor
+    TopUpCorrectionRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+        expected_deductible_minor:
+          type: string
+      required:
+      - reason
     TopUpDetail:
       type: object
       properties:
@@ -13142,6 +13932,16 @@ components:
           format: date-time
           readOnly: true
           nullable: true
+        channel:
+          allOf:
+          - $ref: '#/components/schemas/TopUpChannel'
+          readOnly: true
+        review_status:
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/ReviewStatusEnum'
+          - $ref: '#/components/schemas/NullEnum'
         proof:
           allOf:
           - $ref: '#/components/schemas/ProofDescriptor'
@@ -13156,6 +13956,7 @@ components:
           readOnly: true
           nullable: true
       required:
+      - channel
       - closed_at
       - correction_remainder_minor
       - created_at
@@ -13166,9 +13967,20 @@ components:
       - rejection_reason
       - requested_minor
       - reversed_minor
+      - review_status
       - state
       - submitted_reference
       - verified_minor
+    TopUpInstructions:
+      type: object
+      properties:
+        channel:
+          allOf:
+          - $ref: '#/components/schemas/TopUpChannel'
+          readOnly: true
+          nullable: true
+      required:
+      - channel
     TopUpReasonRequest:
       type: object
       properties:
@@ -13197,6 +14009,10 @@ components:
     TopUpSubmitRequest:
       type: object
       properties:
+        channel_id:
+          type: string
+          format: uuid
+          nullable: true
         evidence_id:
           type: string
           format: uuid
@@ -13339,6 +14155,34 @@ components:
       required:
       - file
       - purpose
+    Verified:
+      type: object
+      properties:
+        state:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        proof:
+          type: string
+          nullable: true
+      required:
+      - expires_at
+      - proof
+      - state
+    VerifyRequest:
+      type: object
+      properties:
+        challenge_id:
+          type: string
+          format: uuid
+        credential:
+          type: object
+          additionalProperties: {}
+      required:
+      - challenge_id
+      - credential
     Wallet:
       type: object
       properties:

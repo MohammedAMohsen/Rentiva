@@ -80,6 +80,111 @@ class WalletTests(APITestCase):
         prefix = "staff/" if staff else ""
         return self.client.get(f"{API}/{prefix}topups/{topup.public_id}/")
 
+    def set_channel(self, expected=None, **changes):
+        self.as_user(self.manager)
+        return self.client.put(
+            f"{API}/staff/topup-channel/",
+            {
+                "expected_channel_id": expected,
+                "institution": "preview-provider",
+                "institution_name": "Preview Bank",
+                "beneficiary": "Rentiva Test",
+                "receiving_account": "sample-123",
+                **changes,
+            },
+            format="json",
+        )
+
+    def review_and_approve(self, topup, **changes):
+        return self.finance_action(topup, "review-and-approve", {
+            "reference": topup.submitted_reference,
+            "amount_minor": str(topup.requested_minor),
+            "transferred_on": "2026-11-10",
+            **changes,
+        })
+
+    def test_channel_uses_settings_permission_and_can_be_prepared_while_closed(self):
+        set_operating(self.manager, False)
+        path = f"{API}/staff/topup-channel/"
+        for user in [self.finance, self.owner]:
+            self.as_user(user)
+            self.assertEqual(self.client.get(path).status_code, 403)
+            self.assertEqual(self.client.put(path, {}, format="json").status_code, 403)
+        first = self.set_channel().json()["channel"]
+        self.assertEqual(self.set_channel().json()["channel"], first)
+        self.assertEqual(self.set_channel(beneficiary="New beneficiary").status_code, 409)
+        self.assertEqual(AuditEvent.objects.filter(action="topup.channel_changed").count(), 1)
+        self.as_user(self.owner)
+        self.assertIsNone(self.client.get(f"{API}/topups/instructions/").json()["channel"])
+        set_operating(self.manager, True)
+        self.assertEqual(self.client.get(f"{API}/topups/instructions/").json()["channel"], first)
+
+    def test_new_requests_pin_the_displayed_channel_and_approve_in_one_action(self):
+        with_legacy_account = self.case(self.other, reference="legacy-1")
+        first = self.set_channel().json()["channel"]
+        updated = self.set_channel(first["id"], receiving_account="sample-456").json()["channel"]
+        self.as_user(self.owner)
+        self.assertEqual(self.client.get(f"{API}/topups/instructions/").json()["channel"], updated)
+        response = self.client.post(f"{API}/topups/", {
+            "channel_id": first["id"], "submitted_reference": "receipt-4",
+            "requested_minor": "12500", "evidence_id": str(self.proof().public_id),
+        }, format="json")
+        self.assertEqual(response.status_code, 201, response.data)
+        topup = TopUpRequest.objects.get(public_id=response.json()["id"])
+        self.assertEqual(self.case_detail(topup).json()["channel"], first)
+        for _ in range(2):
+            response = self.review_and_approve(topup)
+            self.assertEqual(response.status_code, 200, response.data)
+            self.assertEqual(response.json()["state"], "approved")
+            self.assertEqual(response.json()["channel"], first)
+        self.assertEqual(topup.reviews.count(), 1)
+        self.assertEqual(LedgerEntry.objects.filter(wallet=topup.wallet).count(), 1)
+        self.assertEqual(VerifiedTransfer.objects.get(topup=topup).receiving_account, "sample-123")
+        self.assertEqual(self.review_and_approve(topup, amount_minor="100").status_code, 409)
+        old = self.review_and_approve(with_legacy_account).json()
+        self.assertEqual(old["channel"]["receiving_account"], "usd-test-account")
+        self.assertEqual(old["state"], "approved")
+
+    def test_combined_action_blocks_duplicate_after_display_details_are_updated(self):
+        first = self.set_channel().json()["channel"]
+        original = self.case()
+        self.assertEqual(self.review_and_approve(original).json()["state"], "approved")
+        changed_code = self.set_channel(first["id"], institution="different-provider")
+        self.assertEqual(changed_code.status_code, 409)
+        self.assertEqual(changed_code.json()["code"], "topup_account_institution_changed")
+        self.assertEqual(
+            self.set_channel(first["id"], receiving_account="usd-test-account").status_code, 409
+        )
+        renamed = self.set_channel(first["id"], institution_name="Renamed Preview Bank")
+        self.assertEqual(renamed.status_code, 200)
+        duplicate = self.case(self.other)
+        result = self.review_and_approve(duplicate)
+        self.assertEqual(result.status_code, 409, result.data)
+        self.assertEqual(result.json()["code"], "transfer_already_verified")
+        self.assertFalse(duplicate.reviews.exists())
+        self.assertFalse(LedgerEntry.objects.filter(wallet=duplicate.wallet).exists())
+
+    def test_discrepancy_requires_recorded_details_and_documented_customer_confirmation(self):
+        topup = self.case()
+        changed = {"amount_minor": "11500"}
+        self.assertEqual(self.review_and_approve(topup, **changed, customer_confirmed=True,
+                                               note="Customer accepted").status_code, 400)
+        recorded = self.review_and_approve(topup, **changed).json()
+        review_id = recorded["review"]["id"]
+        self.assertEqual(recorded["state"], "needs_matching")
+        self.as_user(self.owner)
+        customer_detail = self.case_detail(topup).json()
+        self.assertEqual(customer_detail["review_status"], "customer_confirmation_required")
+        self.assertNotIn("review", customer_detail)
+        self.assertFalse(LedgerEntry.objects.exists())
+        self.assertEqual(self.review_and_approve(topup, **changed, customer_confirmed=True,
+                                               previous_review_id=review_id).status_code, 400)
+        response = self.review_and_approve(topup, **changed, customer_confirmed=True,
+                                           previous_review_id=review_id, note="Customer accepted")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.json()["state"], "approved")
+        self.assertEqual(LedgerEntry.objects.get().delta_available, 11500)
+
     def test_wallet_is_private_and_an_empty_read_has_no_write(self):
         self.assertEqual(self.client.get(f"{API}/wallet/").status_code, 401)
         self.assertEqual(self.client.get(f"{API}/wallet/ledger/").status_code, 401)
@@ -126,6 +231,18 @@ class WalletTests(APITestCase):
         match_transfer(self.finance, pending.public_id, **match_values())
         approve_topup(self.finance, pending.public_id, pending.reviews.first().public_id)
         reconcile_wallet(pending.wallet_id)
+
+    @override_settings(ACCOUNTS_FINANCE_PREVIEW=True)
+    def test_accounts_preview_accepts_synthetic_topups_without_opening_rentals(self):
+        set_operating(self.manager, False)
+        version_id = OperatingState.objects.get().active_version_id
+        self.assertEqual(
+            self.client.get(f"{API}/operating-status/").json(),
+            {"rentals_enabled": False, "topups_enabled": True, "gateway_enabled": False},
+        )
+        self.assertEqual(self.case().state, TopUpRequest.State.SUBMITTED)
+        self.assertEqual(OperatingState.objects.get().active_version_id, version_id)
+        self.assertFalse(LedgerEntry.objects.exists())
 
     def test_missing_currency_or_isolated_flag_never_accepts_a_topup(self):
         proof = self.proof()
@@ -385,6 +502,52 @@ class WalletTests(APITestCase):
         self.assertTrue(corrected.evidence.preservation_hold)
         self.assertEqual(corrected.verified_transfer.canonical_reference, "000071")
         reconcile_wallet(first.wallet_id)
+
+    def test_correction_preview_zero_records_remainder_without_debiting_other_funds(self):
+        first = self.approved(amount=10000)
+        second = self.approved(amount=8000, reference="000072")
+        create_hold(first.wallet_id, self.owner, Hold.Kind.DEPOSIT, uuid4(), 10000)
+        path = f"{API}/staff/topups/{first.public_id}/correction-preview/"
+        self.as_user(self.owner)
+        self.assertEqual(self.client.get(path).status_code, 403)
+        self.as_user(self.finance)
+        self.assertEqual(self.client.get(path).json(), {
+            "deductible_minor": "0", "held_minor": "10000", "remainder_minor": "10000",
+        })
+        body = {"expected_deductible_minor": "0", "reason": "Incorrect original credit"}
+        correction = self.finance_action(first, "correct", body)
+        self.assertEqual(correction.status_code, 200, correction.data)
+        self.assertEqual(correction.json()["reversed_minor"], "0")
+        self.assertEqual(correction.json()["correction_remainder_minor"], "10000")
+        self.assertFalse(LedgerEntry.objects.filter(kind="topup_correction").exists())
+        self.assertEqual(FundingSource.objects.get(transfer__topup=second).available_minor, 8000)
+        first.wallet.refresh_from_db()
+        self.assertEqual(first.wallet.held_minor, 10000)
+        reconcile_wallet(first.wallet_id)
+
+    def test_correction_requires_a_fresh_confirmation_when_preview_amount_changes(self):
+        topup = self.approved(amount=10000)
+        self.as_user(self.finance)
+        path = f"{API}/staff/topups/{topup.public_id}/correction-preview/"
+        before = self.client.get(path).json()
+        self.assertEqual(before["deductible_minor"], "10000")
+        create_hold(topup.wallet_id, self.owner, Hold.Kind.DEPOSIT, uuid4(), 3000)
+        body = {"expected_deductible_minor": before["deductible_minor"], "reason": "Wrong credit"}
+        stale = self.finance_action(topup, "correct", body)
+        self.assertEqual(stale.status_code, 409)
+        self.assertEqual(stale.json()["code"], "topup_correction_changed")
+        self.assertFalse(LedgerEntry.objects.filter(kind="topup_correction").exists())
+        after = self.client.get(path).json()
+        self.assertEqual(after, {
+            "deductible_minor": "7000", "held_minor": "3000", "remainder_minor": "3000",
+        })
+        body["expected_deductible_minor"] = after["deductible_minor"]
+        for _ in range(2):
+            result = self.finance_action(topup, "correct", body)
+            self.assertEqual(result.status_code, 200, result.data)
+            self.assertEqual(result.json()["reversed_minor"], "7000")
+        self.assertEqual(LedgerEntry.objects.filter(kind="topup_correction").count(), 1)
+        reconcile_wallet(topup.wallet_id)
 
     def test_release_replays_but_cannot_exceed_the_original_hold(self):
         first = self.approved(amount=100)

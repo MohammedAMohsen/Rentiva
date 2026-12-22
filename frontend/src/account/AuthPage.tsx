@@ -58,12 +58,13 @@ function consumeActivationEntry() {
   if (entry && Number(search.get('expires')) > Date.now()) return assistantSearch(entry)
 }
 
-function ResumeAfterSignIn({ cart, assistant }: {
-  cart: boolean; assistant?: AssistantDestination
+function ResumeAfterSignIn({ cart, assistant, destination }: {
+  cart: boolean; assistant?: AssistantDestination; destination?: string
 }) {
   const { locale } = usePreferences()
   const read = useCart()
   if (assistant) return <Navigate to={assistant.path} state={assistant.floating ? { openAssistant: true } : null} replace />
+  if (destination) return <Navigate to={destination} replace />
   if (cart) return <Navigate to="/cart" replace />
   if (!read.online || read.isError) return <FetchState
     error={read.error ?? new Error(accountCopy[locale].failed)}
@@ -98,7 +99,9 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   const params = new URLSearchParams(location.search)
   const cart = params.get('next') === 'cart'
   const assistant = assistantDestination(params)
-  const suffix = assistant ? '?' + assistantSearch(assistant) : cart ? '?next=cart' : ''
+  const next = params.get('next')
+  const destination = next === 'wallet' ? '/account/wallet' : undefined
+  const suffix = assistant ? '?' + assistantSearch(assistant) : cart ? '?next=cart' : destination ? `?next=${next}` : ''
   const [notice] = useState(() => mode === 'login' ? readAccountNotice() : null)
   useEffect(() => { if (notice) clearAccountNotice() }, [notice])
   const { status } = useSession()
@@ -117,7 +120,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
         <div className="auth-card">
           {basic && (status === 'loading' || status === 'unavailable') ? <FetchState
             error={status === 'unavailable' ? new Error(t.failed) : undefined} retry={() => { void restoreSession() }} />
-            : basic && status === 'active' && (assistant || !noticeText) ? <ResumeAfterSignIn cart={cart} assistant={assistant} />
+            : basic && status === 'active' && (assistant || !noticeText) ? <ResumeAfterSignIn cart={cart} assistant={assistant} destination={destination} />
               : basic ? <Credentials signup={mode === 'register'} cart={cart} suffix={suffix} notice={noticeText}
                 required={location.state?.fromAccount === true} />
                 : mode === 'forgot-password' || mode === 'resend-activation'

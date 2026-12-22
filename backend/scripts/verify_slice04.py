@@ -60,6 +60,21 @@ def curl(request, variables, *, receipt=None, cookie_jar=None):
     return status, payload, head
 
 
+def numbered_requests(folder_name, count):
+    collection = BACKEND.parent / "postman" / "Rentiva.postman_collection.json"
+    folder = next(
+        item for item in json.loads(collection.read_text())["item"] if item["name"] == folder_name
+    )
+    requests = []
+    for item in folder["item"]:
+        prefix = item["name"].split(maxsplit=1)[0]
+        if prefix.isdecimal():
+            requests.append((int(prefix), item))
+    if [number for number, _ in requests] != list(range(1, count + 1)):
+        raise ValueError(f"Unexpected numbered requests in {folder_name}")
+    return requests
+
+
 def verify_postman(port, manager, customer, other, finance, support, check, report):
     from rest_framework_simplejwt.tokens import AccessToken
 
@@ -73,12 +88,6 @@ def verify_postman(port, manager, customer, other, finance, support, check, repo
         ("support_token", support),
     ):
         variables[key] = str(AccessToken.for_user(user))
-    collection = BACKEND.parent / "postman" / "Rentiva.postman_collection.json"
-    folder = next(
-        item
-        for item in json.loads(collection.read_text())["item"]
-        if item["name"].startswith("Slice 04 ")
-    )
     captures = {
         2: ("transfer_proof_id", ("id",)),
         5: ("topup_id", ("id",)),
@@ -91,8 +100,9 @@ def verify_postman(port, manager, customer, other, finance, support, check, repo
     }
     worker_started = {}
     worker_ms = []
+    finance_client = Client(variables["base_url"], variables["finance_token"])
     with TemporaryDirectory(prefix="rentiva04-proofs-") as scratch:
-        for number, item in enumerate(folder["item"], start=1):
+        for number, item in numbered_requests("Slice 04 — isolated wallet and manual top-ups", 28):
             request = item["request"]
             proof_path = None
             if number == 6:
@@ -101,6 +111,12 @@ def verify_postman(port, manager, customer, other, finance, support, check, repo
                 proof_path = Path(scratch) / f"synthetic-{number}.png"
                 proof_path.write_bytes(receipt(f"Synthetic receipt {number}").read())
                 worker_started[number + 1] = perf_counter()
+            if number == 21:
+                path = f"/api/v1/staff/topups/{variables['topup_id']}/correction-preview/"
+                code, preview, _ = finance_client.request("GET", path)
+                check("correction preview status", code, 200)
+                check("correction preview amount", preview["deductible_minor"], "12300")
+                variables["topup_deductible_minor"] = preview["deductible_minor"]
             status, response, headers = curl(request, variables, receipt=proof_path)
             if number in (3, 24):
                 # Poll the actual status endpoint until the real worker finishes.

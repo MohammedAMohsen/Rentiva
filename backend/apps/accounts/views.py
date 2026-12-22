@@ -26,7 +26,6 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
-from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from apps.rentals.cart import link_guest_cart
@@ -52,6 +51,7 @@ from .sessions import (
     enforce_csrf,
     read_refresh_cookie,
 )
+from .staff_portal_access import PortalRefreshToken
 
 
 class CustomUserViewSet(UserViewSet):
@@ -340,7 +340,7 @@ class GoogleAuthAPIView(CsrfProtectedSessionMixin, APIView):
             raise AuthenticationFailed("No active account found with the given credentials")
         guest_token = read_cart_cookie(request)
         link_guest_cart(user, guest_token)
-        refresh = RefreshToken.for_user(user)
+        refresh = PortalRefreshToken.for_user(user)
         update_last_login(None, user)
         response = Response({"refresh": str(refresh), "access": str(refresh.access_token)})
         if guest_token:

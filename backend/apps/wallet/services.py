@@ -20,11 +20,28 @@ from apps.files.models import FileObject
 from apps.files.services import FileNotReady, open_verified_image, verified_image_response
 from apps.notifications.services import record_result
 
-from .ledger import credit_transfer, reverse_transfer, validate_positive_minor
-from .models import TopUpCorrection, TopUpRequest, TransferReview, VerifiedTransfer, Wallet
+from .ledger import (
+    credit_transfer,
+    reverse_transfer,
+    reversible_transfer_amount,
+    validate_positive_minor,
+)
+from .models import (
+    FundingSource,
+    TopUpCorrection,
+    TopUpRequest,
+    TransferReview,
+    VerifiedTransfer,
+    Wallet,
+)
+from .topup_channels import (
+    INSTITUTION as INSTITUTION,
+)
+from .topup_channels import (
+    RECEIVING_ACCOUNT as RECEIVING_ACCOUNT,
+)
+from .topup_channels import USE_CURRENT_CHANNEL, channel_details, submission_channel
 
-INSTITUTION = "rentiva-test"
-RECEIVING_ACCOUNT = "usd-test-account"
 REFERENCE_PATTERN = r"\A[A-Za-z0-9][A-Za-z0-9._/-]{0,119}\Z"
 PROOF_SALT = "rentiva.transfer-proof"
 PROOF_RETENTION = timedelta(days=30)
@@ -48,19 +65,24 @@ def _validate_reference(reference, field):
         raise ValidationError({field: "Enter a valid synthetic transfer reference."})
 
 
-def _replay_submission(existing, amount, reference):
-    if (existing.requested_minor, existing.submitted_reference) != (amount, reference):
+def _replay_submission(existing, amount, reference, channel_id):
+    if (
+        (existing.requested_minor, existing.submitted_reference) != (amount, reference)
+        or (channel_id is not USE_CURRENT_CHANNEL and existing.channel_id != channel_id)
+    ):
         raise TopUpConflict()
     return existing, False
 
 
 @transaction.atomic
-def submit_topup(owner, evidence_id, requested_minor, submitted_reference):
+def submit_topup(
+    owner, evidence_id, requested_minor, submitted_reference, channel_id=USE_CURRENT_CHANNEL
+):
     lock_access(owner)
     validate_positive_minor(requested_minor)
     _validate_reference(submitted_reference, "submitted_reference")
     try:
-        currency = isolated_topup_currency(lock_operating_state())
+        currency = isolated_topup_currency(lock_operating_state(require_open=False))
         if currency is None:
             raise CommercialOperationsDisabled()
     except CommercialOperationsDisabled:
@@ -73,7 +95,7 @@ def submit_topup(owner, evidence_id, requested_minor, submitted_reference):
         ).first()
         if existing is None:
             raise
-        return _replay_submission(existing, requested_minor, submitted_reference)
+        return _replay_submission(existing, requested_minor, submitted_reference, channel_id)
     wallet, _ = Wallet.objects.get_or_create(
         owner=owner,
         defaults={"currency": currency["code"], "exponent": currency["exponent"]},
@@ -94,7 +116,7 @@ def submit_topup(owner, evidence_id, requested_minor, submitted_reference):
         raise NotFound()
     existing = TopUpRequest.objects.filter(evidence=proof, wallet=wallet).first()
     if existing:
-        return _replay_submission(existing, requested_minor, submitted_reference)
+        return _replay_submission(existing, requested_minor, submitted_reference, channel_id)
     if proof.expires_at <= timezone.now():
         raise NotFound()
     _check_proof(proof)
@@ -105,6 +127,7 @@ def submit_topup(owner, evidence_id, requested_minor, submitted_reference):
         evidence=proof,
         requested_minor=requested_minor,
         submitted_reference=submitted_reference,
+        channel=submission_channel(channel_id),
     )
     return topup, True
 
@@ -192,9 +215,10 @@ def match_transfer(
         return topup
     if previous_review_id != (previous.public_id if previous else None):
         raise TopUpConflict()
+    channel = channel_details(topup.channel)
     verified_scope = (
-        institution == INSTITUTION
-        and receiving_account == RECEIVING_ACCOUNT
+        institution == channel["institution"]
+        and receiving_account == channel["receiving_account"]
         and currency == topup.wallet.currency
     )
     identified = bool(verified_scope and reference and amount_minor and transferred_on)
@@ -280,6 +304,34 @@ def approve_topup(actor, identifier, review_id):
 
 
 @transaction.atomic
+def review_and_approve_topup(actor, identifier, previous_review_id, **verified):
+    topup = _locked_case(actor, identifier)
+    channel = channel_details(topup.channel)
+    values = {
+        **verified,
+        "institution": channel["institution"],
+        "receiving_account": channel["receiving_account"],
+        "currency": topup.wallet.currency,
+    }
+    if topup.state in (TopUpRequest.State.APPROVED, TopUpRequest.State.CORRECTED):
+        review = topup.verified_transfer.review
+        if all(getattr(review, field) == value for field, value in values.items()):
+            return topup
+        raise TopUpConflict()
+    if VerifiedTransfer.objects.filter(
+        institution=values["institution"],
+        receiving_account=values["receiving_account"],
+        canonical_reference=values["reference"],
+    ).exists():
+        raise TransferAlreadyVerified()
+
+    topup = match_transfer(actor, identifier, previous_review_id=previous_review_id, **values)
+    if topup.state == TopUpRequest.State.MATCHED:
+        return approve_topup(actor, identifier, topup.reviews.first().public_id)
+    return topup
+
+
+@transaction.atomic
 def reject_topup(actor, identifier, reason):
     topup = _locked_case(actor, identifier)
     if topup.state == TopUpRequest.State.REJECTED and topup.rejection_reason == reason:
@@ -298,16 +350,38 @@ def reject_topup(actor, identifier, reason):
 
 
 @transaction.atomic
-def correct_topup(actor, identifier, reason):
+def preview_topup_correction(actor, identifier):
     topup = _locked_case(actor, identifier)
-    if topup.state == TopUpRequest.State.CORRECTED and topup.correction.reason == reason:
-        return topup
+    if topup.state != TopUpRequest.State.APPROVED:
+        raise TopUpConflict()
+    transfer = topup.verified_transfer
+    source = FundingSource.objects.get(wallet=topup.wallet, transfer=transfer)
+    available = reversible_transfer_amount(transfer, source)
+    return {
+        "deductible_minor": available,
+        "held_minor": source.held_minor,
+        "remainder_minor": transfer.amount_minor - available,
+    }
+
+
+@transaction.atomic
+def correct_topup(actor, identifier, reason, expected_deductible_minor=None):
+    topup = _locked_case(actor, identifier)
+    if topup.state == TopUpRequest.State.CORRECTED:
+        correction = topup.correction
+        if (
+            correction.reason == reason
+            and expected_deductible_minor in (None, correction.reversed_minor)
+        ):
+            return topup
     if topup.state != TopUpRequest.State.APPROVED:
         raise TopUpConflict()
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 500:
         raise ValidationError({"reason": "Provide a correction reason."})
     transfer = topup.verified_transfer
-    entry, amount = reverse_transfer(topup.wallet, actor, transfer, topup.public_id)
+    entry, amount = reverse_transfer(
+        topup.wallet, actor, transfer, topup.public_id, expected_minor=expected_deductible_minor,
+    )
     remainder = transfer.amount_minor - amount
     TopUpCorrection.objects.create(
         topup=topup,
@@ -338,7 +412,7 @@ def proof_descriptor(topup, actor, *, version):
 
 
 @transaction.atomic
-def download_proof(actor, identifier, reference):
+def download_proof(actor, identifier, reference, *, staff_request=None):
     lock_access(actor)
     try:
         payload = signing.loads(
@@ -356,6 +430,12 @@ def download_proof(actor, identifier, reference):
             lock_access(actor, "finance")
         except PermissionDenied:
             raise NotFound() from None
+        if settings.STAFF_PORTAL_PASSKEYS:
+            from apps.accounts.staff_portal_access import require_staff_portal
+
+            if staff_request is None:
+                raise PermissionDenied()
+            require_staff_portal(staff_request, actor, staff_request.auth)
     proof = _locked_proof(topup)
     if proof.state != FileObject.State.READY:
         raise NotFound()

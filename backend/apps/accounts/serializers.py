@@ -32,6 +32,7 @@ from apps.rentals.cart_cookie import read_cart_cookie
 
 from .models import Profile, User
 from .services import create_user_with_unique_username
+from .staff_portal_access import PortalRefreshToken, revoke_staff_session
 from .tokens import activation_token, email_change_token
 from .validators import validate_email, validate_name, validate_username
 
@@ -252,11 +253,11 @@ class ConfirmEmailChangeSerializer(serializers.Serializer):
 
 
 class LogoutSerializer(serializers.Serializer):
-    """Signing out means blacklisting the refresh token.
+    """Signing out revokes the refresh token and the staff portal session.
 
     An access token cannot be revoked, so it stays valid until it expires —
-    which is why its lifetime is short. Blacklisting the refresh token is
-    what stops the session renewing.
+    which is why its lifetime is short. Its separate server-side staff
+    permission ends immediately.
     """
 
     refresh = serializers.CharField()
@@ -275,6 +276,7 @@ class LogoutSerializer(serializers.Serializer):
             raise serializers.ValidationError("Invalid token")
 
         token.blacklist()
+        revoke_staff_session(user, token)
 
 
 class PrivateProfileSerializer(serializers.ModelSerializer):
@@ -368,6 +370,8 @@ class LoginSerializer(TokenObtainPairSerializer):
     ten attempts a minute. AllowAllUsersModelBackend is what returns the user
     even when inactive, so no second password check is needed.
     """
+
+    token_class = PortalRefreshToken
 
     def validate(self, attrs):
         # Addresses are stored lowercase and the lookup is case-sensitive, so

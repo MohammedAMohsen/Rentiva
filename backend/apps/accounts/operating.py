@@ -19,20 +19,22 @@ def current_operating_version():
     return state.active_version if state else None
 
 
+def commercial_operations_enabled(version):
+    return bool(version and version.commercial_enabled and version.policy_approved)
+
+
 def operating_status():
     version = current_operating_version()
-    enabled = bool(version and version.commercial_enabled and version.policy_approved)
+    enabled = commercial_operations_enabled(version)
     return {
         "rentals_enabled": rentals_open(version),
-        "topups_enabled": bool(enabled and isolated_topup_currency(version)),
+        "topups_enabled": bool(isolated_topup_currency(version)),
         "gateway_enabled": bool(enabled and version.gateway_state == "enabled"),
     }
 
 
 def rentals_open(version):
-    if not (
-        version and version.commercial_enabled and version.policy_approved and version.policy_id
-    ):
+    if not commercial_operations_enabled(version) or not version.policy_id:
         return False
     return (
         CalendarSerializer(data=version.configuration.get("calendar")).is_valid()
@@ -46,14 +48,18 @@ def lock_operating_state(*, require_open=True):
     with connection.cursor() as cursor:
         cursor.execute("SELECT id FROM accounts_operatingstate WHERE id=1 FOR SHARE")
     version = current_operating_version()
-    if require_open and not (version and version.commercial_enabled and version.policy_approved):
+    if require_open and not commercial_operations_enabled(version):
         raise CommercialOperationsDisabled()
     return version
 
 
 def isolated_topup_currency(version):
+    if not version or not settings.ISOLATED_TOPUPS:
+        return None
+    if not (settings.ACCOUNTS_FINANCE_PREVIEW or commercial_operations_enabled(version)):
+        return None
     currency = version.configuration.get("currency")
-    if settings.ISOLATED_TOPUPS and currency == {"code": "USD", "exponent": 2}:
+    if currency == {"code": "USD", "exponent": 2}:
         return currency
 
 

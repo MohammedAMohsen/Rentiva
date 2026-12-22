@@ -46,16 +46,26 @@ from the repository root. Add `--smtp` to use the SMTP provider configured in
 Django both read the preview connection from `ACCOUNTS_PREVIEW_DB_*` in
 `backend/.env`. A local
 `ACCOUNTS_PREVIEW_SMTP` value controls mail for manual preview commands.
-Open the accounts preview at [127.0.0.1:8042](http://127.0.0.1:8042/). It uses
-distinct cookie names from the storefront preview on port 8041. For Google
-sign-in, create a Web application client and add `http://127.0.0.1:8042`
+Open the accounts preview at [localhost:8042](http://localhost:8042/).
+Browser links to the old IP address redirect here before the application loads.
+It uses distinct cookie names from the storefront preview on port 8041. For Google
+sign-in, create a Web application client and add `http://localhost:8042`
 under Authorized JavaScript origins. Leave Authorized
 redirect URIs empty for the JavaScript callback. Put the public Client ID in
 `ACCOUNTS_PREVIEW_GOOGLE_CLIENT_ID` in `backend/.env` and restart the preview.
 Add `--groq` to the accounts launcher to test the live assistant with synthetic
 requests on the same storefront. For SMTP and Groq together, run
 `bash backend/scripts/preview_storefront.sh --accounts --smtp --groq`.
-The accounts preview uses the local simulator without `--groq`.
+Append `--staff-passkeys` to enable staff passkey verification in the accounts
+preview at [localhost:8042](http://localhost:8042/staff). Use that hostname for
+registration and verification. The preview retains the same PostgreSQL database.
+[Staff passkey enrollment and API contract](docs/backend/FRONTEND-CONTRACT.md#staff-portal-passkey-verification)
+describes the initial operator-issued code and the recovery flow.
+The accounts preview uses the local simulator without `--groq`. It also
+supports synthetic wallet top-ups and refunds against the same accounts
+database. Find finance and operations preview logins in
+`backend/.storefront-preview/accounts/`. Bookings and the payment gateway
+continue to use the existing operating version.
 A deployed storefront uses its own `GOOGLE_CLIENT_ID` and HTTPS origin.
 
 Use isolated development data. Google is initially disabled by an empty `GOOGLE_CLIENT_ID`. No public profile defaults need seeding. A new accounts migration after 0007 adds the optional private file reference, grants and operating configuration; historical migrations stay intact. Migrations 0001–0006 remain intact; 0007 removes the approved profile fields and adds private contact/preferences. It was applied only to this local database after verifying zero profile rows.

@@ -1,0 +1,40 @@
+.portal-switch {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--portal-switch-gap, 8px); white-space: nowrap;
+  min-inline-size: calc(44px / var(--site-density)); min-block-size: calc(44px / var(--site-density));
+  padding: 0; padding-inline: var(--portal-switch-padding, 14px 12px);
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--portal-switch-ink, var(--ink)); font-size: 14px; font-weight: var(--portal-switch-weight, 600);
+}
+.portal-switch-enter { flex-direction: row-reverse; padding-inline: var(--portal-switch-padding, 12px 14px); }
+.portal-switch::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset-block: var(--portal-switch-inset-block, 3px); inset-inline: var(--portal-switch-inset-inline, 0);
+  border: 1px solid var(--portal-switch-line, var(--line)); border-radius: inherit;
+  background: var(--portal-switch-surface, var(--surface));
+}
+.portal-switch-icon {
+  display: grid; place-items: center; inline-size: var(--portal-switch-icon-size, 29px); aspect-ratio: 1; flex: none;
+  padding: var(--portal-switch-icon-inset, 0); border-radius: 50%;
+  background-color: var(--portal-switch-icon-surface, var(--accent-soft)); background-clip: content-box;
+  color: var(--portal-switch-icon-ink, var(--accent));
+}
+.portal-switch-short { display: none; }
+.portal-switch:is(:hover, :focus-visible, :active) { color: var(--portal-switch-ink-active, var(--accent)); }
+.portal-switch:is(:hover, :focus-visible, :active)::before {
+  border-color: var(--portal-switch-line-active, color-mix(in srgb, var(--accent) 42%, var(--line)));
+  background: var(--portal-switch-surface-active, var(--surface-soft));
+}
+.portal-switch:is(:hover, :focus-visible, :active) .portal-switch-icon {
+  background-color: var(--portal-switch-icon-active, color-mix(in srgb, var(--accent) 12%, var(--accent-soft)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-switch { transition: color 180ms ease; }
+  .portal-switch::before { transition: background-color 180ms ease, border-color 180ms ease; }
+  .portal-switch-icon { transition: background-color 180ms ease; }
+  .portal-switch-icon svg { transition: translate 180ms cubic-bezier(.2,.7,.3,1); }
+  .portal-switch:is(:hover, :focus-visible) svg { translate: -3px; }
+  .portal-switch-enter:is(:hover, :focus-visible) svg { translate: 3px; }
+  [dir='rtl'] .portal-switch:is(:hover, :focus-visible) svg { translate: 3px; }
+  [dir='rtl'] .portal-switch-enter:is(:hover, :focus-visible) svg { translate: -3px; }
+}

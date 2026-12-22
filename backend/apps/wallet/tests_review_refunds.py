@@ -333,6 +333,46 @@ class RefundMatrixReviewTests(TestCase):
         self.source.refresh_from_db()
         self.assertEqual((self.source.available_minor, self.source.held_minor), (10, 10))
 
+    def test_finance_sees_frozen_recipient_and_funding_reference_owner_sees_masked(self):
+        from .refund_destinations import verify_refund_destination
+        from .refund_processing import start_refund_part
+
+        start_refund_part(self.finance, "matrix-recipient-start", self.part.pk)
+        original = self.part.destination
+        transfer = self.source.transfer
+        new_destination = verify_refund_destination(
+            self.finance,
+            self.source.pk,
+            transfer_reference=transfer.canonical_reference,
+            payer_reference=original.payee.payer_reference,
+            account="test-review-matrix-updated",
+            verification_reference="review-matrix-new-evidence",
+            reason="Verified replacement for the same payer",
+            expected_version=original.version,
+        )
+        self.client.force_authenticate(self.finance)
+        response = self.client.get(f"/api/v1/staff/refunds/{self.refund.pk}/")
+        self.assertEqual(response.status_code, 200, response.data)
+        result = response.json()
+        self.assertEqual(result["customer_email"], self.owner.email)
+        part = result["parts"][0]
+        self.assertEqual(part["destination"]["account"], original.account)
+        self.assertEqual(part["destination"]["id"], part["attempt"]["destination_id"])
+        self.assertNotEqual(part["destination"]["id"], str(new_destination.pk))
+        self.assertEqual(part["payer_reference"], original.payee.payer_reference)
+        self.assertEqual(part["transfer_reference"], transfer.canonical_reference)
+        self.assertEqual(part["topup_id"], str(transfer.topup.public_id))
+
+        self.client.force_authenticate(self.owner)
+        response = self.client.get(f"/api/v1/refunds/{self.refund.pk}/")
+        self.assertEqual(response.status_code, 200, response.data)
+        result = response.json()
+        self.assertNotIn("customer_email", result)
+        part = result["parts"][0]
+        self.assertEqual(part["masked_destination"], f"••••{original.account[-4:]}")
+        for field in ("destination", "payer_reference", "transfer_reference", "topup_id"):
+            self.assertNotIn(field, part)
+
     def test_all_finance_routes_require_explicit_finance_grant(self):
         paths = (
             ("get", "/api/v1/staff/refunds/", {}),

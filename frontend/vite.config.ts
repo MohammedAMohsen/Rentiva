@@ -2,6 +2,39 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 
+function accountsPreviewOrigin(): Plugin {
+  const origin = 'http://localhost:8042'
+  return {
+    name: 'rentiva-accounts-preview-origin',
+    apply: 'serve',
+    configureServer(server) {
+      // Keep one browser origin for the session, passkeys and mail links.
+      server.middlewares.use((request, response, next) => {
+        const host = request.headers.host
+        if (host === 'localhost:8042') return next()
+
+        const target = request.url?.startsWith('/') ? request.url : '/'
+        const path = new URL(origin + target)
+        const read = request.method === 'GET' || request.method === 'HEAD'
+        const html = request.headers.accept?.includes('text/html')
+        const api = path.pathname === '/api' || path.pathname.startsWith('/api/')
+        response.setHeader('Cache-Control', 'no-store')
+
+        if (host === '127.0.0.1:8042' && read && html && !api) {
+          const destination = new URL(origin)
+          destination.pathname = path.pathname
+          destination.search = path.search
+          response.writeHead(302, { Location: destination.href }).end()
+          return
+        }
+
+        response.writeHead(421, { 'Content-Type': 'text/plain; charset=utf-8' })
+          .end(`Open the Rentiva accounts preview at ${origin}/.\n`)
+      })
+    },
+  }
+}
+
 function rentalEntryHints(): Plugin {
   const routes = {
     cart: '/src/rental/CartPage.tsx',
@@ -38,9 +71,10 @@ function rentalEntryHints(): Plugin {
 
 export default defineConfig(({ mode }) => {
   const preview = process.env.RENTIVA_STOREFRONT_PREVIEW
-  const connectedPreview = preview === '1' || preview === '8031' || preview === '8032'
+  const financePreview = preview === '8033'
+  const connectedPreview = preview === '1' || preview === '8031' || preview === '8032' || financePreview
   const backendHost = preview === '8032' ? '127.0.0.2' : '127.0.0.1'
-  const backendPort = preview === '8032' ? 8032 : connectedPreview ? 8031 : 8000
+  const backendPort = financePreview ? 8033 : preview === '8032' ? 8032 : connectedPreview ? 8031 : 8000
   // Match the storefront document policy so Google's popup fallback can deliver its credential.
   const storefrontHeaders = { 'Cross-Origin-Opener-Policy': 'same-origin-allow-popups' }
   const catalogBackend = {
@@ -50,11 +84,12 @@ export default defineConfig(({ mode }) => {
 
   return {
     define: {
+      'import.meta.env.VITE_RENTIVA_FINANCE_PREVIEW': JSON.stringify(financePreview || preview === '8032'),
       'import.meta.env.VITE_RENTIVA_LOCAL_MAIL': JSON.stringify(
         connectedPreview && process.env.RENTIVA_STOREFRONT_MAIL_DELIVERY !== 'smtp',
       ),
     },
-    plugins: [react(), rentalEntryHints(), {
+    plugins: [preview === '8032' && accountsPreviewOrigin(), react(), rentalEntryHints(), {
       name: 'prototype-robots',
       transformIndexHtml(html) {
         return mode === 'prototype' || connectedPreview

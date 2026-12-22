@@ -7,7 +7,15 @@ from django.utils import timezone
 from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 
 from .access import GRANTS, MANAGER_GRANTS, lock_access
-from .models import AuditEvent, OperatingState, StaffAccess, StaffInvitation, User
+from .models import (
+    AuditEvent,
+    OperatingState,
+    StaffAccess,
+    StaffInvitation,
+    StaffPasskeyPermit,
+    StaffPortalSession,
+    User,
+)
 
 INVITATION_SALT = "rentiva.staff-invitation"
 
@@ -34,6 +42,10 @@ def set_staff_grants(actor, user_id, grants):
     previous = access.grants
     access.grants = grants
     access.save(update_fields=["grants", "updated_at"])
+    if previous != grants:
+        StaffPortalSession.objects.filter(user_id=user_id).delete()
+        if "team.manage" in previous and "team.manage" not in grants:
+            StaffPasskeyPermit.objects.filter(issued_by_id=user_id).delete()
     AuditEvent.objects.create(
         actor=actor,
         action="staff.grants_changed",
@@ -98,8 +110,11 @@ def accept_invitation(actor, reference):
     if invitation.accepted_at or invitation.revoked_at or invitation.expires_at <= timezone.now():
         raise ValidationError({"reference": ["Invalid or expired invitation."]})
     access = StaffAccess.objects.get(user=current)
-    access.grants = sorted(set(access.grants) | set(invitation.grants))
+    previous = access.grants
+    access.grants = sorted(set(previous) | set(invitation.grants))
     access.save(update_fields=["grants", "updated_at"])
+    if set(previous) != set(access.grants):
+        StaffPortalSession.objects.filter(user=current).delete()
     invitation.accepted_at = timezone.now()
     invitation.accepted_by = current
     invitation.save(update_fields=["accepted_at", "accepted_by"])

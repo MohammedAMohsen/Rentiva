@@ -30,13 +30,27 @@ os.environ.update({
     "SECRET_KEY": secret,
     "PRIVATE_MEDIA_ROOT": str(preview / "private"),
     "REDIS_URL": "redis://127.0.0.2:56382",
-    "FRONTEND_URL": "127.0.0.1:8042",
+    "FRONTEND_URL": "localhost:8042",
     "GOOGLE_CLIENT_ID": options.get("ACCOUNTS_PREVIEW_GOOGLE_CLIENT_ID") or "",
     "RENTIVA_ACCOUNTS_PREVIEW": str(not running_tests),
 })
 os.environ.setdefault("RENTIVA_ACCOUNTS_SMTP", options.get("ACCOUNTS_PREVIEW_SMTP") or "False")
 
 from .settings import *  # noqa: E402,F403
+
+if STAFF_PORTAL_PASSKEYS:  # noqa: F405
+    STAFF_PORTAL_ORIGIN = "http://localhost:8042"
+    STAFF_PORTAL_RP_ID = "localhost"
+
+# Allow synthetic top-ups on this exact accounts database without changing its
+# published operating configuration, booking gate, or existing balances.
+ACCOUNTS_FINANCE_PREVIEW = (
+    ACCOUNTS_MAIL_PREVIEW  # noqa: F405
+    and os.getenv("RENTIVA_ACCOUNTS_FINANCE") == "True"
+)
+if ACCOUNTS_FINANCE_PREVIEW:
+    ISOLATED_TOPUPS = True
+    ISOLATED_REFUNDS = True
 
 # Browsers share host cookies across ports, including the storefront on 8041.
 CSRF_COOKIE_NAME = "rentiva_accounts_preview_csrf"

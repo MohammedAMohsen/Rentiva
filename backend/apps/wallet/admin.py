@@ -13,6 +13,7 @@ from .models import (
     LedgerEntry,
     RefundAttempt,
     RefundDestination,
+    RefundDestinationReview,
     RefundMatch,
     RefundOperation,
     RefundPart,
@@ -24,6 +25,7 @@ from .models import (
     SettlementMovement,
     SettlementOperation,
     SettlementRevision,
+    TopUpChannel,
     TopUpCorrection,
     TopUpRequest,
     TransferReview,
@@ -46,8 +48,8 @@ class SettlementAdmin(FinancialHistoryAdmin):
 
 admin.site.register((
     Dispute, DisputeReview, FundingSource, FundAllocation, Hold, IndependentSettlement,
-    SettlementLine, SettlementMovement, SettlementOperation, TopUpCorrection, TransferReview,
-    VerifiedTransfer,
+    RefundDestinationReview, SettlementLine, SettlementMovement, SettlementOperation,
+    TopUpChannel, TopUpCorrection, TransferReview, VerifiedTransfer,
 ), FinancialHistoryAdmin)
 
 

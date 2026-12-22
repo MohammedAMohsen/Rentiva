@@ -105,6 +105,8 @@ def revoke_all_tokens(user):
 
     for token in OutstandingToken.objects.filter(user=user):
         BlacklistedToken.objects.get_or_create(token=token)
+    from .staff_portal_access import revoke_staff_session
+    revoke_staff_session(user)
 
 
 def confirm_user_email(user):

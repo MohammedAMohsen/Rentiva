@@ -46,7 +46,11 @@ def start_refund_part(actor, key, part_id):
         # Even another key can only recover the durable attempt, never send again.
         return complete_operation(operation, part)
     current = RefundDestination.objects.filter(payee=part.destination.payee).first()
-    if part.state != "requested" or current.pk != part.destination_id or not current.available:
+    if (
+        part.state != "requested"
+        or current.account != part.destination.account
+        or not current.available
+    ):
         raise BookingConflict("refund_consent_required", "Approve a fresh preview before sending.")
     RefundAttempt.objects.create(part=part, destination=part.destination, actor=actor)
     part.state = "processing"

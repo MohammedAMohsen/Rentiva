@@ -2,9 +2,10 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .ledger import validate_positive_minor
+from .ledger import MAX_MINOR, validate_positive_minor
 from .models import LedgerEntry, TopUpRequest, TransferReview
 from .services import REFERENCE_PATTERN, proof_descriptor
+from .topup_channels import channel_details
 
 
 @extend_schema_field(OpenApiTypes.STR)
@@ -55,7 +56,37 @@ class LedgerEntrySerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class TopUpChannelSerializer(serializers.Serializer):
+    id = serializers.UUIDField(allow_null=True, read_only=True)
+    institution = serializers.CharField(read_only=True)
+    institution_name = serializers.CharField(read_only=True)
+    receiving_account = serializers.CharField(read_only=True)
+    beneficiary = serializers.CharField(read_only=True)
+
+
+class TopUpChannelSettingsSerializer(serializers.Serializer):
+    expected_channel_id = serializers.UUIDField(allow_null=True)
+    institution = serializers.RegexField(r"\A[a-z0-9][a-z0-9-]{0,39}\Z")
+    institution_name = serializers.CharField(max_length=100)
+    receiving_account = serializers.RegexField(r"\A[a-z0-9][a-z0-9._/-]{0,39}\Z")
+    beneficiary = serializers.CharField(max_length=120)
+
+
+class TopUpInstructionsSerializer(serializers.Serializer):
+    channel = TopUpChannelSerializer(allow_null=True, read_only=True)
+
+
+class ReviewAndApproveTopUpSerializer(serializers.Serializer):
+    previous_review_id = serializers.UUIDField(allow_null=True, default=None)
+    reference = TransferReferenceField()
+    amount_minor = PositiveMinorUnitsField()
+    transferred_on = serializers.DateField()
+    customer_confirmed = serializers.BooleanField(default=False)
+    note = serializers.CharField(max_length=500, allow_blank=True, default="")
+
+
 class TopUpSubmitSerializer(serializers.Serializer):
+    channel_id = serializers.UUIDField(allow_null=True, required=False)
     evidence_id = serializers.UUIDField()
     requested_minor = PositiveMinorUnitsField()
     submitted_reference = TransferReferenceField()
@@ -79,6 +110,16 @@ class ApproveTopUpSerializer(serializers.Serializer):
 
 class TopUpReasonSerializer(serializers.Serializer):
     reason = serializers.CharField(max_length=500)
+
+
+class TopUpCorrectionSerializer(TopUpReasonSerializer):
+    expected_deductible_minor = MinorUnitsField(min_value=0, max_value=MAX_MINOR, required=False)
+
+
+class TopUpCorrectionPreviewSerializer(serializers.Serializer):
+    deductible_minor = MinorUnitsField(read_only=True)
+    held_minor = MinorUnitsField(read_only=True)
+    remainder_minor = MinorUnitsField(read_only=True)
 
 
 class ProofDescriptorSerializer(serializers.Serializer):
@@ -114,6 +155,8 @@ class TopUpSerializer(serializers.ModelSerializer):
 
 
 class TopUpDetailSerializer(TopUpSerializer):
+    channel = serializers.SerializerMethodField()
+    review_status = serializers.SerializerMethodField()
     proof = serializers.SerializerMethodField()
     reversed_minor = MinorUnitsField(
         source="correction.reversed_minor", read_only=True, allow_null=True
@@ -124,11 +167,34 @@ class TopUpDetailSerializer(TopUpSerializer):
 
     class Meta(TopUpSerializer.Meta):
         fields = TopUpSerializer.Meta.fields + (
+            "channel",
+            "review_status",
             "proof",
             "reversed_minor",
             "correction_remainder_minor",
         )
         read_only_fields = fields
+
+    @extend_schema_field(TopUpChannelSerializer)
+    def get_channel(self, instance):
+        return channel_details(instance.channel)
+
+    @extend_schema_field(serializers.ChoiceField(
+        choices=["waiting_for_transfer", "customer_confirmation_required"], allow_null=True,
+    ))
+    def get_review_status(self, instance):
+        if instance.state != TopUpRequest.State.NEEDS_MATCHING:
+            return None
+        review = instance.reviews.first()
+        channel = channel_details(instance.channel)
+        if (
+            review and review.reference and review.amount_minor and review.transferred_on
+            and review.currency == instance.wallet.currency
+            and review.institution == channel["institution"]
+            and review.receiving_account == channel["receiving_account"]
+        ):
+            return "customer_confirmation_required"
+        return "waiting_for_transfer"
 
     @extend_schema_field(ProofDescriptorSerializer(allow_null=True))
     def get_proof(self, instance):

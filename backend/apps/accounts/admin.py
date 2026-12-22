@@ -29,6 +29,9 @@ from .models import (
     Profile,
     StaffAccess,
     StaffInvitation,
+    StaffPasskey,
+    StaffPasskeyPermit,
+    StaffPortalSession,
     User,
 )
 from .validators.user import validate_name, validate_username
@@ -173,6 +176,24 @@ class ProfileAdmin(admin.ModelAdmin):
 @admin.register(StaffAccess, StaffInvitation, PolicyVersion, OperatingState, OperatingVersion)
 class AccountAdministrationHistory(ReadOnlyInspectionAdmin):
     inspection_note = "Read-only here. Team and Operating Settings workflows record changes."
+
+
+@admin.register(StaffPasskey)
+class StaffPasskeyHistoryAdmin(ReadOnlyInspectionAdmin):
+    exclude = ("credential_id", "public_key")
+    list_display = ("user", "created_at", "revoked_at")
+
+
+@admin.register(StaffPasskeyPermit)
+class StaffEnrollmentHistoryAdmin(ReadOnlyInspectionAdmin):
+    exclude = ("digest",)
+    list_display = ("user", "issued_by", "expires_at")
+
+
+@admin.register(StaffPortalSession)
+class StaffPortalSessionHistoryAdmin(ReadOnlyInspectionAdmin):
+    exclude = ("challenge", "action")
+    list_display = ("user", "verified_at", "expires_at")
 
 
 @admin.register(AuditEvent)

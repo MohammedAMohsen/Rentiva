@@ -178,6 +178,15 @@ automatic answer for that.
 
 Build Arabic catalogs with GNU gettext available: `python manage.py compilemessages --ignore=.venv`. The `.po` source and compiled catalog are included; CI recompiles before tests. No provider key is required for tests.
 
+## Staff portal passkeys
+
+Staff portal passkeys are off by default. The accounts preview enables them
+with `--accounts --staff-passkeys` on `http://localhost:8042` using the same
+preview database. Outside that preview, `STAFF_PORTAL_PASSKEYS` enables
+enforcement, `STAFF_PORTAL_ORIGIN` selects the exact HTTPS application origin,
+and `STAFF_PORTAL_RP_ID` selects the corresponding WebAuthn relying-party
+hostname. Production activation follows owner approval and initial enrollment.
+
 ## Stage 05 slice 01 initial settings
 
 Owner approved on 2026-11-08, reviewable initial values.

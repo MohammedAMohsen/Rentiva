@@ -1,4 +1,4 @@
-import { Check, ChevronRight, LockKeyhole, Mail, ShoppingBag, UserRound } from 'lucide-react'
+import { Check, ChevronRight, LockKeyhole, Mail, ShoppingBag, UserRound, Wallet } from 'lucide-react'
 import { Link, NavLink, Navigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { FetchState, Forward } from '../catalog/ui'
@@ -15,6 +15,7 @@ import { AccountField, EmailField, PasswordField, SubmitButton, fields, FormErro
 import { endLocalSession, finishAccountAction, restoreSession, sessionRequest, useSession } from './session'
 import SignOutButton from './SignOutButton'
 import CloseAccount from './CloseAccount'
+import { moneyCopy } from '../wallet/copy'
 
 type Panel = 'profile' | 'security'
 
@@ -26,6 +27,7 @@ export default function ProfilePage({ panel }: { panel: Panel }) {
   const online = useConnection()
   const identity = useIdentityDetails(locale)
   const profile = useProfile(locale)
+  const money = moneyCopy[locale]
   if (status === 'guest') return <Navigate to="/login" replace state={{ fromAccount: true }} />
   const error = status === 'unavailable' || !online ? new Error(t.failed) : identity.error ?? profile.error
   const user = error ? undefined : identity.data
@@ -33,6 +35,7 @@ export default function ProfilePage({ panel }: { panel: Panel }) {
   const routes = [
     { to: '/account', name: t.profile, Icon: UserRound },
     { to: '/account/security', name: t.security, Icon: LockKeyhole },
+    { to: '/account/wallet', name: money.wallet, Icon: Wallet },
   ]
   const PanelIcon = panel === 'profile' ? UserRound : LockKeyhole
   return <div className="wrap inner-page account-page">

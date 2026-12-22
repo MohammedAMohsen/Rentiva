@@ -51,6 +51,9 @@ TESTING = (
 )
 
 DEBUG = env_bool('DEBUG', False)
+STAFF_PORTAL_PASSKEYS = env_bool("STAFF_PORTAL_PASSKEYS")
+STAFF_PORTAL_ORIGIN = os.getenv("STAFF_PORTAL_ORIGIN", "")
+STAFF_PORTAL_RP_ID = os.getenv("STAFF_PORTAL_RP_ID", "")
 SECRET_KEY = required_env('SECRET_KEY')
 ALLOWED_HOSTS = env_list('ALLOWED_HOSTS')
 
@@ -367,6 +370,7 @@ REST_FRAMEWORK = {
         'user': '300/min',
         # Endpoints that trade a secret for a session, or send mail.
         'auth': '10/min',
+        'staff_verification': '20/min',
         # Search and comparison share a tighter scope than general API traffic.
         'search': '20/min',
         'cart': '30/min',
@@ -403,6 +407,9 @@ SPECTACULAR_SETTINGS = {
         'DeliveryChannel': 'apps.notifications.models.Delivery.Channel',
         'QuoteChannel': ['cart', 'phone'],
         'RefundState': 'apps.wallet.models.RefundRequest.State',
+        'RefundDestinationReviewState': [
+            'needs_review', 'ready', 'balance_changed', 'destination_changed', 'refund_requested',
+        ],
         'TopUpState': 'apps.wallet.models.TopUpRequest.State',
         'PrivateFileState': 'apps.files.models.FileObject.State',
         'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],
@@ -578,6 +585,7 @@ CELERY_BEAT_SCHEDULE = {
 
 PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
 ISOLATED_TOPUPS = os.getenv('ISOLATED_TOPUPS', 'false').lower() == 'true'
+ACCOUNTS_FINANCE_PREVIEW = False
 ISOLATED_INSPECTION_PHOTOS = os.getenv('ISOLATED_INSPECTION_PHOTOS', 'false').lower() == 'true'
 PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
 STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))

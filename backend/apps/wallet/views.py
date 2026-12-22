@@ -5,16 +5,21 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.accounts.operating import current_operating_version
-from apps.accounts.permissions import CanManageFinance
+from apps.accounts.operating import current_operating_version, isolated_topup_currency
+from apps.accounts.permissions import CanManageFinance, CanManageSettings
 
 from .models import LedgerEntry, TopUpRequest, Wallet
 from .serializers import (
     ApproveTopUpSerializer,
     LedgerEntrySerializer,
     MatchTransferSerializer,
+    ReviewAndApproveTopUpSerializer,
     StaffTopUpDetailSerializer,
+    TopUpChannelSettingsSerializer,
+    TopUpCorrectionPreviewSerializer,
+    TopUpCorrectionSerializer,
     TopUpDetailSerializer,
+    TopUpInstructionsSerializer,
     TopUpReasonSerializer,
     TopUpSerializer,
     TopUpSubmitSerializer,
@@ -25,9 +30,12 @@ from .services import (
     correct_topup,
     download_proof,
     match_transfer,
+    preview_topup_correction,
     reject_topup,
+    review_and_approve_topup,
     submit_topup,
 )
+from .topup_channels import channel_details, current_topup_channel, set_topup_channel
 
 
 class WalletView(generics.GenericAPIView):
@@ -46,6 +54,35 @@ class WalletView(generics.GenericAPIView):
                 "held_minor": 0,
             }
         return Response(self.get_serializer(wallet).data)
+
+
+class TopUpInstructionsView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = TopUpInstructionsSerializer
+
+    def get(self, request, **kwargs):
+        channel = None
+        if isolated_topup_currency(current_operating_version()):
+            channel = channel_details(current_topup_channel())
+        return Response(self.get_serializer({"channel": channel}).data)
+
+
+class TopUpChannelSettingsView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated, CanManageSettings]
+    serializer_class = TopUpInstructionsSerializer
+
+    def get(self, request, **kwargs):
+        channel = current_topup_channel()
+        return Response(self.get_serializer(
+            {"channel": channel_details(channel) if channel else None}
+        ).data)
+
+    @extend_schema(request=TopUpChannelSettingsSerializer, responses=TopUpInstructionsSerializer)
+    def put(self, request, **kwargs):
+        serializer = TopUpChannelSettingsSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        channel = set_topup_channel(request.user, **serializer.validated_data)
+        return Response(self.get_serializer({"channel": channel_details(channel)}).data)
 
 
 class LedgerView(generics.ListAPIView):
@@ -76,7 +113,7 @@ class TopUpViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
         queryset = TopUpRequest.objects.filter(wallet__owner=self.request.user.pk)
         queryset = queryset.select_related("wallet", "verified_transfer")
         if self.action == "retrieve":
-            queryset = queryset.select_related("evidence", "correction")
+            queryset = queryset.select_related("evidence", "correction", "channel")
         return queryset
 
     def get_serializer_class(self):
@@ -108,7 +145,7 @@ class StaffTopUpViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         queryset = super().get_queryset()
         if self.action != "list":
-            queryset = queryset.select_related("wallet__owner", "evidence", "correction")
+            queryset = queryset.select_related("wallet__owner", "evidence", "correction", "channel")
         return queryset
 
     def get_serializer_class(self):
@@ -120,6 +157,16 @@ class StaffTopUpViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = MatchTransferSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         topup = match_transfer(request.user, topup_id, **serializer.validated_data)
+        return Response(self.get_serializer(topup).data)
+
+    @extend_schema(request=ReviewAndApproveTopUpSerializer, responses=StaffTopUpDetailSerializer)
+    @action(
+        detail=True, methods=["post"], throttle_scope="topup_review", url_path="review-and-approve"
+    )
+    def review_and_approve(self, request, topup_id, **kwargs):
+        serializer = ReviewAndApproveTopUpSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        topup = review_and_approve_topup(request.user, topup_id, **serializer.validated_data)
         return Response(self.get_serializer(topup).data)
 
     @extend_schema(request=ApproveTopUpSerializer, responses=StaffTopUpDetailSerializer)
@@ -138,10 +185,16 @@ class StaffTopUpViewSet(viewsets.ReadOnlyModelViewSet):
         topup = reject_topup(request.user, topup_id, **serializer.validated_data)
         return Response(self.get_serializer(topup).data)
 
-    @extend_schema(request=TopUpReasonSerializer, responses=StaffTopUpDetailSerializer)
+    @extend_schema(responses=TopUpCorrectionPreviewSerializer)
+    @action(detail=True, methods=["get"], url_path="correction-preview")
+    def correction_preview(self, request, topup_id, **kwargs):
+        preview = preview_topup_correction(request.user, topup_id)
+        return Response(TopUpCorrectionPreviewSerializer(preview).data)
+
+    @extend_schema(request=TopUpCorrectionSerializer, responses=StaffTopUpDetailSerializer)
     @action(detail=True, methods=["post"], throttle_scope="topup_review")
     def correct(self, request, topup_id, **kwargs):
-        serializer = TopUpReasonSerializer(data=request.data)
+        serializer = TopUpCorrectionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         topup = correct_topup(request.user, topup_id, **serializer.validated_data)
         return Response(self.get_serializer(topup).data)
@@ -157,4 +210,7 @@ class TopUpProofView(generics.GenericAPIView):
         responses={(200, "image/png"): bytes},
     )
     def get(self, request, topup_id, **kwargs):
-        return download_proof(request.user, topup_id, request.headers.get("X-File-Reference", ""))
+        return download_proof(
+            request.user, topup_id, request.headers.get("X-File-Reference", ""),
+            staff_request=request,
+        )

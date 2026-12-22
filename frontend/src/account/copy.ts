@@ -2,6 +2,7 @@ import type { Locale } from '../copy'
 
 export const accountCopy = {
   en: {
+    wallet: 'Wallet',
     or: 'or', googleConnecting: 'Signing in with Google…',
     googleUnavailable: 'Google sign-in couldn’t load. You can still use email.',
     googleFailed: 'Google sign-in didn’t complete. Try again or use email.',
@@ -77,6 +78,7 @@ export const accountCopy = {
     mergeNext: 'Next saved carts', mergePrevious: 'Previous saved carts',
   },
   ar: {
+    wallet: 'المحفظة',
     or: 'أو', googleConnecting: 'جارٍ تسجيل الدخول عبر Google…',
     googleUnavailable: 'تعذّر تحميل تسجيل الدخول عبر Google. يمكنك المتابعة بالبريد.',
     googleFailed: 'لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا أو استخدم البريد.',

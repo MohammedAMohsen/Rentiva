@@ -1,0 +1,209 @@
+"""Track destination verification and honor a customer's exact refund authorization."""
+
+from django.db import transaction
+from django.db.models import BigIntegerField, Case, F, OuterRef, Q, Subquery, Sum, Value, When
+from django.db.models.functions import Coalesce
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+
+from apps.accounts.access import lock_access
+from apps.accounts.models import AuditEvent
+from apps.rentals.booking import BookingConflict
+
+from .ledger import validate_positive_minor
+from .models import (
+    FundingSource,
+    RefundDestination,
+    RefundDestinationReview,
+    RefundPreview,
+    RefundRequest,
+)
+from .refund_destinations import require_isolated_refunds
+from .refunds import latest_destinations, lock_refund_wallet, preview_part, reserve_refund
+
+
+def review_sources(*, available_only=True):
+    latest_destination = RefundDestination.objects.filter(
+        payee__source_id=OuterRef("pk")
+    ).order_by("-version")
+    queryset = FundingSource.objects.all()
+    if available_only:
+        queryset = queryset.filter(available_minor__gt=0)
+    return queryset.annotate(
+        current_destination_id=Subquery(latest_destination.values("pk")[:1]),
+        destination_available=Subquery(latest_destination.values("available")[:1]),
+    )
+
+
+def review_rows():
+    qualified_balance = (
+        review_sources()
+        .filter(wallet_id=OuterRef("wallet_id"), destination_available=True)
+        .order_by()
+        .values("wallet_id")
+        .annotate(total=Sum("available_minor"))
+        .values("total")
+    )
+    return RefundDestinationReview.objects.select_related("wallet").annotate(
+        verified_minor=Coalesce(
+            Subquery(qualified_balance), Value(0), output_field=BigIntegerField(),
+        )
+    ).annotate(
+        state=Case(
+            When(refund__isnull=False, then=Value("refund_requested")),
+            When(~Q(change_reason=""), then=F("change_reason")),
+            When(wallet__available_minor__lt=F("amount_minor"), then=Value("balance_changed")),
+            When(authorization__isnull=False, then=Value("needs_review")),
+            When(verified_minor__gte=F("amount_minor"), then=Value("ready")),
+            default=Value("needs_review"),
+        )
+    )
+
+
+def sources_to_review(review):
+    if review.state != "needs_review":
+        return []
+    if review.authorization_id:
+        return list(
+            review_sources(available_only=False).filter(
+                wallet=review.wallet,
+                pk__in=[row["source_id"] for row in review.authorization.parts],
+            ).filter(Q(destination_available=False) | Q(destination_available__isnull=True))
+            .select_related("transfer__topup")
+            .order_by("available_since", "pk")
+        )
+    remaining = review.amount_minor - review.verified_minor
+    sources = []
+    candidates = (
+        review_sources().filter(wallet=review.wallet)
+        .filter(Q(destination_available=False) | Q(destination_available__isnull=True))
+        .select_related("transfer__topup")
+        .order_by("available_since", "pk")
+    )
+    for source in candidates:
+        sources.append(source)
+        remaining -= source.available_minor
+        if remaining <= 0:
+            break
+    return sources
+
+
+@transaction.atomic
+def request_destination_review(owner, amount_minor):
+    require_isolated_refunds()
+    lock_access(owner)
+    validate_positive_minor(amount_minor)
+    wallet = lock_refund_wallet(owner)
+    existing = review_rows().filter(wallet=wallet, amount_minor=amount_minor, refund__isnull=True)
+    review = existing.first()
+    if review:
+        return review, False
+    if wallet.available_minor < amount_minor:
+        raise BookingConflict(
+            "insufficient_funds", "The available balance cannot cover this refund."
+        )
+    verified = review_sources().filter(wallet=wallet, destination_available=True).aggregate(
+        total=Sum("available_minor", default=0)
+    )["total"]
+    if verified >= amount_minor:
+        raise BookingConflict("refund_review_ready", "Review the now available refund preview.")
+    review = RefundDestinationReview.objects.create(wallet=wallet, amount_minor=amount_minor)
+    AuditEvent.objects.create(
+        actor=owner, action="refund.destination_review_requested", object_ref=str(review.pk)
+    )
+    return review_rows().get(pk=review.pk), True
+
+
+@transaction.atomic
+def authorize_destination_review(owner, preview_id):
+    require_isolated_refunds()
+    lock_access(owner)
+    wallet = lock_refund_wallet(owner)
+    snapshot = get_object_or_404(RefundPreview, pk=preview_id, wallet=wallet, refund__isnull=True)
+    if not any(row.get("requires_verification") for row in snapshot.parts):
+        raise BookingConflict("refund_preview_changed", "Review the current refund plan.")
+    prior = review_rows().filter(authorization=snapshot).first()
+    if prior is not None:
+        return prior, False
+    if snapshot.consumed_at or snapshot.expires_at <= timezone.now():
+        raise BookingConflict("refund_preview_changed", "Review a fresh refund plan.")
+    same_amount = review_rows().filter(wallet=wallet, amount_minor=snapshot.amount_minor)
+    accepted_since_preview = same_amount.filter(
+        authorization__consumed_at__gte=snapshot.created_at, change_reason="",
+    ).first()
+    if accepted_since_preview:
+        return accepted_since_preview, False
+    if RefundRequest.objects.filter(
+        wallet=wallet, amount_minor=snapshot.amount_minor, created_at__gte=snapshot.created_at,
+    ).exists():
+        raise BookingConflict(
+            "refund_already_requested", "A refund for this amount already exists.",
+        )
+    existing = same_amount.filter(refund__isnull=True).first()
+    if existing and existing.authorization_id and not existing.change_reason:
+        raise BookingConflict("refund_authorization_pending", "This amount is already authorized.")
+    review = existing or RefundDestinationReview(
+        wallet=wallet, amount_minor=snapshot.amount_minor,
+    )
+    review.authorization = snapshot
+    review.change_reason = ""
+    review.save()
+    snapshot.consumed_at = timezone.now()
+    snapshot.save(update_fields=["consumed_at"])
+    AuditEvent.objects.create(
+        actor=owner, action="refund.authorized", object_ref=str(review.pk),
+        changes={"preview_id": str(snapshot.pk)},
+    )
+    finish_authorization(wallet, owner, review)
+    return review_rows().get(pk=review.pk), existing is None
+
+
+def finish_authorization(wallet, owner, review):
+    """Check the customer's exact plan while holding the wallet lock."""
+    snapshot = review.authorization
+    source_ids = [row["source_id"] for row in snapshot.parts]
+    sources = {
+        source.pk: source for source in
+        wallet.sources.select_for_update().filter(pk__in=source_ids).order_by("pk")
+    }
+    plan = []
+    if wallet.available_minor < snapshot.amount_minor or any(
+        row["source_id"] not in sources
+        or sources[row["source_id"]].available_minor < int(row["amount_minor"])
+        for row in snapshot.parts
+    ):
+        review.change_reason = RefundDestinationReview.Change.BALANCE
+    else:
+        latest = latest_destinations(source_ids)
+        known = RefundDestination.objects.in_bulk(
+            [row["destination_id"] for row in snapshot.parts if row["destination_id"]]
+        )
+        for row in snapshot.parts:
+            destination = latest.get(row["source_id"])
+            if not destination or not destination.available:
+                continue
+            original = known.get(row["destination_id"])
+            account = original.account if original else destination.payee.original_account
+            if account != destination.account:
+                review.change_reason = RefundDestinationReview.Change.DESTINATION
+                break
+            plan.append(preview_part(row["source_id"], row["amount_minor"], destination))
+    if review.change_reason:
+        review.save(update_fields=["change_reason"])
+    elif len(plan) == len(snapshot.parts):
+        preview = RefundPreview.objects.create(
+            wallet=wallet, amount_minor=snapshot.amount_minor, parts=plan,
+            expires_at=timezone.now(),
+        )
+        review.refund = reserve_refund(wallet, owner, preview)
+        review.save(update_fields=["refund"])
+
+
+def complete_wallet_authorizations(wallet):
+    owner = wallet.owner
+    if not owner.is_active or owner.is_banned or owner.closed_at:
+        return
+    for review in RefundDestinationReview.objects.filter(
+        wallet=wallet, refund__isnull=True, authorization__isnull=False, change_reason="",
+    ).select_related("authorization").order_by("authorization__consumed_at", "pk"):
+        finish_authorization(wallet, owner, review)

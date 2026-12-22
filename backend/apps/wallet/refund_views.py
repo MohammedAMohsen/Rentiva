@@ -12,8 +12,19 @@ from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent
 from apps.accounts.permissions import CanManageFinance
 
-from .models import FundingSource, RefundOperation, RefundPart, RefundRequest
-from .refund_destinations import verify_refund_destination
+from .models import (
+    FundingSource,
+    RefundDestinationReview,
+    RefundOperation,
+    RefundPart,
+    RefundRequest,
+)
+from .refund_destination_reviews import (
+    authorize_destination_review,
+    request_destination_review,
+    review_rows,
+)
+from .refund_destinations import require_isolated_refunds, verify_refund_destination
 from .refund_money import reconcile_refunds
 from .refund_processing import (
     match_refund_part,
@@ -22,6 +33,7 @@ from .refund_processing import (
     start_refund_part,
 )
 from .refund_serializers import (
+    DestinationReviewSerializer,
     RefundAmountSerializer,
     RefundConfirmSerializer,
     RefundDestinationInputSerializer,
@@ -34,20 +46,23 @@ from .refund_serializers import (
     RefundSerializer,
     RefundSourceSerializer,
     RefundSummarySerializer,
+    StaffDestinationReviewDetailSerializer,
+    StaffDestinationReviewSerializer,
     StaffRefundDetailSerializer,
     StaffRefundPartSerializer,
+    refund_source_row,
 )
 from .refunds import consent_refund, preview_refund, request_refund
 
 REFUND_KEY = OpenApiParameter("Idempotency-Key", str, OpenApiParameter.HEADER, required=True)
 
 
-def refund_details(queryset):
-    return queryset.select_related("wallet").prefetch_related(
-        Prefetch(
-            "parts", queryset=RefundPart.objects.select_related("source", "destination", "attempt")
-        )
-    )
+def refund_details(queryset, *, staff=False):
+    parts = RefundPart.objects.select_related("source", "destination", "attempt")
+    if staff:
+        queryset = queryset.select_related("wallet__owner")
+        parts = parts.select_related("source__transfer__topup", "destination__payee")
+    return queryset.select_related("wallet").prefetch_related(Prefetch("parts", queryset=parts))
 
 
 @extend_schema_view(
@@ -130,7 +145,7 @@ class StaffRefundViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        return refund_details(queryset) if self.action == "retrieve" else queryset
+        return refund_details(queryset, staff=True) if self.action == "retrieve" else queryset
 
     def get_serializer_class(self):
         return RefundSerializer if self.action == "list" else StaffRefundDetailSerializer
@@ -234,18 +249,19 @@ class RefundOperationView(generics.GenericAPIView):
         action_name = request.query_params.get("action")
         if action_name not in ("request", "consent", "start", "report", "match", "reject"):
             raise serializers.ValidationError({"action": "Choose a supported refund action."})
-        lock_access(request.user, "finance" if action_name not in ("request", "consent") else None)
+        staff = action_name not in ("request", "consent")
+        lock_access(request.user, "finance" if staff else None)
+        if staff:
+            from apps.accounts.staff_portal_access import require_staff_portal
+
+            require_staff_portal(request, request.user, request.auth)
         operation = get_object_or_404(
             RefundOperation, actor=request.user, action=action_name, key=key, refund__isnull=False
         )
-        query = refund_details(RefundRequest.objects.filter(pk=operation.refund_id))
-        if action_name in ("request", "consent"):
+        query = refund_details(RefundRequest.objects.filter(pk=operation.refund_id), staff=staff)
+        if not staff:
             query = query.filter(wallet__owner=request.user)
-        output = (
-            RefundDetailSerializer
-            if action_name in ("request", "consent")
-            else StaffRefundDetailSerializer
-        )
+        output = StaffRefundDetailSerializer if staff else RefundDetailSerializer
         return Response(output(query.get()).data)
 
 
@@ -298,7 +314,9 @@ class RefundSourceView(generics.ListAPIView):
     def get(self, request, **kwargs):
         from .models import RefundDestination
 
-        sources = FundingSource.objects.select_related("transfer").order_by("available_since", "id")
+        sources = FundingSource.objects.select_related("transfer__topup").order_by(
+            "available_since", "id"
+        )
         page = self.paginate_queryset(sources)
         destinations = {
             row.payee.source_id: row
@@ -307,17 +325,60 @@ class RefundSourceView(generics.ListAPIView):
             .order_by("payee_id", "-version")
             .distinct("payee_id")
         }
-        rows = []
-        for source in page:
-            current = destinations.get(source.pk)
-            rows.append(
-                {
-                    "source_id": source.pk,
-                    "transfer_reference": source.transfer.canonical_reference,
-                    "available_minor": str(source.available_minor),
-                    "held_minor": str(source.held_minor),
-                    "destination": RefundDestinationSerializer(current).data if current else None,
-                    "state": "verified" if current and current.available else "needs_review",
-                }
-            )
-        return self.get_paginated_response(rows)
+        rows = [refund_source_row(source, destinations.get(source.pk)) for source in page]
+        return self.get_paginated_response(self.get_serializer(rows, many=True).data)
+
+
+@extend_schema_view(
+    create=extend_schema(
+        request=RefundAmountSerializer,
+        responses={200: DestinationReviewSerializer, 201: DestinationReviewSerializer},
+    )
+)
+class DestinationReviewViewSet(viewsets.ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    serializer_class = DestinationReviewSerializer
+    queryset = RefundDestinationReview.objects.none()
+    lookup_value_converter = "uuid"
+
+    def get_queryset(self):
+        require_isolated_refunds()
+        return review_rows().filter(wallet__owner=self.request.user)
+
+    def get_throttles(self):
+        self.throttle_scope = "refund_action" if self.action in ("create", "authorize") else None
+        return super().get_throttles()
+
+    def create(self, request, **kwargs):
+        serializer = RefundAmountSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        review, created = request_destination_review(request.user, **serializer.validated_data)
+        return Response(self.get_serializer(review).data, status=201 if created else 200)
+
+    @extend_schema(
+        request=RefundConfirmSerializer,
+        responses={200: DestinationReviewSerializer, 201: DestinationReviewSerializer},
+    )
+    @action(detail=False, methods=["post"])
+    def authorize(self, request, **kwargs):
+        serializer = RefundConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        review, created = authorize_destination_review(request.user, **serializer.validated_data)
+        return Response(self.get_serializer(review).data, status=201 if created else 200)
+
+
+class StaffDestinationReviewViewSet(viewsets.ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CanManageFinance]
+    serializer_class = StaffDestinationReviewSerializer
+    queryset = RefundDestinationReview.objects.none()
+    lookup_value_converter = "uuid"
+
+    def get_queryset(self):
+        require_isolated_refunds()
+        queryset = review_rows().select_related("wallet__owner")
+        return queryset.filter(state="needs_review") if self.action == "list" else queryset
+
+    def get_serializer_class(self):
+        if self.action == "retrieve":
+            return StaffDestinationReviewDetailSerializer
+        return self.serializer_class

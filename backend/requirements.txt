@@ -13,6 +13,7 @@ django-axes==8.3.1           # account lockout; inactive unless AXES_ENABLED=Tru
 djangorestframework_simplejwt==5.5.1
 PyJWT==2.15.1              # 2.13.0: thirteen advisories (PYSEC-2026-4140..4152)
 google-auth==2.56.3          # "Sign in with Google" token verification
+webauthn==3.1.0             # Duo Labs WebAuthn verification for the staff portal
 
 # API plumbing
 django-cors-headers==4.9.0

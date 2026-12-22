@@ -14,6 +14,24 @@ class Wallet(models.Model):
     refundable_rent_minor = models.PositiveBigIntegerField(default=0)
 
 
+class TopUpChannel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    institution = models.CharField(max_length=40)
+    institution_name = models.CharField(max_length=100)
+    receiving_account = models.CharField(max_length=40)
+    beneficiary = models.CharField(max_length=120)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["active"], condition=Q(active=True), name="one_active_topup_channel"
+            ),
+        ]
+
+
 class TopUpRequest(models.Model):
     class State(models.TextChoices):
         SUBMITTED = "submitted"
@@ -30,6 +48,7 @@ class TopUpRequest(models.Model):
         on_delete=models.PROTECT,
         related_name="topup",
     )
+    channel = models.ForeignKey(TopUpChannel, null=True, on_delete=models.PROTECT)
     requested_minor = models.PositiveBigIntegerField()
     submitted_reference = models.CharField(max_length=120)
     state = models.CharField(max_length=16, choices=State, default=State.SUBMITTED)
@@ -213,6 +232,7 @@ from .refund_models import (  # noqa: E402,F401
     FundingPayee,
     RefundAttempt,
     RefundDestination,
+    RefundDestinationReview,
     RefundMatch,
     RefundOperation,
     RefundPart,

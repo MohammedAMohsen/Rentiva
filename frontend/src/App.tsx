@@ -1,7 +1,9 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { StaffEntryContext, useStaffEntry } from './staff/entry'
+import type { StaffEntry } from './staff/entry'
 import { copy } from './copy'
 import { Preferences, readLocale, readTheme, usePreferences } from './preferences'
 import { FetchState } from './catalog/ui'
@@ -34,6 +36,14 @@ const Headquarters = lazy(() => import('./routes/PublicInfo').then((module) => (
 const RentalPolicy = lazy(() => import('./routes/PublicInfo').then((module) => ({ default: module.RentalPolicy })))
 const AuthPage = lazy(() => import('./account/AuthPage'))
 const ProfilePage = lazy(() => import('./account/ProfilePage'))
+const WalletPage = lazy(() => import('./wallet/WalletPage'))
+const NewTopupPage = lazy(() => import('./wallet/WalletPage').then((module) => ({ default: module.NewTopupPage })))
+const TopupDetailPage = lazy(() => import('./wallet/WalletPage').then((module) => ({ default: module.TopupDetailPage })))
+const NewRefundPage = lazy(() => import('./wallet/WalletPage').then((module) => ({ default: module.NewRefundPage })))
+const CustomerDestinationReviewPage = lazy(() => import('./wallet/WalletPage').then((module) => ({ default: module.CustomerDestinationReviewPage })))
+const RefundDetailPage = lazy(() => import('./wallet/WalletPage').then((module) => ({ default: module.RefundDetailPage })))
+const StaffPortal = lazy(() => import('./staff/StaffPortal'))
+
 const authRoutes = ['login', 'register', 'forgot-password', 'resend-activation', 'activate', 'reset-password', 'confirm-email'] as const
 
 type InitialRentalRoutes = {
@@ -69,6 +79,7 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
   // Redeeming a mail link can invalidate the session before navigation.
   const mailLinkPage = /^\/(?:activate|reset-password|confirm-email)\/[^/]+\/[^/]+\/?$/.test(pathname)
   const authPage = /^\/(?:login|register|forgot-password|resend-activation)\/?$/.test(pathname) || mailLinkPage
+  const accountWorkspace = /^\/account(?:\/|$)/.test(pathname)
   const CartRoute = initial.cart ?? Cart
   const PackagesRoute = initial.packages ?? Packages
   const PackageDetailRoute = initial.packageDetail ?? PackageDetail
@@ -95,7 +106,7 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
           </div>
         </div>
       </header> : <Header />}
-      <main id="main-content" className={authPage ? 'auth-main' : undefined} tabIndex={-1}>
+      <main id="main-content" className={authPage ? 'auth-main' : accountWorkspace ? 'account-workspace' : undefined} tabIndex={-1}>
         <Suspense fallback={<div className={authPage ? 'wrap auth-wrap' : 'wrap inner-page'}>
           <LoadingState layout={authPage ? 'auth' : 'page'} />
         </div>}>
@@ -121,6 +132,14 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
               element={<AuthPage key={pathname} mode={route} />} />)}
             <Route path="/account" element={<ProfilePage panel="profile" />} />
             <Route path="/account/security" element={<ProfilePage panel="security" />} />
+            <Route path="/account/wallet" element={<WalletPage />} />
+            <Route path="/account/wallet/topups" element={<WalletPage tab="topups" />} />
+            <Route path="/account/wallet/topups/new" element={<NewTopupPage />} />
+            <Route path="/account/wallet/topups/:id" element={<TopupDetailPage />} />
+            <Route path="/account/wallet/refunds" element={<WalletPage tab="refunds" />} />
+            <Route path="/account/wallet/refunds/new" element={<NewRefundPage />} />
+            <Route path="/account/wallet/refunds/reviews/:id" element={<CustomerDestinationReviewPage />} />
+            <Route path="/account/wallet/refunds/:id" element={<RefundDetailPage />} />
             <Route path="/account/preferences" element={<Navigate to="/account" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>}
@@ -141,7 +160,31 @@ function Storefront({ initial }: { initial: InitialRentalRoutes }) {
   )
 }
 
+function StaffWorkspace() {
+  const { version } = useSession()
+  const { setEntry } = useContext(StaffEntryContext)
+  const entry = useStaffEntry(version)
+  // Resolve the prepared module synchronously to avoid a new Suspense fallback.
+  const [Portal] = useState(() => entry?.Portal ?? StaffPortal)
+  useEffect(() => { setEntry() }, [setEntry])
+  return <Suspense fallback={<main className="wrap inner-page"><LoadingState layout="page" /></main>}>
+    <Portal />
+  </Suspense>
+}
+
+function Workspace({ initial }: { initial: InitialRentalRoutes }) {
+  const { pathname, search } = useLocation()
+  if (/^\/login\/?$/.test(pathname) && new URLSearchParams(search).get('next') === 'finance') {
+    return <Navigate to="/staff/finance" replace />
+  }
+  if (/^\/staff(?:\/|$)/i.test(pathname)) {
+    return <StaffWorkspace />
+  }
+  return <ComparisonProvider><Storefront initial={initial} /></ComparisonProvider>
+}
+
 export function App({ initial }: { initial: InitialRentalRoutes }) {
+  const [entry, setEntry] = useState<StaffEntry>()
   const [deviceLocale, setDeviceLocale] = useState(readLocale)
   const [deviceTheme, setDeviceTheme] = useState(readTheme)
   const { status } = useSession()
@@ -172,5 +215,9 @@ export function App({ initial }: { initial: InitialRentalRoutes }) {
       if (status === 'active') change.mutate({ theme: value })
       else { localStorage.setItem('rentiva.theme', value); setDeviceTheme(value) }
     },
-  }}><FeedbackProvider><ComparisonProvider><Storefront initial={initial} /></ComparisonProvider></FeedbackProvider></Preferences.Provider>
+  }}><FeedbackProvider>
+    <StaffEntryContext.Provider value={{ entry, setEntry }}>
+      <Workspace initial={initial} />
+    </StaffEntryContext.Provider>
+  </FeedbackProvider></Preferences.Provider>
 }

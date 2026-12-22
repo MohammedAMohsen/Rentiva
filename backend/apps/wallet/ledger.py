@@ -15,6 +15,11 @@ class MoneyConflict(APIException):
     default_detail = "The wallet no longer allows this operation."
 
 
+class CorrectionAmountChanged(MoneyConflict):
+    default_code = "topup_correction_changed"
+    default_detail = "The deductible amount changed. Review the current correction preview."
+
+
 class LedgerBalanceError(RuntimeError):
     """The wallet projections no longer agree with the financial records."""
 
@@ -98,9 +103,15 @@ def credit_transfer(wallet, actor, transfer):
     )
 
 
-def reverse_transfer(wallet, actor, transfer, operation_ref):
+def reversible_transfer_amount(transfer, source):
+    return min(source.available_minor, transfer.amount_minor)
+
+
+def reverse_transfer(wallet, actor, transfer, operation_ref, *, expected_minor=None):
     source = FundingSource.objects.select_for_update().get(wallet=wallet, transfer=transfer)
-    amount = min(source.available_minor, transfer.amount_minor)
+    amount = reversible_transfer_amount(transfer, source)
+    if expected_minor is not None and amount != expected_minor:
+        raise CorrectionAmountChanged()
     if amount == 0:
         return None, 0
     original = FundAllocation.objects.select_related("entry").get(

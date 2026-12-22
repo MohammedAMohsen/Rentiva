@@ -76,6 +76,33 @@ class RefundRequest(models.Model):
         ]
 
 
+class RefundDestinationReview(models.Model):
+    class Change(models.TextChoices):
+        BALANCE = "balance_changed"
+        DESTINATION = "destination_changed"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    wallet = models.ForeignKey("wallet.Wallet", on_delete=models.PROTECT)
+    amount_minor = models.PositiveBigIntegerField()
+    refund = models.OneToOneField(RefundRequest, null=True, on_delete=models.PROTECT)
+    authorization = models.OneToOneField(RefundPreview, null=True, on_delete=models.PROTECT)
+    change_reason = models.CharField(max_length=20, choices=Change, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["wallet", "amount_minor"],
+                condition=Q(refund__isnull=True),
+                name="refund_destination_review_open_amount",
+            ),
+            models.CheckConstraint(
+                condition=Q(amount_minor__gt=0), name="refund_destination_review_positive"
+            ),
+        ]
+
+
 class RefundPart(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     refund = models.ForeignKey(RefundRequest, on_delete=models.PROTECT, related_name="parts")

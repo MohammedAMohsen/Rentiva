@@ -7,7 +7,14 @@ from django.urls import reverse
 from django.utils import timezone, translation
 from rest_framework_simplejwt.token_blacklist.models import OutstandingToken
 
-from apps.accounts.models import Profile, StaffAccess, User
+from apps.accounts.models import (
+    Profile,
+    StaffAccess,
+    StaffPasskey,
+    StaffPasskeyPermit,
+    StaffPortalSession,
+    User,
+)
 from apps.catalog.models import EquipmentModel
 from apps.files.models import FileObject
 from apps.notifications.models import Delivery
@@ -130,6 +137,35 @@ class AdminInspectionTests(TestCase):
         token_page = self.client.get(admin_url(OutstandingToken, "change", token))
         self.assertContains(token_page, token.jti)
         self.assertNotContains(token_page, token.token)
+
+    def test_owner_sees_staff_passkey_metadata_without_credential_or_verification_values(self):
+        self.client.force_login(self.owner)
+        key = StaffPasskey.objects.create(
+            user=self.clerk,
+            credential_id=b"private-credential-id",
+            public_key=b"stored-public-key",
+        )
+        permit = StaffPasskeyPermit.objects.create(
+            user=self.clerk, issued_by=self.owner, digest="private-enrollment-digest",
+            expires_at=timezone.now(),
+        )
+        session = StaffPortalSession.objects.create(
+            user=self.clerk, expires_at=timezone.now(),
+            challenge={"challenge": "private-challenge"}, action={"proof": "private-action-proof"},
+        )
+        records = (
+            (key, ("private-credential-id", "stored-public-key")),
+            (permit, ("private-enrollment-digest",)),
+            (session, ("private-challenge", "private-action-proof")),
+        )
+        for record, excluded in records:
+            with self.subTest(model=type(record).__name__):
+                url = admin_url(type(record), "change", record)
+                response = self.client.get(url)
+                self.assertContains(response, "Read-only here")
+                for value in excluded:
+                    self.assertNotContains(response, value)
+                self.assertEqual(self.client.post(url, {}).status_code, 403)
 
     def test_closed_account_preserves_details_without_edit_or_delete(self):
         self.client.force_login(self.owner)
