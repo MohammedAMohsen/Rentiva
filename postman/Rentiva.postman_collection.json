@@ -25820,7 +25820,7 @@
           ]
         },
         {
-          "name": "40 Read retained choices after confirmation",
+          "name": "40 Verify cart cleared after confirmation",
           "request": {
             "method": "GET",
             "auth": {
@@ -25839,7 +25839,7 @@
           },
           "response": [
             {
-              "name": "Read retained choices after confirmation",
+              "name": "Verify cart cleared after confirmation",
               "originalRequest": {
                 "method": "GET",
                 "auth": {
@@ -25864,7 +25864,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"start_date\": \"{{journey_guest_day}}\",\n  \"lines\": [\n    {\n      \"model\": \"alpha-7\"\n    },\n    {\n      \"package\": \"photo-kit\"\n    }\n  ]\n}"
+              "body": "{\n  \"start_date\": null,\n  \"end_date\": null,\n  \"lines\": [],\n  \"pending_quote\": null\n}"
             }
           ]
         },
@@ -25991,7 +25991,7 @@
               }
             ],
             "url": "{{base_url}}/api/v1/bookings/",
-            "description": "Reopen only the disposable fixture gate. The retained cart does not permit reuse of the confirmed quote.",
+            "description": "Reopen only the disposable fixture gate. The confirmed quote remains consumed after the cart is cleared.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"quote_id\": \"{{journey_quote_id}}\",\n  \"revision\": {{journey_quote_revision}}\n}",
@@ -26028,7 +26028,7 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/bookings/",
-                "description": "Reopen only the disposable fixture gate. The retained cart does not permit reuse of the confirmed quote.",
+                "description": "Reopen only the disposable fixture gate. The confirmed quote remains consumed after the cart is cleared.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"quote_id\": \"{{journey_quote_id}}\",\n  \"revision\": {{journey_quote_revision}}\n}",
