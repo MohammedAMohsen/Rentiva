@@ -329,15 +329,15 @@ def create_quote(actor, revision, agreement, *, renew_quote_id=None):
         customer=actor, cart=cart, public_id=renew_quote_id,
     ).exists():
         raise CartConflict(cart)
-    if existing and (
-        existing.booking_ref or (
-            existing.expires_at > timezone.now() and renew_quote_id != existing.public_id
-        )
-    ):
+    if existing and existing.booking_ref:
         return existing, False
 
     lines = list(cart.lines.select_related("model", "package_version__package"))
     refresh_package_versions(lines)
+    if existing and existing.expires_at > timezone.now() and renew_quote_id != existing.public_id:
+        # Resuming preserves the reviewed terms, but a quote never reserves stock.
+        available_preview(cart, lines)
+        return existing, False
     return save_quote(actor, actor, cart, lines, revision, agreement, previous=existing)
 
 
@@ -354,9 +354,7 @@ def create_phone_quote(actor, customer_id, start_date, end_date, lines, agreemen
     return quote
 
 
-def save_quote(
-    customer, author, selection, lines, revision, agreement, *, channel="cart", previous=None
-):
+def available_preview(selection, lines):
     version = current_operating_version()
     preview = price_cart(selection, lines, version, timezone.now())
     statuses = {item["availability"] for item in preview["items"]}
@@ -366,7 +364,13 @@ def save_quote(
         raise QuoteConflict(
             "verification_unavailable", "Availability could not be verified.", preview
         )
+    return version, preview
 
+
+def save_quote(
+    customer, author, selection, lines, revision, agreement, *, channel="cart", previous=None
+):
+    version, preview = available_preview(selection, lines)
     profile = Profile.objects.filter(user=customer).first()
     organization = agreement.get("organization_name") or getattr(profile, "organization_name", "")
     if agreement["kind"] == "organization" and not organization:

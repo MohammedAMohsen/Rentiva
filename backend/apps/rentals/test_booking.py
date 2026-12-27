@@ -108,6 +108,20 @@ class BookingTests(APITestCase):
         self.assertEqual(self.confirm(quote).status_code, 200)
         self.assertEqual(len(self.client.get(API + "/cart/").data["lines"]), 1)
 
+    def test_resuming_quote_checks_stock_without_replacing_the_quote(self):
+        quote = cart_quote(self.owner, self.item)
+        fields = {"revision": quote.revision, "agreement": {"kind": "personal"}}
+        units = Unit.objects.filter(model=self.item)
+        units.update(physical_state=Unit.State.MAINTENANCE)
+        blocked = self.client.post(API + "/cart/quote/", fields, format="json")
+        self.assertEqual(blocked.status_code, 409, blocked.data)
+        self.assertEqual(blocked.data["code"], "capacity_unavailable")
+        units.update(physical_state=Unit.State.READY)
+        resumed = self.client.post(API + "/cart/quote/", fields, format="json")
+        self.assertEqual(resumed.status_code, 200, resumed.data)
+        self.assertEqual(resumed.data["quote_id"], str(quote.public_id))
+        self.assertEqual(Quote.objects.count(), 1)
+
     def test_explicit_review_replaces_price_without_leaving_multiple_active_quotes(self):
         old = cart_quote(self.owner, self.item)
         publish_price(self.editor, self.item.pk, 300, 900)
