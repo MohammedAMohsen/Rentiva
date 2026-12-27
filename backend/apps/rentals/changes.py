@@ -22,8 +22,9 @@ from apps.wallet.models import Wallet
 
 from .booking import BOOKING_KEY_PATTERN, BookingConflict, booking_result, lock_models
 from .calendar import RentalCalendar
+from .cancellation import grace_deadline
 from .cart import MAX_CART_LINES, MAX_CART_QUANTITY
-from .change_plan import build_change
+from .change_plan import build_change, unavailable_models
 from .closures import pickup_closures
 from .extension import build_extension
 from .models import (
@@ -78,6 +79,9 @@ def _difference(revision, plan, refunds, releases):
     deposit_delta = revision.deposit_minor - int(plan.agreement["deposit_minor"])
     if deposit_return != plan.new_deposit + deposit_delta:
         raise LedgerBalanceError("The released deposits do not match the cancelled slots.")
+    revised_rent = int(plan.agreement["rent_minor"])
+    if revision.rent_minor + plan.new_rent != revised_rent + rent_return + plan.fee:
+        raise LedgerBalanceError("The revised rent, refund and fee do not balance.")
     due = plan.new_rent + plan.new_deposit - rent_return - deposit_return
     return {
         "base_revision": revision.sequence,
@@ -173,6 +177,11 @@ def preview_change(actor, booking_id, sequence, kind, requested):
     _, _, _, difference = _calculate(
         booking, kind, requested, current_operating_version(), wallet, now, reference
     )
+    expires_at = now + timedelta(seconds=settings.QUOTE_SECONDS)
+    if kind == BookingChange.Kind.CANCEL:
+        deadline = grace_deadline(booking.current_revision)
+        if deadline and now < deadline:
+            expires_at = min(expires_at, deadline)
     return BookingChange.objects.create(
         id=reference,
         base=booking.current_revision,
@@ -180,7 +189,7 @@ def preview_change(actor, booking_id, sequence, kind, requested):
         kind=kind,
         requested=requested,
         difference=difference,
-        expires_at=now + timedelta(seconds=settings.QUOTE_SECONDS),
+        expires_at=expires_at,
     )
 
 
@@ -189,7 +198,7 @@ def _lock_inventory(booking, requested):
     slugs = requested.get("additions", {})
     additions = dict(EquipmentModel.objects.filter(slug__in=slugs).values_list("slug", "pk"))
     if set(additions) != set(slugs):
-        raise BookingConflict("capacity_unavailable", "An added model is unavailable.")
+        raise unavailable_models({slug: slugs[slug] for slug in slugs if slug not in additions})
     ids.update(additions.values())
     lock_models(ids)
     if dict(EquipmentModel.objects.filter(slug__in=slugs).values_list("slug", "pk")) != additions:
@@ -315,10 +324,26 @@ def _apply(booking, change, plan, refunds, releases, wallet, actor):
         agreement=agreement,
     )
     rent_parts, deposit_parts = _record_lines(revision, plan)
+    # Validate the actual wallet movement against the accepted preview inside the transaction.
+    reviewed = change.difference
+    credit = int(reviewed["wallet_credit_minor"]) - int(reviewed["amount_due_minor"])
+    available = wallet.available_minor if wallet else 0
+    held = wallet.held_minor if wallet else 0
+    refundable = wallet.refundable_rent_minor if wallet else 0
+    expected = (
+        available + credit,
+        held + revision.deposit_minor - prior.deposit_minor,
+        refundable + (revision.rent_minor - prior.rent_minor if plan.extensions is None else 0),
+    )
     post_booking_adjustment(
         wallet, actor, revision, prior.rent_minor, refunds, releases, rent_parts, deposit_parts,
         refundable=plan.extensions is None,
     )
+    posted = (
+        wallet.available_minor, wallet.held_minor, wallet.refundable_rent_minor
+    ) if wallet else (0, 0, 0)
+    if posted != expected:
+        raise LedgerBalanceError("The wallet movement differs from the reviewed booking change.")
     if change.kind == BookingChange.Kind.EXTEND:
         booking.current_revision = revision
         booking.save(update_fields=["current_revision"])

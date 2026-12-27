@@ -32,6 +32,8 @@ export type CartMerge = { id: string; guest: CartContents }
 export type MergeSelection = { revision: number; merge_id: string; period: 'account' | 'guest'; keep_lines: string[] }
 export type Cart = CartContents & {
   merges: CartMerge[]; merge_count: number; next_merge_page: number | null
+  pending_quote?: { quote_id: string; expires_at: string } | null
+  completed_booking_id?: string | null
   preview: CartPricing | { code: string; detail?: string; fields?: unknown } | null
 }
 export type NewLine = { model: string; quantity: number } | {

@@ -55,7 +55,8 @@ class OperatingWriteSerializer(serializers.Serializer):
     configuration = serializers.DictField(
         help_text=(
             "Allowlisted pickup details and optional versioned currency and calendar. "
-            "Omitted currency and calendar inherit from the active version."
+            "Optional cancellation.grace_minutes (0-120, default 60) applies to new bookings. "
+            "Omitted cancellation, currency and calendar inherit from the active version."
         )
     )
     commercial_enabled = serializers.BooleanField(default=False)
@@ -71,7 +72,7 @@ class OperatingWriteSerializer(serializers.Serializer):
 
     def validate_configuration(self, value):
         public_fields = {"pickup_address", "pickup_directions", "contact_email"}
-        if set(value) - public_fields - {"calendar", "currency", "public_pages"}:
+        if set(value) - public_fields - {"calendar", "currency", "public_pages", "cancellation"}:
             raise serializers.ValidationError("Unsupported operating configuration field.")
         if "public_pages" in value:
             from apps.catalog.content_serializers import PublicPageWriteSerializer

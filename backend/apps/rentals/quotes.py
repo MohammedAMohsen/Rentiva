@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
-from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models import Count, Exists, F, OuterRef, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
@@ -12,6 +12,7 @@ from rest_framework.exceptions import APIException, ValidationError
 from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent, Profile, User
 from apps.accounts.operating import current_operating_version
+from apps.accounts.operating_serializers import DEFAULT_CANCELLATION_GRACE_MINUTES
 from apps.catalog.models import CatalogStatus, Package, PackageComponent
 from apps.catalog.queries import model_details
 from apps.wallet.ledger import MAX_MINOR
@@ -228,6 +229,9 @@ def price_cart(cart, lines, version, now):
         "terms": version.policy.terms if version.policy else None,
         "cancellation": {
             "full_refund_before_hours": 24,
+            "grace_minutes": configuration.get("cancellation", {}).get(
+                "grace_minutes", DEFAULT_CANCELLATION_GRACE_MINUTES
+            ),
             "later_fee": "first_cancelled_saved_day_per_unit",
         },
         "late_rate_rule": "last_saved_daily_price",
@@ -261,8 +265,58 @@ def refresh_package_versions(lines, *, lock=False):
             line.package_version = package.current_version
 
 
+def reviewed_values(preview):
+    # Check freshness against agreement values. Availability is verified separately.
+    reviewed = {
+        key: value
+        for key, value in preview.items()
+        if key
+        not in {
+            "checked_at",
+            "commercial_enabled",
+            "items",
+            "schema",
+            "kind",
+            "organization_name",
+            "contact",
+            "language",
+        }
+    }
+    reviewed["items"] = [
+        {
+            key: value
+            for key, value in item.items()
+            if key not in {"availability", "verified_model_quantity"}
+        }
+        for item in preview["items"]
+    ]
+    return reviewed
+
+
+def latest_cart_quote(cart):
+    return (
+        Quote.objects.filter(customer_id=cart.owner_id, cart=cart, revision=cart.revision)
+        .annotate(booking_ref=F("confirmed_revision__booking_id"))
+        .defer("agreement", "phone_lines")
+        .order_by(F("booking_ref").desc(nulls_last=True), "-pk").first()
+    )
+
+
+def quote_reads(customer):
+    successor = Quote.objects.filter(
+        customer=customer, cart_id=OuterRef("cart_id"), revision=OuterRef("revision"),
+    ).exclude(pk=OuterRef("pk")).filter(
+        Q(pk__gt=OuterRef("pk")) | Q(confirmed_revision__isnull=False),
+    )
+    return Quote.objects.filter(customer=customer).annotate(
+        booking_ref=F("confirmed_revision__booking_id"),
+        superseded=Exists(successor),
+        cart_changed=Q(cart__isnull=False) & ~Q(cart__revision=F("revision")),
+    )
+
+
 @transaction.atomic
-def create_quote(actor, revision, agreement):
+def create_quote(actor, revision, agreement, *, renew_quote_id=None):
     actor = lock_cart_owner(actor)
     cart = find_cart(actor, "")
     if cart is None or cart.revision != revision:
@@ -270,9 +324,21 @@ def create_quote(actor, revision, agreement):
     if MergeIntent.objects.filter(account=actor, resolved_at=None).exists():
         raise CartConflict(cart, "Resolve the pending guest choices first.")
 
+    existing = latest_cart_quote(cart)
+    if renew_quote_id and not Quote.objects.filter(
+        customer=actor, cart=cart, public_id=renew_quote_id,
+    ).exists():
+        raise CartConflict(cart)
+    if existing and (
+        existing.booking_ref or (
+            existing.expires_at > timezone.now() and renew_quote_id != existing.public_id
+        )
+    ):
+        return existing, False
+
     lines = list(cart.lines.select_related("model", "package_version__package"))
     refresh_package_versions(lines)
-    return save_quote(actor, actor, cart, lines, revision, agreement)
+    return save_quote(actor, actor, cart, lines, revision, agreement, previous=existing)
 
 
 @transaction.atomic
@@ -281,14 +347,16 @@ def create_phone_quote(actor, customer_id, start_date, end_date, lines, agreemen
     customer = get_object_or_404(User, pk=customer_id, is_active=True, is_banned=False)
     selection = Cart(start_date=start_date, end_date=end_date)
     choices = normalized_lines(selection, resolve_lines(lines, []))
-    quote = save_quote(customer, actor, selection, choices, 1, agreement, channel="phone")
+    quote, _ = save_quote(customer, actor, selection, choices, 1, agreement, channel="phone")
     AuditEvent.objects.create(
         actor=actor, action="rental.phone_quote_created", object_ref=quote.public_id
     )
     return quote
 
 
-def save_quote(customer, author, selection, lines, revision, agreement, *, channel="cart"):
+def save_quote(
+    customer, author, selection, lines, revision, agreement, *, channel="cart", previous=None
+):
     version = current_operating_version()
     preview = price_cart(selection, lines, version, timezone.now())
     statuses = {item["availability"] for item in preview["items"]}
@@ -309,6 +377,17 @@ def save_quote(customer, author, selection, lines, revision, agreement, *, chann
         "email": customer.email,
     }
     created = timezone.now()
+    saved_contact = {
+        "kind": agreement["kind"],
+        "organization_name": organization if agreement["kind"] == "organization" else None,
+        "contact": contact,
+    }
+    if (
+        previous and previous.expires_at > created
+        and reviewed_values(previous.agreement) == reviewed_values(preview)
+        and all(previous.agreement[key] == value for key, value in saved_contact.items())
+    ):
+        return previous, False
     phone_lines = []
     if channel == "phone":
         phone_lines = [
@@ -339,9 +418,7 @@ def save_quote(customer, author, selection, lines, revision, agreement, *, chann
         agreement={
             **preview,
             "schema": 1,
-            "kind": agreement["kind"],
-            "organization_name": organization if agreement["kind"] == "organization" else None,
-            "contact": contact,
+            **saved_contact,
             "language": getattr(profile, "preferred_language", "") or "ar",
         },
-    )
+    ), True

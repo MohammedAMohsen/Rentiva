@@ -100,8 +100,9 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   const cart = params.get('next') === 'cart'
   const assistant = assistantDestination(params)
   const next = params.get('next')
-  const destination = next === 'wallet' ? '/account/wallet' : undefined
-  const suffix = assistant ? '?' + assistantSearch(assistant) : cart ? '?next=cart' : destination ? `?next=${next}` : ''
+  const bookingPath = /^\/(?:cart\/checkout|checkout\/[a-f\d-]{36}|account\/(?:overview|quotes|bookings(?:\/[a-f\d-]{36}(?:\/(?:amend|cancel))?)?))$/i
+  const destination = next === 'wallet' ? '/account/wallet' : next && bookingPath.test(next) ? next : undefined
+  const suffix = assistant ? '?' + assistantSearch(assistant) : cart ? '?next=cart' : destination ? `?next=${encodeURIComponent(next ?? '')}` : ''
   const [notice] = useState(() => mode === 'login' ? readAccountNotice() : null)
   useEffect(() => { if (notice) clearAccountNotice() }, [notice])
   const { status } = useSession()

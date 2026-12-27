@@ -94,9 +94,12 @@
 .auth-alternative .text-link { margin-inline-start: 3px; }
 .auth-secondary-link { display: inline-block; padding-block-start: 5px; text-decoration: underline; text-underline-offset: 4px; }
 .account-message { display: flex; align-items: start; gap: 9px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; margin: 0; color: var(--ink); }
-.auth-card > .account-message, .auth-card > .status-message { margin-block-end: 9px; }
+.auth-card > :is(.account-message, .status-message) { margin-block-end: var(--feedback-gap); }
+.auth-card > h1 + .status-message,
+.account-current-email + .account-message { margin-block-start: var(--feedback-gap); }
 .auth-mail-result { margin-block: 13px; }
 .google-auth { display: grid; gap: 7px; margin-block-start: 12px; }
+.google-auth:has(> .status-message) { row-gap: var(--feedback-gap); }
 .google-auth-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; }
 .google-auth-divider::before, .google-auth-divider::after { content: ''; flex: 1; block-size: 1px; background: var(--line); }
 .google-auth-button {
@@ -229,7 +232,7 @@
 .account-closure-dialog::backdrop { background: #0b122091; }
 .account-closure-dialog h2 { font-size: 1.42rem; }
 .account-closure-dialog p { margin-block: 6px 17px; }
-.account-closure-reasons ul { margin: 8px 0 0; padding-inline-start: 21px; }
+.account-closure-reasons ul { margin: 12px 0 0; padding-inline-start: 21px; }
 .account-closure-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .account-close-confirm { background: var(--negative); color: var(--paper); }
 .account-close-confirm:hover:not(:disabled) { background: color-mix(in srgb, var(--negative) 88%, var(--ink)); }
@@ -240,7 +243,7 @@
 .profile-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 .profile-photo-actions { display: flex; flex-wrap: wrap; gap: 7px 10px; margin-block-start: 9px; }
 .account-plain-button { min-block-size: 40px; background: transparent; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.profile-photo-controls .status-message { margin-block-start: 9px; }
+.profile-photo-controls .status-message { margin-block-start: var(--feedback-gap); }
 .account-current-email { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-soft); overflow-wrap: anywhere; }
 .account-current-email svg { flex: none; color: var(--muted); }
 .account-current-email span { display: block; color: var(--muted); font-size: .84rem; }
@@ -263,7 +266,6 @@
   .auth-card > * { grid-column: 1 / -1; }
   .auth-card > .account-emblem { grid-area: 1 / 1; inline-size: 38px; block-size: 38px; border-radius: 12px; }
   .auth-card > .account-emblem + h1 { grid-area: 1 / 2; margin: 0; }
-  .auth-card > h1 + .status-message { margin-block-start: 9px; }
   .auth-intro { margin-block-end: 13px; }
 }
 @media (max-width: 760px) {

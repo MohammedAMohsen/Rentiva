@@ -11,30 +11,17 @@ import { StatusMessage } from '../feedback'
 import PageMeta from '../PageMeta'
 import { copy } from '../copy'
 import { usePreferences } from '../preferences'
-import { formatMinorMoney } from '../rental/api'
 import { RequestError, useConnection } from '../requests'
 import { isUncertain, proofBlob, referencePattern } from './api'
 import type { Currency, Proof, TopupChannel } from './api'
 import { moneyCopy } from './copy'
+import { Money } from './Money'
 import './wallet.css'
+
+export { Money }
 
 export function useMoneyCopy() {
   return moneyCopy[usePreferences().locale]
-}
-
-export function Money({ value, unit, signed, compactUnit }: {
-  value: string; unit: { currency: string | null; exponent: number | null }; signed?: boolean; compactUnit?: boolean
-}) {
-  const { locale } = usePreferences()
-  const negative = value.startsWith('-')
-  const formatted = formatMinorMoney(value.replace(/^-/, ''), unit.currency, unit.exponent, locale)
-  const sign = negative ? '−' : signed && value !== '0' ? '+' : ''
-  const text = formatted ? sign + formatted.replace(/[\u061c\u200e\u200f]/g, '') : '—'
-  // Keep the formatted amount intact. Only de-emphasize an explicit trailing currency code.
-  const suffix = compactUnit && unit.currency && text.endsWith(unit.currency) ? unit.currency : ''
-  return <bdi dir="ltr" className="money-value">
-    {suffix ? <>{text.slice(0, -suffix.length)}<small>{suffix}</small></> : text}
-  </bdi>
 }
 
 export function DateTime({ value }: { value: string }) {
@@ -69,7 +56,7 @@ export function MoneyFrame({ title, intro, children, finance, back, portalHeadin
       <span className="money-emblem"><Icon size={25} aria-hidden="true" /></span>
       <div><h1>{title}</h1>{intro && <p>{intro}</p>}</div>
     </header>}
-    {error ? <div className="money-card"><StatusMessage tone="error">{error}</StatusMessage>
+    {error ? <div className="money-card money-read"><StatusMessage tone="error">{error}</StatusMessage>
       {status === 'unavailable' && online &&
         <button type="button" className="button button-secondary" onClick={() => void restoreSession()}>{t.retry}</button>}
     </div> : !active && <FetchState />}

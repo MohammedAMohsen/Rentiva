@@ -18,8 +18,12 @@ _PUBLIC_PAGES = {
 }
 _PUBLIC_DETAIL_PREFIXES = ("/equipment/", "/packages/", "/guides/", "/info/")
 _PUBLISHED_PATH = re.compile(r"/(equipment|guides|packages|info)/([A-Za-z0-9_-]{1,80})")
+_BOOKING_ID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 _PRIVATE_SHELL = re.compile(
-    r"/(?:login|register|forgot-password|resend-activation|account(?:/wallet(?:/[^/]+)*|/[^/]+)?|cart|assistant"
+    r"/(?:login|register|forgot-password|resend-activation|account(?:/wallet(?:/[^/]+)*|/[^/]+)?"
+    r"|assistant"
+    rf"|(?i:cart(?:/checkout)?|checkout/{_BOOKING_ID}"
+    rf"|account/(?:overview|quotes|bookings(?:/{_BOOKING_ID}(?:/amend|/cancel)?)?))"
     r"|(?i:staff)(?:/[^/]+)*"
     r"|(?:activate|reset-password|confirm-email)/[^/]+/[^/]+)"
 )

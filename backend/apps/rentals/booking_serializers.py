@@ -38,6 +38,7 @@ class BookingSummarySerializer(serializers.Serializer):
     created_at = serializers.DateTimeField(source="booking.created_at")
     pickup_at = serializers.DateTimeField()
     due_at = serializers.DateTimeField()
+    timezone = serializers.SerializerMethodField()
     currency = serializers.CharField()
     currency_exponent = serializers.IntegerField()
     rent_minor = serializers.CharField()
@@ -46,6 +47,11 @@ class BookingSummarySerializer(serializers.Serializer):
 
     def get_available_actions(self, revision) -> list[str]:
         return actions_for(revision.booking.state)
+
+    def get_timezone(self, revision) -> str | None:
+        if hasattr(revision, "agreement_timezone"):
+            return revision.agreement_timezone
+        return revision.agreement.get("timezone")
 
 
 def actions_for(state):

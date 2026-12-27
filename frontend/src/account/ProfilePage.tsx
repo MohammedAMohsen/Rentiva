@@ -1,4 +1,4 @@
-import { Check, ChevronRight, LockKeyhole, Mail, ShoppingBag, UserRound, Wallet } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, LayoutDashboard, LockKeyhole, Mail, ShoppingBag, UserRound, Wallet } from 'lucide-react'
 import { Link, NavLink, Navigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { FetchState, Forward } from '../catalog/ui'
@@ -33,6 +33,8 @@ export default function ProfilePage({ panel }: { panel: Panel }) {
   const user = error ? undefined : identity.data
   const particulars = profile.data
   const routes = [
+    { to: '/account/overview', name: t.overview, Icon: LayoutDashboard },
+    { to: '/account/bookings', name: t.bookings, Icon: CalendarDays },
     { to: '/account', name: t.profile, Icon: UserRound },
     { to: '/account/security', name: t.security, Icon: LockKeyhole },
     { to: '/account/wallet', name: money.wallet, Icon: Wallet },

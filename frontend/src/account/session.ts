@@ -61,7 +61,22 @@ export function startSession() {
   if (marker) void restoreSession()
 }
 
-function refreshCookie(locale: Locale, signal: AbortSignal) {
+async function refreshCookie(locale: Locale, signal: AbortSignal) {
+  // Renewal runs under the browser session lock. The same-origin CSRF cookie
+  // can be echoed directly when it is present; Django still validates it.
+  const csrfCookie = import.meta.env.VITE_RENTIVA_CSRF_COOKIE ?? 'csrftoken'
+  const prefix = `${csrfCookie}=`
+  const csrfToken = document.cookie.split(';').map((value) => value.trim())
+    .find((value) => value.startsWith(prefix))?.slice(prefix.length)
+  if (csrfToken && /^[a-zA-Z0-9]{32}$/.test(csrfToken)) {
+    try {
+      return await apiRequest<Access>('auth/jwt/refresh/', locale, {
+        method: 'POST', signal, headers: { 'X-CSRFToken': csrfToken },
+      })
+    } catch (error) {
+      if (!(error instanceof RequestError) || error.status !== 403) throw error
+    }
+  }
   return csrfRequest<Access>('auth/jwt/refresh/', locale, { method: 'POST', signal })
 }
 

@@ -6,18 +6,21 @@ from threading import Event
 from unittest.mock import patch
 from uuid import uuid4
 
+from django.core import mail
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connections, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.test import TransactionTestCase, override_settings
-from django.utils import timezone
+from django.utils import formats, timezone, translation
 from PIL import Image
 from rest_framework.test import APITestCase
 
 from apps.accounts.models import StaffAccess
 from apps.files.models import FileObject
 from apps.files.services import cleanup_file, process_file
+from apps.notifications.dispatch import dispatch_delivery
+from apps.notifications.models import Delivery
 from apps.wallet.ledger import reconcile_wallet
 from apps.wallet.models import LedgerEntry
 from apps.wallet.test_fixtures import account
@@ -226,6 +229,30 @@ class BookingOperationsTests(APITestCase):
             collected = self.handover(revision, current)
             self.assertEqual(collected.status_code, 200, collected.data)
 
+    @override_settings(
+        BOOKING_CHANGE_EMAIL_ENABLED=True, BOOKING_CONFIRMATION_EMAIL_ENABLED=False,
+        ISOLATED_NOTIFICATIONS=False, NOTIFICATION_FAKE_ROOT="",
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+    )
+    def test_extension_receipt_shows_return_deadline_and_only_the_added_rent(self):
+        original = self.book()
+        self.handed_over(original, [self.a])
+        next_day = self.calendar.next_workday(next_rental_day())
+        preview = preview_change(
+            self.owner, original.booking_id, 1, "extend", {"end_date": str(next_day)},
+        )
+        extended, _ = commit_change(self.owner, original.booking_id, preview.pk, "extend-mail")
+        delivery = Delivery.objects.get(booking_receipt=True)
+        dispatch_delivery(delivery.pk)
+        message, = mail.outbox
+        self.assertEqual(message.to, [self.owner.email])
+        self.assertIn(f"/account/bookings/{original.booking_id}", message.body)
+        self.assertIn(f"{(extended.rent_minor - original.rent_minor) / 100:.2f} USD", message.body)
+        delivery.refresh_from_db()
+        with translation.override(delivery.language):
+            self.assertIn(formats.date_format(next_day, "j F Y"), message.body)
+        self.assertIn("16:00", message.body)
+
     def test_partial_return_releases_one_slot_and_extension_preserves_old_terms(self):
         revision = self.book(quantity=2)
         handed = self.handed_over(revision, [self.a, self.b])
@@ -271,6 +298,54 @@ class BookingOperationsTests(APITestCase):
         self.assertEqual((self.wallet.refundable_rent_minor, self.wallet.held_minor), (0, 900))
         self.assertEqual(self.wallet.entries.filter(kind=LedgerEntry.Kind.RELEASE).count(), 1)
         self.assertIsNone(reconcile_wallet(self.wallet.pk))
+
+    def test_dated_availability_after_partial_return_inspection_and_turnaround(self):
+        self.model.handling_minutes = 180
+        self.model.save(update_fields=["handling_minutes"])
+        revision = self.book(quantity=2)
+        handed = self.handed_over(revision, [self.a, self.b])
+        first, second = [
+            self.staff_path(revision) + f"units/{allocation['id']}/"
+            for allocation in handed.data["allocations"]
+        ]
+        rental_day = revision.pickup_at.astimezone(self.calendar.zone).date()
+        next_day = self.calendar.next_workday(rental_day)
+        later_day = self.calendar.next_workday(next_day)
+
+        def capacity(day, quantity):
+            response = self.client.get("/api/v1/catalog/camera/", {
+                "start_date": day.isoformat(), "end_date": day.isoformat(), "quantity": quantity,
+            })
+            self.assertEqual(response.status_code, 200, response.data)
+            return response.data["availability"], response.data["verified_quantity"]
+
+        self.assertEqual(capacity(next_day, 2), ("unavailable", 0))
+        early_return = revision.pickup_at + timedelta(hours=1)
+        with patch("django.utils.timezone.now", return_value=early_return):
+            self.assertEqual(self.client.post(first + "return/").status_code, 201)
+            self.assertEqual(CapacityDemand.objects.get(active=True).quantity, 1)
+            self.assertEqual(capacity(next_day, 2), ("unavailable", 1))
+            damaged = self.client.post(first + "inspect/", {
+                "result": "damaged", "condition": "Cracked case", "accessories": ["Case"],
+            }, format="json")
+            self.assertEqual(damaged.status_code, 201, damaged.data)
+            self.assertEqual(capacity(next_day, 2), ("unavailable", 0))
+            cleared = self.client.post(first + "inspect/", {
+                "result": "clear", "condition": "Good", "accessories": ["Case"],
+                "supersedes": damaged.data["id"], "correction_reason": "Rechecked condition",
+            }, format="json")
+            self.assertEqual(cleared.status_code, 201, cleared.data)
+            self.assertEqual(capacity(next_day, 2), ("unavailable", 1))
+
+        with patch("django.utils.timezone.now", return_value=revision.due_at):
+            self.assertEqual(self.client.post(second + "return/").status_code, 201)
+            self.assertFalse(CapacityDemand.objects.filter(active=True).exists())
+            clear = self.client.post(second + "inspect/", {
+                "result": "clear", "condition": "Good", "accessories": ["Case"],
+            }, format="json")
+            self.assertEqual(clear.status_code, 201, clear.data)
+            self.assertEqual(capacity(next_day, 2), ("unavailable", 1))
+            self.assertEqual(capacity(later_day, 2), ("available", 2))
 
     def test_staff_lists_calendar_and_role_boundaries(self):
         revision = self.book()

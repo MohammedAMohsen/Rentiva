@@ -1,0 +1,15 @@
+.confirmation-dialog {
+  inline-size: min(100% - 36px, 480px); max-block-size: calc(100dvh - 36px);
+  padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: 19px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 20px 54px #080e204d;
+}
+.confirmation-dialog::backdrop { background: #080e207d; }
+.confirmation-dialog-title { display: flex; align-items: center; gap: 10px; }
+.confirmation-title-danger svg { color: var(--negative); }
+.confirmation-title-primary svg { color: var(--accent); }
+.confirmation-dialog-title h2 { font-size: 1.35rem; }
+.confirmation-dialog p { margin-block: 9px 14px; color: var(--muted); }
+.confirmation-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-block-start: 16px; }
+.confirmation-dialog-actions .button { min-block-size: calc(44px / var(--site-density)); }
+.confirmation-danger { background: light-dark(#a2272a, #ffd0cf); color: light-dark(#fff, #411015); }
+.confirmation-danger:hover:not(:disabled) { background: light-dark(#8e2124, #ffe4e4); }

@@ -10,7 +10,8 @@
 }
 .cart-heading { flex-wrap: wrap; margin-block: 8px 18px; }
 .cart-heading h1 { font-size: clamp(1.85rem, 3.35vw, 2.7rem); }
-.cart-feedback > p:not(:empty) { margin-block-end: 10px; }
+.cart-feedback:has(> :not(:empty)) { margin-block-end: clamp(16px, 2vw, 20px); }
+.cart-feedback > p:empty { display: none; }
 .cart-merge-confirmation { margin-block: 12px 14px; }
 .cart-period {
   margin-block-end: clamp(14px, 2.3vw, 24px);
@@ -140,3 +141,21 @@
 .merge-select { display: flex; align-items: center; gap: 9px; }
 .merge-select select { border: 1px solid var(--line-control); border-radius: 8px; min-block-size: 38px; background: var(--surface); }
 @media (max-width: 540px) { .merge-carts { grid-template-columns: minmax(0, 1fr); } }
+
+.cart-checkout-entry { display: grid; gap: 7px; margin-block: 12px; }
+.cart-checkout-entry p { margin: 0; font-size: .86rem; }
+
+.cart-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.cart-clear-all { color: var(--negative); }
+.cart-pending-quote {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  padding: clamp(14px, 2vw, 22px); margin-block: 12px 20px;
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface));
+}
+.cart-pending-quote > div { flex: 1 1 240px; }
+.cart-pending-quote h2 { font-size: 1.17rem; }
+.cart-pending-quote p { margin-block-start: 4px; }
+@media (max-width: 560px) {
+  .cart-pending-quote > div { flex-basis: 65%; }
+  .cart-pending-quote > .button { inline-size: 100%; }
+}

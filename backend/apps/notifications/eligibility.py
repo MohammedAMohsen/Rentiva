@@ -6,6 +6,7 @@ from apps.rentals.models import Booking
 from apps.support.models import Conversation
 from apps.support.services import eligible_support_deliveries
 
+from .booking_receipts import receipt_revisions
 from .models import Delivery, Reminder
 from .reminders import reminder_is_useful
 
@@ -43,6 +44,8 @@ def eligible(delivery, *, now=None):
         return security_is_current(event.resource_ref, owner, now)
     if not owner.is_active:
         return False
+    if delivery.is_booking_receipt:
+        return bool(owner.email) and receipt_revisions(delivery).exists()
     if event.kind.startswith("reminder."):
         reminder = Reminder.objects.filter(event=event).first()
         return reminder is not None and reminder_is_useful(reminder, now)

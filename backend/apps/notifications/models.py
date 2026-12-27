@@ -3,6 +3,23 @@ import uuid
 from django.conf import settings
 from django.db import models
 
+BOOKING_CONFIRMED = "booking.confirmed"
+BOOKING_CHANGES = {
+    "booking.changed": "amend",
+    "booking.extended": "extend",
+    "booking.cancelled": "cancel",
+    "booking.company_inability": "company_inability",
+}
+
+
+def enabled_receipt_kinds():
+    kinds = set()
+    if settings.BOOKING_CONFIRMATION_EMAIL_ENABLED:
+        kinds.add(BOOKING_CONFIRMED)
+    if settings.BOOKING_CHANGE_EMAIL_ENABLED:
+        kinds.update(BOOKING_CHANGES)
+    return kinds
+
 
 class Event(models.Model):
     kind = models.CharField(max_length=40)
@@ -71,6 +88,12 @@ class Delivery(models.Model):
     accepted_at = models.DateTimeField(null=True)
     reconciled_at = models.DateTimeField(null=True)
     grouped_into = models.ForeignKey("self", null=True, on_delete=models.PROTECT)
+    booking_receipt = models.BooleanField(default=False, db_default=False, editable=False)
+
+    @property
+    def is_booking_receipt(self):
+        kind = self.notification.event.kind
+        return self.booking_receipt and (kind == BOOKING_CONFIRMED or kind in BOOKING_CHANGES)
 
     class Meta:
         constraints = [

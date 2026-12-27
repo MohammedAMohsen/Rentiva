@@ -1,0 +1,31 @@
+{% load i18n %}{% autoescape off %}{{ title }}
+{{ introduction }}
+
+{% translate "Booking reference" %} · {{ reference }}
+{% translate "Booking version" %} · {{ version }}
+
+{% if previous_period or previous_items %}{% if previous_period %}{% translate "Previous rental period" %} · {{ previous_period }}
+{% endif %}{% if previous_items %}{% translate "Previous equipment" %}
+{% for line in previous_items %}• {{ line.name }}{% if line.package %} ({{ line.package }}){% endif %} × {{ line.quantity }}
+{% endfor %}{% endif %}{% endif %}
+{% if cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}
+{% if extended %}{% translate "Original pickup window" %}{% else %}{% translate "Pickup window" %}{% endif %} · {{ pickup_date }} · {{ pickup_time }}
+{% translate "Return deadline" %} · {{ return_date }} · {{ return_time }}
+{% translate "Times are local to the rental location." %}
+{% if grace_end %}{% translate "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies." %}
+{{ grace_end }}{% endif %}
+
+{% if cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}
+{% for item in items %}• {{ item.name }}{% if item.package %} ({{ item.package }}){% endif %} · {% translate "Qty" %} {{ item.quantity }} · {{ item.rent }}
+{% endfor %}
+{% if updated %}{% translate "Revised rent" %} · {{ rent }}
+{% translate "Revised deposit" %} · {{ deposit }}
+{% endif %}
+{% translate "Wallet receipt" %}
+{% for label, value in wallet_rows %}{{ label }} · {{ value }}
+{% endfor %}{% if has_deposit %}{% translate "The deposit is held until the booking is settled." %}
+{% endif %}
+{{ button }}
+{{ link }}
+{{ notice }}
+{% endautoescape %}

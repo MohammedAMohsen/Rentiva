@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft, Check, ChevronRight, Globe2, LogIn, MapPin, MessageCircle, Monitor, Moon, Palette, Search, Sparkle, Sun, UserPlus, UserRound, Wallet, X } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Check, ChevronRight, Globe2, LayoutDashboard, LogIn, MapPin, MessageCircle, Monitor, Moon, Palette, Search, Sparkle, Sun, UserPlus, UserRound, Wallet, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { flushSync } from 'react-dom'
 import { copy } from './copy'
@@ -90,7 +90,12 @@ export function AccountPreferences() {
     { key: 'appearance' as const, Icon: Palette, title: t.preferences, value: t[theme] },
   ]
   const entries = isPrototype ? [] : status === 'active'
-    ? [{ to: '/account', Icon: UserRound, name: a.profile }, { to: '/account/wallet', Icon: Wallet, name: a.wallet }]
+    ? [
+      { to: '/account/overview', Icon: LayoutDashboard, name: a.overview },
+      { to: '/account/bookings', Icon: CalendarDays, name: a.bookings },
+      { to: '/account', Icon: UserRound, name: a.profile },
+      { to: '/account/wallet', Icon: Wallet, name: a.wallet },
+    ]
     : status === 'guest' ? [{ to: `/login${cart}`, Icon: LogIn, name: a.login }, { to: `/register${cart}`, Icon: UserPlus, name: a.register }] : []
 
   return (

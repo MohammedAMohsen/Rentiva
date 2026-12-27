@@ -137,7 +137,15 @@ class BookingChangePreviewSerializer(serializers.Serializer):
     difference = ChangeDifferenceSerializer()
 
 
+class ChangeAvailabilityIssueSerializer(serializers.Serializer):
+    model = serializers.SlugField()
+    requested_quantity = serializers.IntegerField()
+    verified_quantity = serializers.IntegerField(allow_null=True)
+    status = serializers.ChoiceField(choices=("unavailable", "verification_unavailable"))
+
+
 class ChangeConflictSerializer(serializers.Serializer):
+    availability_issues = ChangeAvailabilityIssueSerializer(many=True, required=False)
     code = serializers.CharField()
     detail = serializers.CharField()
     difference = ChangeDifferenceSerializer(required=False)

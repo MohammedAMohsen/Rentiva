@@ -1,5 +1,10 @@
-const rootPath = window.location.pathname.split('/')[1]
+const path = window.location.pathname.replace(/\/+$/, '').toLowerCase()
+const [, rootPath, section, , action] = path.split('/')
 const rentalRoute = ['cart', 'assistant', 'packages'].includes(rootPath)
+const route = path === '' ? 'home' : path === '/cart/checkout' || rootPath === 'checkout' ? 'checkout'
+  : rootPath === 'account' && ['overview', 'bookings', 'quotes'].includes(section)
+    ? action ? 'booking-change' : 'bookings' : rentalRoute ? rootPath : null
+const bookingRoute = ['checkout', 'bookings', 'booking-change'].includes(route)
 let locale = 'ar'
 try {
   if (localStorage.getItem('rentiva.locale') === 'en') locale = 'en'
@@ -7,11 +12,13 @@ try {
   // The default language still works when storage is unavailable.
 }
 for (const font of document.querySelectorAll(`link[data-font-locale="${locale}"]`)) {
-  if (rentalRoute || !font.hasAttribute('data-rental-font')) font.removeAttribute('media')
+  if (bookingRoute) continue
+  const bodyFont = font.hasAttribute('data-rental-font')
+  if (rentalRoute || !bodyFont) font.removeAttribute('media')
 }
 
-if (rentalRoute) {
-  const assets = document.currentScript?.getAttribute(`data-${rootPath}-assets`)?.split(' ') ?? []
+if (route) {
+  const assets = document.currentScript?.getAttribute(`data-${route}-assets`)?.split(' ') ?? []
   for (const url of assets) {
     const asset = document.createElement('link')
     asset.href = url

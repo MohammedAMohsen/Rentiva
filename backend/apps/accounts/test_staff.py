@@ -235,6 +235,28 @@ class StaffFoundationTests(TestCase):
         with transaction.atomic(), self.assertRaises(CommercialOperationsDisabled):
             lock_operating_state()
 
+    def test_cancellation_grace_is_versioned_inherited_and_validated(self):
+        self.manager_login()
+        url = "/api/v1/staff/settings/"
+
+        def publish(configuration):
+            return self.client.post(url, {"configuration": configuration}, format="json")
+
+        for invalid in (-1, 121, True, 1.5, "60", None):
+            response = publish({"cancellation": {"grace_minutes": invalid}})
+            self.assertEqual(response.status_code, 400, response.data)
+        self.assertEqual(publish({"cancellation": {"fee": 0}}).status_code, 400)
+        first = publish({"cancellation": {"grace_minutes": 120}})
+        self.assertEqual(first.status_code, 201, first.data)
+        inherited = publish({"pickup_address": "Headquarters"})
+        self.assertEqual(inherited.data["configuration"]["cancellation"], {"grace_minutes": 120})
+        disabled = publish({"cancellation": {"grace_minutes": 0}})
+        self.assertEqual(disabled.data["configuration"]["cancellation"], {"grace_minutes": 0})
+        self.assertEqual(
+            OperatingVersion.objects.get(pk=first.data["id"]).configuration["cancellation"],
+            {"grace_minutes": 120},
+        )
+
     def test_operating_version_publication_keeps_prior_version_and_refuses_opening(self):
         self.manager_login()
         for address in ("Test HQ one", "Test HQ two"):

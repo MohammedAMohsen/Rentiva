@@ -96,6 +96,12 @@ export function EquipmentCard({ item, sector, dates, eager, catalogSearch, showA
   )
 }
 
+export function DateSpan({ start, end }: { start: string; end: string }) {
+  const { locale } = usePreferences()
+  const display = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
+  return <bdi>{display.formatRange(new Date(start), new Date(end))}</bdi>
+}
+
 export function FetchState({ error, retry, children }: { error?: Error | null; retry?: () => void; children?: ReactNode }) {
   const { locale } = usePreferences()
   const t = copy[locale]

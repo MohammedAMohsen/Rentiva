@@ -7,6 +7,7 @@ from django.utils.translation import gettext, gettext_noop
 
 from apps.accounts.emails import language_for
 
+from .booking_receipts import render_booking_receipt
 from .branding import BrandedEmail, email_logo_url
 from .models import Reminder
 from .reminders import reminder_schedule
@@ -62,37 +63,47 @@ def render_message(delivery):
 
         return render_security_message(delivery, language)
     with translation.override(language):
-        body = gettext(LABELS.get(event.kind, "An update is available in your Rentiva account."))
-        subject = gettext("Rentiva account update")
-        schedule = ""
-        if event.kind.startswith("reminder."):
-            schedule = reminder_schedule(
-                Reminder.objects.select_related(
-                    "revision__operating_version", "settlement_revision"
-                ).get(event=event)
-            )
-        link = f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}{resource_path(event)}"
-        context = {
-            "site_name": settings.SITE_NAME,
-            "body": body,
-            "schedule": schedule,
-            "link": link,
-            "button": gettext("Open your account"),
-            "notice": gettext("Sign in to view the authorized details."),
-            "fallback": gettext(
-                "If the button does not work, copy this address into your browser:"
-            ),
-            "lang": language,
-            "dir": "rtl" if language == "ar" else "ltr",
-            "logo_url": email_logo_url(),
-            "title": subject,
-        }
-        text = render_to_string("notifications/message.txt", context)
-        html = render_to_string("notifications/message.html", context)
-    message = BrandedEmail(subject, text, settings.DEFAULT_FROM_EMAIL, [user.email])
+        if delivery.is_booking_receipt:
+            subject, plain, html = render_booking_receipt(delivery, language)
+        else:
+            subject, plain, html = render_account_update(event, language)
+    message = BrandedEmail(subject, plain, settings.DEFAULT_FROM_EMAIL, [user.email])
     message.attach_alternative(html, "text/html")
     message.extra_headers["Message-ID"] = f"<{delivery.logical_key}@notifications.rentiva.invalid>"
     return message, language
+
+
+def render_account_update(event, language):
+    body = gettext(LABELS.get(event.kind, "An update is available in your Rentiva account."))
+    subject = gettext("Rentiva account update")
+    schedule = ""
+    if event.kind.startswith("reminder."):
+        schedule = reminder_schedule(
+            Reminder.objects.select_related(
+                "revision__operating_version", "settlement_revision"
+            ).get(event=event)
+        )
+    link = f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}{resource_path(event)}"
+    context = {
+        "site_name": settings.SITE_NAME,
+        "body": body,
+        "schedule": schedule,
+        "link": link,
+        "button": gettext("Open your account"),
+        "notice": gettext("Sign in to view the authorized details."),
+        "fallback": gettext(
+            "If the button does not work, copy this address into your browser:"
+        ),
+        "lang": language,
+        "dir": "rtl" if language == "ar" else "ltr",
+        "logo_url": email_logo_url(),
+        "title": subject,
+    }
+    return (
+        subject,
+        render_to_string("notifications/message.txt", context),
+        render_to_string("notifications/message.html", context),
+    )
 
 
 def message_digest(message):

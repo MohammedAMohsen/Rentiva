@@ -1,9 +1,11 @@
 # Slice 11 isolated delivery and recovery
 
-S11-D1–D4 apply only to disposable development/test environments. New domain mail
-requires `ISOLATED_NOTIFICATIONS=True`. Existing account security mail keeps its
-configured backend and now persists its intent before enqueue. No live channel,
-provider account, Push or new dependency is configured by this slice.
+S11-D1–D4 apply only to disposable development/test environments. General domain
+mail requires `ISOLATED_NOTIFICATIONS=True`. Existing account security mail
+keeps its configured backend and persists its intent before enqueue. Booking
+confirmation and change receipts have separate opt-ins and use the same delivery machinery.
+The accounts preview captures them locally unless launched with `--smtp`.
+[Deployment configuration](../../DEPLOY.md#booking-receipts) covers both switches.
 
 Run from `backend/` with the existing local development connection:
 
@@ -47,8 +49,8 @@ seconds after the previous failure. Broker failures spend no send attempt. Perma
 rejection/exhaustion requires review. A timeout, disconnect or death after starting
 is unknown; elapsed time and a missing provider record never authorize a resend.
 Explicit SMTP 4xx/5xx rejection is distinguished from a lost response; connection
-cleanup cannot erase a definitive acceptance/rejection. No SMTP integration is enabled
-for new domain mail. Acceptance is not proof of arrival in a person's inbox.
+cleanup cannot erase a definitive acceptance/rejection. Acceptance is not proof
+of arrival in a person's inbox.
 
 The fake preserves each attempt's outcome independently of the app transaction.
 Modes are `accept`, `accept_lost`, `temporary`, `temporary_lost`, `permanent`,

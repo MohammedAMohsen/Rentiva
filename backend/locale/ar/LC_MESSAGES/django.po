@@ -96,6 +96,60 @@ msgstr "افتح حسابك"
 msgid "Sign in to view the authorized details."
 msgstr "سجّل الدخول للاطلاع على التفاصيل المسموح لك بها."
 
+msgid "Your booking is confirmed"
+msgstr "تم تأكيد حجزك"
+
+msgid "This receipt records your booking at confirmation. Open your booking for the latest details."
+msgstr "يوثّق هذا الإيصال تفاصيل حجزك وقت التأكيد. افتح الحجز للاطلاع على أحدث التفاصيل."
+
+msgid "Booking reference"
+msgstr "رقم الحجز"
+
+msgid "Pickup and return"
+msgstr "الاستلام والإرجاع"
+
+msgid "Times are local to the rental location."
+msgstr "جميع المواعيد بتوقيت مقر الاستلام."
+
+msgid "Pickup window"
+msgstr "فترة الاستلام"
+
+msgid "Return deadline"
+msgstr "آخر موعد للإرجاع"
+
+msgid "Reserved equipment"
+msgstr "المعدات المحجوزة"
+
+msgid "Equipment"
+msgstr "المعدة"
+
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "Rent"
+msgstr "الأجرة"
+
+msgid "Wallet receipt"
+msgstr "إيصال المحفظة"
+
+msgid "Rent paid"
+msgstr "الأجرة المدفوعة"
+
+msgid "Security deposit held"
+msgstr "الضمان المحجوز"
+
+msgid "Total deducted from available balance"
+msgstr "إجمالي ما خُصم من الرصيد المتاح"
+
+msgid "The deposit is held until the booking is settled."
+msgstr "يبقى الضمان محجوزًا حتى تسوية الحجز."
+
+msgid "View booking"
+msgstr "عرض الحجز"
+
+msgid "Sign in to view your booking and manage it."
+msgstr "سجّل الدخول لعرض حجزك وإدارته."
+
 msgid "A category cannot contain itself."
 msgstr "لا يمكن أن يحتوي التصنيف نفسه."
 
@@ -1166,3 +1220,78 @@ msgstr "لا يوجد طلب معلق لتغيير البريد الإلكترو
 
 msgid "Invalid confirmation link."
 msgstr "رابط التأكيد غير صالح."
+
+msgid "Your booking was cancelled"
+msgstr "تم إلغاء حجزك"
+
+msgid "The equipment below was cancelled. You no longer need to pick it up."
+msgstr "ألغينا حجز المعدات الموضحة أدناه. يمكنك مراجعة المبالغ التي عادت إلى محفظتك في هذا الإيصال."
+
+msgid "Your rental was extended"
+msgstr "تم تمديد فترة التأجير"
+
+msgid "The new return deadline applies to the equipment still in your care."
+msgstr "يسري موعد الإرجاع الجديد على المعدات التي ما زالت بحوزتك."
+
+msgid "Your booking was updated"
+msgstr "تم تعديل حجزك"
+
+msgid "Here are the revised booking details and the effect on your wallet."
+msgstr "راجع تفاصيل الحجز بعد التعديل وأثر العملية على رصيد محفظتك."
+
+msgid "Additional rent"
+msgstr "أجرة إضافية"
+
+msgid "Additional deposit held"
+msgstr "ضمان إضافي محجوز"
+
+msgid "Cancellation fee retained"
+msgstr "رسوم الإلغاء المحتسبة"
+
+msgid "Rent refunded"
+msgstr "الأجرة المستردة"
+
+msgid "Deposit released"
+msgstr "الضمان المُحرّر"
+
+msgid "Net deducted from available balance"
+msgstr "صافي الخصم من الرصيد المتاح"
+
+msgid "Net credited to available balance"
+msgstr "صافي المبلغ المعاد إلى الرصيد المتاح"
+
+msgid "No change to available balance"
+msgstr "التغيّر في الرصيد المتاح"
+
+msgid "Booking version"
+msgstr "إصدار الحجز"
+
+msgid "Cancelled rental period"
+msgstr "الفترة الملغاة"
+
+msgid "Cancelled equipment"
+msgstr "المعدات الملغاة"
+
+msgid "Previous rental period"
+msgstr "الفترة السابقة"
+
+msgid "Previous equipment"
+msgstr "المعدات قبل التعديل"
+
+msgid "Original pickup window"
+msgstr "فترة الاستلام الأصلية"
+
+msgid "Revised rent"
+msgstr "الأجرة بعد التعديل"
+
+msgid "Revised deposit"
+msgstr "الضمان بعد التعديل"
+
+msgid "Your booking was partially cancelled"
+msgstr "أُلغي جزء من حجزك"
+
+msgid "Some equipment is unavailable. The remaining items are listed below."
+msgstr "تعذّر توفير بعض المعدات. تجد أدناه المعدات المتبقية في حجزك."
+
+msgid "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies."
+msgstr "تنتهي مهلة إلغاء الحجز بالكامل مجانًا في الموعد التالي بتوقيت المقر. لا يُجدّد التعديل هذه المهلة، وتظلّ سياسة الاسترداد المعتادة سارية."

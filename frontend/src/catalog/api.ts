@@ -154,7 +154,7 @@ export const useSpecifications = (category: Category | undefined, enabled: boole
 export const useCatalog = (filters: Filters) => useRead<Page<Equipment>>(`catalog/${queryString(filters)}`)
 export const useEquipment = (slug: string, search: string, enabled = true) =>
   useRead<EquipmentDetail>(`catalog/${encodeURIComponent(slug)}/${search}`, enabled)
-export const useOperatingStatus = () => useRead<{ rentals_enabled: boolean }>('operating-status/')
+export const useOperatingStatus = () => useRead<{ rentals_enabled: boolean; topups_enabled: boolean }>('operating-status/')
 
 export function useLastCheckedPrices<T>(scope: string, checkedPrices: T | undefined) {
   const [previous, setPrevious] = useState({ scope, prices: checkedPrices })

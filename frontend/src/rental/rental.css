@@ -50,8 +50,6 @@
 .rental-component-main .package-kind { white-space: normal; }
 .line-pricing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-block: 4px; }
 .line-pricing .availability { margin: 0; }
-.cart-feedback { margin-block-start: 12px; }
-.cart-feedback > p:empty { display: none; }
 .rental-totals { display: grid; gap: 0; margin: 0; }
 .rental-totals > div {
   display: flex;
@@ -64,7 +62,8 @@
 .rental-totals dt { color: var(--muted); }
 .rental-totals dd { margin: 0; font-weight: 700; }
 .detail-estimate { display: grid; gap: 12px; padding-block-start: 9px; }
-.cart-add { display: grid; gap: 6px; justify-items: start; }
+.cart-add { display: grid; gap: var(--feedback-gap); justify-items: start; }
+.cart-add > .feedback-stack { justify-items: start; }
 .cart-add-confirmation {
   display: flex;
   flex-wrap: wrap;
@@ -170,6 +169,8 @@
 }
 .rental-period-summary > span { color: var(--muted); font-size: .85rem; }
 .rental-period-editor:not([hidden]) {
+  display: grid;
+  gap: var(--feedback-gap);
   container-type: inline-size;
   padding: 10px;
   margin-block-start: 6px;

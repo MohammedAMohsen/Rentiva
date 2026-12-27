@@ -1428,6 +1428,12 @@ paths:
       - bearerAuth: []
       - jwtAuth: []
       responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
         '201':
           content:
             application/json:
@@ -6822,6 +6828,10 @@ components:
         due_at:
           type: string
           format: date-time
+        timezone:
+          type: string
+          nullable: true
+          readOnly: true
         currency:
           type: string
         currency_exponent:
@@ -6866,6 +6876,7 @@ components:
       - rent_minor
       - revision
       - state
+      - timezone
     BookingChangePreview:
       type: object
       properties:
@@ -6970,6 +6981,10 @@ components:
         due_at:
           type: string
           format: date-time
+        timezone:
+          type: string
+          nullable: true
+          readOnly: true
         currency:
           type: string
         currency_exponent:
@@ -7014,6 +7029,7 @@ components:
       - rent_minor
       - revision
       - state
+      - timezone
     BookingSlot:
       type: object
       properties:
@@ -7073,6 +7089,10 @@ components:
         due_at:
           type: string
           format: date-time
+        timezone:
+          type: string
+          nullable: true
+          readOnly: true
         currency:
           type: string
         currency_exponent:
@@ -7098,6 +7118,7 @@ components:
       - rent_minor
       - revision
       - state
+      - timezone
     BookingTimeline:
       type: object
       properties:
@@ -7165,6 +7186,11 @@ components:
       properties:
         full_refund_before_hours:
           type: integer
+        grace_minutes:
+          type: integer
+        grace_ends_at:
+          type: string
+          format: date-time
         later_fee:
           type: string
       required:
@@ -7236,18 +7262,28 @@ components:
         next_merge_page:
           type: integer
           nullable: true
+        pending_quote:
+          allOf:
+          - $ref: '#/components/schemas/PendingCartQuote'
+          nullable: true
+        completed_booking_id:
+          type: string
+          format: uuid
+          nullable: true
         preview:
           allOf:
           - $ref: '#/components/schemas/CartPreview'
           nullable: true
           readOnly: true
       required:
+      - completed_booking_id
       - end_date
       - expires_at
       - lines
       - merge_count
       - merges
       - next_merge_page
+      - pending_quote
       - preview
       - revision
       - start_date
@@ -7751,6 +7787,32 @@ components:
       required:
       - challenge_id
       - public_key
+    ChangeAvailabilityIssue:
+      type: object
+      properties:
+        model:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        requested_quantity:
+          type: integer
+        verified_quantity:
+          type: integer
+          nullable: true
+        status:
+          $ref: '#/components/schemas/ChangeAvailabilityIssueStatusEnum'
+      required:
+      - model
+      - requested_quantity
+      - status
+      - verified_quantity
+    ChangeAvailabilityIssueStatusEnum:
+      enum:
+      - unavailable
+      - verification_unavailable
+      type: string
+      description: |-
+        * `unavailable` - unavailable
+        * `verification_unavailable` - verification_unavailable
     ChangeCommitRequest:
       type: object
       properties:
@@ -7762,6 +7824,10 @@ components:
     ChangeConflict:
       type: object
       properties:
+        availability_issues:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChangeAvailabilityIssue'
         code:
           type: string
         detail:
@@ -9570,7 +9636,9 @@ components:
           type: object
           additionalProperties: {}
           description: Allowlisted pickup details and optional versioned currency
-            and calendar. Omitted currency and calendar inherit from the active version.
+            and calendar. Optional cancellation.grace_minutes (0-120, default 60)
+            applies to new bookings. Omitted cancellation, currency and calendar inherit
+            from the active version.
         commercial_enabled:
           type: boolean
           default: false
@@ -10684,6 +10752,18 @@ components:
           maxLength: 80
         physical_state:
           $ref: '#/components/schemas/PhysicalStateEnum'
+    PendingCartQuote:
+      type: object
+      properties:
+        quote_id:
+          type: string
+          format: uuid
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - expires_at
+      - quote_id
     PeriodEnum:
       enum:
       - account
@@ -10934,6 +11014,10 @@ components:
     PricedItem:
       type: object
       properties:
+        card_image:
+          allOf:
+          - $ref: '#/components/schemas/CartImage'
+          nullable: true
         cart_line:
           type: string
           format: uuid
@@ -11361,10 +11445,22 @@ components:
         quote_id:
           type: string
           format: uuid
+        booking_id:
+          type: string
+          format: uuid
+          nullable: true
         revision:
           type: integer
         channel:
           $ref: '#/components/schemas/QuoteChannel'
+        superseded:
+          type: boolean
+          readOnly: true
+          default: false
+        cart_changed:
+          type: boolean
+          readOnly: true
+          default: false
         created_at:
           type: string
           format: date-time
@@ -11386,6 +11482,7 @@ components:
           $ref: '#/components/schemas/SavedAgreement'
       required:
       - agreement
+      - cart_changed
       - channel
       - created_at
       - currency
@@ -11396,6 +11493,7 @@ components:
       - quote_id
       - rent_minor
       - revision
+      - superseded
     QuoteChannel:
       enum:
       - cart
@@ -11431,6 +11529,9 @@ components:
           format: int64
         agreement:
           $ref: '#/components/schemas/AgreementRequest'
+        renew_quote_id:
+          type: string
+          format: uuid
       required:
       - agreement
       - revision
@@ -11440,10 +11541,22 @@ components:
         quote_id:
           type: string
           format: uuid
+        booking_id:
+          type: string
+          format: uuid
+          nullable: true
         revision:
           type: integer
         channel:
           $ref: '#/components/schemas/QuoteChannel'
+        superseded:
+          type: boolean
+          readOnly: true
+          default: false
+        cart_changed:
+          type: boolean
+          readOnly: true
+          default: false
         created_at:
           type: string
           format: date-time
@@ -11462,6 +11575,7 @@ components:
         deposit_minor:
           type: string
       required:
+      - cart_changed
       - channel
       - created_at
       - currency
@@ -11472,6 +11586,7 @@ components:
       - quote_id
       - rent_minor
       - revision
+      - superseded
     ReceiptRequest:
       type: object
       properties:

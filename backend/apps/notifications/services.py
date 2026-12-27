@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.utils import timezone
 
-from .models import Delivery, Event, Notification
+from .models import Delivery, Event, Notification, enabled_receipt_kinds
 
 
 @transaction.atomic
@@ -14,6 +14,7 @@ def record_result(kind, resource_ref, recipient_id, *, occurrence_ref=None):
         notification=notification,
         channel=Delivery.Channel.EMAIL,
         due_at=timezone.now(),
+        booking_receipt=kind in enabled_receipt_kinds(),
     )
     if kind.startswith("booking."):
         from .reminders import sync_booking_reminders

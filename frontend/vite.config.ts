@@ -35,14 +35,18 @@ function accountsPreviewOrigin(): Plugin {
   }
 }
 
-function rentalEntryHints(): Plugin {
+function storefrontEntryHints(): Plugin {
   const routes = {
+    home: '/src/routes/Home.tsx',
     cart: '/src/rental/CartPage.tsx',
     assistant: '/src/rental/AssistantPage.tsx',
     packages: '/src/routes/Packages.tsx',
+    checkout: '/src/booking/Checkout.tsx',
+    bookings: '/src/booking/Bookings.tsx',
+    'booking-change': '/src/booking/BookingChange.tsx',
   }
   return {
-    name: 'rentiva-rental-entry-hints',
+    name: 'rentiva-storefront-entry-hints',
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
@@ -52,18 +56,27 @@ function rentalEntryHints(): Plugin {
         for (const [route, source] of Object.entries(routes)) {
           const entry = Object.values(bundle).find((chunk) => chunk.type === 'chunk' && chunk.facadeModuleId?.endsWith(source))
           if (entry?.type !== 'chunk') continue
-          const files = new Set([entry.fileName, ...(entry.viteMetadata?.importedCss ?? [])])
-          for (const name of entry.imports) {
+          const files = new Set<string>()
+          const pending = [entry.fileName]
+          for (const name of pending) {
             const dependency = bundle[name]
-            if (dependency?.type === 'chunk' && !dependency.isEntry) {
-              files.add(name)
-              for (const css of dependency.viteMetadata?.importedCss ?? []) files.add(css)
-            }
+            if (files.has(name) || dependency?.type !== 'chunk' || dependency.isEntry) continue
+            files.add(name)
+            for (const css of dependency.viteMetadata?.importedCss ?? []) files.add(css)
+            pending.push(...dependency.imports)
           }
           routeAssets[`data-${route}-assets`] = [...files].map((name) => `/${name}`).join(' ')
         }
         const attributes = Object.entries(routeAssets).map(([key, value]) => `${key}="${value}"`).join(' ')
-        return html.replace('src="/preload-storefront.js"', `src="/preload-storefront.js" ${attributes}`)
+        const renderer = Object.values(bundle).find(
+          (chunk) => chunk.type === 'chunk' && chunk.facadeModuleId?.endsWith('/src/main.tsx'),
+        )
+        return {
+          html: html.replace('src="/preload-storefront.js"', `src="/preload-storefront.js" ${attributes}`),
+          tags: renderer?.type === 'chunk' ? [
+            { tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `/${renderer.fileName}` }, injectTo: 'head' },
+          ] : [],
+        }
       },
     },
   }
@@ -84,12 +97,15 @@ export default defineConfig(({ mode }) => {
 
   return {
     define: {
+      'import.meta.env.VITE_RENTIVA_CSRF_COOKIE': JSON.stringify(
+        financePreview ? 'rentiva_finance_preview_csrf' : preview === '8032' ? 'rentiva_accounts_preview_csrf' : 'csrftoken',
+      ),
       'import.meta.env.VITE_RENTIVA_FINANCE_PREVIEW': JSON.stringify(financePreview || preview === '8032'),
       'import.meta.env.VITE_RENTIVA_LOCAL_MAIL': JSON.stringify(
         connectedPreview && process.env.RENTIVA_STOREFRONT_MAIL_DELIVERY !== 'smtp',
       ),
     },
-    plugins: [preview === '8032' && accountsPreviewOrigin(), react(), rentalEntryHints(), {
+    plugins: [preview === '8032' && accountsPreviewOrigin(), react(), storefrontEntryHints(), {
       name: 'prototype-robots',
       transformIndexHtml(html) {
         return mode === 'prototype' || connectedPreview

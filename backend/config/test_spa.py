@@ -82,6 +82,23 @@ class StorefrontIndexingTests(TestCase):
                 self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
 
     @patch("config.spa._shell", return_value="<html>Rentiva</html>")
+    def test_booking_shells_are_private_and_excluded_from_indexing(self, _):
+        factory = RequestFactory()
+        record = "a1b2c3d4-0123-4567-8901-aabbccddeeff"
+        for path in (
+            "/cart/checkout", f"/checkout/{record}", "/account/overview", "/account/quotes",
+            "/account/bookings", f"/account/bookings/{record}",
+            f"/account/bookings/{record}/amend", f"/account/bookings/{record}/cancel",
+            f"/ACCOUNT/BOOKINGS/{record.upper()}/AMEND", f"/CHECKOUT/{record.upper()}",
+        ):
+            with self.subTest(path=path):
+                response = app_shell(factory.head(path))
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("private", response["Cache-Control"])
+                self.assertIn("no-store", response["Cache-Control"])
+                self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+
+    @patch("config.spa._shell", return_value="<html>Rentiva</html>")
     @override_settings(GOOGLE_CLIENT_ID="public-web-client")
     def test_google_popup_policy_keeps_mail_link_referrers_private(self, _):
         factory = RequestFactory()

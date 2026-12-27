@@ -18,8 +18,7 @@ from .cart_serializers import (
     QuoteCreateSerializer,
     QuoteSerializer,
 )
-from .models import Quote
-from .quotes import create_quote, preview_cart
+from .quotes import create_quote, preview_cart, quote_reads
 
 
 def cart_response(snapshot, cart, lines):
@@ -78,6 +77,7 @@ class QuoteCreateView(generics.GenericAPIView):
 
     @extend_schema(
         responses={
+            200: QuoteSerializer,
             201: QuoteSerializer,
             409: PolymorphicProxySerializer(
                 component_name="QuoteCreateConflict",
@@ -89,8 +89,11 @@ class QuoteCreateView(generics.GenericAPIView):
     def post(self, request, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        quote = create_quote(request.user, **serializer.validated_data)
-        return Response(QuoteSerializer(quote).data, status=status.HTTP_201_CREATED)
+        quote, created = create_quote(request.user, **serializer.validated_data)
+        return Response(
+            QuoteSerializer(quote).data,
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
 
 
 class QuoteDetailView(generics.RetrieveAPIView):
@@ -100,4 +103,4 @@ class QuoteDetailView(generics.RetrieveAPIView):
     lookup_url_kwarg = "quote_id"
 
     def get_queryset(self):
-        return Quote.objects.filter(customer=self.request.user)
+        return quote_reads(self.request.user)

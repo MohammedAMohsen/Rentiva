@@ -326,3 +326,24 @@ Stage 07 owns service installation, live-provider configuration, retention and
 operational monitoring. Do not enable these examples as part of a local test.
 The disposable [slice-11 exercise](docs/backend/SLICE-11-LOCAL.md) verifies the actual
 broker/worker/proxy recovery separately from deployment/restore acceptance A17.
+
+### Booking receipts
+
+Apply notification migration `0006_delivery_booking_receipt`, then update Django,
+Celery workers and the delivery scanner together. Use the authenticated SMTP
+configuration and the storefront host in `FRONTEND_URL`. The following switches
+default to false. Set the same values on all three processes.
+
+- `BOOKING_CONFIRMATION_EMAIL_ENABLED=True` enables the initial confirmation.
+- `BOOKING_CHANGE_EMAIL_ENABLED=True` enables committed amendments, extensions,
+  cancellations and full or partial cancellations by the company.
+
+The booking transaction marks each eligible delivery at creation. Switching on a
+channel skips historical unmarked events, including changes made while disabled.
+Pending marked attempts resume after reactivation. The accounts preview enables
+both switches and captures mail locally unless started with `--smtp`.
+
+The scanner recovers unqueued receipts and bounded retries after confirmed
+temporary rejection. An ambiguous SMTP result is held for review through the
+existing delivery protocol. Verify one test recipient and one acceptance using
+the authorized relay during pre-production acceptance.

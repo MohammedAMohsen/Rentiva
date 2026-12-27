@@ -125,7 +125,10 @@ def cart_snapshot(cart, lines=None, *, merge_page=1):
         lines = cart_lines(cart) if cart else []
     snapshot = cart_contents(cart, lines, line_presentation(lines))
     snapshot["expires_at"] = cart.expires_at if cart else None
-    snapshot.update(merges=[], merge_count=0, next_merge_page=None)
+    snapshot.update(
+        merges=[], merge_count=0, next_merge_page=None, pending_quote=None,
+        completed_booking_id=None,
+    )
     if cart and cart.owner_id:
         pending = (
             MergeIntent.objects.filter(account_id=cart.owner_id, resolved_at=None)
@@ -149,6 +152,17 @@ def cart_snapshot(cart, lines=None, *, merge_page=1):
             }
             for intent, guest_lines in pending_lines
         ]
+        if lines and not snapshot["merge_count"]:
+            from .quotes import latest_cart_quote
+
+            quote = latest_cart_quote(cart)
+            if quote and quote.booking_ref:
+                snapshot["completed_booking_id"] = quote.booking_ref
+            elif quote and quote.expires_at > timezone.now():
+                snapshot["pending_quote"] = {
+                    "quote_id": quote.public_id,
+                    "expires_at": quote.expires_at,
+                }
     return snapshot
 
 

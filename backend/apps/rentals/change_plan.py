@@ -16,7 +16,7 @@ from apps.wallet.ledger import MAX_MINOR
 from .availability import check_availability_groups
 from .booking import BookingConflict
 from .calendar import RentalCalendar
-from .cancellation import CancelledDays, cancellation_fee
+from .cancellation import CancelledDays, cancellation_fee, grace_deadline
 from .cart import MAX_CART_LINES
 from .closures import validate_open_windows
 from .models import BookingChange, CapacityDemand, PriceSegment, RentalSlot
@@ -205,6 +205,18 @@ def _item_snapshot(line):
     return item
 
 
+def unavailable_models(quantities):
+    return BookingConflict(
+        "capacity_unavailable",
+        "A requested model is unavailable.",
+        availability_issues=[
+            {"model": slug, "requested_quantity": count, "verified_quantity": None,
+             "status": "unavailable"}
+            for slug, count in quantities.items()
+        ],
+    )
+
+
 def build_change(revision, kind, requested, active, now, namespace):
     rows = booking_lines(revision)
     quantities = requested.get("quantities", {})
@@ -278,8 +290,16 @@ def build_change(revision, kind, requested, active, now, namespace):
             )
         }
         models_by_slug = {model.slug: model for model in current.values()}
-        if set(new_slugs) - models_by_slug.keys():
-            raise BookingConflict("capacity_unavailable", "An added model is unavailable.")
+        missing = Counter({
+            slug: count for slug, count in new_slugs.items() if slug not in models_by_slug
+        })
+        for line, saved in rows:
+            quantity = quantities.get(str(line.line_key), line.quantity)
+            needs_stock = quantity and (moved or end > old_end or quantity > line.quantity)
+            if needs_stock and line.model_id not in current:
+                missing[saved["model"]] += quantity
+        if missing:
+            raise unavailable_models(missing)
 
     result = []
     removed_slots = []
@@ -287,15 +307,18 @@ def build_change(revision, kind, requested, active, now, namespace):
     old_days = []
     new_rent = new_deposit = 0
     model_totals = Counter()
+    # Partial removals and date changes keep their usual fees. An amendment cannot
+    # restart the clock or move a previously promised cutoff later.
+    deadline = grace_deadline(revision)
+    free_cancel = kind == BookingChange.Kind.CANCEL and deadline is not None and now < deadline
+    rules = revision.agreement["cancellation"]
+    if deadline:
+        rules = dict(rules, grace_ends_at=min(deadline, start_at).isoformat())
 
     for line, saved in rows:
         quantity = quantities.get(str(line.line_key), line.quantity) if adjustments else 0
         model = current.get(line.model_id)
         line_adds = bool(quantity and (moved or end > old_end or quantity > line.quantity))
-        if line_adds and model is None:
-            raise BookingConflict(
-                "capacity_unavailable", "A model for the new period is unavailable."
-            )
         if quantity:
             model_totals[line.model_id] += quantity
             new_line = LinePlan(
@@ -328,6 +351,7 @@ def build_change(revision, kind, requested, active, now, namespace):
                     revision.pickup_at,
                     now,
                     company_inability=company,
+                    free_cancel=free_cancel,
                     no_show=kind == BookingChange.Kind.NO_SHOW,
                 )
                 cancelled.append((cut, fee))
@@ -388,18 +412,30 @@ def build_change(revision, kind, requested, active, now, namespace):
         proposed = defaultdict(list)
         for line in result:
             proposed[line.model_id].append((line.period, len(line.slots)))
+        slugs = {line.model_id: line.item["model"] for line in result}
         statuses = check_availability_groups(
             proposed,
             attempts=schedule["allocation_attempts"],
             milliseconds=schedule["allocation_ms"],
             exclude_booking=revision.booking_id,
         )
-        for status in statuses.values():
-            if status.status != "available":
-                raise BookingConflict(
-                    status.status if status.status != "unavailable" else "capacity_unavailable",
-                    "The new period cannot fit.",
-                )
+        issues = [
+            {
+                "model": slugs[model_id],
+                "requested_quantity": model_totals[model_id],
+                "verified_quantity": status.verified_quantity,
+                "status": status.status,
+            }
+            for model_id, status in statuses.items()
+            if status.status != "available"
+        ]
+        if issues:
+            first = issues[0]["status"]
+            raise BookingConflict(
+                "capacity_unavailable" if first == "unavailable" else first,
+                "The new period cannot fit.",
+                availability_issues=issues,
+            )
 
     items = [_item_snapshot(line) for line in result]
     for line, item in zip(result, items, strict=True):
@@ -425,12 +461,7 @@ def build_change(revision, kind, requested, active, now, namespace):
         commercial_enabled=rentals_open(active),
         policy_id=version.policy_id,
         terms=version.policy.terms if version.policy else None,
-        cancellation={
-            "full_refund_before_hours": revision.agreement["cancellation"][
-                "full_refund_before_hours"
-            ],
-            "later_fee": "first_cancelled_saved_day_per_unit",
-        },
+        cancellation=rules,
     )
     return ChangePlan(
         agreement, result, version, cancelled, removed_slots, old_days, new_rent, new_deposit

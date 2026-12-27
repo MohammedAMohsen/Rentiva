@@ -1,4 +1,5 @@
-from django.db.models import F
+from django.db.models import F, Q
+from django.db.models.fields.json import KeyTextTransform
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, PolymorphicProxySerializer, extend_schema
 from rest_framework import generics, status
@@ -22,7 +23,7 @@ from .booking_serializers import (
 from .cart_serializers import QuoteConflictSerializer, QuoteSummarySerializer
 from .change_serializers import CompanyInabilityResultSerializer
 from .models import Booking, OperationIntent, Quote, Revision
-from .quotes import create_phone_quote
+from .quotes import create_phone_quote, quote_reads
 
 
 class PhoneQuoteView(generics.GenericAPIView):
@@ -45,7 +46,8 @@ class QuoteListView(generics.ListAPIView):
 
     def get_queryset(self):
         return (
-            Quote.objects.filter(customer=self.request.user)
+            quote_reads(self.request.user)
+            .filter(Q(booking_ref__isnull=False) | Q(superseded=False))
             .defer("agreement", "phone_lines")
             .order_by("-created_at", "-pk")
         )
@@ -54,7 +56,9 @@ class QuoteListView(generics.ListAPIView):
 def current_bookings(customer):
     return Revision.objects.filter(
         booking__customer=customer, booking__current_revision=F("pk")
-    ).select_related("booking")
+    ).select_related("booking").annotate(
+        agreement_timezone=KeyTextTransform("timezone", "agreement"),
+    )
 
 
 class BookingListView(generics.ListCreateAPIView):

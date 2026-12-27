@@ -1,0 +1,74 @@
+{% extends "emails/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<p style="margin:0 0 16px;">{{ introduction }}</p>
+<table class="mail-notes" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f7fc" style="background-color:#f5f7fc;border:1px solid #e4eaf3;border-radius:10px;">
+  <tr><td align="{{ align }}" style="padding:12px 14px;font-size:13px;line-height:1.6;">
+    {% translate "Booking reference" %}<br>
+    <strong dir="ltr" style="display:inline-block;max-width:100%;word-break:break-all;">{{ reference }}</strong><br>
+    {% translate "Booking version" %} · {{ version }}
+  </td></tr>
+</table>
+
+{% if previous_period or previous_items %}
+<p style="margin:15px 0 0;font-size:13px;">
+  {% if previous_period %}{% translate "Previous rental period" %}<br><span dir="ltr">{{ previous_period }}</span>{% endif %}
+  {% if previous_items %}
+    {% if previous_period %}<br>{% endif %}
+    {% translate "Previous equipment" %}
+    {% for line in previous_items %}<br><span dir="auto">{{ line.name }}{% if line.package %} ({{ line.package }}){% endif %} × {{ line.quantity }}</span>{% endfor %}
+  {% endif %}
+</p>
+{% endif %}
+<h2 class="mail-title" style="margin:24px 0 5px;color:#19243b;font-size:17px;line-height:1.5;">{% if cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}</h2>
+<p style="margin:0 0 9px;font-size:13px;">{% translate "Times are local to the rental location." %}</p>
+{% if grace_end %}<p style="margin:12px 0;font-size:14px;">{% translate "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies." %}<br><strong dir="ltr">{{ grace_end }}</strong></p>{% endif %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.55;">
+  <tr>
+    <td width="50%" align="{{ align }}" valign="top" style="padding:8px 6px;border-top:1px solid #d8e1ee;">
+      {% if extended %}{% translate "Original pickup window" %}{% else %}{% translate "Pickup window" %}{% endif %}<br><strong>{{ pickup_date }}</strong><br><span dir="ltr">{{ pickup_time }}</span>
+    </td>
+    <td width="50%" align="{{ align }}" valign="top" style="padding:8px 6px;border-top:1px solid #d8e1ee;">
+      {% translate "Return deadline" %}<br><strong>{{ return_date }}</strong><br><span dir="ltr">{{ return_time }}</span>
+    </td>
+  </tr>
+</table>
+
+<h2 class="mail-title" style="margin:20px 0 8px;color:#19243b;font-size:17px;line-height:1.5;">{% if cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}</h2>
+<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:1.55;table-layout:fixed;">
+  <thead><tr>
+    <th scope="col" width="50%" align="{{ align }}" style="padding:8px 4px;border-bottom:1px solid #d8e1ee;">{% translate "Equipment" %}</th>
+    <th scope="col" width="17%" align="center" style="padding:8px 2px;border-bottom:1px solid #d8e1ee;">{% translate "Qty" %}</th>
+    <th scope="col" width="33%" align="{{ opposite_align }}" style="padding:8px 4px;border-bottom:1px solid #d8e1ee;">{% translate "Rent" %}</th>
+  </tr></thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td align="{{ align }}" valign="top" style="padding:9px 4px;border-bottom:1px solid #e4eaf3;overflow-wrap:anywhere;">
+        <strong dir="auto">{{ item.name }}</strong>{% if item.package %}<br><span dir="auto">{{ item.package }}</span>{% endif %}
+      </td>
+      <td align="center" valign="top" style="padding:9px 2px;border-bottom:1px solid #e4eaf3;">{{ item.quantity }}</td>
+      <td dir="ltr" align="{{ opposite_align }}" valign="top" style="padding:9px 4px;border-bottom:1px solid #e4eaf3;overflow-wrap:anywhere;">{{ item.rent }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if updated %}
+<p style="margin:12px 0 0;font-size:14px;">
+  {% translate "Revised rent" %} · <strong dir="ltr">{{ rent }}</strong><br>
+  {% translate "Revised deposit" %} · <strong dir="ltr">{{ deposit }}</strong>
+</p>
+{% endif %}
+<h2 class="mail-title" style="margin:22px 0 9px;color:#19243b;font-size:17px;line-height:1.5;">{% translate "Wallet receipt" %}</h2>
+<table class="mail-notes" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f7fc" style="background-color:#f5f7fc;border:1px solid #e4eaf3;border-radius:10px;font-size:14px;line-height:1.55;">
+  {% for label, value in wallet_rows %}
+  <tr>
+    <td align="{{ align }}" style="padding:9px 12px;{% if forloop.last %}border-top:1px solid #d8e1ee;font-weight:bold;{% endif %}">{{ label }}</td>
+    <td dir="ltr" align="{{ opposite_align }}" style="padding:9px 12px;white-space:normal;overflow-wrap:anywhere;{% if forloop.last %}border-top:1px solid #d8e1ee;font-weight:bold;{% endif %}">{{ value }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% if has_deposit %}<p style="margin:9px 0 0;font-size:13px;">{% translate "The deposit is held until the booking is settled." %}</p>{% endif %}
+{% endblock %}

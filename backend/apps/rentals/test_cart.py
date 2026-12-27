@@ -426,6 +426,8 @@ class CartTests(TestCase):
         self.assertEqual(data["agreement"]["contact"]["phone"], "+970599000000")
         self.assertEqual([row["essential"] for row in data["agreement"]["items"]], [None, True])
         self.assertFalse(data["agreement"]["commercial_enabled"])
+        self.assertEqual(data["agreement"]["cancellation"]["grace_minutes"], 60)
+        self.assertNotIn("grace_ends_at", data["agreement"]["cancellation"])
         self.assertEqual(data["agreement"]["cancellation"]["full_refund_before_hours"], 24)
         self.item.prices.create(version=2, daily_minor=400, deposit_minor=500)
         Profile.objects.filter(user=self.owner).update(organization_name="Changed")

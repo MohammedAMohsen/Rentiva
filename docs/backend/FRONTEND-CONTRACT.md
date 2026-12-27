@@ -167,6 +167,42 @@ not authority or a capacity/financial promise. Confirmation rechecks everything.
 An idempotent replay retains its original result, including state actions; fetch
 current booking/operating status before showing a later live action.
 
+### Quotes and customer booking management
+
+- `POST /cart/quote/` takes the current cart revision and agreement details. Review
+  the saved pickup window, return deadline, item quantities, quoted availability,
+  general and item terms, rent, and deposit before sending `POST /bookings/`.
+  Confirmation checks current availability, terms, wallet funds, and the
+  commercial gate before charging rent and holding the deposit.
+- A current cart revision has one resumable quote. `POST /cart/quote/` returns
+  `201` when it issues a new one and `200` when it resumes the current record.
+  `GET /cart/` returns its ID and expiry in `pending_quote` while it is actionable.
+  An explicit `renew_quote_id` lets the owner review changed pricing or agreement
+  details. An unchanged refresh returns the same quote. Older drafts for that
+  revision become superseded and are omitted from the list. An edit to cart
+  choices or dates invalidates quotes tied to its previous revision.
+- Successful confirmation of a cart quote clears its lines and dates and advances
+  the cart revision in the same transaction as the booking and wallet movement.
+  A failed confirmation leaves the cart available for recovery. A committed replay
+  never clears the cart again. Phone quotes leave the customer's cart available.
+  If a legacy booking already used the current cart revision, `completed_booking_id`
+  links to it and the existing selections remain available for explicit edits.
+- Owner quote reads include `booking_id` for the booking created from that quote,
+  or `null` before confirmation. The booking link stays valid after amendments.
+  Booking summaries expose the saved `timezone` so times can be rendered in the
+  agreement's local zone even after an operating settings change.
+- When a quote or booking agreement is presented, each item can include a
+  `card_image` from the currently published catalog. Images are presentation
+  metadata and are resolved in bulk without changing the saved agreement or
+  the price comparison. A removed or unpublished image is represented by `null`.
+- Keep the original idempotency key and inputs when the result is uncertain. Use
+  `GET /operations/{key}/?action=booking_confirm|booking_change` to recover the
+  committed result. On recovery, navigate to the current owner booking read.
+- In a change preview, `new_rent_minor` and `new_deposit_minor` describe added
+  charges and holds. Updated agreement totals are in `difference.agreement`.
+  The remaining difference fields describe the fee, rent refund, deposit release
+  and net due or credit. A failed confirmation leaves the current booking intact.
+
 ## Reports and export
 
 `GET /api/v1/staff/reports/?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&kind=operations|finance`
@@ -446,3 +482,17 @@ it while locking the wallet and source. If it changed, the server returns
 optional for earlier API clients. A matching retry returns the saved
 correction. A zero deduction records the unresolved amount without creating a
 balance entry. Any remainder stays separate from the wallet balance.
+
+### Slice 05 — full cancellation grace
+
+The staff settings endpoint accepts `configuration.cancellation.grace_minutes` for
+`settings.manage` only (integer 0–120, omitted section inherits, default 60, zero
+disables the additional window). This does not open commercial operations.
+Review the supplied agreement before confirming. A change in the duration forces
+a new review. The saved agreement exposes optional `cancellation.grace_minutes`
+and an ISO timestamp `cancellation.grace_ends_at` once confirmed. Before this
+exclusive cutoff full customer cancellation waives the first-day fee.
+The cutoff is capped at pickup start, never extended on amendment, and absent
+from legacy agreements. The ordinary inclusive 24-hour full-refund rule still
+applies independently. Partial changes and no-shows receive no grace.
+Use the cancellation preview totals and expiration supplied by the server.

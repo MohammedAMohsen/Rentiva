@@ -169,6 +169,8 @@
   gap: 5px;
 }
 .assistant-surface-full .assistant-composer { padding-block-end: 0; }
+.assistant-composer-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.assistant-composer-error .field-error { flex: 1 1 14rem; }
 .assistant-composer-meta { justify-content: space-between; font-size: .875rem; }
 .assistant-context { font-size: .9rem; }
 .assistant-context a { text-decoration: underline; text-underline-offset: 2px; }

@@ -44,6 +44,7 @@ body:has(.staff-verify-dialog[open], .staff-curtain[open]) { overflow: hidden; }
 :root .staff-verify-inner h2 { font: 640 clamp(16px,4.35vw,17.5px)/1.75 var(--font-heading); letter-spacing: 0; text-wrap: balance; }
 .staff-verify-inner p { color: var(--muted); margin: 6px auto 16px; max-width: 34ch; text-wrap: balance; }
 .staff-verify-inner form { display: grid; gap: 5px; }
+.staff-verify-inner form:has(> .status-message) { gap: var(--feedback-gap); }
 .staff-verify-inner .account-form, .staff-verify-inner label, .staff-verify-inner .status-message { text-align: start; }
 .staff-verify-inner > .status-message { margin-block-end: 14px; }
 .staff-verify-inner form:not(.account-form) label { display: grid; gap: 5px; }

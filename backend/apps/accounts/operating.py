@@ -5,7 +5,11 @@ from rest_framework.exceptions import APIException, ValidationError
 
 from .access import lock_access
 from .models import AuditEvent, OperatingState, OperatingVersion, PolicyVersion
-from .operating_serializers import CalendarSerializer, CurrencySerializer
+from .operating_serializers import (
+    CalendarSerializer,
+    CancellationPolicySerializer,
+    CurrencySerializer,
+)
 
 
 class CommercialOperationsDisabled(APIException):
@@ -75,6 +79,7 @@ def publish_operating_version(actor, configuration, *, commercial_enabled=False,
     previous_configuration = previous.configuration if previous else {}
     configuration = dict(configuration)
     for key, serializer_class in (
+        ("cancellation", CancellationPolicySerializer),
         ("calendar", CalendarSerializer),
         ("currency", CurrencySerializer),
     ):

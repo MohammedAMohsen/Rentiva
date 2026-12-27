@@ -24,6 +24,12 @@ class CancellationFeeTests(TestCase):
             cancellation_fee(self.days, self.pickup, boundary + timedelta(microseconds=1)), 4000
         )
 
+    def test_grace_cannot_waive_a_no_show(self):
+        self.assertEqual(
+            cancellation_fee(self.days, self.pickup, self.pickup, no_show=True, free_cancel=True),
+            4000,
+        )
+
     def test_no_show_uses_first_cancelled_saved_day_even_if_segments_are_unordered(self):
         self.assertEqual(
             cancellation_fee(self.days[::-1], self.pickup, self.pickup, no_show=True), 4000

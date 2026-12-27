@@ -4,20 +4,17 @@ import { ArrowRight, CheckCircle2, ShoppingCart } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { DateRange } from '../catalog/api'
 import { copy } from '../copy'
+import { DateSpan } from '../catalog/ui'
 import { usePreferences } from '../preferences'
 import { cartRevision, RentalError, retainedLines, useCart, useCartEdit } from './api'
 import type { NewLine } from './api'
 import { rentalCopy } from './copy'
 
+export { DateSpan }
+
 export function UnitAmount({ amount }: { amount: string | null }) {
   const { locale } = usePreferences()
   return amount ? <bdi className="amount" dir="ltr">{amount}</bdi> : <span>{rentalCopy[locale].priceMissing}</span>
-}
-
-export function DateSpan({ start, end }: { start: string; end: string }) {
-  const { locale } = usePreferences()
-  const display = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
-  return <bdi>{display.formatRange(new Date(start), new Date(end))}</bdi>
 }
 
 export function CartEditMessage({ error, packageChanged, lineErrorId }: {
@@ -108,7 +105,7 @@ export function AddToCart({ lines, dates, label, quantityControl, savedQuantity,
     }} /> : saved && <CartSelectionNotice message={t.equipmentInCart(new Intl.NumberFormat(locale).format(savedQuantity ?? 0))} />}
     {!cart.online && <p className="field-error" role="status">{g.loadError}</p>}
     {cart.online && cart.isPending && <p className="muted" role="status">{g.loading}</p>}
-    {cart.online && cart.isError && <div role="alert"><p>{g.loadError}</p>
+    {cart.online && cart.isError && <div className="feedback-stack" role="alert"><p>{g.loadError}</p>
       <button type="button" className="button button-secondary" onClick={() => { void cart.refetch() }}>{g.retry}</button></div>}
     {conflict && current?.start_date && current.end_date && dates && reviewedConflict === current.revision && (
       <div className="rental-notice">

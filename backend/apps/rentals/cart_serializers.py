@@ -3,6 +3,7 @@ from drf_spectacular.utils import PolymorphicProxySerializer, extend_schema_fiel
 from rest_framework import serializers
 
 from apps.accounts.models import Profile
+from apps.catalog.queries import card_image_snapshot, model_cards
 
 from .cart import MAX_CART_LINES, MAX_CART_QUANTITY
 
@@ -100,6 +101,7 @@ class SavedPriceSegmentSerializer(serializers.Serializer):
 
 
 class PricedItemSerializer(serializers.Serializer):
+    card_image = CartImageSerializer(allow_null=True, required=False)
     cart_line = serializers.UUIDField()
     model = serializers.CharField()
     quantity = serializers.IntegerField()
@@ -131,6 +133,8 @@ class PricedItemSerializer(serializers.Serializer):
 
 class CancellationTermsSerializer(serializers.Serializer):
     full_refund_before_hours = serializers.IntegerField()
+    grace_minutes = serializers.IntegerField(required=False)
+    grace_ends_at = serializers.DateTimeField(required=False)
     later_fee = serializers.CharField()
 
 
@@ -161,11 +165,18 @@ class CartPreviewProblemSerializer(serializers.Serializer):
     fields = serializers.JSONField(required=False)
 
 
+class PendingCartQuoteSerializer(serializers.Serializer):
+    quote_id = serializers.UUIDField()
+    expires_at = serializers.DateTimeField()
+
+
 class CartSerializer(CartContentsSerializer):
     expires_at = serializers.DateTimeField(allow_null=True)
     merges = MergeIntentSerializer(many=True)
     merge_count = serializers.IntegerField()
     next_merge_page = serializers.IntegerField(allow_null=True)
+    pending_quote = PendingCartQuoteSerializer(allow_null=True)
+    completed_booking_id = serializers.UUIDField(allow_null=True)
     preview = serializers.SerializerMethodField()
 
     @extend_schema_field(
@@ -228,6 +239,7 @@ class AgreementSerializer(serializers.Serializer):
 class QuoteCreateSerializer(serializers.Serializer):
     revision = serializers.IntegerField(min_value=0, max_value=9223372036854775807)
     agreement = AgreementSerializer()
+    renew_quote_id = serializers.UUIDField(required=False)
 
 
 class SavedAgreementSerializer(CartPricingSerializer):
@@ -237,11 +249,26 @@ class SavedAgreementSerializer(CartPricingSerializer):
     contact = AgreementContactSerializer()
     language = serializers.ChoiceField(choices=(("ar", "Arabic"), ("en", "English")))
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        model_ids = {item["model_id"] for item in data["items"] if "model_id" in item}
+        images = {
+            model_id: card_image_snapshot(image)
+            for model_id, image in model_cards().filter(pk__in=model_ids)
+            .values_list("pk", "public_card_image")
+        }
+        for item in data["items"]:
+            item["card_image"] = images.get(item.get("model_id"))
+        return data
+
 
 class QuoteSummarySerializer(serializers.Serializer):
     quote_id = serializers.UUIDField(source="public_id")
+    booking_id = serializers.UUIDField(source="booking_ref", allow_null=True, default=None)
     revision = serializers.IntegerField()
     channel = serializers.ChoiceField(choices=("cart", "phone"))
+    superseded = serializers.BooleanField(read_only=True, default=False)
+    cart_changed = serializers.BooleanField(read_only=True, default=False)
     created_at = serializers.DateTimeField()
     expires_at = serializers.DateTimeField()
     expired = serializers.SerializerMethodField()

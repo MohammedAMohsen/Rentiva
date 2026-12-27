@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { CalendarDays, ChevronDown, PackageOpen, RefreshCw, ShoppingCart, Trash2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { CalendarDays, ChevronDown, ClipboardCheck, PackageOpen, RefreshCw, ShoppingCart, Trash2 } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import { localText, queryString } from '../catalog/api'
 import type { DateRange } from '../catalog/api'
 import { DateForm, EquipmentPhoto, FetchState, Forward } from '../catalog/ui'
@@ -17,6 +17,9 @@ import { CartEditMessage, DateSpan, UnitAmount } from './selection'
 import { CartMergeReview } from './CartMerge'
 import { accountCopy } from '../account/copy'
 import { restoreSession, useSession } from '../account/session'
+import { bookingCopy } from '../booking/copy'
+import { StatusMessage } from '../feedback'
+import ConfirmationDialog from '../ConfirmationDialog'
 import './rental.css'
 import './cart.css'
 
@@ -112,6 +115,8 @@ export default function CartPage() {
   const t = rentalCopy[locale]
   const g = copy[locale]
   const a = accountCopy[locale]
+  const booking = bookingCopy[locale]
+  const { state } = useLocation()
   const { status } = useSession()
   const read = useCart()
   const edit = useCartEdit()
@@ -119,14 +124,20 @@ export default function CartPage() {
   const dateToggle = useRef<HTMLButtonElement>(null)
   const [editingDates, setEditingDates] = useState(false)
   const [editedLineId, setEditedLineId] = useState<string>()
+  const [clearReview, setClearReview] = useState<ReturnType<typeof cartRevision>>()
+  const [cleared, setCleared] = useState(false)
   const cart = read.data
+  const pendingQuote = cart?.pending_quote
+  const completedBooking = cart?.completed_booking_id
   const dates = cartDates(cart)
   const preview = cart?.preview
   const pricing = !read.isError && preview && 'items' in preview ? preview : undefined
   const previewProblem = !read.isError && preview && 'code' in preview ? preview.code : undefined
   const complete = pricing?.items.every((item) => item.rent_minor !== undefined && item.deposit_minor !== undefined)
-  const number = new Intl.NumberFormat(locale)
   const locked = read.busy || read.isError
+  const quoteReady = !locked && !read.isFetching && Boolean(complete && pricing?.items.length
+    && pricing.items.every((item) => item.availability === 'available') && !cart?.merge_count)
+  const number = new Intl.NumberFormat(locale)
   const lineError = edit.error && cart?.lines.some(({ id }) => id === editedLineId) ? edit.error : undefined
 
   function changeDates(dates: DateRange | { start_date: null; end_date: null }) {
@@ -141,20 +152,47 @@ export default function CartPage() {
     })
   }
 
+  function clearCart() {
+    if (!clearReview || !cart || locked) return
+    setClearReview(undefined)
+    setEditedLineId(undefined)
+    edit.mutate({ ...clearReview, lines: [], start_date: null, end_date: null }, {
+      onSuccess: () => {
+        setCleared(true)
+        setEditingDates(false)
+        heading.current?.focus()
+      },
+    })
+  }
+
   return <div className="wrap inner-page rental-page cart-page">
     <PageMeta title={g.cart} noIndex />
     <div className="breadcrumbs"><Link to="/">{g.home}</Link><Forward /><span>{g.cart}</span></div>
     <header className="cart-heading">
       <h1 ref={heading} tabIndex={-1}>{g.cart}</h1>
-      {cart && cart.lines.length > 0 && <Link className="text-link" to={`/equipment${queryString(dates)}`}>
-        {t.continueBrowsing}<Forward />
-      </Link>}
+      {cart && cart.lines.length > 0 && <div className="cart-heading-actions">
+        <Link className="text-link" to={`/equipment${queryString(dates)}`}>{t.continueBrowsing}<Forward /></Link>
+        <button type="button" className="button button-secondary cart-clear-all" disabled={locked}
+          onClick={() => { setClearReview(cartRevision(cart)); setCleared(false) }}><Trash2 size={17} aria-hidden="true" />{booking.clearCart}</button>
+      </div>}
     </header>
-    <div className="cart-feedback">
+    <div className="cart-feedback feedback-stack">
+      {state?.copiedBooking && <StatusMessage tone="success">{state.copiedBooking === 'models' ? booking.flattened : booking.copied}</StatusMessage>}
+      {cleared && cart?.lines.length === 0 && <StatusMessage tone="success">{booking.cleared}</StatusMessage>}
       {edit.error && !lineError && <CartEditMessage error={edit.error} />}
       <p role="status">{read.busy || (read.isFetching && cart) ? t.checking
-        : edit.isSuccess && previewProblem !== 'invalid_rental_dates' ? t.updated : ''}</p>
+        : edit.isSuccess && !cleared && previewProblem !== 'invalid_rental_dates' ? t.updated : ''}</p>
     </div>
+    {clearReview && <ConfirmationDialog title={booking.clearCart} description={booking.clearCartIntro}
+      confirm={booking.clearCart} dismiss={booking.keepCart} disabled={locked || !cart}
+      onConfirm={clearCart} onDismiss={() => setClearReview(undefined)} />}
+    {(pendingQuote || completedBooking) && status === 'active' && <section className="rental-surface cart-pending-quote" aria-labelledby="cart-pending-title">
+      <span className="cart-period-icon"><ClipboardCheck size={21} aria-hidden="true" /></span>
+      <div><h2 id="cart-pending-title">{pendingQuote ? booking.pendingTitle : booking.completedCart}</h2>
+        <p className="muted">{pendingQuote ? booking.pendingIntro : booking.completedCartIntro}</p></div>
+      <Link to={pendingQuote ? `/checkout/${pendingQuote.quote_id}` : `/account/bookings/${completedBooking}`}
+        className="button button-primary">{pendingQuote ? booking.resumeQuote : booking.bookingDetails}<Forward /></Link>
+    </section>}
     {!read.online ? <FetchState error={new Error(a.failed)} />
       : status === 'unavailable' ? <FetchState error={new Error(a.failed)} retry={() => { void restoreSession() }} />
       : read.isPending && <FetchState />}
@@ -251,6 +289,11 @@ export default function CartPage() {
             ? <p role="status" className="field-error">{t.calendarUnavailable}</p>
             : <p className="muted">{t.noTotals}</p>}
           <p className="cart-summary-note muted">{t.notReserved}</p>
+          {status === 'active' && !pendingQuote && !completedBooking && <div className="cart-checkout-entry">
+            {quoteReady ? <Link className="button button-primary" to="/cart/checkout">{booking.createQuote}<Forward /></Link>
+              : <><button type="button" className="button button-primary" disabled>{booking.createQuote}</button>
+                <p className="muted">{booking.checkCart}</p></>}
+          </div>}
           <AssistantLink dates={dates} />
         </aside>
       </div>

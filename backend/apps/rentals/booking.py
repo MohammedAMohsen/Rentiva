@@ -1,5 +1,5 @@
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 from uuid import UUID
 
@@ -31,13 +31,20 @@ from .models import (
     CapacityDemand,
     Cart,
     CartLine,
+    MergeIntent,
     OperationIntent,
     PriceSegment,
     Quote,
     RentalSlot,
     Revision,
 )
-from .quotes import expand_lines, price_cart, refresh_package_versions
+from .quotes import (
+    expand_lines,
+    latest_cart_quote,
+    price_cart,
+    refresh_package_versions,
+    reviewed_values,
+)
 
 BOOKING_KEY_PATTERN = r"[A-Za-z0-9_-]{1,128}\Z"
 
@@ -57,7 +64,7 @@ def quote_changed(**fields):
 
 def quote_choices(quote):
     if quote.cart_id:
-        cart = Cart.objects.get(pk=quote.cart_id, owner_id=quote.customer_id)
+        cart = Cart.objects.select_for_update().get(pk=quote.cart_id, owner_id=quote.customer_id)
         return cart, cart_lines(cart)
     agreement = quote.agreement
     selection = Cart(
@@ -102,34 +109,6 @@ def lock_models(model_ids):
         raise quote_changed()
 
 
-def reviewed_values(preview):
-    # Check freshness against agreement values. Availability is verified separately.
-    reviewed = {
-        key: value
-        for key, value in preview.items()
-        if key
-        not in {
-            "checked_at",
-            "commercial_enabled",
-            "items",
-            "schema",
-            "kind",
-            "organization_name",
-            "contact",
-            "language",
-        }
-    }
-    reviewed["items"] = [
-        {
-            key: value
-            for key, value in item.items()
-            if key not in {"availability", "verified_model_quantity"}
-        }
-        for item in preview["items"]
-    ]
-    return reviewed
-
-
 def verify_quote(quote, selection, lines, version, expected_revision):
     now = timezone.now()
     try:
@@ -162,6 +141,14 @@ def record_booking(quote, version):
     booking = Booking.objects.create(
         customer_id=quote.customer_id, no_show_at=calendar.instant(start, calendar.closes)
     )
+    # The clock starts on confirmation. Never mutate the quote the customer reviewed.
+    rules = snapshot["cancellation"]
+    if rules.get("grace_minutes"):
+        deadline = min(
+            booking.created_at + timedelta(minutes=rules["grace_minutes"]),
+            datetime.fromisoformat(snapshot["pickup_starts_at"]),
+        )
+        snapshot = dict(snapshot, cancellation=dict(rules, grace_ends_at=deadline.isoformat()))
     revision = Revision.objects.create(
         booking=booking,
         sequence=1,
@@ -270,12 +257,23 @@ def confirm_booking(actor, quote_id, revision, key):
         raise BookingConflict("phone_required", "Complete the account phone before confirming.")
 
     selection, lines = quote_choices(quote)
+    if quote.cart_id and (
+        selection.revision != quote.revision
+        or latest_cart_quote(selection).pk != quote.pk
+        or MergeIntent.objects.filter(account=actor, resolved_at=None).exists()
+    ):
+        raise quote_changed()
     lock_inventory(lines)
     # A wallet wait can outlast the quote or pickup window.
     wallet = lock_booking_wallet(actor) if quote.rent_minor or quote.deposit_minor else None
     verify_quote(quote, selection, lines, version, revision)
     result, segments = record_booking(quote, version)
     post_booking_charge(wallet, actor, result, segments)
+    if quote.cart_id:
+        selection.lines.all().delete()
+        selection.start_date = selection.end_date = None
+        selection.revision += 1
+        selection.save(update_fields=["start_date", "end_date", "revision"])
     record_result("booking.confirmed", result.booking_id, actor.pk)
     intent.result = result
     intent.save(update_fields=["result"])

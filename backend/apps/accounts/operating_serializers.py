@@ -2,6 +2,20 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from rest_framework import serializers
 
+DEFAULT_CANCELLATION_GRACE_MINUTES = 60
+
+
+class CancellationPolicySerializer(serializers.Serializer):
+    grace_minutes = serializers.IntegerField(min_value=0, max_value=120)
+
+    def validate(self, attrs):
+        if (
+            set(self.initial_data) != {"grace_minutes"}
+            or type(self.initial_data["grace_minutes"]) is not int
+        ):
+            raise serializers.ValidationError("Specify only grace_minutes as an integer.")
+        return attrs
+
 
 class CurrencySerializer(serializers.Serializer):
     code = serializers.RegexField(r"^[A-Z]{3}$")

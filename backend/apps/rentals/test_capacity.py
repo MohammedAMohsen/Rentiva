@@ -98,6 +98,21 @@ class CapacityTests(TestCase):
         UnitBlock.objects.create(unit=self.a, kind="maintenance", period=period(0, 5))
         self.assertEqual(self.status(period(0, 15)), "unavailable")
 
+    def test_overdue_unit_does_not_rejoin_future_capacity_without_a_return(self):
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT statement_timestamp()")
+            now = cursor.fetchone()[0]
+        past = DateTimeTZRange(now - timedelta(days=2), now - timedelta(hours=1), "[)")
+        future = DateTimeTZRange(now + timedelta(days=1), now + timedelta(days=2), "[)")
+        rental = allocate(make_demand(self.item, past), self.a)
+        rental.handed_over_at = past.lower
+        rental.due_at = now - timedelta(hours=2)
+        rental.save(update_fields=["handed_over_at", "due_at"])
+        result = check_availability(
+            {self.item.pk: (future, 2)}, attempts=10000, milliseconds=250
+        )[self.item.pk]
+        self.assertEqual((result.status, result.verified_quantity), ("unavailable", 1))
+
     def test_attempt_limit_and_statement_timeout_fail_closed(self):
         self.assertEqual(
             self.status(period(0, 24), quantity=2, attempts=1), "verification_unavailable"

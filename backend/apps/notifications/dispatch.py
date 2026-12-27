@@ -12,19 +12,24 @@ from kombu.exceptions import OperationalError
 from .channels import ChannelResult, match_attempt, send_message
 from .content import message_digest, render_message
 from .eligibility import eligible, group_support_replies, lock_context
-from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
+from .models import Delivery, DeliveryAttempt, DeliveryReconciliation, enabled_receipt_kinds
 
 logger = logging.getLogger(__name__)
 RETRY_GAPS = (60, 300, 900, 3600, 21600)
 
 
+def dispatchable_deliveries():
+    if settings.ISOLATED_NOTIFICATIONS:
+        return Delivery.objects.all()
+    scope = Q(notification__event__kind__startswith="security.")
+    scope |= Q(notification__event__kind__in=enabled_receipt_kinds(), booking_receipt=True)
+    return Delivery.objects.filter(scope)
+
+
 def enabled(identifier):
-    return (
-        settings.ISOLATED_NOTIFICATIONS
-        or Delivery.objects.filter(
-            pk=identifier, notification__event__kind__startswith="security."
-        ).exists()
-    )
+    if settings.ISOLATED_NOTIFICATIONS:
+        return True
+    return dispatchable_deliveries().filter(pk=identifier).exists()
 
 
 def delivery_row(identifier):
@@ -242,9 +247,7 @@ def scan_deliveries():
 
     if settings.ISOLATED_NOTIFICATIONS:
         emit_due_reminders()
-    scope = Delivery.objects.all()
-    if not settings.ISOLATED_NOTIFICATIONS:
-        scope = scope.filter(notification__event__kind__startswith="security.")
+    scope = dispatchable_deliveries()
     now = timezone.now()
     expired = list(
         scope.filter(state="sending", lease_until__lte=now)

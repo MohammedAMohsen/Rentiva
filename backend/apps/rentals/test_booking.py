@@ -1,8 +1,9 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime, timedelta
 from threading import Barrier
 from threading import Event as ThreadEvent
 from unittest.mock import patch
+from uuid import uuid4
 
 from django.core.cache import cache
 from django.db import connections, transaction
@@ -13,8 +14,9 @@ from rest_framework.test import APITestCase
 
 from apps.accounts.models import OperatingState, PolicyVersion, Profile, StaffAccess, User
 from apps.accounts.operating import lock_operating_state
-from apps.catalog.models import CatalogStatus
+from apps.catalog.models import CatalogStatus, ModelImage
 from apps.catalog.services import publish_price, save_package, set_package_status
+from apps.files.models import FileObject
 from apps.notifications.models import Delivery, Event, Notification
 from apps.wallet.ledger import lock_booking_wallet, reconcile_wallet
 from apps.wallet.models import FundAllocation, Hold, LedgerEntry, Wallet
@@ -41,7 +43,7 @@ def cart_quote(customer, item, agreement=None):
         end_date=day,
         lines=[{"model": item.slug, "quantity": 1}],
     )
-    return create_quote(customer, snapshot["revision"], agreement or {"kind": "personal"})
+    return create_quote(customer, snapshot["revision"], agreement or {"kind": "personal"})[0]
 
 
 def phone_quote(staff, customer, item):
@@ -75,6 +77,95 @@ class BookingTests(APITestCase):
             format="json",
             HTTP_IDEMPOTENCY_KEY=key,
         )
+
+    def test_cart_resumes_one_quote_and_confirmation_clears_it_once(self):
+        quote = cart_quote(self.owner, self.item)
+        fields = {"revision": quote.revision, "agreement": {"kind": "personal"}}
+        response = self.client.post(API + "/cart/quote/", fields, format="json")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["quote_id"], str(quote.public_id))
+        self.assertEqual(Quote.objects.count(), 1)
+        self.assertEqual(self.client.get(API + "/quotes/").data["count"], 1)
+        self.assertEqual(
+            self.client.get(API + "/cart/").data["pending_quote"]["quote_id"], str(quote.public_id),
+        )
+        self.assertEqual(self.confirm(quote).data["code"], "insufficient_funds")
+        self.assertEqual(len(self.client.get(API + "/cart/").data["lines"]), 1)
+        fund_wallet(self.owner, self.finance, 1100)
+        result = self.confirm(quote)
+        self.assertEqual(result.status_code, 201, result.data)
+        cart = self.client.get(API + "/cart/").data
+        self.assertEqual(cart["lines"], [])
+        self.assertIsNone(cart["start_date"])
+        self.assertIsNone(cart["end_date"])
+        self.assertIsNone(cart["pending_quote"])
+        booking_id = result.data["booking_id"]
+        copied = self.client.post(
+            f"{API}/bookings/{booking_id}/copy/",
+            {"cart_revision": cart["revision"]}, format="json",
+        )
+        self.assertEqual(copied.status_code, 200, copied.data)
+        self.assertEqual(self.confirm(quote).status_code, 200)
+        self.assertEqual(len(self.client.get(API + "/cart/").data["lines"]), 1)
+
+    def test_explicit_review_replaces_price_without_leaving_multiple_active_quotes(self):
+        old = cart_quote(self.owner, self.item)
+        publish_price(self.editor, self.item.pk, 300, 900)
+        fields = {
+            "revision": old.revision, "agreement": {"kind": "personal"},
+            "renew_quote_id": str(old.public_id),
+        }
+        fresh = self.client.post(API + "/cart/quote/", fields, format="json")
+        self.assertEqual(fresh.status_code, 201, fresh.data)
+        self.assertEqual(fresh.data["rent_minor"], "300")
+        repeat = self.client.post(API + "/cart/quote/", fields, format="json")
+        self.assertEqual(repeat.status_code, 200)
+        self.assertEqual(repeat.data["quote_id"], fresh.data["quote_id"])
+        old_detail = self.client.get(f"{API}/quotes/{old.public_id}/").data
+        self.assertTrue(old_detail["superseded"])
+        self.assertEqual(self.client.get(API + "/quotes/").data["count"], 1)
+        self.assertEqual(self.confirm(old).data["code"], "quote_changed")
+
+    def test_legacy_cart_links_to_its_booking_and_hides_later_duplicate(self):
+        quote = cart_quote(self.owner, self.item)
+        fund_wallet(self.owner, self.finance, 1100)
+        result = self.confirm(quote)
+        cart = quote.cart
+        cart.save(update_fields=["revision", "start_date", "end_date"])
+        cart.lines.create(model=self.item, quantity=1)
+        duplicate = Quote.objects.get(pk=quote.pk)
+        duplicate.pk = None
+        duplicate.public_id = uuid4()
+        duplicate.save(force_insert=True)
+
+        cart_data = self.client.get(API + "/cart/").data
+        self.assertIsNone(cart_data["pending_quote"])
+        self.assertEqual(cart_data["completed_booking_id"], result.data["booking_id"])
+        self.assertEqual(len(cart_data["lines"]), 1)
+        summaries = self.client.get(API + "/quotes/").data
+        self.assertEqual([row["quote_id"] for row in summaries["results"]], [str(quote.public_id)])
+        result = self.confirm(duplicate, key="legacy-duplicate")
+        self.assertEqual(result.data["code"], "quote_changed")
+
+    def test_booking_photos_follow_current_catalog_visibility(self):
+        image = FileObject.objects.create(
+            owner=self.editor, purpose=FileObject.Purpose.CATALOG_IMAGE,
+            state=FileObject.State.READY, storage_key="fixture/photo.webp",
+            source_key="fixture/photo", expires_at=timezone.now(),
+        )
+        ModelImage.objects.create(model=self.item, file=image, position=1, labels={"en": "Camera"})
+        quote = cart_quote(self.owner, self.item)
+        quote_data = self.client.get(f"{API}/quotes/{quote.public_id}/").data
+        photo = quote_data["agreement"]["items"][0]["card_image"]
+        self.assertEqual(photo["url"], f"{API}/catalog/images/{image.public_id}/")
+        fund_wallet(self.owner, self.finance, 1100)
+        booked = self.confirm(quote)
+        self.assertEqual(booked.data["agreement"]["items"][0]["card_image"], photo)
+        self.item.status = CatalogStatus.SUSPENDED
+        self.item.save(update_fields=["status"])
+        detail = self.client.get(f'{API}/bookings/{booked.data["booking_id"]}/').data
+        self.assertIsNone(detail["agreement"]["items"][0]["card_image"])
+        self.assertEqual(detail["agreement"]["items"][0]["model"], self.item.slug)
 
     def test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement(self):
         wallet = fund_wallet(self.owner, self.finance, 150)
@@ -138,9 +229,19 @@ class BookingTests(APITestCase):
         self.assertFalse(CapacityDemand.objects.exists())
         self.client.force_authenticate(self.owner)
         self.assertEqual(self.client.get(API + "/quotes/").data["results"][0]["channel"], "phone")
-        self.assertEqual(self.client.get(f"{API}/quotes/{quote.public_id}/").status_code, 200)
+        quote_url = f"{API}/quotes/{quote.public_id}/"
+        detail = self.client.get(quote_url)
+        self.assertEqual(detail.status_code, 200)
+        self.assertIsNone(detail.data["booking_id"])
         fund_wallet(self.owner, self.finance, 1100)
-        self.assertEqual(self.confirm(quote).status_code, 201)
+        result = self.confirm(quote)
+        self.assertEqual(result.status_code, 201)
+        booking_id = result.data["booking_id"]
+        self.assertEqual(self.client.get(quote_url).data["booking_id"], booking_id)
+        summary = self.client.get(API + "/quotes/").data["results"][0]
+        self.assertEqual(summary["booking_id"], booking_id)
+        booking = self.client.get(API + "/bookings/").data["results"][0]
+        self.assertEqual(booking["timezone"], detail.data["agreement"]["timezone"])
 
     def test_retry_lookup_conflict_and_private_reads(self):
         quote = cart_quote(self.owner, self.item)
@@ -195,6 +296,31 @@ class BookingTests(APITestCase):
         self.assertFalse(OperationIntent.objects.exists())
         self.assertFalse(Booking.objects.exists())
 
+    def test_grace_change_requires_new_quote_and_is_bound_at_confirmation(self):
+        quote = cart_quote(self.owner, self.item)
+        self.assertEqual(quote.agreement["cancellation"]["grace_minutes"], 60)
+        set_booking_gate(self.manager, True, grace_minutes=120)
+        changed = self.confirm(quote)
+        self.assertEqual(changed.status_code, 409, changed.data)
+        self.assertEqual(changed.data["preview"]["cancellation"]["grace_minutes"], 120)
+        self.assertFalse(Booking.objects.exists())
+        set_booking_gate(self.manager, True, grace_minutes=0)
+        disabled = phone_quote(self.operations, self.owner, self.item)
+        self.assertEqual(disabled.agreement["cancellation"]["grace_minutes"], 0)
+        set_booking_gate(self.manager, True, grace_minutes=120)
+        fresh = phone_quote(self.operations, self.owner, self.item)
+        fund_wallet(self.owner, self.finance, 3000)
+        result = self.confirm(fresh)
+        self.assertEqual(result.status_code, 201, result.data)
+        booking = Booking.objects.get()
+        set_booking_gate(self.manager, True, grace_minutes=0)
+        rule = self.client.get(API + f"/bookings/{booking.pk}/").data["agreement"]["cancellation"]
+        self.assertEqual(rule["grace_minutes"], 120)
+        self.assertEqual(
+            datetime.fromisoformat(rule["grace_ends_at"]), booking.created_at + timedelta(hours=2)
+        )
+        self.assertNotIn("grace_ends_at", fresh.agreement["cancellation"])
+
     def test_changed_price_policy_or_expired_quote_requires_review(self):
         quote = cart_quote(self.owner, self.item)
         publish_price(self.editor, self.item.pk, 250, 900)
@@ -232,7 +358,7 @@ class BookingTests(APITestCase):
             lines=[{"package": package.slug, "quantity": 1}],
         )
         agreement = {"kind": "personal"}
-        quote = create_quote(self.owner, snapshot["revision"], agreement)
+        quote, _ = create_quote(self.owner, snapshot["revision"], agreement)
         save_package(
             self.editor,
             {
@@ -243,7 +369,9 @@ class BookingTests(APITestCase):
             pk=package.pk,
         )
         self.assertEqual(self.confirm(quote).data["code"], "quote_changed")
-        current = create_quote(self.owner, snapshot["revision"], agreement)
+        current, _ = create_quote(
+            self.owner, snapshot["revision"], agreement, renew_quote_id=quote.public_id,
+        )
         self.assertEqual(current.agreement["items"][0]["package_version"], 2)
         fund_wallet(self.owner, self.finance, 1100)
         self.assertEqual(self.confirm(current).status_code, 201)
@@ -329,7 +457,7 @@ class BookingTests(APITestCase):
         booked = self.confirm(quote).data["booking_id"]
         with self.assertNumQueries(2):
             self.assertEqual(self.client.get(API + "/bookings/").status_code, 200)
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(2):
             self.assertEqual(self.client.get(f"{API}/bookings/{booked}/").status_code, 200)
         with self.assertNumQueries(2):
             self.assertEqual(self.client.get(API + "/notifications/").status_code, 200)
@@ -373,6 +501,28 @@ class ConfirmationRaceTests(TransactionTestCase):
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = [pool.submit(try_confirm, *attempt) for attempt in attempts]
             return {future.result(timeout=15) for future in results}
+
+    def test_two_simultaneous_quote_requests_reuse_the_same_draft(self):
+        day = next_rental_day()
+        cart, *_ = update_cart(
+            self.first, "", 0, start_date=day, end_date=day, set_dates=True,
+            lines=[{"model": self.item.slug, "quantity": 1}],
+        )
+        barrier = Barrier(2, timeout=8)
+
+        def issue_quote():
+            try:
+                barrier.wait()
+                quote, created = create_quote(self.first, cart["revision"], {"kind": "personal"})
+                return quote.pk, created
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(issue_quote) for _ in range(2)]
+            results = [future.result(timeout=15) for future in futures]
+        self.assertEqual({pk for pk, _ in results}, {Quote.objects.get().pk})
+        self.assertCountEqual([created for _, created in results], [True, False])
 
     def test_last_unit_is_committed_once(self):
         for customer in (self.first, self.second):

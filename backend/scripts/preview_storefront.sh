@@ -70,6 +70,8 @@ elif [[ ${1:-} == --accounts ]]; then
     DJANGO_SETTINGS_MODULE=config.accounts_preview
     ISOLATED_ACCOUNT_CLOSURE=True
     RENTIVA_ACCOUNTS_FINANCE=True
+    BOOKING_CONFIRMATION_EMAIL_ENABLED=True
+    BOOKING_CHANGE_EMAIL_ENABLED=True
   )
   if [[ $assistant_mode == local_fake ]]; then
     assistant=(

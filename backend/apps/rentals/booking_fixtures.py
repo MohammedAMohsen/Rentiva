@@ -20,15 +20,18 @@ def customer_fixture(name):
     return customer
 
 
-def set_booking_gate(manager, enabled, *, policy=None):
+def set_booking_gate(manager, enabled, *, policy=None, grace_minutes=None):
     state = OperatingState.objects.select_related("active_version").filter(pk=1).first()
     if policy is None and state and state.active_version_id:
         policy = state.active_version.policy
     if policy is None:
         policy = PolicyVersion.objects.create(terms={"en": "Test terms", "ar": "شروط الاختبار"})
+    configuration = {"calendar": DEMO_CALENDAR, "currency": DEMO_CURRENCY}
+    if grace_minutes is not None:
+        configuration["cancellation"] = {"grace_minutes": grace_minutes}
     version = OperatingVersion.objects.create(
         created_by=manager,
-        configuration={"calendar": DEMO_CALENDAR, "currency": DEMO_CURRENCY},
+        configuration=configuration,
         commercial_enabled=enabled,
         policy_approved=True,
         policy=policy,
