@@ -85,6 +85,7 @@ function ProfileDetails({ user, profile }: { user: Identity; profile: Profile })
   return <>
     <section className="account-surface">
       <header><h2>{t.info}</h2><p className="muted">{t.profileIntro}</p></header>
+      <p>{locale === 'ar' ? 'رقم الحساب للعروض الهاتفية' : 'Account ID for phone quotes'} · <bdi>{user.id}</bdi></p>
       <div className="account-photo-section"><ProfileAvatar avatar={profile.avatar} /></div>
       <form className="account-form" onSubmit={(event) => details.submit(event, async (data) => {
         const identity = await sessionRequest<Identity>('auth/users/me/', locale, jsonBody('PATCH', fields(data, 'first_name', 'last_name')))

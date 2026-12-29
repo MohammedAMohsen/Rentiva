@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, Landmark, LockKeyhole, Wallet } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Landmark, LockKeyhole, Wallet } from 'lucide-react'
 import { Link, matchPath, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import StaffTransition from './StaffTransition'
 import StaffAccount from './StaffAccount'
@@ -21,6 +21,7 @@ import { usePortalVerification, useStaffCapabilities } from './api'
 import { StaffActionVerification, StaffLocked } from './StaffVerification'
 import './staff.css'
 
+const Operations = lazy(() => import('./Operations'))
 const FinancePage = lazy(() => import('../wallet/FinancePage'))
 const FinanceTopupPage = lazy(() => import('../wallet/FinancePage').then((module) => ({ default: module.FinanceTopupPage })))
 const FinanceDestinationReviewPage = lazy(() => import('../wallet/FinancePage').then((module) => ({ default: module.FinanceDestinationReviewPage })))
@@ -97,8 +98,10 @@ function StaffLogin() {
   const location = useLocation()
   const form = useAccountForm('credentials')
   const returnTo: unknown = location.state?.returnTo
-  const destination = typeof returnTo === 'string' && /^\/staff\/(?:topup-channel|finance(?:\/topups\/[\w-]+|\/refunds(?:\/(?:reviews\/)?[\w-]+)?|\/sources)?)\/?$/.test(returnTo)
-    ? returnTo : '/staff'
+  const query = location.state?.search
+  const search = typeof query === 'string' && /^\?(?:(?:page=\d+|day=\d{4}-\d{2}-\d{2})&?){1,2}$/.test(query) ? query : ''
+  const destination = typeof returnTo === 'string' && /^\/staff\/(?:today|calendar|quotes|bookings(?:\/[a-fA-F0-9-]{36})?|topup-channel|finance(?:\/topups\/[\w-]+|\/refunds(?:\/(?:reviews\/)?[\w-]+)?|\/sources)?)\/?$/.test(returnTo)
+    ? returnTo + search : '/staff'
 
   if (status === 'active') return <Navigate to={destination} replace />
   if (status === 'loading') return <LoadingState />
@@ -143,10 +146,11 @@ export default function StaffPortal() {
   const t = staffCopy[locale]
   const money = moneyCopy[locale]
   const general = copy[locale]
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { status, version } = useSession()
   const online = useConnection()
   const entry = useStaffEntry(version)
+  const [Today] = useState(() => entry?.destination === '/staff/today' && entry.Landing ? entry.Landing : Operations)
   const [Topups] = useState(() => entry?.destination === '/staff/finance' && entry.Landing ? entry.Landing : FinancePage)
   const [Channel] = useState(() => entry?.destination === '/staff/topup-channel' && entry.Landing ? entry.Landing : TopupChannelPage)
   const isLogin = /^\/staff\/login\/?$/i.test(pathname)
@@ -156,6 +160,7 @@ export default function StaffPortal() {
   const unlocked = portal?.state === 'disabled' || (portal?.state === 'ready' && portal.origin === window.location.origin)
   const [unlockedVersion, setUnlockedVersion] = useState<number>()
   if (unlocked && version !== unlockedVersion) setUnlockedVersion(version)
+  const operations = !access.isError && Boolean(access.data?.grants.includes('operations'))
   const hasFinance = !access.isError && Boolean(access.data?.grants.includes('finance'))
   const canConfigure = !access.isError && Boolean(access.data?.grants.includes('settings.manage'))
 
@@ -166,7 +171,7 @@ export default function StaffPortal() {
 
   let body
   if (isLogin) body = <StaffLogin />
-  else if (status === 'guest') body = <Navigate to="/staff/login" state={{ returnTo: pathname }} replace />
+  else if (status === 'guest') body = <Navigate to="/staff/login" state={{ returnTo: pathname, search }} replace />
   else if (status === 'unavailable') body = <StaffNotice message={accountCopy[locale].failed} retry={() => { void restoreSession() }} />
   else if (!online && !access.data) body = <StaffNotice message={money.offline} />
   else if (access.isError) body = <StaffNotice message={general.loadError} retry={() => { void access.refetch() }} />
@@ -178,10 +183,13 @@ export default function StaffPortal() {
   else if (!unlocked) body = <StaffLocked status={portal} expired={unlockedVersion === version} retry={() => { void verification.refetch() }} />
   else body = <Suspense fallback={<LoadingState layout="page" />}>
     <Routes>
-      <Route path="/staff" element={hasFinance ? <Navigate to="/staff/finance" replace /> : canConfigure
+      <Route path="/staff" element={operations ? <Navigate to="/staff/today" replace /> : hasFinance ? <Navigate to="/staff/finance" replace /> : canConfigure
         ? <Navigate to="/staff/topup-channel" replace /> : <section className="staff-notice">
           <PageMeta title={t.portal} noIndex /><h1>{t.portal}</h1><p>{t.noWorkspace}</p>
         </section>} />
+      {['today', 'calendar', 'bookings', 'bookings/:id', 'quotes'].map(path =>
+        <Route key={path} path={'/staff/' + path} element={operations ? (path === 'today' ? <Today /> : <Operations key={pathname} section={path} />)
+          : <StaffNotice title={t.access} message={locale === 'ar' ? 'تحتاج إلى صلاحية العمليات.' : 'Operations access required.'} />} />)}
       <Route path="/staff/finance" element={<FinanceRequired granted={hasFinance} />}>
         <Route index element={<Topups />} />
         <Route path="refunds" element={<FinancePage queue="refunds" />} />
@@ -197,6 +205,7 @@ export default function StaffPortal() {
   </Suspense>
 
   const sections = unlocked ? [
+    ...(operations ? [{ to: '/staff/today', label: locale === 'ar' ? 'العمليات' : 'Operations', icon: CalendarDays }] : []),
     ...(hasFinance ? [{ to: '/staff/finance', label: t.financeNav, icon: Landmark }] : []),
     ...(canConfigure ? [{ to: '/staff/topup-channel', label: t.receivingNav, icon: Wallet }] : []),
   ] : []

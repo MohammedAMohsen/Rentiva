@@ -1,0 +1,55 @@
+.ops { padding-block: clamp(24px,4vw,54px) 80px; overflow-wrap:anywhere; color:var(--ink); }
+.ops :is(h1,h2,p) { margin:0; }
+.ops h1 { font-size:clamp(28px,4vw,42px); letter-spacing:-.03em; }
+.ops h2 { font-size:21px; }
+.ops-head, .ops-tools, .ops-row, .ops-line, .ops-row > div:first-child, .ops-risk, .ops-period span, .ops button, .ops > nav a {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.ops-head, .ops-tools, .ops-row { justify-content:space-between; }
+.ops-head bdi, .ops-card p, .ops-period span { color:var(--rv-muted); font-size:15px; }
+.ops > nav { display:grid; grid-template-columns:repeat(4,1fr); background:var(--surface); padding:6px; border:1px solid var(--rv-line); border-radius:20px; margin-block:22px; }
+.ops > nav a, .ops button { min-height:var(--rv-hit); justify-content:center; border-radius:14px; font-weight:650; font-size:15px; padding:8px 14px; }
+.ops > nav a { text-decoration:none; color:var(--rv-muted); }
+.ops > nav a.active { background:#172e4e; color:white; }
+.ops > nav a.active svg { color:#ff986b; }
+.ops button { border:1px solid var(--rv-line); color:inherit; background:var(--surface); cursor:pointer; }
+.ops button:disabled { opacity:.55; cursor:default; }
+.ops button:hover:enabled, .ops a.ops-row:hover, .ops input:focus-visible { border-color:var(--rv-brand); }
+.ops button[aria-pressed=true], .ops button.ops-submit { color:white; background:#b93812; border-color:transparent; }
+.ops-card, .ops-calendar { background:var(--surface); padding:clamp(16px,2.2vw,28px); border-radius:20px; border:1px solid var(--rv-line); display:grid; gap:16px; min-width:0; }
+.ops-calendar { margin-bottom:18px; }
+.ops-week { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.ops-week button { padding:12px 2px; font-size:14px; }
+.ops a.ops-row { display:flex; margin-block:12px; color:inherit; text-decoration:none; border-inline-start:4px solid light-dark(#6387b7,#80a5d6); }
+.ops a.ops-row:has(.ops-risk) { border-inline-start-color:var(--rv-brand); }
+.ops-row > span:last-child { color:var(--rv-brand); font-weight:650; }
+.ops-risk { color:var(--rv-brand); }
+.ops-period { display:grid; gap:8px; }
+.ops-period time { color:var(--ink); font-weight:600; }
+.ops-period svg { color:var(--rv-brand); }
+.ops-form { display:grid; grid-template-columns:1.1fr 1fr; align-items:start; gap:18px; border:0; margin:0; padding:0; min-inline-size:0; }
+.ops label { display:grid; gap:6px; font-weight:600; }
+.ops label:has([type=checkbox]) { display:flex; align-items:center; min-height:var(--rv-hit); }
+.ops input:not([type=checkbox]) { border:1px solid var(--rv-line); background:var(--rv-bg); color:inherit; font:inherit; min-height:var(--rv-hit); min-width:0; max-width:100%; padding:8px 12px; border-radius:12px; }
+.ops-line { flex-wrap:nowrap; }
+.ops-line input { width:80px; margin-inline-start:auto; }
+.ops button.ops-choice { justify-content:start; text-align:start; flex-wrap:nowrap; }
+.ops-choice svg { flex:none; color:var(--rv-brand); }
+@container staff (max-width:760px) {
+  .ops-form { grid-template-columns:1fr; }
+  .ops > nav { grid-template-columns:repeat(2,1fr); }
+  .ops > nav a { padding:8px 3px; font-size:14px; gap:5px; }
+  .ops-week { grid-template-columns:repeat(3,1fr); }
+  .ops-week button:first-child,.ops-week button:last-child,.ops-week button:nth-child(2),.ops-week button:nth-child(6) { display:none; }
+  .ops-period { width:100%; }
+  .ops-period span { gap:6px; font-size:14px; }
+  .ops-row > div:first-child { width:100%; justify-content:space-between; }
+}
+.ops-head small { display:block; font-size:16px; font-weight:500; color:var(--rv-muted); margin-top:4px; }
+.ops article { overflow-wrap:anywhere; }
+.ops summary { cursor:pointer; font-weight:650; color:var(--rv-brand); }
+.ops-adjust { display:grid; gap:14px; min-inline-size:0; padding:0; margin:0; border:0; }
+.ops-adjust label { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.ops-adjust input[type=number] { width:96px; }
+.ops-adjust input[name=reason] { width:100%; }
+.rv-team .skip-link:not(:focus) { visibility:visible; clip-path:inset(50%); }

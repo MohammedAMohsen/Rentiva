@@ -268,7 +268,9 @@ for (const [lang, width] of [['ar', 1440], ['ar', 360], ['en', 320], ['en', 1280
       mode = 'long-standard'
       await page.reload()
       await page.locator('.booking-refund-deadline-active time').waitFor()
-      await page.clock.fastForward(26 * 86400000)
+      // Each browser clock jump must fit a signed 32-bit millisecond interval.
+      await page.clock.fastForward(13 * 86400000)
+      await page.clock.fastForward(13 * 86400000)
       assert.equal(await page.locator('.booking-refund-deadline-active time').count(), 1)
       await page.clock.fastForward(5 * 86400000)
       await deadlineNotice.getByText(graceEnded).waitFor()

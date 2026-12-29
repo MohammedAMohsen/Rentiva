@@ -6,6 +6,7 @@ import type { Locale } from '../copy'
 import { RequestError } from '../requests'
 import { readPortalStatus } from './verification'
 import type { PortalStatus } from './verification'
+import type { Appointment } from './Operations'
 import type { Page } from '../catalog/api'
 import type { Topup, TopupInstructions } from '../wallet/api'
 
@@ -16,7 +17,7 @@ export type StaffEntry = {
   Landing?: ComponentType
   access: { grants: string[] }
   portal: PortalStatus
-  firstRead?: { path: string; data: Page<Topup> | TopupInstructions }
+  firstRead?: { path: string; data: Page<Appointment> | Page<Topup> | TopupInstructions }
 }
 
 // One render handoff, scoped to the session. Never put financial data in history or storage.
@@ -53,7 +54,16 @@ export async function prepareStaffEntry(locale: Locale, version: number, signal:
   if (!Array.isArray(access?.grants) || !access.grants.length) throw new RequestError(403)
   const entry: StaffEntry = { version, access, portal, Portal, destination: '/staff' }
   checkEntry(entry, signal)
-  if (access.grants.includes('finance')) {
+  if (access.grants.includes('operations')) {
+    const path = 'staff/today/?page=1'
+    const [data, { default: Landing }] = await Promise.all([
+      sessionRequest<Page<Appointment>>(path, locale, { signal }), import('./Operations'),
+    ])
+    if (!Array.isArray(data?.results)) throw new RequestError(502)
+    entry.Landing = Landing
+    entry.firstRead = { path, data }
+    entry.destination = '/staff/today'
+  } else if (access.grants.includes('finance')) {
     const path = 'staff/topups/?page=1'
     const [data, { default: Landing }] = await Promise.all([
       sessionRequest<Page<Topup>>(path, locale, { signal }), import('../wallet/FinancePage'),
