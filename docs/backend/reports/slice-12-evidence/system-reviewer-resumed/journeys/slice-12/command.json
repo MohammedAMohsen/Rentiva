@@ -1,7 +1,0 @@
-[
-  "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
-  "scripts/verify_slice12.py",
-  "--functional-only",
-  "--output",
-  "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-12-evidence/system-reviewer-resumed/journeys/slice-12/runtime.json"
-]

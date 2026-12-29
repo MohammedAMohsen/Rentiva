@@ -1,27 +1,29 @@
 # Backend traceability — completed Stage05
 
+> **2026-12-29:** historical record. Current work follows [docs/plans](../plans/01-backend.md), which replaces the stage 06/07 workflow described here. Evidence logs and reviews named below were removed from the tree and remain in git at commit `e1a7c74`.
+
 Initial audit2026-11-24; current evidence updated2026-11-26. The read-only [idea](/home/mohammed/MyFiles/Rentiva/01-idea/Rentiva-Idea-Prompt.md),
 [decisions](/home/mohammed/MyFiles/Rentiva/01-idea/DECISIONS.md),
 [architecture matrices](/home/mohammed/MyFiles/Rentiva/03-architecture/output/16-traceability.md)
 and approved amendments in [ARCHITECTURE-CHANGES](ARCHITECTURE-CHANGES.md) govern.
 [BUILD-PLAN](BUILD-PLAN.md) retains the detailed accepted policy text. The read
-manifest is [reading.json](reports/slice-14-evidence/part-c2/reading.json).
+manifest is reading.json.
 
-This is the implementation/evidence index; [FINAL](reports/FINAL.md) records
-Stage05 delivery and [review](reviews/slice-14-review-1.md) owns independent
+This is the implementation/evidence index; FINAL records
+Stage05 delivery and review owns independent
 judgment. Historical C1 ran633 tests per Axes mode and1436 assertions. Current
 independent execution passed635 tests per mode,1436 journey assertions and99
 measured targets on342 stable source hashes, plus manual/runserver checks. Test
 names below exist in current source; full modules were executed. Historical
 reports remain historical. C4 final independent document audit/verdict is PASS;
-D code publication and CI passed. [Publication](PUBLICATION.md#slice14) preserves
+D code publication and CI passed. Publication preserves
 actual evidence. Stop before05-ux-ui/06; later-stage obligations remain open.
 
 ## NEED-001 post-delivery follow-up —2026-11-27
 
 Owner-approved catalog-card projection is additive to the completed01–14 scope.
-Current evidence and independent judgment belong to [need-001](reports/need-001.md)
-and [its review](reviews/need-001-review-1.md); the original342-source checkpoint
+Current evidence and independent judgment belong to need-001
+and its review; the original342-source checkpoint
 above remains historical. Tests cover eligible order/null, parent visibility,
 fixed page query count and concurrent suspension; the existing real-image test
 also compares list/gallery and old-URL revocation. Postman30a/30b/33a exercise the
@@ -93,8 +95,8 @@ working browser, live institution or production SLA.
 
 ## Eight governing rules and acceptance cases
 
-All test paths below start at `backend/apps/`. C1's [results](reports/slice-14-evidence/part-c1/attempt-01/results.json)
-and [journey summary](reports/slice-14-evidence/part-c1/journey-summary.json) supply
+All test paths below start at `backend/apps/`. C1's results
+and journey summary supply
 current execution, including default's two inherited Axes skips. Runtime assertions
 and Django test counts are different measures, neither a coverage percentage.
 

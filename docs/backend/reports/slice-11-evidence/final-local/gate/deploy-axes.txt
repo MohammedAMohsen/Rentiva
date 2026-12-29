@@ -1,2 +1,0 @@
-INFO 2026-11-16 09:51:25,613 axes.apps AXES: BEGIN version 8.3.1, blocking by username
-System check identified no issues (1 silenced).

@@ -1,28 +1,14 @@
 # Rentiva
 
-Rental equipment software for one company and headquarters, covering multiple sectors. The backend includes private accounts, staff grants, catalog/inventory, source-backed bookings/wallet/refunds, physical operations, settlements and assigned support with actual-display receipts. See the [stage status](docs/backend/PROGRESS.md) for verified checkpoints.
+Rental equipment software for one company and headquarters, covering multiple sectors. The backend includes private accounts, staff grants, catalog/inventory, source-backed bookings/wallet/refunds, physical operations, settlements and assigned support with actual-display receipts.
 
-Stage05 Backend is complete and published within the approved isolated scope.
-The [final report](docs/backend/reports/FINAL.md) records independent whole-system
-acceptance and successful [code CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697).
-The [handoff](docs/backend/HANDOFF.md) maps apps/APIs and06/07 obligations;
-[traceability](docs/backend/TRACEABILITY.md) links requirements to tests. Use the
-[verification guide](docs/backend/VERIFICATION.md) and
-[connected Postman setup](docs/backend/SLICE-14-LOCAL.md#manual-postman-setup)
-for isolated checks. Deployment readiness belongs to the later launch stage.
+**Current work:** the project is being reworked in three stages: [backend](docs/plans/01-backend.md), then the [assistant](docs/plans/02-assistant.md), then a [new frontend](docs/plans/03-frontend.md). Each plan holds its own status table. This README is interim and will be rewritten in the last stage.
 
-The owner approved the post-delivery NEED-001 catalog-card image follow-up on
-2026-11-27. See the [nullable card image contract](docs/backend/FRONTEND-CONTRACT.md#catalog-card-image--need-001)
-and [current report](docs/backend/reports/need-001.md) for its own review/CI state.
-Historical slice14 counts/source proofs remain the original delivered checkpoint.
-
-The owner approved the architecture and [adaptation plan](ADAPTATION-PLAN.md). [Changes](CHANGES-FROM-STARTER.md), [status](docs/starter/STATUS.md), [original inventory](docs/starter/BASELINE.json) and [verification](docs/starter/ADAPTATION-RESULTS.json) record actual work. The original dependency-audit failure is retained; the authorized security remediation passed a strict audit without exclusions.
-
-**A-01R:** the optional avatar now uses the shared private-file pipeline. Frontend stage 06 supplies the bundled fallback and authenticated blob display. The owner approved the [account review](docs/starter/ACCOUNT-REVIEW.md), [code style](docs/backend/CODE-STYLE.md), [14-slice plan](docs/backend/BUILD-PLAN.md) and initial file/invitation settings on 2026-11-08. See [progress](docs/backend/PROGRESS.md), the [slice report](docs/backend/reports/slice-01.md) and [local/Postman guide](docs/backend/SLICE-01-LOCAL.md). Independent-review subagents and commit/push after each successful 05 slice are authorized across sessions; [publication status](docs/backend/PUBLICATION.md) records actual remote/CI evidence. Starting the next stage05 Backend slice still requires the owner's instruction; the current stage06 autonomy follows its own prompt.
+Nothing is deployed. The code follows the [backend code style](docs/backend/CODE-STYLE.md); clients follow the [API contract](docs/backend/FRONTEND-CONTRACT.md) and [OpenAPI schema](docs/backend/openapi.yaml).
 
 ## Local development
 
-Python, PostgreSQL, Redis and GNU gettext are needed for ordinary development. Tests use isolated PostgreSQL, local-memory cache, eager tasks, in-memory email and temporary files. Local verification uses Python 3.14.4/PostgreSQL 18.6; CI uses Python 3.12/PostgreSQL 16. [Publication evidence](docs/backend/PUBLICATION.md) distinguishes actual GitHub CI results from local checks.
+Python, PostgreSQL, Redis and GNU gettext are needed for ordinary development. Tests use isolated PostgreSQL, local-memory cache, eager tasks, in-memory email and temporary files. Local verification uses Python 3.14.4/PostgreSQL 18.6; CI uses Python 3.12/PostgreSQL 16. Publication evidence distinguishes actual GitHub CI results from local checks.
 
 This workspace already has a fresh `backend/.venv`, private `.env` (0600) and `rentiva_db`. Do not copy another project's secret or recreate this database when resuming. For another clean development environment, create a fresh environment, install [requirements](backend/requirements.txt), copy [.env.example](backend/.env.example) and configure a newly generated secret, database credentials and distinct storage roots. See [configuration](VARIABLES.md).
 
@@ -132,11 +118,8 @@ Keep a valid separate private path in the environment for production-setting che
 
 O-01–O-05 still cover HQ timezone/currency/calendar/limits, evidence types/retention and final closure, later Google/phone verification, reminder/support schedules and providers/budget. Narrow A-01–A-05 approvals do not close those groups wholesale. The durable domain scheduler, commercial gate and actual outage booking behavior A15/A16 belong to stage 05. The stage 05 [build plan](docs/backend/BUILD-PLAN.md) records their dependencies.
 
-[BUILD-APPS.md](BUILD-APPS.md) and [START-NEW-PROJECT.md](START-NEW-PROJECT.md) are labelled inherited references; [SCALING.md](SCALING.md) retains operational explanations. The original preparation authorization excluded Git publication; the later stage 04 Git/GitHub authorization below supersedes that restriction only for this handoff. Provider provisioning and deployment remain unauthorized.
+[SCALING.md](SCALING.md) explains what to add as the service grows.
 
-## GitHub stage 04 archive
-
-The owner authorized local Git initialization and publication of this stage 04 handoff to the private [MohammedAMohsen/Rentiva](https://github.com/MohammedAMohsen/Rentiva) repository on `main`. [REPOSITORY.md](docs/starter/REPOSITORY.md) records the snapshot identifier and verified publication/work state. Stage 05, providers and deployment remain outside this publication task; the owner will start 05 in a new session.
 
 ## Stage 05 slice 01 API
 
@@ -159,7 +142,7 @@ No avatar is required at signup or booking; the slice 05 booking tests cover con
 - `/api/v1/staff/catalog/` requires `catalog.manage` and handles catalog setup, price and package versions, image links and publication states. `/api/v1/staff/units/` requires `operations` and manages asset records and maintenance windows.
 - Upload `catalog_image` through `POST /api/v1/files/` as the catalog editor. After the worker marks it ready, use the signed private preview, then link it by ID to a model image slot. The public route serves the verified WebP only while the image link and model publication are current.
 
-The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and reproducible runtime checks. The [slice report](docs/backend/reports/slice-02.md) covers tests, measurements and review.
+The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and reproducible runtime checks. The slice report covers tests, measurements and review.
 
 ## Stage 05 slice 03 API
 
@@ -177,7 +160,7 @@ The [local guide](docs/backend/SLICE-02-LOCAL.md) covers the Postman flow and re
 - Owners and authorized finance staff download the verified private PNG using Bearer and the current `X-File-Reference` from the contextual detail. The file worker removes raw bytes after verification. Linked-proof retention follows the approved isolated policy.
 - The committed result records an inbox notification and pending email delivery. The channel dispatcher and recovery follow in slice 11.
 
-Follow the [isolated local and Postman guide](docs/backend/SLICE-04-LOCAL.md) and [slice report](docs/backend/reports/slice-04.md).
+Follow the [isolated local and Postman guide](docs/backend/SLICE-04-LOCAL.md) and slice report.
 
 ## Stage 05 slice 05 API
 
@@ -258,7 +241,7 @@ read state is separate from displayed-message receipts. A visible reply commits 
 site notification and optional-email intent atomically; full channel dispatch is 11.
 `ISOLATED_SUPPORT=True` enables approved image limits and public support hours.
 Production support hours/retention remain unconfigured. See the [local guide](docs/backend/SLICE-10-LOCAL.md)
-and [report](docs/backend/reports/slice-10.md).
+and report.
 
 ## Stage 05 slice 11 — delivery recovery and reminders
 
@@ -297,7 +280,7 @@ Only the customer's ordinary explicit cart request applies a selection.
 The simulator is disabled by default and needs explicit synthetic accounting
 configuration on an isolated database. No model/provider/client/key or paid/free
 external trial is configured. See the [local guide](docs/backend/SLICE-12-LOCAL.md),
-[slice report](docs/backend/reports/slice-12.md) and
+slice report and
 [activation handoff](docs/backend/ASSISTANT-ACTIVATION.md). Real integration and
 website evaluation remain after06 completion and before07 final documentation/
 readiness, subject to provider/model/cost approval at that checkpoint.
@@ -316,19 +299,19 @@ with revalidation; it omits prices/live availability and all identity/private
 files. Other API JSON remains no-store. Account language precedes guest header
 and configured fallback. [Frontend contract](docs/backend/FRONTEND-CONTRACT.md)
 records cache exclusions, money/timezone, state actions and06 browser obligations.
-[Local/Postman guide](docs/backend/SLICE-13-LOCAL.md), [report](docs/backend/reports/slice-13.md).
+[Local/Postman guide](docs/backend/SLICE-13-LOCAL.md), report.
 
 ## Stage05 slice14 — complete and published
 
 The owner accepted13 and authorized14 in small checkpoints.14-A/B add the
 connected guest-to-booking-to-return/claim/refund/support Postman journey and
 actual isolated Redis recovery; [local guide](docs/backend/SLICE-14-LOCAL.md) and
-[slice report](docs/backend/reports/slice-14.md).14-C1 passed the full local gate
+slice report.14-C1 passed the full local gate
 and01–14 functional journeys;14-C2 supplies the reference/contract/manual audit.
 C3 measurements passed99 targets; the independent whole-system execution passed
 635 tests per Axes mode,1436 journey assertions and99 targets on342 stable hashes.
 C4 final independent handoff audit/verdict passed; D code publication and
 [CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697) passed.
-[FINAL](docs/backend/reports/FINAL.md) closes Backend within the approved isolated
+FINAL closes Backend within the approved isolated
 scope. Subsequent work follows the current stage06 prototype gate. Real-assistant activation remains after06 and
 before07 final documentation/readiness approval, with separate approval/evaluation.

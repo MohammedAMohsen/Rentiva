@@ -1,8 +1,0 @@
-{
-  "status": "cancelled; not acceptance",
-  "reason": "New closure regression test initially omitted timezone import; Ruff caught it. Benchmark command had already started; owned child was interrupted before any benchmark result, then import corrected.",
-  "query_checks_passed_per_mode": 14,
-  "measurements_accepted": 0,
-  "expected_child_exit_code": -2,
-  "next": "Affected39-test modules in both modes, then fresh stable-source benchmark after import repair and catalog-money contract repair."
-}

@@ -1,2 +1,0 @@
-slice02 0
-slice03 0

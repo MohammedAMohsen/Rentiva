@@ -1,5 +1,0 @@
-# Reference NEED-001 entry at publication preflight
-
-| NEED-001 | بطاقات الرئيسية/البحث/التصنيفات | تأكد غياب الصورة من القائمة السابقة ثم عولج وفق التكليف | GET /api/v1/catalog/ يعيد card_image: null أو {position, labels, url} من أول صورة READY لغرض catalog_image وفق position/pk؛ نفس صورة التفاصيل | دون طلب تفاصيل لكل بطاقة؛ WebP ومسار النشر الحالي، وfallback للغياب وفشل التحميل | معتمد صراحة في تكليف المالك2026-11-27؛ لا حملات أو متغيرات | مكتمل: code0930b0a، مراجعة مستقلةPASS و639 اختبارًا لكل وضعAxes و80 تحققًا لكل خادم و4 قياسات؛ [CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855) ناجح639/1444؛ [التقرير](/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/need-001.md) و[العقد](/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/FRONTEND-CONTRACT.md#catalog-card-image--need-001) | زال عائق API للبطاقات؛ لا يبدأ التصميم أو Frontend تلقائيًا، ويلتزمان بتكليف واعتمادات المالك |
-
-The source reference file is outside the product repository; only this authorized entry is mirrored here. NEED-002/003 remain unapproved.

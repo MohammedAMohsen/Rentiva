@@ -1,5 +1,7 @@
 # Stage 05 build plan
 
+> **2026-12-29:** historical record. Current work follows [docs/plans](../plans/01-backend.md), which replaces the stage 06/07 workflow described here. Evidence logs and reviews named below were removed from the tree and remain in git at commit `e1a7c74`.
+
 Approved by the owner on 2026-11-08, together with [CODE-STYLE.md](CODE-STYLE.md), the 14-slice division and the earlier topup event foundation. Slice 01 is complete and published with independent/local/CI passes. The owner accepted slice 02 and authorized slice 03 on 2026-11-09. There are no time estimates.
 
 ## Owner approval and persistent review authorization
@@ -17,7 +19,7 @@ On 2026-11-08, after slice 01 passed, the owner explicitly instructed “ارف�
 - Deliver the slice report, then stop for the owner's review before starting the next slice. Publication authorization does not authorize automatically starting it. The owner authorized 02 in the following session.
 - Raise material architecture concerns/proposals with a recommendation before dependent implementation. Record pending proposals and the responsible slice in this plan; after owner approval, record the decision in ARCHITECTURE-CHANGES.md and schedule it in its owning slice. No pending architecture proposal emerged from slice 01's completed review.
 
-Publication state and immutable checkpoints are recorded in [PUBLICATION.md](PUBLICATION.md). This authorizes repository publication, not deployment, live providers, commercial opening or unapproved tools/architecture changes.
+Publication state and immutable checkpoints are recorded in PUBLICATION.md. This authorizes repository publication, not deployment, live providers, commercial opening or unapproved tools/architecture changes.
 
 On 2026-11-11 the owner explicitly reconfirmed commit/push of slice 07 and publication of its CI evidence in the current session after automatic approval review required a current-session statement. This reconfirmation covers the reviewed slice and its publication records.
 
@@ -27,13 +29,13 @@ On 2026-11-11 the owner explicitly reconfirmed commit/push of slice 07 and publi
 |---|---|
 | Project | `/home/mohammed/MyFiles/Projects/Django/Rentiva` |
 | Architecture | Approved on 2026-11-07 in the reference [index](/home/mohammed/MyFiles/Rentiva/03-architecture/output/README.md) |
-| Stage 04 | Completed; read [STATUS](../starter/STATUS.md), [FINAL](../starter/FINAL.md), [ACCOUNT-REVIEW](../starter/ACCOUNT-REVIEW.md), [REPOSITORY](../starter/REPOSITORY.md), root adaptation plan and change record |
+| Stage 04 | Completed; read STATUS, FINAL, ACCOUNT-REVIEW, REPOSITORY, root adaptation plan and change record |
 | Entry Git | Clean `main`, `HEAD = origin/main = 66aca8d0332da2dd6417b6407fce5e7f58373350`; ahead/behind `0/0` |
 | Live remote | `git ls-remote origin refs/heads/main` returned the same SHA; GitHub connector could not access this private repository, so verification used the existing Git remote |
 | Tested code | HEAD differs from validated `08752c0` only in stage 04 documentation/evidence |
 | New baseline | Full gate rerun locally: 169 tests, default OK with two original Axes skips; Axes mode all 169 OK; all nine commands exit 0 |
 | Environment | Python 3.14.4 / PostgreSQL 18.6; isolated `test_rentiva_db`. This preparation did not run remote CI |
-| Evidence | [BASELINE](BASELINE.md), [commands/results](BASELINE-RESULTS.json), raw text outputs in `baseline/` |
+| Evidence | BASELINE, commands/results, raw text outputs in `baseline/` |
 | Current authorization | Slice 01 implementation/checks and publication; continuing independent subagent review and automatic successful-slice commit/push throughout 05. Deployment, providers and commercial opening remain separate. |
 
 Sources remain read-only under `/home/mohammed/MyFiles/Rentiva`. Priority: idea and accepted owner decisions, approved architecture, adapted base, then the [Backend protocol](/home/mohammed/MyFiles/Rentiva/05-backend/BACKEND-PROMPT.md). A-01R and the accepted account review supersede only the documented parts of the earlier account decision. A design conflict is raised before dependent implementation.
@@ -63,7 +65,7 @@ Core apps remain `accounts`, `catalog`, `rentals`, `wallet`, `files`, `support`,
 Every slice must satisfy all of these in addition to its own tests:
 
 1. Start with anonymous/two-customer/unauthorized-staff isolation tests for every new route, count, detail, file and internal service. Filter before aggregation. Use the approved matrix, including grant revocation and role separation.
-2. Pass the full inherited gate in [BASELINE.md](BASELINE.md), retain at least 169 tests plus additions, and preserve all base security outcomes. New checks also enter CI. Existing warnings/skips are identified separately; no new suppression or test skip hides a failure.
+2. Pass the full inherited gate in BASELINE.md, retain at least 169 tests plus additions, and preserve all base security outcomes. New checks also enter CI. Existing warnings/skips are identified separately; no new suppression or test skip hides a failure.
 3. Test invalid inputs and field ownership, state transitions, rollback, retries and every applicable concurrency case. Use `TransactionTestCase`, independent PostgreSQL connections and barriers for races; inspect committed results from another connection.
 4. Register apps/routes/admin correctly, inspect new migrations, preserve accounts 0001–0007, and test constraints with the least-privilege environment where relevant. Run migrations only against authorized isolated development/test databases.
 5. Update OpenAPI, root usage/config docs and the two `postman/` files required by Backend §10. Include success, refusal and repeated-request examples with placeholders, plus exact local server/worker commands. Browser-session examples use the cookie jar and current CSRF header. Only the short, explained access-token capture script is pre-permitted.
@@ -91,7 +93,7 @@ All slices read `01-idea/`, the accepted account review, this plan, code style, 
 
 #### Approved A-01R API and lifecycle
 
-Approved on 2026-11-08 and implemented in slice 01; [independent review passed](reviews/slice-01-review-3.md):
+Approved on 2026-11-08 and implemented in slice 01; independent review passed:
 
 | Step | Contract |
 |---|---|
@@ -182,7 +184,7 @@ The [owner-approved pickup-code and isolated inspection-evidence policies](ARCHI
 - Dependencies: 07 and durable notifications. Rules §8.2/3/4/5/7, IDEA-01/06 and Q-03. Finish: isolation; hour/24-hour late boundaries, emergency-closure interval union and partial returns; third business day's **end of local date**, including after hours; material change restarts the full window. A14 covers S1/S2/D1/D2, 100/30/70 with 30 held and independent 40, spent released funds, reduced claim, stale decision versus new revision, and repeated current decision. No recapture of released funds, negative balance or timer settlement. Postman: publish/inspect/dispute/revise/reject old decision/resolve.
 - Read: `07`, `09`, `10`, `11`, ADR-002/003/004/005/007. New tools: none; explain version/deadline semantics in report 07. Implementer + independent reviewer for settlement/source/deadline correctness.
 
-**Slice 08 execution.** Owner accepted 07 and authorized 08 on 2026-11-12. Start at [slice-08-start.json](slice-08-start.json). Build models/calculation, then atomic services/APIs. One fresh independent reviewer runs the complete protocol with emphasis on sources, deadlines and competing revisions. Each case covers one returned allocation, keeping partial returns financially separate. Acceptance: A14, real PostgreSQL races, Postman/worker exercise, bounded reads, full gate and independent pass. No new dependency or live integration.
+**Slice 08 execution.** Owner accepted 07 and authorized 08 on 2026-11-12. Start at slice-08-start.json. Build models/calculation, then atomic services/APIs. One fresh independent reviewer runs the complete protocol with emphasis on sources, deadlines and competing revisions. Each case covers one returned allocation, keeping partial returns financially separate. Acceptance: A14, real PostgreSQL races, Postman/worker exercise, bounded reads, full gate and independent pass. No new dependency or live integration.
 
 ### 09 — External refunds, reconciliation and account closure
 
@@ -281,7 +283,7 @@ live-provider decision.
 
 The owner explicitly started 10 in the new session on2026-11-13. The historical
 handoff below is superseded only as to its stop/start boundary; all four local
-documentation edits are preserved in [the starting diff](reports/slice-10-evidence/starting-handoff.diff).
+documentation edits are preserved in the starting diff.
 Policy approval is complete; do not ask for the same approvals again. Material
 new changes still need the owner's decision before dependent code. The owner
 explicitly requested documentation/handoff only and a stop before implementation.
@@ -460,7 +462,7 @@ protocol, complete gate and independent review after authorized implementation.
 - Route: `/assistant/suggestions/`; retain regular catalog/cart routes. Start with a deterministic local fake; document fake versus tested/live integration separately.
 - Integration deliverable in12: a replaceable local adapter contract plus activation requirements in its local/API handoff; carry the [post-frontend activation checkpoint](#real-assistant-activation-checkpoint-after-stage-06) to stages06/07. This schedules preparation, not live integration during12.
 - Dependencies: 02–03/11 and the approved local-only S12-D1–D5 below. Rules §8.5/6/8, A10. Finish: isolation and no financial/support/evidence tool access, untrusted catalog/simulated-provider text handling, invented/private product IDs and prices, missing compatibility data, mixed ar/en photography/construction fixtures, essential component loss, stale capacity, simulated timeout/quota/cost failure and independent normal booking. Measure actual direct-search quality and distinguish controlled local outcomes from untested model understanding. Postman: suggest/review/apply, reject bad fake output and simulated outage.
-- Read: `06`, `12`, `14`, ADR-008 and the approved [local tool card](reports/slice-11.md#بطاقة-الشريحة-12-المحلية-المعتمدة-بعد-إغلاق-11). No package, provider, model or tariff is selected. Future SDK/LLM/evaluation tooling or optional `pg_trgm` requires an exact-version/license/dependency/cost/failure card and separate approval. Implementer + independent reviewer for tool permissions, output validity and accurately scoped evaluation evidence.
+- Read: `06`, `12`, `14`, ADR-008 and the approved local tool card. No package, provider, model or tariff is selected. Future SDK/LLM/evaluation tooling or optional `pg_trgm` requires an exact-version/license/dependency/cost/failure card and separate approval. Implementer + independent reviewer for tool permissions, output validity and accurately scoped evaluation evidence.
 
 ### Slice 12 decisions approved on 2026-11-16 — local only
 
@@ -643,7 +645,7 @@ limits, not measured external performance or production SLAs.
 
 The [approval record](ARCHITECTURE-CHANGES.md#2026-11-16--local-only-slice-12-decisions-approved-and-handoff-prepared),
 [new-session handoff](PROGRESS.md#slice-12-handoff) and
-[local tool card](reports/slice-11.md#بطاقة-الشريحة-12-المحلية-المعتمدة-بعد-إغلاق-11)
+local tool card
 carry this amended scope. The earlier named model/pricing/external-trial research
 is not an approved selection; refresh primary sources only at the owning future
 provider decision. Preserve all five local documentation updates in the first
@@ -722,7 +724,7 @@ independent/periodic review and stop-before-implementation boundaries remain.
 ### Slice 13 execution — 2026-11-22
 
 The owner accepted12 and explicitly started13 with the §11 light restart. Start:
-[slice-13-start.json](slice-13-start.json), clean local/live main `4c16f0d`,
+slice-13-start.json, clean local/live main `4c16f0d`,
 closing CI44914661574 success. The completed post12 review is not repeated at entry.
 
 1. Add owner-only dashboard and current staff capabilities; keep actions derived
@@ -774,7 +776,7 @@ allowlists and domain gates. No new owner policy prerequisite is identified.
 The owner accepted13 and authorized14 with the §11 light restart, explicitly
 requiring small completed checkpoints and a stop until they request continuation.
 Entry: clean `main` at `6ca28fcd67caef4b67f2254e50e16e62c7c9f710`; live main
-matched and closing CI45230534079 succeeded. [Start](slice-14-start.json).
+matched and closing CI45230534079 succeeded. Start.
 
 | Part | Reviewable outcome and acceptance | Stop |
 |---|---|---|
@@ -797,7 +799,7 @@ The31514-A fingerprints matched at entry. Connected final proof passed112 reques
 Same-booking Redis outage/recovery, physical operations, S1/D1/S2/D2 human review,
 unknown/matched refund and support reconnect are included. No domain code/policy
 changed and no independent14 verdict/publication is claimed. Stop before14-C;
-resume from [checkpoint](reports/slice-14-evidence/part-b/checkpoint.json).
+resume from checkpoint.
 
 14-C is further bounded at the owner's continuing request to avoid usage-limit
 interruptions. The owner authorized continuation on2026-11-24;338 saved14-B hashes
@@ -840,7 +842,7 @@ its fresh bulk fixture; no app/index/cache/JIT/throttle/target change. No third
 blind retry: Backend §8.1 requires a stop while the full cause is unresolved.
 All failures and the first misconfigured photo-flag diagnostic are preserved.
 08–13 and the new supplemental avatar/settlement runner remain unexecuted.
-[Checkpoint](reports/slice-14-evidence/part-c3/checkpoint.json):342 source hashes,
+Checkpoint:342 source hashes,
 all disposable DB/scratch paths removed, CLI guards/Ruff pass. Next bounded unit:
 profile actual authenticated Gunicorn request/query/serialization/queue cost,
 resolve07, then finish C3 measurements. Do not count partial evidence as C3 PASS.
@@ -894,19 +896,19 @@ At a new session or context compaction, use Backend §11's light restart: progre
 | Slice | Start reference | Status |
 |---|---|---|
 | 01 | `66aca8d0332da2dd6417b6407fce5e7f58373350`; runtime clean, preparation docs preserved in `slice-01-start.json` | Complete/published 2026-11-08; local/independent/CI pass; code `2b9dc6d`, publication evidence in PUBLICATION.md; stop before 02 |
-| 02 | [`593152f96546075f99cc549b04f7d8971e1abf6b`](slice-02-start.json); clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
-| 03 | [`4af3e778ea091dd8339807121e8113ab754807f3`](slice-03-start.json); clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see [publication](PUBLICATION.md#slice-03). |
-| 04 | [`89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`](slice-04-start.json); local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. [Publication](PUBLICATION.md#slice-04). |
-| 05 | [`38e721ba7db1bf5188171fbdedeb07b9d085565a`](slice-05-start.json); clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. [Publication](PUBLICATION.md#slice-05). |
-| 06 | [`14b75bc5631bda23f734c58d2b7fb7ee58fab617`](slice-06-start.json); clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See [publication](PUBLICATION.md#slice-06). |
-| 07 | [`489e7fd2945a72451e9bf5dd83415ca1134faed5`](slice-07-start.json); clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-07). |
-| 08 | [`0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`](slice-08-start.json); clean local and live remote main | Complete and published 2026-11-12 at `b6b19d4`, accepted by the owner on 2026-11-13. Full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. GitHub CI passed. See [publication](PUBLICATION.md#slice-08). |
-| 09 | [`9a7f788`](slice-09-start.json); live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
-| 10 | [`559bb86`](slice-10-start.json); live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
-| 11 | [`539bb00`](slice-11-start.json); live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. [Publication](PUBLICATION.md#slice-11-current-session). The subsequent local-only12 start/resumption is recorded below. |
-| 12 | [slice-12-start.json](slice-12-start.json); main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Published code `c4cfb7b`; CI44913563470 passed605/mode,903 journeys and local evaluation. Documentation-only closing ref/CI checked at delivery; stop before13 for owner review. External provider untested. |
-| 13 | [slice-13-start.json](slice-13-start.json); clean local/live main `4c16f0d`, successful closing CI | Published2026-11-23 at `cde2a06`; slice and full-system reviews PASS. Three633-test/mode gates;1006 journeys;119/119/152 sequential runtime checks and8 targets each. Code CI45227945884 passed; closing metadata CI/live ref verified at delivery; stop before14. |
-| 14 | [slice-14-start.json](slice-14-start.json); clean local/live main `6ca28fc`, closing CI45230534079 success |14-A/B and14-C1 locally verified through2026-11-24: gate633/mode, all01–14 journeys1436 checks, oracle10/local evaluation7/7,339 stable sources. 14-C2 reference/contracts/manual handoff complete; manual112/367.14-C3 measured99 targets;07 repaired without changing400ms target. Independent execution:gate10/10/635 per Axes mode,1436 journeys,99 targets,manual112/374,runserver112/433,342 stable sources. Owner pause resumed2026-11-26; final C4/whole01–14 independent verdict PASS, both findings closed. D authorized2026-11-26 and complete: code0373c17 published to private main; CI45878651697 passed635/mode and1436 journeys. FINAL/handoff delivered; closing metadata CI/live ref checked at delivery. STOPbefore05-ux-ui/06. |
+| 02 | `593152f96546075f99cc549b04f7d8971e1abf6b`; clean local and live remote main | Complete/published 2026-11-09; local, independent and GitHub CI passed. Code `c346761`; see publication evidence. |
+| 03 | `4af3e778ea091dd8339807121e8113ab754807f3`; clean local and live remote main | Complete, published and accepted by the owner on 2026-11-09. Local, independent, periodic and CI checks passed. Code `6efd84d`; see publication. |
+| 04 | `89f400f7d1eb2e8e60d4b4d53e24287c6a21cbb5`; local and live remote main match; five approved handoff edits present | Complete, published and accepted by the owner on 2026-11-10. Local, independent and CI checks passed. Code `dc4bd28`. Publication. |
+| 05 | `38e721ba7db1bf5188171fbdedeb07b9d085565a`; clean local and live remote main | Complete and published 2026-11-10 at `a5aef78`. Local, independent and GitHub CI checks passed. Publication. |
+| 06 | `14b75bc5631bda23f734c58d2b7fb7ee58fab617`; clean local and live remote main | Complete, published at `72b6199`, and accepted by the owner on 2026-11-10. Local, independent, periodic and GitHub CI passed. See publication. |
+| 07 | `489e7fd2945a72451e9bf5dd83415ca1134faed5`; clean local and live remote main, passing closing CI | Complete and published 2026-11-11 at `2fd5477`. Local and independent gates passed with 351 tests per mode; runtime passed 64 checks and performance targets. GitHub CI passed. See publication. |
+| 08 | `0c7f4b71bd7e40659b10e14f435bc0656a31c4d7`; clean local and live remote main | Complete and published 2026-11-12 at `b6b19d4`, accepted by the owner on 2026-11-13. Full local gate and independent review passed with 376 tests per mode. Local/independent runtime passed 65 checks and all performance targets. GitHub CI passed. See publication. |
+| 09 | `9a7f788`; live main/CI verified, four approved handoff diffs preserved | Complete, published and accepted by the owner on 2026-11-13. Local/independent/periodic acceptance: 421 tests per mode, 153 runtime checks and 12 performance measurements. Code `7447af5`; closing `559bb86` matched live main and passed CI 43406399007. Evidence in PUBLICATION.md. |
+| 10 | `559bb86`; live main/CI verified, four approved handoff diffs preserved | Complete/published 2026-11-14 at `2a8e756`, closing metadata `539bb00`; accepted by the owner on 2026-11-14. Local/independent/CI gates passed with 460 tests per mode; both reviews passed, all twelve findings closed. CI passed all ten journeys (693 checks). 11 policies subsequently approved; its handoff is prepared, implementation remains stopped. |
+| 11 | `539bb00`; live main and closing CI verified 2026-11-16; four approved handoff diffs preserved | Complete/published and accepted by the owner on 2026-11-16. Independent review passed, all 15 findings closed; both gates519 tests/mode, local runtime118/12, independent138/12. Code `ffd0d3a`; closing `9b655fa` and CI43891984632 passed. Publication. The subsequent local-only12 start/resumption is recorded below. |
+| 12 | slice-12-start.json; main `9b655fa`, live ref and CI verified; five saved handoff edits preserved | Resumed by owner 2026-11-21. Implementation, all three gates605/mode,903 journey checks and both measured runtimes360/5 passed. Final independent slice4 and periodic01–12 reviews PASS; four errors/two quality findings closed. Published code `c4cfb7b`; CI44913563470 passed605/mode,903 journeys and local evaluation. Documentation-only closing ref/CI checked at delivery; stop before13 for owner review. External provider untested. |
+| 13 | slice-13-start.json; clean local/live main `4c16f0d`, successful closing CI | Published2026-11-23 at `cde2a06`; slice and full-system reviews PASS. Three633-test/mode gates;1006 journeys;119/119/152 sequential runtime checks and8 targets each. Code CI45227945884 passed; closing metadata CI/live ref verified at delivery; stop before14. |
+| 14 | slice-14-start.json; clean local/live main `6ca28fc`, closing CI45230534079 success |14-A/B and14-C1 locally verified through2026-11-24: gate633/mode, all01–14 journeys1436 checks, oracle10/local evaluation7/7,339 stable sources. 14-C2 reference/contracts/manual handoff complete; manual112/367.14-C3 measured99 targets;07 repaired without changing400ms target. Independent execution:gate10/10/635 per Axes mode,1436 journeys,99 targets,manual112/374,runserver112/433,342 stable sources. Owner pause resumed2026-11-26; final C4/whole01–14 independent verdict PASS, both findings closed. D authorized2026-11-26 and complete: code0373c17 published to private main; CI45878651697 passed635/mode and1436 journeys. FINAL/handoff delivered; closing metadata CI/live ref checked at delivery. STOPbefore05-ux-ui/06. |
 
 ## Performance targets and method
 
@@ -970,7 +972,7 @@ No new Python dependency is proposed or installed during preparation. These card
 - License: PostgreSQL license, Django BSD-3-Clause; no new package or extension in 01. The `btree_gist` card/migration comes before 03.
 - Small lesson: if revocation wins the write lock first, the next protected action reads the revoked grant and refuses. If the action already holds its shared lock, revocation waits for that bounded transaction. A later request must reread the grant; holding an old access token cannot restore it.
 
-**Historical handoff checkpoint (before the subsequent 09 start instruction).** The owner accepted 08 and approved the full isolated S09-D1/D2/D3 policies on 2026-11-13. Closing main `9a7f788` and its GitHub CI were verified before the local documentation handoff. Those four local updates are preserved in the 09 starting evidence and included in its successful publication. See the [handoff](PROGRESS.md#slice-09-handoff), [approval](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved), [08 report](reports/slice-08.md) and [publication](PUBLICATION.md#slice-08).
+**Historical handoff checkpoint (before the subsequent 09 start instruction).** The owner accepted 08 and approved the full isolated S09-D1/D2/D3 policies on 2026-11-13. Closing main `9a7f788` and its GitHub CI were verified before the local documentation handoff. Those four local updates are preserved in the 09 starting evidence and included in its successful publication. See the [handoff](PROGRESS.md#slice-09-handoff), [approval](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved), 08 report and publication.
 
 
 ### Slice 09 execution on 2026-11-13
@@ -987,7 +989,7 @@ report. New providers and production retention remain outside this scope.
 
 ### Slice 12 execution — 2026-11-17
 
-Start: [snapshot](slice-12-start.json), preserving the five authorized handoff edits. Acceptance proceeds through bounded read tools/output validation, atomic local accounting/privacy, frozen evaluation and real isolated HTTP/worker/Postman/performance checks, then the full ten-command gate, independent §6.4 review and distinct periodic full-system review. No provider connection, new dependency or deployment.
+Start: snapshot, preserving the five authorized handoff edits. Acceptance proceeds through bounded read tools/output validation, atomic local accounting/privacy, frozen evaluation and real isolated HTTP/worker/Postman/performance checks, then the full ten-command gate, independent §6.4 review and distinct periodic full-system review. No provider connection, new dependency or deployment.
 
 The main implementer owns adapter/tools/API/integration/docs. `/root/s12_accounting` owns isolated accounting, identities, retention and their PostgreSQL tests. `/root/s12_evaluation` owns the frozen synthetic fixtures, independent expected outcomes and search/local evaluation harness; expectations never enter the fake. Separate reviewers will inspect the finished slice and full system without reviewing code they authored. This split isolates two substantial independent concerns without concurrent edits to the same files. Risks: quota/cleanup races, stale catalog validation, unknown usage reservations and misleading fake-evaluation claims. A failure blocks closure until resolved. The existing after06/before07 real-activation checkpoint remains open.
 
@@ -1078,7 +1080,7 @@ explicit continuation. Independent gate10/10/635 per Axes mode,99 measured targe
 1436 journeys and manual112/374/runserver112/433 passed with342 stable sources.
 Reviewer confirms final C4 verdict/report has not yet been issued; final evidence/
 source/schema/cleanup summary remains. Preserve all results and failures. Resume
-from [pause](reports/slice-14-evidence/part-c4/pause.json), compare342 saved hashes
+from pause, compare342 saved hashes
 and reviewer pause state, finish only the pending C4 audit/report. Do not replay
 accepted checks solely for resumption. D/FINAL/commit/push/publication/UX/06 remain
 unstarted and outside this continuation scope.
@@ -1103,8 +1105,8 @@ and issued PASS for Backend01–14 within approved isolated scope. R14-01/error
 and R14-02/quality are closed; no critical/error/quality finding remains. Saved
 342 source hashes match the actual gate10/10/635 per mode,1436 journeys and99
 measurements, manual112/374/runserver112/433. Resumption did not replay accepted
-heavy checks. See [review](reviews/slice-14-review-1.md) and the current
-[checkpoint](reports/slice-14-evidence/part-c4/checkpoint.json). OnlyD remains,
+heavy checks. See review and the current
+checkpoint. OnlyD remains,
 explicitly unstarted: no FINAL/commit/push/CI publication/design/06/provider/launch.
 Await owner continuation; next session resumes lightly and verifies actual drift,
 not a fresh rebuild or rerun solely because the session changed.
@@ -1115,7 +1117,7 @@ not a fresh rebuild or rerun solely because the session changed.
 The owner subsequently authorized the last part14-D. All342 accepted sources
 match publication code0373c17. Ordinary push preserved existing private main and
 Git identity. CI45878651697 passed every step,635 tests/mode,1436 journey checks,
-oracle10/local evaluation/strict audit/schema. The full [FINAL](reports/FINAL.md)
+oracle10/local evaluation/strict audit/schema. The full FINAL
 and [handoff](HANDOFF.md) deliver all required scope, tools, deviations, baseline
 169→635 and future06/07 obligations. Independent final-report check found no
 material issue. Closing metadata changes documentation/evidence only; its own

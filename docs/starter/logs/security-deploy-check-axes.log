@@ -1,9 +1,0 @@
-INFO 2026-11-07 09:51:14,036 axes.apps AXES: BEGIN version 8.3.1, blocking by username
-System check identified some issues:
-
-WARNINGS:
-?: (drf_spectacular.W001) /home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/views.py: Warning [CustomUserViewSet]: OpenAPI3 can only have one "bearerFormat". JWT Settings specify ('JWT', 'Bearer'). Using the first one.
-?: (drf_spectacular.W001) /home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/views.py: Warning [GoogleAuthAPIView]: OpenAPI3 can only have one "bearerFormat". JWT Settings specify ('JWT', 'Bearer'). Using the first one.
-?: (drf_spectacular.W001) /home/mohammed/MyFiles/Projects/Django/Rentiva/backend/apps/accounts/views.py: Warning [ProfileViewSet]: OpenAPI3 can only have one "bearerFormat". JWT Settings specify ('JWT', 'Bearer'). Using the first one.
-
-System check identified 3 issues (1 silenced).

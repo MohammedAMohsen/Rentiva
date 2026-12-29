@@ -1,4 +1,0 @@
-[13/Nov/2026 09:18:08] "GET /api/ready/ HTTP/1.1" 200 19
-[13/Nov/2026 09:18:08] "GET /api/v1/operating-status/ HTTP/1.1" 200 72
-[13/Nov/2026 09:18:09] "GET /api/v1/catalog/ HTTP/1.1" 200 52
-[13/Nov/2026 09:18:09] "GET /api/v1/refunds/ HTTP/1.1" 401 89

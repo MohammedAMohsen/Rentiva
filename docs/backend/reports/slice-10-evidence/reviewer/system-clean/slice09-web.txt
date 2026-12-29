@@ -1,8 +1,0 @@
-[2026-11-13 21:08:28 +0200] [512985] [INFO] Starting gunicorn 26.2.0
-[2026-11-13 21:08:28 +0200] [512985] [INFO] Listening at: http://127.0.0.1:43383 (512985)
-[2026-11-13 21:08:28 +0200] [512985] [INFO] Using worker: sync
-[2026-11-13 21:08:28 +0200] [513015] [INFO] Booting worker with pid: 513015
-[2026-11-13 21:08:28 +0200] [513016] [INFO] Booting worker with pid: 513016
-[2026-11-13 21:08:28 +0200] [513017] [INFO] Booting worker with pid: 513017
-[2026-11-13 21:08:29 +0200] [512985] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
-[2026-11-13 21:08:49 +0200] [512985] [INFO] Handling signal: term

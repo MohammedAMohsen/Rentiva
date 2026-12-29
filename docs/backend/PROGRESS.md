@@ -1,5 +1,7 @@
 # Stage 05 progress
 
+> **2026-12-29:** historical record. Current work follows [docs/plans](../plans/01-backend.md), which replaces the stage 06/07 workflow described here. Evidence logs and reviews named below were removed from the tree and remain in git at commit `e1a7c74`.
+
 Updated 2026-11-27.
 
 ## Current checkpoint — NEED-001 delivered, 2026-11-27
@@ -18,12 +20,12 @@ authority and added returned-URL download checks. Fresh independent reviewer
 /root/need001_independent_review issued PASS: own gate10/10/639 per Axes mode,
 Gunicorn80 checks/4 targets and runserver80 checks,342 unchanged source hashes,
 strict audit/schema and cleanup verified. RNEED-01 documentation finding closed;
-no critical/error/quality remains. [Review](reviews/need-001-review-1.md).
+no critical/error/quality remains. Review.
 Code0930b0ae3953d686c7e211e86e4dd561d5db9029 was pushed normally to private main.
 Initial SSH DNS failure resolved on ordinary retry; Git identity/config unchanged.
 All342 committed sources match accepted gates/review. [Code CI46049275855](https://github.com/MohammedAMohsen/Rentiva/actions/runs/46049275855)
 passed every step:639 tests/mode,1444 journey checks across01–14,oracle10,local
-evaluation and strict audit/schema. [Actual summary](reports/need-001-evidence/github-code-ci-summary.json).
+evaluation and strict audit/schema. Actual summary.
 The following documentation-only closing commit records successful code CI; its
 own CI/live main/clean worktree are checked at delivery. Current Git/Actions
 own that closing SHA/result. NEED-001 is implemented, reviewed and delivered;
@@ -39,9 +41,9 @@ reviewed source/config/contract hashes match worktree/index/committed tree.
 [Code CI45878651697](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45878651697)
 passed every step:635 tests per Axes mode,1436 journey checks across01–14,
 oracle10, local evaluation and strict audit/schema. Actual results/logs are in
-[part-d](reports/slice-14-evidence/part-d/github-code-ci-summary.json).
+part-d.
 
-[FINAL](reports/FINAL.md) records169→635 tests/mode, independent whole-system
+FINAL records169→635 tests/mode, independent whole-system
 PASS,99 local measured targets, all handoff contracts and later-stage obligations.
 Independent review also checked the final report; no material finding remains.
 The following documentation-only closing commit records the successful code CI;
@@ -61,8 +63,8 @@ hashes and baseline13 HEAD6ca28fc still match. The original fresh-context review
 completed the remaining document/evidence audit and issued **PASS for C4 and the
 whole Backend01–14 within the approved isolated scope**. Both findings are closed:
 R14-01 catalog money output types, R14-02 the05-ux-ui/06 handoff prerequisite.
-No critical/error/quality finding remains. [Independent report](reviews/slice-14-review-1.md),
-[verdict](reviews/slice-14-review-1-evidence/verdict.json).
+No critical/error/quality finding remains. Independent report,
+verdict.
 
 Independent execution: gate10/10,635 tests per Axes mode (two inherited default
 Axes skips/zero enabled), strict schema/audit PASS;1436 journey assertions,
@@ -72,7 +74,7 @@ only; no accepted heavy checks were replayed. Failed implementer audit attempts
 remain failed; independent strict audit passed using documented command-local
 positive PyPI DNS caching, unchanged TLS/pins/resolution/check scope.
 
-[Closure checkpoint](reports/slice-14-evidence/part-c4/checkpoint.json) seals source,
+Closure checkpoint seals source,
 report and current documents. Historical pause/failures remain preserved below.
 Only **14-D** remains: final slice/FINAL reports, scoped publication, CI and final
 live-ref/worktree delivery. **STOP until the owner explicitly resumes D.** No
@@ -98,10 +100,10 @@ passed. The reviewer was finishing final source/schema/cleanup/document audit an
 its report; **do not assume final C4 verdict/closure until its saved pause state
 and report are read**. Reviewer has been asked to save/close all owned processes.
 
-[Pause checkpoint](reports/slice-14-evidence/part-c4/pause.json),
-[source hashes](reports/slice-14-evidence/part-c4/pause-source-sha256.json),
-[review report](reviews/slice-14-review-1.md),
-[reviewer pause](reviews/slice-14-review-1-checkpoint.md). Reviewer confirms all
+Pause checkpoint,
+source hashes,
+review report,
+reviewer pause. Reviewer confirms all
 owned jobs/services have ended. Read-only PG and/tmp checks found zero remaining
 verification databases/scratch directories; see pause-cleanup.json.
 Preserve all work/failures and the
@@ -177,7 +179,7 @@ all previous14 work and failures. **C3 has NOT passed.** A guarded reusable
 `backend/scripts/benchmark_backend.py` ran14 focused query tests per Axes mode
 (no skips; repeated in both attempts), then measured01–06: all36 route/concurrency
 p95 targets passed. Raw p50/p95, actual domain-specific fixtures, versions and
-commands are in [measurement summary](reports/slice-14-evidence/part-c3/measurement-summary.json).
+commands are in measurement summary.
 These are local Gunicorn timings (functional requests use Nginx), with real PG,
 20 warmups/100 samples/C1-C5, unchanged throttles and lock waits included. They do
 not establish the full final fixture on every earlier slice or production SLAs.
@@ -207,8 +209,8 @@ were removed; read-only catalog check confirms it. No exposed JWT/HTTP500 found;
 Lock sampling observed no waits in its recorded windows; it can miss short waits
 and is not an exact per-request breakdown. All HTTP times include waits.
 
-[Checkpoint](reports/slice-14-evidence/part-c3/checkpoint.json),
-[diagnosis](reports/slice-14-evidence/part-c3/operations-diagnosis.json),
+Checkpoint,
+diagnosis,
 [verification guide](VERIFICATION.md). **STOP until owner continuation.** Next:
 light restart, compare342 hashes; instrument actual authenticated07 Gunicorn
 query/serialization/worker-queue cost and resolve the400ms miss with evidence,
@@ -257,7 +259,7 @@ acceptance. Full Ruff and scoped whitespace checks pass. Existing339 hashes are 
 C1's633-test/mode gate and1436 journeys remain their actual prior evidence, not a
 new run or independent review. C2 audited links/test names/schema/empty committed
 Postman secrets and live PostgreSQL cleanup; evidence is under
-[part-c2](reports/slice-14-evidence/part-c2/checkpoint.json).
+part-c2.
 
 **STOP until the owner requests continuation. Three main sections remain:**
 14-C3 measured performance/query proof;14-C4 fresh independent whole-system §6.4
@@ -288,10 +290,10 @@ Post-run PostgreSQL reads found zero remaining gate/journey/evaluation databases
 
 New reusable runner:
 `backend/scripts/verify_backend.py --phase all --output <new-output-directory>`.
-Accepted evidence: [checkpoint](reports/slice-14-evidence/part-c1/checkpoint.json),
-[all results](reports/slice-14-evidence/part-c1/attempt-01/results.json),
-[journeys](reports/slice-14-evidence/part-c1/journey-summary.json),
-[cleanup](reports/slice-14-evidence/part-c1/cleanup.json),
+Accepted evidence: checkpoint,
+all results,
+journeys,
+cleanup,
 [runner guide](VERIFICATION.md). Product apps/config/dependencies remain
 unchanged. Tests use a unique disposable TEST database; journeys keep their own
 disposable databases/services. No development seeding, provider or deployment.
@@ -321,10 +323,10 @@ checks passed. PostgreSQL catalog inspection confirmed zero `rentiva_slice14_*`
 databases remain, including the failed serialization attempt. No product
 apps/config/requirements changed. Expected Redis/cache errors during the injected
 outage are classified separately; final logs contain no HTTP500 or exposed JWT.
-Evidence: [checkpoint](reports/slice-14-evidence/part-b/checkpoint.json),
-[final verification](reports/slice-14-evidence/part-b/final/verification.json),
-[audit](reports/slice-14-evidence/part-b/local-audit.json),
-[cleanup](reports/slice-14-evidence/part-b/cleanup.json).
+Evidence: checkpoint,
+final verification,
+audit,
+cleanup.
 
 Run: `backend/.venv/bin/python backend/scripts/verify_slice14.py --functional-only --through lifecycle --output <fresh-output>/runtime.json`.
 Implementation: `backend/scripts/verify_slice14_lifecycle.py` plus the mode switch
@@ -348,17 +350,17 @@ The owner accepted13 and authorized14, requesting bounded parts and an explicit
 stop after each completed checkpoint until they say to continue. Entry was clean
 `main` `6ca28fcd67caef4b67f2254e50e16e62c7c9f710`; live main matched and closing
 [CI45230534079](https://github.com/MohammedAMohsen/Rentiva/actions/runs/45230534079)
-succeeded. [Start](slice-14-start.json), [bounded plan](BUILD-PLAN.md#slice14-bounded-execution--2026-11-23).
+succeeded. Start, [bounded plan](BUILD-PLAN.md#slice14-bounded-execution--2026-11-23).
 
 14-A completed the connected guest-to-booking journey locally:43 Postman requests,
 176 checks; shared-curl regression04 passed65 checks. Ruff passed across backend;
 old Postman folders are unchanged and runtime sources under apps/config are
 unchanged from baseline. All five created databases (three failed fixture attempts,
-accepted14-A and regression04) were removed. [Evidence/checkpoint](reports/slice-14-evidence/part-a/checkpoint.json).
+accepted14-A and regression04) were removed. Evidence/checkpoint.
 No independent14 verdict, final gate/latency acceptance, commit/push or06 work.
 
 **Resume only after the owner requests continuation.** Read this checkpoint,
-[slice14](reports/slice-14.md), [local guide](SLICE-14-LOCAL.md), the bounded plan
+slice14, [local guide](SLICE-14-LOCAL.md), the bounded plan
 and architecture-change log; inspect Git and compare the saved source fingerprints
 before editing. Preserve all local files and failed-attempt evidence. Do not rerun
 completed13 reviews or rebuild14-A merely because this chat stopped.14-B extends
@@ -403,8 +405,8 @@ slice still needs the owner's instruction.
   All four R13 and four SYS13 findings are closed; no critical/error/quality
   finding remains. Old failed/interrupted/source-drift attempts stay non-acceptance.
 
-Reports: [slice13](reports/slice-13.md), [independent slice review](reviews/slice-13-review-1.md),
-[additional system review](reviews/system-after-slice-13-review.md).
+Reports: slice13, independent slice review,
+additional system review.
 Final evidence is under `reports/slice-13-evidence/resumed-2026-11-23/closure-final/`
 and the independent reviewers' final directories named in the report.
 
@@ -459,15 +461,15 @@ normally to private main; the remote ref and315 committed source hashes match.
 [CI44913563470](https://github.com/MohammedAMohsen/Rentiva/actions/runs/44913563470)
 passed605 tests per mode,903 journey checks,10 oracle tests and local evaluation,
 plus every schema/audit/security step. The five saved handoff edits are included
-in this first successful12 commit. [Publication](PUBLICATION.md#slice-12-current-session).
+in this first successful12 commit. Publication.
 The documentation-only closing commit records this result without changing315
 sealed sources; its own CI/live ref are checked before final delivery using
 current main/Actions. No source gate is repeated just for Markdown changes.
 Stop before13 for owner review; do not start the next slice automatically.
 
-Report: [slice12](reports/slice-12.md); final independent
-[slice review4](reviews/slice-12-review-4.md) and
-[periodic review](reviews/system-after-slice-12-review.md).
+Report: slice12; final independent
+slice review4 and
+periodic review.
 Evidence: `reports/slice-12-evidence/closure-local/`, `reviewer-final/`,
 `reviewer-closure-audit.json`, `system-reviewer-final/`, `system-reviewer-closure/`.
 S12-D1–D5 remain local-only: no provider/SDK/key/spend or deployment.
@@ -553,14 +555,14 @@ and 12 performance targets; the independent runtime passed 138 (118 baseline +20
 support) and 12 targets. All15 findings are closed. Source hashes 60/60 and the four
 approved handoff edits were reverified unchanged after the owner resumed the task.
 
-The [report](reports/slice-11.md), [independent review](reviews/slice-11-review-1.md)
-and [source manifest](reports/slice-11-evidence/final-source-sha256.json) are ready.
+The report, independent review
+and source manifest are ready.
 Code checkpoint `ffd0d3a3988cbba06090e54df6d72e1bd7ffeba2` was pushed normally
 to private main; live remote ref and all60 reviewed source files match.
 [CI43889880717](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43889880717)
 passed on that exact code checkpoint: both519-test modes, strict audit/schema and
 all11 isolated runtime journeys (799 executed checks). Publication evidence is in
-[PUBLICATION.md](PUBLICATION.md#slice-11-current-session). The following closing
+PUBLICATION.md. The following closing
 metadata commit records those results without changing the reviewed source; its
 SHA is `9b655fa8f5b48467ffb494d6c3f219f2fa6508c6`;
 [closing CI43891984632](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43891984632)
@@ -590,7 +592,7 @@ migration, test run, provider activation or deployment has been made. Stop here.
 ### Slice 10 closure evidence
 
 Slice 10 started 2026-11-13 under the owner's explicit instruction and approved
-S10-D1–D4. [Start snapshot](slice-10-start.json) preserves HEAD/live main `559bb86`,
+S10-D1–D4. Start snapshot preserves HEAD/live main `559bb86`,
 passing closing CI and the four local handoff diffs. On 2026-11-14 the owner
 requested continuing after the session limit. The 33-file source manifest and
 starting patch were reverified unchanged. The replacement independent reviewer
@@ -600,13 +602,13 @@ the implementer's latest runtime passed 93 checks. Both removed their disposable
 databases and retained clean full service logs. The final local ten-command gate
 passed with 460 tests in each mode (two inherited default Axes skips only) and
 no source drift. The independent gate also passed all ten commands and both
-460-test modes. Both [slice review](reviews/slice-10-review-2.md) and the separate
-[post-10 system review](reviews/system-after-slice-10-review.md) passed; all twelve
+460-test modes. Both slice review and the separate
+post-10 system review passed; all twelve
 findings are closed. Code checkpoint `2a8e75661fdf6eb056ef77e1d26615d38831ed01`
 was pushed normally to private main; the live ref and all 33 committed source
 hashes matched. [CI run 43587502834](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43587502834)
 passed: both 460-test modes, strict audit/schema and all ten isolated journeys
-(693 checks). [Publication evidence](PUBLICATION.md#slice-10-current-session)
+(693 checks). Publication evidence
 records the code checkpoint and the following documentation-only closing commit.
 Slice 10 is complete/published; stop before 11 for owner review and an explicit
 continuation instruction.
@@ -620,22 +622,22 @@ Failed and interrupted attempts remain preserved as non-acceptance evidence.
 ### Accepted history before 10
 
 The owner accepted closure of slice 09 on 2026-11-13. It passed the complete local gate,
-[independent review](reviews/slice-09-review-2.md)
+independent review
 and [third periodic system review](#third-periodic-system-review-after-slice-09).
 Both local/independent test modes found 421 tests; default retains two inherited
 Axes skips. Each final 09 runtime passed 153 checks and 12 performance measurements;
 the independent prior 01–08 journeys passed 447 checks. Six findings are closed.
-The [47-file final manifest](reports/slice-09-evidence/reviewer/final/final-source-sha256.json)
+The 47-file final manifest
 matched the index and committed source at `7447af5`, pushed to private main.
 [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43405173720)
 passed on that code checkpoint: both 421-test modes, strict audit/schema and all
-nine isolated HTTP/worker journeys. [Publication evidence](PUBLICATION.md#slice-09)
+nine isolated HTTP/worker journeys. Publication evidence
 records the code checkpoint and following documentation-only closing commit.
 At this preparation entry, local/live main matched
 `559bb86a4cd2f9429116c1c84d1a2d96b1b1d0a1`, with clean Git before these four
 documentation edits and [successful closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43406399007),
 reverified on 2026-11-13. The previous four approved handoff edits are preserved
-in [the 09 start snapshot](slice-09-start.json) and published with 09.
+in the 09 start snapshot and published with 09.
 
 The owner then approved the complete isolated S10-D1–D4 policies and requested
 the [slice 10 handoff](#slice-10-handoff), explicitly stopping before implementation.
@@ -643,41 +645,41 @@ No identified isolated 10 policy prerequisite remains unresolved. The current
 four handoff/approval edits stay local/uncommitted for the first successful 10
 publication. Slice 10 is not started and needs the owner's new-session start instruction.
 
-The owner accepted closure of slice 08 on 2026-11-13 and requested a policy review and new-session handoff, explicitly stopping before 09 implementation. Slice 08 code is published at `b6b19d4`; closing metadata `9a7f788ac11ed1f682852c707bae8af48113ba66` matched the clean local and live remote main during this preparation. Its [closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43208089269) was rechecked as successful. The ten-command local gate and [independent review](reviews/slice-08-review-1.md) passed with 376 tests per mode (two inherited default skips); local/independent runtime passed 65 checks and six performance measurements. [Publication](PUBLICATION.md#slice-08) preserves the evidence. The owner subsequently approved the full detailed [S09-D1/D2/D3 policies](BUILD-PLAN.md#slice-09-decisions-approved-on-2026-11-13) for the isolated environment only, recorded in [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved). This earlier handoff boundary has now been superseded by the owner's explicit 09 start instruction.
+The owner accepted closure of slice 08 on 2026-11-13 and requested a policy review and new-session handoff, explicitly stopping before 09 implementation. Slice 08 code is published at `b6b19d4`; closing metadata `9a7f788ac11ed1f682852c707bae8af48113ba66` matched the clean local and live remote main during this preparation. Its [closing CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43208089269) was rechecked as successful. The ten-command local gate and independent review passed with 376 tests per mode (two inherited default skips); local/independent runtime passed 65 checks and six performance measurements. Publication preserves the evidence. The owner subsequently approved the full detailed [S09-D1/D2/D3 policies](BUILD-PLAN.md#slice-09-decisions-approved-on-2026-11-13) for the isolated environment only, recorded in [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md#2026-11-13--slice-08-accepted-and-isolated-slice-09-policies-approved). This earlier handoff boundary has now been superseded by the owner's explicit 09 start instruction.
 
-The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the [slice report](reports/slice-04.md) and [publication](PUBLICATION.md#slice-04).
+The owner accepted slice 04 and authorized slice 05 on 2026-11-10. Slice 04 is published at `dc4bd28`; the local gate, independent review and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42777491162) passed. The code checkpoint includes the local O-02 handoff and implements isolated USD wallets and manual top-ups. See the slice report and publication.
 
-The owner accepted closure of slice 05 and authorized slice 06 on 2026-11-10. Slice 05 is published at `a5aef78`. Local, independent and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) checks passed. The owner approved 10 confirmation requests per minute per account. The [start snapshot](slice-05-start.json), [slice report](reports/slice-05.md), [independent review](reviews/slice-05-review-1.md) and [publication record](PUBLICATION.md#slice-05) preserve the evidence.
+The owner accepted closure of slice 05 and authorized slice 06 on 2026-11-10. Slice 05 is published at `a5aef78`. Local, independent and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42791411601) checks passed. The owner approved 10 confirmation requests per minute per account. The start snapshot, slice report, independent review and publication record preserve the evidence.
 
-Slice 06 began from [clean local and live main](slice-06-start.json) at `14b75bc` after the §11 light restart. The owner clarified [the saved day used for the cancellation fee](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified). Reviewed changes, cancellation and no-show passed the [local gate](reports/slice-06-evidence/gate.json), [independent review](reviews/slice-06-review-2.md) and [second periodic system review](#second-periodic-system-review-after-slice-06). The [slice report](reports/slice-06.md) gives the checks and the handoff to 07.
+Slice 06 began from clean local and live main at `14b75bc` after the §11 light restart. The owner clarified [the saved day used for the cancellation fee](ARCHITECTURE-CHANGES.md#2026-11-10--slice-05-accepted-and-saved-cancellation-day-clarified). Reviewed changes, cancellation and no-show passed the local gate, independent review and [second periodic system review](#second-periodic-system-review-after-slice-06). The slice report gives the checks and the handoff to 07.
 
-Slice 06 was published at `72b6199` and passed [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822). See the [publication record](PUBLICATION.md#slice-06). The owner accepted closure and authorized slice 07 on 2026-11-10.
+Slice 06 was published at `72b6199` and passed [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42871844822). See the publication record. The owner accepted closure and authorized slice 07 on 2026-11-10.
 
-Slice 07 began with the §11 light restart from [clean local and live main](slice-07-start.json) at `489e7fd`, with [passing GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42872707597) on the closing documentation commit. The owner approved the [pickup-code and isolated inspection-evidence policies](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved). Implementation follows the [slice plan](BUILD-PLAN.md#07--preparation-handover-and-partial-returns).
+Slice 07 began with the §11 light restart from clean local and live main at `489e7fd`, with [passing GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42872707597) on the closing documentation commit. The owner approved the [pickup-code and isolated inspection-evidence policies](ARCHITECTURE-CHANGES.md#2026-11-10--slice-06-accepted-and-slice-07-pickup-and-evidence-policies-approved). Implementation follows the [slice plan](BUILD-PLAN.md#07--preparation-handover-and-partial-returns).
 
-The owner requested resuming the interrupted slice on 2026-11-11. All work was preserved. The resumed review fixed stale condition acknowledgment after a physical return or inventory change and removed timestamp ordering from inspection revision selection. The final [local gate](reports/slice-07-evidence/gate.json) found 351 tests per mode, [runtime](reports/slice-07-evidence/runtime.json) passed 64 checks, and the [independent review](reviews/slice-07-review-1.md) passed with the same test counts and a restored slice-06 booking.
+The owner requested resuming the interrupted slice on 2026-11-11. All work was preserved. The resumed review fixed stale condition acknowledgment after a physical return or inventory change and removed timestamp ordering from inspection revision selection. The final local gate found 351 tests per mode, runtime passed 64 checks, and the independent review passed with the same test counts and a restored slice-06 booking.
 
-The owner explicitly authorized commit/push of 07 and its CI records in that session. Slice 07 is published at `2fd5477`, with passing [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) for both test modes and all seven isolated runtime exercises. The [publication record](PUBLICATION.md#slice-07) preserves the initial commit, the follow-up that included the omitted reviewed quote validation, and the verified source hashes. The owner subsequently accepted 07 and authorized 08 as recorded above.
+The owner explicitly authorized commit/push of 07 and its CI records in that session. Slice 07 is published at `2fd5477`, with passing [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42985180319) for both test modes and all seven isolated runtime exercises. The publication record preserves the initial commit, the follow-up that included the omitted reviewed quote validation, and the verified source hashes. The owner subsequently accepted 07 and authorized 08 as recorded above.
 
-The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See [publication](PUBLICATION.md#slice-03) and the [slice report](reports/slice-03.md). The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
+The owner accepted closure of slice 03 on 2026-11-09 after publication. The full local gate, independent and periodic reviews, and [GitHub CI](https://github.com/MohammedAMohsen/Rentiva/actions/runs/42655612177) passed. Code checkpoint `6efd84d` matched the live remote ref. See publication and the slice report. The owner authorized slice 04 on 2026-11-10 and asked to publish the local O-02 handoff edits with the successful slice.
 
-The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. [Slice 03 entry](slice-03-start.json) records the clean local and live remote `main` checkpoint.
+The owner accepted the published slice 02 and authorized slice 03 on 2026-11-09. Slice 03 entry records the clean local and live remote `main` checkpoint.
 
-The owner accepted slice 01 and authorized slice 02 on 2026-11-09. The worktree was clean and the local and live remote `main` matched `593152f` at [slice 02 entry](slice-02-start.json). Slice 02 passed the complete local gate and independent review, then published to private `main` with successful GitHub CI. See its [report](reports/slice-02.md) for the 241-test modes, 34-request runtime and review results. [PUBLICATION.md](PUBLICATION.md) tracks the remote checkpoint.
+The owner accepted slice 01 and authorized slice 02 on 2026-11-09. The worktree was clean and the local and live remote `main` matched `593152f` at slice 02 entry. Slice 02 passed the complete local gate and independent review, then published to private `main` with successful GitHub CI. See its report for the 241-test modes, 34-request runtime and review results. PUBLICATION.md tracks the remote checkpoint.
 
 The owner approved [CODE-STYLE.md](CODE-STYLE.md), [BUILD-PLAN.md](BUILD-PLAN.md), all 14 slices, the earlier topup event foundation and initial slice-01 policy values on 2026-11-08. **Slice 01 is complete and published, including A-01R, with a clean local gate, independent pass and successful GitHub CI.**
 
-Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`, equal to `origin/main` and the live remote main ref at that checkpoint. The initial completed slice was local/uncommitted under the earlier Git restriction. The owner's follow-up on 2026-11-08 authorizes publication now and automatically after every successful stage 05 slice. Code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` was pushed and passed GitHub CI; see [PUBLICATION.md](PUBLICATION.md) for immutable evidence and the following metadata-commit convention. Stage 04 documents remain the historical handoff. No deployment or live-provider activation ran.
+Entry repository was clean `main` at `66aca8d0332da2dd6417b6407fce5e7f58373350`, equal to `origin/main` and the live remote main ref at that checkpoint. The initial completed slice was local/uncommitted under the earlier Git restriction. The owner's follow-up on 2026-11-08 authorizes publication now and automatically after every successful stage 05 slice. Code checkpoint `2b9dc6ddcb19df47df5ac3a0f684e51afce34c94` was pushed and passed GitHub CI; see PUBLICATION.md for immutable evidence and the following metadata-commit convention. Stage 04 documents remain the historical handoff. No deployment or live-provider activation ran.
 
-The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The [final slice gate](reports/slice-01-evidence/gate-accepted-final-results.json) passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. [Resumed runtime](reports/slice-01-evidence/runtime-resumed.json) passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the [slice report](reports/slice-01.md) for complete evidence and current review status.
+The entry gate passed all nine commands with 169 tests in both modes. Preparation link/security/index checks remain historical evidence. The final slice gate passed all ten commands and discovered **219 tests** in both modes: default OK with the original two Axes skips, enabled mode all OK. Ruff, migration drift, both deploy checks, strict OpenAPI, pip check and strict audit pass without exclusions. The initial PyPI timeout is preserved; the complete retry used longer network timeouts and `--strict`, without skipping dependency resolution. Resumed runtime passed 25 functional checks with real isolated PostgreSQL/Redis/Celery/Nginx and removed its database. See the slice report for complete evidence and current review status.
 
 ## Slice 12 handoff
 
 - **Accepted checkpoint:** the owner accepted 11 on 2026-11-16. Code `ffd0d3a`
   and closing documentation `9b655fa` are published; closing
   [CI43891984632](https://github.com/MohammedAMohsen/Rentiva/actions/runs/43891984632)
-  succeeded. The [11 report](reports/slice-11.md) and
-  [independent review](reviews/slice-11-review-1.md) passed; all 15 findings are
+  succeeded. The 11 report and
+  independent review passed; all 15 findings are
   closed. Baseline: 519 tests/mode (two inherited default Axes skips only), both
   ten-command gates, local runtime118/12 measurements and independent138/12;
   code CI passed all 11 journeys (799 executed checks). The 60-file source
@@ -782,9 +784,9 @@ The [entry gate](BASELINE.md) passed all nine commands with 169 tests in both mo
 ## Slice 11 handoff
 
 - **Accepted checkpoint:** the owner accepted 10. Code `2a8e756`, closing metadata
-  `539bb00`, both published with successful CI. The [10 report](reports/slice-10.md),
-  [independent review](reviews/slice-10-review-2.md) and
-  [post-10 system review](reviews/system-after-slice-10-review.md) passed. Baseline:
+  `539bb00`, both published with successful CI. The 10 report,
+  independent review and
+  post-10 system review passed. Baseline:
   460 tests in each mode, two inherited default Axes skips only; ten-command local
   and independent gates; 693 runtime checks across 01–10 and ten final support
   performance measurements. All twelve findings are closed. Do not restart 10 or
@@ -866,7 +868,7 @@ Historical preparation; the current-session owner start instruction supersedes i
 
 - **Accepted checkpoint:** the owner accepted closure of 09. Code `7447af5`,
   closing metadata `559bb86`, both published with successful CI. The complete
-  [09 report](reports/slice-09.md), [independent review](reviews/slice-09-review-2.md)
+  09 report, independent review
   and [post-09 system review](#third-periodic-system-review-after-slice-09) remain
   the accepted baseline: 421 tests per mode, two inherited default Axes skips,
   153 runtime checks/12 performance measurements and 447 independent prior-journey
@@ -945,8 +947,8 @@ Historical preparation on 2026-11-13, before the owner's subsequent explicit sta
 ## Slice 04 handoff
 
 - The owner approved the [isolated O-02 transfer proof and synthetic matching rules](ARCHITECTURE-CHANGES.md#2026-11-09--slice-03-accepted-and-slice-04-proof-policy-approved). Use the approved HQ USD configuration. Live-channel selection and retention await the collection institution and its requirements.
-- The [slice 04 start snapshot](slice-04-start.json) records the live remote and the five approved O-02 handoff edits. This slice follows Backend §11's light restart and the [slice 04 reading set and acceptance checks](BUILD-PLAN.md#04--wallet-ledger-and-manual-topups).
-- Before this documentation update, the local worktree was clean at `89f400f` and matched `origin/main`. The [publication record](PUBLICATION.md#slice-03) preserves the verified code and metadata checkpoints. This handoff changes documentation locally.
+- The slice 04 start snapshot records the live remote and the five approved O-02 handoff edits. This slice follows Backend §11's light restart and the [slice 04 reading set and acceptance checks](BUILD-PLAN.md#04--wallet-ledger-and-manual-topups).
+- Before this documentation update, the local worktree was clean at `89f400f` and matched `origin/main`. The publication record preserves the verified code and metadata checkpoints. This handoff changes documentation locally.
 
 ## Implemented versus planned
 
@@ -957,10 +959,10 @@ Historical preparation on 2026-11-13, before the owner's subsequent explicit sta
 | Operating versions/current reference and default-closed flags | Implemented in 01; full commercial action guards wait for 04–07 |
 | Public catalog/search/compare, units, packages | Complete in 02, with independent review and GitHub CI |
 | Guest/account cart, merge, calendar and quotes | Complete and published in 03; full local, independent, periodic and CI checks passed |
-| Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The [local gate](reports/slice-04-evidence/gate/results.json) and [independent review](reviews/slice-04-review-1.md) passed. |
+| Wallet, topups, source ledger | Implemented in 04 and published. Isolated proof, current finance grant, one verified credit, source allocations, holds and correction remainder. The local gate and independent review passed. |
 | Customer/phone confirmation and reviewed organization/contact snapshots | Complete and published in 05. Local gate, runtime, independent review and CI passed. |
 | Revisions/cancellation/no-show | Complete and published in 06, including review/commit, company inability and copy at current prices; see the [local guide](SLICE-06-LOCAL.md). |
-| Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the [report](reports/slice-07.md) for the physical workflow, source-backed per-unit release, extension and risk list. |
+| Preparation/handover/return/extension | Complete and published in 07 with local, independent and GitHub CI passes. See the report for the physical workflow, source-backed per-unit release, extension and risk list. |
 | Settlements, disputes and independent remainder | Complete and published in 08 at `b6b19d4`; full local gate, independent review, local/independent runtime and GitHub CI passed. Versioned claims, source-bound releases/charges/refunds and separate remainders. |
 | External refunds/reconciliation/final closure | Implemented in 09 under isolated S09-D1/D2/D3: source-backed preview/holds, frozen attempts/matching, financial reports/export and password-protected closure/minimization. Final gate/review/publication recorded in the report. Production O-02 remains open. |
 | Support/receipts/internal notes | Complete and published in 10 under isolated S10-D1–D4; both gates/reviews and CI passed. Accepted by the owner on 2026-11-14. |
@@ -978,7 +980,7 @@ The current rule/test map is in the [full-system review after slice 10](#full-sy
 - A-01R/account review is settled; it is carried into slice 01 and 06 frontend work. See [ARCHITECTURE-CHANGES.md](ARCHITECTURE-CHANGES.md).
 - The 14 slices and earlier topup event foundation were approved on 2026-11-08; no product rule was changed.
 - First-slice values/tool cards are approved: download references 5 minutes, orphan/quarantine grace 24 hours, staff invitations 24 hours and upload 10/min. O-01–O-05 remain open in their unresolved parts; the plan lists the slices they block.
-- Prior checkpoint: [slice 01](reports/slice-01.md) is published and GitHub CI passed. `/root/slice01_reviewer` produced rounds 1–2 and four reproducing tests; after the interrupted session `/root/slice01_review_resumed` independently reran the 219-test modes, strict audit, real worker/proxy and all 19 Postman paths through curl. [Round 3 passed](reviews/slice-01-review-3.md), with all seven prior findings closed (four errors, three quality; none critical/open). Sources match its 94-file hash manifest. Start reference and preparation hashes are in `slice-01-start.json`.
+- Prior checkpoint: slice 01 is published and GitHub CI passed. `/root/slice01_reviewer` produced rounds 1–2 and four reproducing tests; after the interrupted session `/root/slice01_review_resumed` independently reran the 219-test modes, strict audit, real worker/proxy and all 19 Postman paths through curl. Round 3 passed, with all seven prior findings closed (four errors, three quality; none critical/open). Sources match its 94-file hash manifest. Start reference and preparation hashes are in `slice-01-start.json`.
 - The owner approved the [slice 03 configuration and tool card](ARCHITECTURE-CHANGES.md#2026-11-09--slice-02-accepted-and-slice-03-settings-approved) and accepted the published slice. The [slice 04 handoff](#slice-04-handoff) records the next approved scope. Open production and later-slice choices remain in the [build plan](BUILD-PLAN.md#choices-needed-before-their-dependent-work).
 - Slice 02 updates the backend CI runner and Node-based actions, keeps the inherited checks and adds the real catalog exercise. The slice report records the chosen versions.
 
@@ -990,7 +992,7 @@ The owner explicitly authorizes subagents for independent review of **every stag
 
 The owner's 2026-11-08 follow-up explicitly authorizes committing and pushing **each successful stage 05 slice** directly to the existing private `MohammedAMohsen/Rentiva` `main`, continuing across sessions/agents. This supersedes earlier local-only/no-publication instructions. After the full gate, independent pass and any due comprehensive review, publish only that slice's work, verify remote/CI and report the result without asking again. Preserve identity/history/unrelated work; no force push. Stop before the next slice until the owner requests it. See BUILD-PLAN.md for the complete procedure and PUBLICATION.md for actual publication evidence.
 
-Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The [slice 02 tool card](reports/slice-02.md#proposed-tool-for-slice-03) documents the approved slice 03 exclusion constraint and its isolated checks. The approval for isolated 04 evidence and matching is recorded in the decision log. Remaining O-02, O-04 and O-05 choices belong to their owning slices and live operation requires separate approval.
+Material architecture proposals still need the owner's decision before implementation; record the recommendation, approval and owning slice in the existing plan/decision log. The slice 02 tool card documents the approved slice 03 exclusion constraint and its isolated checks. The approval for isolated 04 evidence and matching is recorded in the decision log. Remaining O-02, O-04 and O-05 choices belong to their owning slices and live operation requires separate approval.
 
 ## First periodic system review after slice 03
 
@@ -1010,7 +1012,7 @@ Cart limits preserve both sources in pending review when an automatic merge woul
 
 ## Slice 05 verification
 
-The booking slice covers the capacity and balance races in `test_last_unit_is_committed_once` and `test_last_balance_is_committed_once_for_distinct_models`. `test_a3_failing_after_rent_and_before_deposit_restores_sources` and `test_failure_after_wallet_rolls_back_every_write_and_key_can_retry` verify atomicity at two failure points. The reviewed snapshot and source links are covered by `test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement`. `test_retry_lookup_conflict_and_private_reads` and `test_phone_quote_is_owner_only_and_staff_never_confirms_it` verify recovery and resource isolation. `test_changed_price_policy_or_expired_quote_requires_review` covers server authority over revised terms. The real [Postman and outage exercise](reports/slice-05-evidence/functional-final.json) checks both confirmation sources while closed, then the committed booking and durable notice during Redis downtime.
+The booking slice covers the capacity and balance races in `test_last_unit_is_committed_once` and `test_last_balance_is_committed_once_for_distinct_models`. `test_a3_failing_after_rent_and_before_deposit_restores_sources` and `test_failure_after_wallet_rolls_back_every_write_and_key_can_retry` verify atomicity at two failure points. The reviewed snapshot and source links are covered by `test_confirm_funds_oldest_first_and_keeps_the_reviewed_agreement`. `test_retry_lookup_conflict_and_private_reads` and `test_phone_quote_is_owner_only_and_staff_never_confirms_it` verify recovery and resource isolation. `test_changed_price_policy_or_expired_quote_requires_review` covers server authority over revised terms. The real Postman and outage exercise checks both confirmation sources while closed, then the committed booking and durable notice during Redis downtime.
 
 ## Second periodic system review after slice 06
 
@@ -1055,7 +1057,7 @@ The next order remains 07 physical operations, 08 settlements/disputes, 09 exter
 | §8.7 durable outcomes | Return replay identifies the existing physical record. The real Celery scan creates one late issue on repeat, and domain outcomes retain their notification intent. |
 | §8.8 isolation | The isolated operations verifier uses disposable PostgreSQL, Redis, private files and worker mail. Inspection-photo uploads require the default-disabled isolated setting. |
 
-The [slice report](reports/slice-07.md) records the full gate, runtime and measured performance. Slice 08 builds versioned settlement, objection and financial decision over these saved physical records.
+The slice report records the full gate, runtime and measured performance. Slice 08 builds versioned settlement, objection and financial decision over these saved physical records.
 
 ## Slice 08 verification
 
@@ -1070,7 +1072,7 @@ The [slice report](reports/slice-07.md) records the full gate, runtime and measu
 | §8.7 durable outcomes | Publication commits details, evidence references, inbox notification and delivery intent together. Operation keys recover committed publication, dispute and decision results without repeating financial movements. |
 | §8.8 isolation | Both implementer and independent reviewer exercised the 20-request Postman flow and real worker in disposable PostgreSQL/Redis/Nginx environments: 65 functional checks each. The local guide confines deadline staging to disposable fixture databases. |
 
-See the [slice 08 report](reports/slice-08.md) for current gate/review/publication status. Slice 09 owns external refund, reconciliation and closure; approved closure/retention and refund-destination policies are required before their dependent work.
+See the slice 08 report for current gate/review/publication status. Slice 09 owns external refund, reconciliation and closure; approved closure/retention and refund-destination policies are required before their dependent work.
 
 
 ## Third periodic system review after slice 09

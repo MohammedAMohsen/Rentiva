@@ -1,9 +1,0 @@
-[
-  "/home/mohammed/MyFiles/Projects/Django/Rentiva/backend/.venv/bin/python",
-  "scripts/evaluate_slice12.py",
-  "--local-outcomes",
-  "--require-acceptance",
-  "--no-timings",
-  "--output",
-  "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-12-evidence/system-reviewer-resumed/evaluation"
-]

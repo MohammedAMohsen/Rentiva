@@ -1,8 +1,0 @@
-{
-  "date": "2026-11-24",
-  "head": "6ca28fcd67caef4b67f2254e50e16e62c7c9f710",
-  "entry": "owner said continue;315 part-A source hashes matched before editing; preserved all local14-A work",
-  "current_scope": "14-B connected lifecycle and real Redis outage/recovery; stop before14-C",
-  "previous_checkpoint": "../part-a/checkpoint.json",
-  "baseline_source_manifest_sha256": "2f1ee0771df2c467e2d73a5eb090cd60798017ceb1d1b58922410aa4feacd6ec"
-}

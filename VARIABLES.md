@@ -1,9 +1,6 @@
 # Rentiva configuration reference
 
-A quick reference for every value. The guides, in order:
-[START-NEW-PROJECT.md](START-NEW-PROJECT.md) to copy ·
-[BUILD-APPS.md](BUILD-APPS.md) to build your apps ·
-[DEPLOY.md](DEPLOY.md) to deploy.
+A quick reference for every value. See [DEPLOY.md](DEPLOY.md) to deploy.
 
 Every example here is for an imaginary project called **Rentiva** on the domain
 **rentiva.example.invalid**.

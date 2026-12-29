@@ -1,7 +1,0 @@
-{
-  "changed_source_since_measured_runtime": [
-    "backend/apps/support/retention.py",
-    "backend/apps/support/tests_review.py"
-  ],
-  "scope": "SupportPreference minimization at account closure and its independent regression test; measured read/reply paths unchanged"
-}

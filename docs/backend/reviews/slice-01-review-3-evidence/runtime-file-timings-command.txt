@@ -1,6 +1,0 @@
-{
-  "result": "passed",
-  "checks": 25,
-  "benchmarks": 0,
-  "evidence": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reviews/slice-01-review-3-evidence/runtime-file-timings.json"
-}

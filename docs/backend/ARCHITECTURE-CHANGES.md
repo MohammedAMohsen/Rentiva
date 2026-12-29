@@ -4,7 +4,7 @@ Updated 2026-11-27. The approved reference architecture remains read-only. Recor
 
 ## Existing owner-approved account amendment — A-01R
 
-Source: [ACCOUNT-REVIEW.md](../starter/ACCOUNT-REVIEW.md) and [ADAPTATION-PLAN.md](../../ADAPTATION-PLAN.md). Accepted on 2026-11-07 before stage 05 preparation; this entry carries that decision forward and grants no new authorization.
+Source: ACCOUNT-REVIEW.md and ADAPTATION-PLAN.md. Accepted on 2026-11-07 before stage 05 preparation; this entry carries that decision forward and grants no new authorization.
 
 - The customer avatar is optional, owner-only initially, through the unified private-file validation/storage/lifecycle in 05 slice 01. A new migration follows accounts 0007. Public profiles, people search, cover/social/identity fields and default-image seeding stay removed.
 - Retain JPEG/PNG/WebP decoding, 10 MiB/50M-pixel outer ceilings, EXIF removal and a 512 px WebP derivative. Linking requires owner, avatar purpose and ready state. Failed replacement preserves the old reference; removal restores the null/fallback contract. Current authorization controls every private download; cleanup is reference/retention aware.
@@ -39,7 +39,7 @@ The owner accepted the slice 02 handoff and authorized slice 03. The following v
 | Guest cart expiry | 7 days from the last edit |
 | Quote expiry | 15 minutes from creation |
 
-The owner approved PostgreSQL `btree_gist` under the [slice 02 tool card](reports/slice-02.md#postgresql-btree_gist-and-exclusion-constraints), subject to its isolated version, privilege, constraint, restore and rollback checks. This implements the existing ADR-001 decision. The demo configuration does not grant authority for commercial commitments.
+The owner approved PostgreSQL `btree_gist` under the slice 02 tool card, subject to its isolated version, privilege, constraint, restore and rollback checks. This implements the existing ADR-001 decision. The demo configuration does not grant authority for commercial commitments.
 
 ## 2026-11-09 — Slice 03 accepted and slice 04 proof policy approved
 
@@ -379,7 +379,7 @@ The owner subsequently authorized14-D, superseding the historical stop beforeD.
 Final reports/handoff and code publication are complete. Code0373c17 preserves
 all342 accepted source hashes; CI45878651697 passed635 tests per Axes mode,
 1436 journey assertions, oracle10/local evaluation and strict audit/schema.
-See [FINAL](reports/FINAL.md). Closing metadata changes documentation/evidence only and is
+See FINAL. Closing metadata changes documentation/evidence only and is
 verified against live main/CI at delivery. No new architecture, dependency,
 migration or operating policy is introduced. Stop before05-ux-ui/06; deployment,
 real-provider/spend and commercial activation remain outside this delivery.

@@ -1,3 +1,0 @@
-[23/Nov/2026 07:42:05] "GET /api/ready/ HTTP/1.1" 200 19
-[23/Nov/2026 07:42:06] "GET /api/v1/notifications/ HTTP/1.1" 200 1868
-[23/Nov/2026 07:42:06] "GET /api/v1/notifications/unread/ HTTP/1.1" 200 13

@@ -133,6 +133,3 @@ docs-ar/
 # Private uploads must never enter source control.
 /private-media/
 
-# Reviewed stage 04 check outputs are handoff evidence, not runtime logs.
-!docs/starter/logs/
-!docs/starter/logs/*.log

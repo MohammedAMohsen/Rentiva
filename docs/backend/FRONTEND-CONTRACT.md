@@ -6,7 +6,7 @@ implement a browser, Service Worker, PWA installation, RTL layout or launch.
 The [handoff](HANDOFF.md) consolidates app/API/config pointers and06/07
 obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend C3/C4
 and the independent final verdict passed; D delivery/code CI is complete.
-[FINAL](reports/FINAL.md) and [publication](PUBLICATION.md#slice14) own closure
+FINAL and publication own closure
 evidence. Stage06 follows the integrated workflow below; browser and launch duties remain open.
 The historical slice14 implementer measurement summary records99 passed local targets;
 see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
@@ -115,7 +115,7 @@ plain text, and plans a bundled image fallback for null and failed image loading
 It does not infer stock/price from an image or cached content. No dimensions,
 thumbnail variants, campaign ranking or new cover-management control is added;
 existing editor image order controls selection. See [Postman30a/30b/33a](SLICE-02-LOCAL.md#need-001-card-image-follow-up)
-and [follow-up report/UX handoff](reports/need-001.md). This contract does not start design.
+and follow-up report/UX handoff. This contract does not start design.
 
 ## Catalog availability filter
 

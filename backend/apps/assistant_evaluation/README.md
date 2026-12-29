@@ -65,4 +65,4 @@ remain separate gates requiring the later provider authorization.
 ORM/service benchmarks use 20 warm-ups and 100 samples at concurrency 1/5.
 They exclude HTTP, proxy and serialization, so they do not establish the full
 search/availability response-time targets. The slice runtime verifier supplies
-that separate evidence. See the [measured evaluation report](../../../docs/backend/reports/slice-12-evidence/evaluation/evaluation.md).
+that separate evidence. See the measured evaluation report.

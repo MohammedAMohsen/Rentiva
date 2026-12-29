@@ -1,1 +1,0 @@
-2026/11/08 10:13:59 [error] 128548#128548: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/ready/ HTTP/1.1", upstream: "http://127.0.0.1:43707/api/ready/", host: "127.0.0.1:47535"

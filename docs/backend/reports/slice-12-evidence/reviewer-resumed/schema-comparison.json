@@ -1,7 +1,0 @@
-{
-  "published_schema": "docs/backend/openapi.yaml",
-  "independently_generated_schema": "docs/backend/reports/slice-12-evidence/reviewer-resumed/openapi.yml",
-  "byte_equal": true,
-  "published_sha256": "673edae82b4518e778552adeffa520bc8537697c2342e310faeb43a47ea121fd",
-  "independent_sha256": "673edae82b4518e778552adeffa520bc8537697c2342e310faeb43a47ea121fd"
-}

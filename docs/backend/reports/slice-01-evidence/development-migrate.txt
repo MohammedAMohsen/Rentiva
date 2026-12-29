@@ -1,7 +1,0 @@
-Operations to perform:
-  Apply all migrations: accounts, admin, auth, contenttypes, files, sessions, silk, token_blacklist
-Running migrations:
-  Applying files.0001_initial... OK
-  Applying accounts.0008_profile_avatar_file_operatingversion_staffaccess_and_more... OK
-  Applying accounts.0009_initialize_access_and_operating_state... OK
-  Applying files.0002_alter_fileobject_source_key_and_more... OK

@@ -1,6 +1,0 @@
-{
-  "functional_result": "112 requests/367 checks passed; temporary database/files removed",
-  "final_acceptance": false,
-  "reason": "Console audit found AsyncResult destructor retrying after recovered Redis stopped; this cleanup error was not the intentional domain outage.",
-  "repair": "Delete consumed task handles and gc.collect before recovered Redis shutdown in manual helper. Re-run the whole manual journey; retain earlier logs/results."
-}

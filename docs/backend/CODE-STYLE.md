@@ -43,4 +43,4 @@ These needs are not established by the inspected samples; this describes new wor
 | Durable delivery | Event/inbox/delivery in the transaction; ID-only workers and PostgreSQL recovery scanner. |
 | Assistant | Read-only catalog adapter; server validates output, customer applies through cart API. |
 
-The [plan](BUILD-PLAN.md) supplies tests/tool cards; [ACCOUNT-REVIEW](../starter/ACCOUNT-REVIEW.md) controls avatar/organization behavior. Preserve safety, then make its implementation clear.
+The [plan](BUILD-PLAN.md) supplies tests/tool cards; ACCOUNT-REVIEW controls avatar/organization behavior. Preserve safety, then make its implementation clear.

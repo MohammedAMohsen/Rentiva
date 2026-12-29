@@ -1,7 +1,0 @@
-WARNING 2026-11-23 18:18:15,139 rest_framework_simplejwt Creating token for inactive user: 501. If this is not intentional, consider checking the user's status before calling the `for_user` method.
-{
-  "result": "passed",
-  "checks": 176,
-  "benchmarks": 0,
-  "evidence": "/home/mohammed/MyFiles/Projects/Django/Rentiva/docs/backend/reports/slice-14-evidence/part-a/attempt-04/runtime.json"
-}

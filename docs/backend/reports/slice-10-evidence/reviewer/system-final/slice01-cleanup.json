@@ -1,9 +1,0 @@
-{
-  "database": "rentiva_slice01_a62fe6f991b7",
-  "owner_matched": true,
-  "backends_before": 0,
-  "synthetic_accounts": 500,
-  "non_synthetic_emails": 0,
-  "force": false,
-  "removed": true
-}

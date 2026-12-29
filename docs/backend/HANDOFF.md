@@ -1,8 +1,10 @@
 # Backend handoff — Stage05 complete
 
+> **2026-12-29:** historical record. Current work follows [docs/plans](../plans/01-backend.md), which replaces the stage 06/07 workflow described here. Evidence logs and reviews named below were removed from the tree and remain in git at commit `e1a7c74`.
+
 Updated2026-11-27. Backend01–14 passed independent whole-system acceptance and
-D publication. [FINAL](reports/FINAL.md) records the delivered scope and
-[PUBLICATION](PUBLICATION.md#slice14) links successful code CI and source proofs.
+D publication. FINAL records the delivered scope and
+PUBLICATION links successful code CI and source proofs.
 This handoff supplies contracts and later-stage obligations. It authorizes no
 next-stage start, production deployment or real-provider activation.
 
@@ -16,7 +18,7 @@ passed after independent acceptance; the follow-up report owns actual evidence.
 `card_image` is nullable and reuses published detail image metadata;
 plan null/image-load-error fallback and plain bilingual labels without per-card
 detail requests. Current verification/publication status is in
-[the follow-up report](reports/need-001.md) and [PROGRESS](PROGRESS.md), not the
+the follow-up report and [PROGRESS](PROGRESS.md), not the
 historical342-source C4 checkpoint. NEED-002/003 remain undecided. No design or
 frontend section is started or approved by this Backend change.
 
@@ -117,7 +119,7 @@ closure subplans within the same SQL snapshot; tests preserve new closure visibi
 The implementer's audit attempts failed external resolver/DNS transport and stay
 failed; the independent strict audit passed with a documented command-local
 positive DNS cache, preserving TLS verification, pins and full check scope.
-[Review](reviews/slice-14-review-1.md) records the independent final PASS;
+Review records the independent final PASS;
 [verification](VERIFICATION.md) distinguishes current from historical evidence.
 A17 and production backup/restore are not proved by disposable test cleanup.
 
@@ -199,7 +201,7 @@ remain open. Use the current integrated stage06 prototype/approval gate for subs
 ## Local brand follow-up — 2026-12-05
 
 The owner authorized local UX-BRAND-003 logo recoloring after Backend closure.
-See [the follow-up report](BRAND-UPDATE-2026-12-05.md) before interpreting the
+See the follow-up report before interpreting the
 bundled PNG or source hashes. The brand asset, its regression tests and notes are
 authorized for commit/push by the owner after local verification on 2026-12-05.
 API/settings behavior and Backend slice closure are unchanged. Live mail and

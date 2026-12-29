@@ -1,6 +1,0 @@
-{
-  "scope": "Read-only local catalog after all four manual attempts; no cleanup mutation",
-  "remaining_slice14_databases": [],
-  "remaining_temporary_directories": [],
-  "passed": true
-}

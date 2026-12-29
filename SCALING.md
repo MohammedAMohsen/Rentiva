@@ -6,7 +6,7 @@ This base is built for one server, which is the right answer for most
 projects. This file collects what a project needs as it grows, in order of
 priority.
 
-The other guides: [BUILD-APPS.md](BUILD-APPS.md) · [DEPLOY.md](DEPLOY.md)
+See also [DEPLOY.md](DEPLOY.md).
 
 **Do not apply anything here pre-emptively.** Every item has a price —
 complexity, cost or maintenance — and it is paid in every project while only

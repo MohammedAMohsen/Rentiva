@@ -1,5 +1,0 @@
-{
-  "status": "not_passed",
-  "reason": "External driver health/ready request still lacked required header array; inspected complete curl helper contract and corrected driver only.",
-  "database_removed": true
-}

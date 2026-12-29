@@ -1,1 +1,0 @@
-Refusing to remove a database outside this local manual fixture.

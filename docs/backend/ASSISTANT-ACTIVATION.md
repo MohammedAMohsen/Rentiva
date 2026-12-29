@@ -24,8 +24,8 @@ existing busy state. Testing uses synthetic rental briefs and data.
 
 ### Local conversation review, 2026-12-17
 
-The API remains `assistant-catalog-v1`. See the [web review and replay
-cases](../frontend/reports/assistant-preview.md). The accounts launcher uses the
+The API remains `assistant-catalog-v1`. See the web review and replay
+cases. The accounts launcher uses the
 simulator by default. Add `--groq` after `--accounts` to use the live provider on
 8042 with the accounts preview data. The two previews keep separate databases.
 Never submit personal data to the external preview.

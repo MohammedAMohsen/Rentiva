@@ -1,7 +1,0 @@
-{
-  "recorded_at_utc": "2026-11-13 19:32:55 UTC",
-  "authorization_text": "استأنف الفحوص الآن",
-  "forwarded_by": "/root",
-  "scope": "Resume final-helper isolated runtime verification and required gates; no deployment, live provider or production operation.",
-  "prior_rejection": "approval-review-rejection.json"
-}

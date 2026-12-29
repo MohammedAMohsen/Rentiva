@@ -1,8 +1,0 @@
-{
-  "source_files": 60,
-  "source_drift": [],
-  "handoff_preserved": true,
-  "scanned_files": 240,
-  "secret_findings": [],
-  "note": "Checked changed/new files only; secret values were compared in memory and are not recorded."
-}

@@ -1,4 +1,0 @@
-Operations to perform:
-  Apply all migrations: accounts, admin, auth, contenttypes, sessions, silk, token_blacklist
-Running migrations:
-  Applying accounts.0007_remove_profile_avatar_remove_profile_bio_and_more... OK

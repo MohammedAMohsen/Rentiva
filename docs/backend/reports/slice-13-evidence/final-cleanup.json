@@ -1,7 +1,0 @@
-{
-  "removed_inactive_root_test_databases": [
-    "test_rentiva_s13_closure_6396b155dc"
-  ],
-  "remaining_slice13_fixture_databases": [],
-  "development_database_untouched": true
-}

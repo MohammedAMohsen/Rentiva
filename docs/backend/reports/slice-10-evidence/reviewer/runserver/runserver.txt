@@ -1,8 +1,0 @@
-[13/Nov/2026 18:34:34] "GET /api/ready/ HTTP/1.1" 200 19
-[13/Nov/2026 18:34:34] "GET /api/ready/ HTTP/1.1" 200 19
-[13/Nov/2026 18:34:34] "GET /api/v1/conversations/ HTTP/1.1" 401 89
-[13/Nov/2026 18:34:34] "GET /api/v1/support/hours/ HTTP/1.1" 200 180
-[13/Nov/2026 18:34:34] "POST /api/v1/conversations/ HTTP/1.1" 201 220
-[13/Nov/2026 18:34:34] "POST /api/v1/conversations/7e0c67e4-72e2-4e58-a3e6-025f38e683c8/messages/ HTTP/1.1" 201 185
-[13/Nov/2026 18:34:34] "GET /api/v1/conversations/7e0c67e4-72e2-4e58-a3e6-025f38e683c8/messages/ HTTP/1.1" 200 311
-[13/Nov/2026 18:34:34] "GET /api/v1/conversations/7e0c67e4-72e2-4e58-a3e6-025f38e683c8/messages/ce18b295-853b-49f2-9fc2-d87adc097cbd/ HTTP/1.1" 200 185

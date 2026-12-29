@@ -6,7 +6,7 @@ The complete regression gate/journeys passed locally in14-C1.14-C2 supplies
 the consolidated manual setup/contracts. Performance and independent whole-system
 acceptance are recorded in the current PROGRESS/VERIFICATION and independent
 review; C4 final document verdict is PASS. D publication and code CI passed;
-[FINAL](reports/FINAL.md) records Backend closure within the isolated scope.
+FINAL records Backend closure within the isolated scope.
 This reproducibility guide itself is not deployment or next-stage authorization.
 Do not start06.
 
@@ -194,7 +194,7 @@ commit them. Temporary credentials/files must not be copied into reports.
 
 Implementer14-C2 validation ran this helper and all112 exact saved requests via
 curl,367 checks including refused premature controls, real Redis outage/recovery,
-ready/health and permissions/cleanup. [Accepted result](reports/slice-14-evidence/part-c2/manual-attempt-04/result.json).
+ready/health and permissions/cleanup. Accepted result.
 The first two driver attempts lacked health-probe metadata. Attempt03 passed
 requests but its log audit found a result-consumer cleanup error after Redis
 shutdown; it is not final acceptance. The helper now releases task handles and
