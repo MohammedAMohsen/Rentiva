@@ -173,7 +173,7 @@ def close_account(actor, current_password):
         raise PermissionDenied("This account cannot close itself.")
     if not owner.has_usable_password() or not owner.check_password(current_password):
         raise ValidationError({"current_password": "Invalid current password."})
-    if not settings.ISOLATED_ACCOUNT_CLOSURE:
+    if not settings.DEMO_MODE:
         raise BookingConflict(
             "account_closure_unavailable",
             "Account closure requires the approved isolated retention workflow.",

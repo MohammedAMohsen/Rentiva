@@ -24,7 +24,7 @@ from .models import Delivery, DeliveryAttempt, Event, Notification
 from .review import match_delivery
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class RecoveryTests(TestCase):
     def setUp(self):
         self.owner = account("recovery-owner")

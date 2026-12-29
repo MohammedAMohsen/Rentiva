@@ -33,7 +33,7 @@ from .services import (
 )
 
 
-@override_settings(ISOLATED_SUPPORT=True, ISOLATED_ACCOUNT_CLOSURE=True)
+@override_settings(DEMO_MODE=True)
 class SupportIndependentReviewTests(TransactionTestCase):
     def setUp(self):
         cache.clear()

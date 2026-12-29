@@ -29,7 +29,7 @@ from .models import Delivery, Notification, Reminder
 from .reminders import emit_due_reminders, reminder_is_useful, sync_booking_reminders
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class ReminderTests(TestCase):
     def setUp(self):
         cache.clear()

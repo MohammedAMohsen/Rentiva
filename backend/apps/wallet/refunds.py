@@ -23,7 +23,7 @@ from .models import (
     RefundRequest,
     Wallet,
 )
-from .refund_destinations import masked_account, require_isolated_refunds
+from .refund_destinations import masked_account, require_refunds_open
 from .refund_money import reserve_part
 
 TERMINAL_STATES = ("complete", "rejected")
@@ -127,7 +127,7 @@ def consent_plan(refund):
 
 @transaction.atomic
 def preview_refund(owner, amount_minor=None, *, refund_id=None):
-    require_isolated_refunds()
+    require_refunds_open()
     lock_access(owner)
     wallet = lock_refund_wallet(owner)
     refund = None
@@ -220,7 +220,7 @@ def reserve_refund(wallet, owner, preview):
 
 @transaction.atomic
 def request_refund(owner, key, preview_id):
-    require_isolated_refunds()
+    require_refunds_open()
     operation = refund_attempt(owner, "request", key, {"preview_id": preview_id})
     if operation.refund_id:
         return operation.refund, False
@@ -253,7 +253,7 @@ def request_refund(owner, key, preview_id):
 
 @transaction.atomic
 def consent_refund(owner, key, refund_id, preview_id):
-    require_isolated_refunds()
+    require_refunds_open()
     operation = refund_attempt(
         owner, "consent", key, {"refund_id": refund_id, "preview_id": preview_id}
     )

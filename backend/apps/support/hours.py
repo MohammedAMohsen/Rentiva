@@ -7,7 +7,7 @@ from django.utils import timezone
 
 def support_hours(now=None):
     configuration = settings.SUPPORT_HOURS
-    if not settings.ISOLATED_SUPPORT:
+    if not settings.DEMO_MODE:
         return {"configured": False, "open": False, "next_opening": None}
     zone = ZoneInfo(configuration["timezone"])
     local = (now or timezone.now()).astimezone(zone)

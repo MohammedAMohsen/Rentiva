@@ -13,8 +13,8 @@ from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent
 from apps.accounts.operating import (
     CommercialOperationsDisabled,
-    isolated_topup_currency,
     lock_operating_state,
+    topup_currency,
 )
 from apps.files.models import FileObject
 from apps.files.services import FileNotReady, open_verified_image, verified_image_response
@@ -82,7 +82,7 @@ def submit_topup(
     validate_positive_minor(requested_minor)
     _validate_reference(submitted_reference, "submitted_reference")
     try:
-        currency = isolated_topup_currency(lock_operating_state(require_open=False))
+        currency = topup_currency(lock_operating_state(require_open=False))
         if currency is None:
             raise CommercialOperationsDisabled()
     except CommercialOperationsDisabled:

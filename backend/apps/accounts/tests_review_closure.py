@@ -7,7 +7,7 @@ from apps.wallet.test_fixtures import account
 from .models import User
 
 
-@override_settings(ISOLATED_ACCOUNT_CLOSURE=True)
+@override_settings(DEMO_MODE=True)
 class ClosurePlaceholderReviewTests(TestCase):
     def setUp(self):
         cache.clear()

@@ -16,7 +16,7 @@ from .models import Delivery, DeliveryAttempt, Notification
 from .services import record_result
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class DeliveryTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -118,7 +118,7 @@ class DeliveryTests(TestCase):
         self.assertEqual(DeliveryAttempt.objects.count(), 0)
         self.assertEqual(Notification.objects.count(), 1)
         other = self.intent(self.other)
-        with override_settings(ISOLATED_NOTIFICATIONS=False):
+        with override_settings(DEMO_MODE=False):
             self.send(other)
         self.assertFalse(DeliveryAttempt.objects.filter(delivery=other).exists())
 

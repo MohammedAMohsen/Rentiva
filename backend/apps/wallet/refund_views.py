@@ -24,7 +24,7 @@ from .refund_destination_reviews import (
     request_destination_review,
     review_rows,
 )
-from .refund_destinations import require_isolated_refunds, verify_refund_destination
+from .refund_destinations import require_refunds_open, verify_refund_destination
 from .refund_money import reconcile_refunds
 from .refund_processing import (
     match_refund_part,
@@ -342,7 +342,7 @@ class DestinationReviewViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_value_converter = "uuid"
 
     def get_queryset(self):
-        require_isolated_refunds()
+        require_refunds_open()
         return review_rows().filter(wallet__owner=self.request.user)
 
     def get_throttles(self):
@@ -374,7 +374,7 @@ class StaffDestinationReviewViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_value_converter = "uuid"
 
     def get_queryset(self):
-        require_isolated_refunds()
+        require_refunds_open()
         queryset = review_rows().select_related("wallet__owner")
         return queryset.filter(state="needs_review") if self.action == "list" else queryset
 

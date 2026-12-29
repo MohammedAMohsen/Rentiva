@@ -22,7 +22,7 @@ from .models import Delivery, DeliveryAttempt, SecurityMessage
 from .security import record_security
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class SecuritySupportTests(TestCase):
     def setUp(self):
         self.owner = account("delivery-support-owner")

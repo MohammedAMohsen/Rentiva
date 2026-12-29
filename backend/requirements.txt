@@ -25,6 +25,8 @@ celery==5.6.3
 redis==8.0.1
 hiredis==3.4.0               # C parser; makes redis noticeably faster
 django-redis==7.0.0
+# Celery's Redis transport imports it, but declares it only for `kombu[redis]`.
+packaging==26.3
 
 # Files
 pillow==13.0.0               # decoder/EXIF security fixes; retain upload guards

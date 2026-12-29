@@ -128,21 +128,21 @@ jobs:
 
       # Real broker/worker/proxy flow in a disposable DB; latency is measured
       # locally, not asserted against a shared CI runner's wall clock.
-      - run: python scripts/verify_slice01.py --functional-only --output /tmp/rentiva-slice01-runtime.json
-      - run: python scripts/verify_slice02.py --functional-only --output /tmp/rentiva-slice02-runtime.json
-      - run: python scripts/verify_slice03.py --functional-only --output /tmp/rentiva-slice03-runtime.json
-      - run: python scripts/verify_slice04.py --functional-only --output /tmp/rentiva-slice04-runtime.json
-      - run: python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05-runtime.json
-      - run: python scripts/verify_slice06.py --functional-only --output /tmp/rentiva-slice06-runtime.json
-      - run: python scripts/verify_slice07.py --functional-only --output /tmp/rentiva-slice07-runtime.json
-      - run: python scripts/verify_slice08.py --functional-only --output /tmp/rentiva-slice08-runtime.json
-      - run: python scripts/verify_slice09.py --functional-only --output /tmp/rentiva-slice09-runtime.json
-      - run: python scripts/verify_slice10.py --functional-only --output /tmp/rentiva-slice10-runtime.json
-      - run: python scripts/verify_slice11.py --functional-only --output /tmp/rentiva-slice11-runtime/runtime.json
-      - run: python scripts/verify_slice12.py --functional-only --output /tmp/rentiva-slice12-runtime/runtime.json
-      - run: python scripts/verify_slice13.py --functional-only --output /tmp/rentiva-slice13-runtime/runtime.json
-      # Connected14-A/B journey, including the actual isolated Redis outage.
-      - run: python scripts/verify_slice14.py --functional-only --through lifecycle --output /tmp/rentiva-slice14-runtime/runtime.json
+      - run: python scripts/scenario_accounts.py --functional-only --output /tmp/rentiva-accounts/runtime.json
+      - run: python scripts/scenario_catalog.py --functional-only --output /tmp/rentiva-catalog/runtime.json
+      - run: python scripts/scenario_cart_and_quote.py --functional-only --output /tmp/rentiva-cart_and_quote/runtime.json
+      - run: python scripts/scenario_topups.py --functional-only --output /tmp/rentiva-topups/runtime.json
+      - run: python scripts/scenario_booking.py --functional-only --output /tmp/rentiva-booking/runtime.json
+      - run: python scripts/scenario_booking_changes.py --functional-only --output /tmp/rentiva-booking_changes/runtime.json
+      - run: python scripts/scenario_handover.py --functional-only --output /tmp/rentiva-handover/runtime.json
+      - run: python scripts/scenario_settlements.py --functional-only --output /tmp/rentiva-settlements/runtime.json
+      - run: python scripts/scenario_refunds_and_closure.py --functional-only --output /tmp/rentiva-refunds_and_closure/runtime.json
+      - run: python scripts/scenario_support.py --functional-only --output /tmp/rentiva-support/runtime.json
+      - run: python scripts/scenario_notifications.py --functional-only --output /tmp/rentiva-notifications/runtime.json
+      - run: python scripts/scenario_assistant.py --functional-only --output /tmp/rentiva-assistant/runtime.json
+      - run: python scripts/scenario_portals_and_reports.py --functional-only --output /tmp/rentiva-portals_and_reports/runtime.json
+      # One customer's whole journey, including a real Redis outage.
+      - run: python scripts/scenario_full_journey.py --functional-only --through lifecycle --output /tmp/rentiva-full_journey/runtime.json
       - run: python -m unittest apps.assistant_evaluation.tests
       - run: python scripts/evaluate_slice12.py --local-outcomes --require-acceptance --no-timings --output /tmp/rentiva-slice12-evaluation
 

@@ -18,7 +18,7 @@ from .models import (
     RefundPreview,
     RefundRequest,
 )
-from .refund_destinations import require_isolated_refunds
+from .refund_destinations import require_refunds_open
 from .refunds import latest_destinations, lock_refund_wallet, preview_part, reserve_refund
 
 
@@ -90,7 +90,7 @@ def sources_to_review(review):
 
 @transaction.atomic
 def request_destination_review(owner, amount_minor):
-    require_isolated_refunds()
+    require_refunds_open()
     lock_access(owner)
     validate_positive_minor(amount_minor)
     wallet = lock_refund_wallet(owner)
@@ -116,7 +116,7 @@ def request_destination_review(owner, amount_minor):
 
 @transaction.atomic
 def authorize_destination_review(owner, preview_id):
-    require_isolated_refunds()
+    require_refunds_open()
     lock_access(owner)
     wallet = lock_refund_wallet(owner)
     snapshot = get_object_or_404(RefundPreview, pk=preview_id, wallet=wallet, refund__isnull=True)

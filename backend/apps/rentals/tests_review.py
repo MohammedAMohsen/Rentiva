@@ -318,7 +318,7 @@ class OperationReviewTests(APITestCase):
             TemporaryDirectory() as storage,
             override_settings(
                 PRIVATE_MEDIA_ROOT=storage,
-                ISOLATED_INSPECTION_PHOTOS=True,
+                DEMO_MODE=True,
             ),
         ):
             self.client.force_authenticate(self.ops)

@@ -12,7 +12,7 @@ from .models import LedgerEntry, TopUpRequest, VerifiedTransfer
 from .test_fixtures import account, match_values, set_operating, upload_proof
 
 
-@override_settings(ISOLATED_TOPUPS=True)
+@override_settings(DEMO_MODE=True)
 class TopUpReviewTests(APITestCase):
     def setUp(self):
         cache.clear()

@@ -19,7 +19,7 @@ from .models import Delivery, DeliveryAttempt, Event, Notification
 from .security import record_security
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class DeliveryConcurrencyTests(TransactionTestCase):
     def setUp(self):
         self.owner = account("delivery-race-owner")

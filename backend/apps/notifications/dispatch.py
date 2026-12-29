@@ -19,7 +19,7 @@ RETRY_GAPS = (60, 300, 900, 3600, 21600)
 
 
 def dispatchable_deliveries():
-    if settings.ISOLATED_NOTIFICATIONS:
+    if settings.DEMO_MODE:
         return Delivery.objects.all()
     scope = Q(notification__event__kind__startswith="security.")
     scope |= Q(notification__event__kind__in=enabled_receipt_kinds(), booking_receipt=True)
@@ -27,7 +27,7 @@ def dispatchable_deliveries():
 
 
 def enabled(identifier):
-    if settings.ISOLATED_NOTIFICATIONS:
+    if settings.DEMO_MODE:
         return True
     return dispatchable_deliveries().filter(pk=identifier).exists()
 
@@ -245,7 +245,7 @@ def expire_attempt(identifier, now):
 def scan_deliveries():
     from .reminders import emit_due_reminders
 
-    if settings.ISOLATED_NOTIFICATIONS:
+    if settings.DEMO_MODE:
         emit_due_reminders()
     scope = dispatchable_deliveries()
     now = timezone.now()

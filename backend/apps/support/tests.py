@@ -32,7 +32,7 @@ from .services import (
 )
 
 
-@override_settings(ISOLATED_SUPPORT=True, ISOLATED_ACCOUNT_CLOSURE=True)
+@override_settings(DEMO_MODE=True)
 class SupportTests(TransactionTestCase):
     def setUp(self):
         cache.clear()
@@ -292,9 +292,11 @@ class SupportTests(TransactionTestCase):
             eligible_support_email(delivery, now=delivery.due_at - timedelta(microseconds=1))
         )
         self.assertTrue(eligible_support_email(delivery, now=delivery.due_at))
-        second, _ = send_message(
-            self.agent, self.conversation.pk, "second", "Second", important=True
-        )
+        # An important reply is sent at once; hold it to see the group before sending.
+        with patch("apps.notifications.dispatch.wake_delivery"):
+            second, _ = send_message(
+                self.agent, self.conversation.pk, "second", "Second", important=True
+            )
         immediate = (
             Delivery.objects.select_related("notification__event").exclude(pk=delivery.pk).get()
         )

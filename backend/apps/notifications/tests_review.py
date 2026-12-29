@@ -106,7 +106,7 @@ class SecurityIntentAtomicityReviewTests(TestCase):
         self.owner.refresh_from_db()
         self.assertTrue(self.owner.check_password("SyntheticOldReviewPassword!125"))
 
-    @override_settings(ISOLATED_NOTIFICATIONS=True)
+    @override_settings(DEMO_MODE=True)
     def test_login_does_not_suppress_a_committed_password_changed_warning(self):
         from apps.notifications.dispatch import dispatch_delivery
         from apps.notifications.security import record_security
@@ -118,7 +118,7 @@ class SecurityIntentAtomicityReviewTests(TestCase):
         self.assertEqual(delivery.state, "accepted")
 
     @override_settings(
-        ISOLATED_NOTIFICATIONS=True,
+        DEMO_MODE=True,
         EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
         NOTIFICATION_FAKE_ROOT="",
     )
@@ -137,7 +137,7 @@ class SecurityIntentAtomicityReviewTests(TestCase):
         self.assertEqual(backend.send_messages.call_count, 1)
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class RecoveryBatchFairnessReviewTests(TestCase):
     def test_unmatched_backlog_does_not_starve_newer_unknowns(self):
         from apps.notifications.dispatch import scan_deliveries
@@ -246,7 +246,7 @@ class SmtpOutcomeReviewTests(SimpleTestCase):
                 self.assertEqual(result.outcome, expected)
 
 
-@override_settings(ISOLATED_REFUNDS=True, ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class RefundNotificationLinkReviewTests(TestCase):
     def test_part_outcome_opens_the_owner_refund_and_rechecks_resource_access(self):
         from apps.notifications.content import resource_path
@@ -275,7 +275,7 @@ class RefundNotificationLinkReviewTests(TestCase):
         self.assertEqual(client.get(path).status_code, 404)
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class SupportGroupingQueriesReviewTests(TestCase):
     def test_grouping_and_display_rechecks_keep_constant_queries_for_one_or_twenty_replies(self):
         from django.test.utils import CaptureQueriesContext
@@ -323,7 +323,7 @@ class SupportGroupingQueriesReviewTests(TestCase):
         self.assertEqual(Notification.objects.filter(recipient=owner).count(), 21)
 
 
-@override_settings(ISOLATED_NOTIFICATIONS=True)
+@override_settings(DEMO_MODE=True)
 class DeliveryConcurrencyReviewTests(TransactionTestCase):
     def setUp(self):
         from apps.notifications.models import Delivery, Event, Notification
@@ -464,7 +464,7 @@ class DeliveryConcurrencyReviewTests(TransactionTestCase):
         self.assertFalse(self.owner.is_active)
         self.assertNotEqual(self.owner.first_name, "Synthetic losing update")
 
-    @override_settings(ISOLATED_ACCOUNT_CLOSURE=True)
+    @override_settings(DEMO_MODE=True)
     def test_security_intent_waits_for_closure_and_cannot_restore_the_old_address(self):
         from apps.accounts.closure import close_account
         from apps.notifications.models import SecurityMessage

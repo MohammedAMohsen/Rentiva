@@ -118,7 +118,8 @@ celerybeat-schedule
 # Local only
 ###############################################################################
 
-/backend/.storefront-preview/
+# Mail, logs and logins of scripts/run_local.sh.
+/backend/.local/
 
 # Editor / assistant configuration
 .claude/

@@ -23,7 +23,7 @@ from .services import TransferAlreadyVerified, approve_topup, match_transfer, su
 from .test_fixtures import account, match_values, set_operating, upload_proof
 
 
-@override_settings(ISOLATED_TOPUPS=True)
+@override_settings(DEMO_MODE=True)
 class WalletConcurrencyTests(TransactionTestCase):
     def setUp(self):
         temporary = TemporaryDirectory()

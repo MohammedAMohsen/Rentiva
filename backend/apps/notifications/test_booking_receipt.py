@@ -32,7 +32,7 @@ from .services import record_result
 @override_settings(
     BOOKING_CONFIRMATION_EMAIL_ENABLED=True,
     BOOKING_CHANGE_EMAIL_ENABLED=True,
-    ISOLATED_NOTIFICATIONS=False,
+    DEMO_MODE=False,
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     NOTIFICATION_FAKE_ROOT="",
     EMAIL_FRONTEND_PROTOCOL="https",

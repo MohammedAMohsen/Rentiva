@@ -18,7 +18,7 @@ STAFF = "/api/v1/staff/refund-destination-reviews/"
 REFUNDS = "/api/v1/refunds/"
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class DestinationReviewTests(TestCase):
     def setUp(self):
         cache.clear()

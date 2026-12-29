@@ -63,7 +63,6 @@ def _check_database():
 @require_GET
 def ready(request):
     # A DRF cache-backed throttle here would make Redis an implicit dependency.
-    # Nginx rate limits this endpoint separately in the stage 07 deployment.
     try:
         if not apps.ready:
             raise RuntimeError("Application initialization is incomplete")

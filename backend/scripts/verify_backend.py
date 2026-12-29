@@ -61,6 +61,25 @@ def local_connection():
     }
 
 
+# In the order a customer meets them; each also runs on its own.
+SCENARIOS = (
+    "accounts",
+    "catalog",
+    "cart_and_quote",
+    "topups",
+    "booking",
+    "booking_changes",
+    "handover",
+    "settlements",
+    "refunds_and_closure",
+    "support",
+    "notifications",
+    "assistant",
+    "portals_and_reports",
+    "full_journey",
+)
+
+
 def save(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
@@ -115,6 +134,8 @@ def gate(environment, output, secrets, report, connection):
         )
         isolated = {
             **environment,
+            # The personal .env opens demo mode, which a production check refuses.
+            "DEMO_MODE": "False",
             "PYTHONPATH": str(scratch) + os.pathsep + str(BACKEND),
             "PRIVATE_MEDIA_ROOT": str(scratch / "private"),
         }
@@ -183,12 +204,11 @@ def gate(environment, output, secrets, report, connection):
 
 
 def journeys(environment, output, secrets, report):
-    for number in range(1, 15):
-        label = f"slice{number:02}"
+    for label in SCENARIOS:
         runtime = output / label / "runtime.json"
         runtime.parent.mkdir()
-        command = [str(PYTHON), f"scripts/verify_{label}.py", "--functional-only"]
-        if number == 14:
+        command = [str(PYTHON), f"scripts/scenario_{label}.py", "--functional-only"]
+        if label == "full_journey":
             command += ["--through", "lifecycle"]
         command += ["--output", str(runtime)]
         execute(label, command, environment, output, secrets, report)

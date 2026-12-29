@@ -161,7 +161,7 @@ class CustomUserViewSet(UserViewSet):
         from django.conf import settings
 
         blockers = closure_blockers(request.user)
-        if not settings.ISOLATED_ACCOUNT_CLOSURE:
+        if not settings.DEMO_MODE:
             blockers.append("account_closure_unavailable")
         return Response({"eligible": not blockers, "blockers": blockers})
 

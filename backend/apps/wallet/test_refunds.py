@@ -7,7 +7,7 @@ from rest_framework.test import APIClient
 from .test_fixtures import account, set_operating
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class RefundAccessTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -35,7 +35,7 @@ class RefundAccessTests(TestCase):
         self.assertEqual(response["Cache-Control"], "no-store")
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class RefundWorkflowTests(TestCase):
     def setUp(self):
         from .refund_fixtures import refund_source
@@ -344,7 +344,7 @@ class RefundWorkflowTests(TestCase):
 
     def test_refunds_remain_available_with_commercial_gate_closed_and_channel_default_closed(self):
         self.refund(10)
-        with override_settings(ISOLATED_REFUNDS=False):
+        with override_settings(DEMO_MODE=False):
             response = self.client.post(
                 "/api/v1/refunds/preview/", {"amount_minor": "1"}, format="json"
             )

@@ -1,33 +1,15 @@
-# Backend contract for stage06
+# Backend contract for the front end
 
-Slice13 completes the read surface. OpenAPI is [openapi.yaml](openapi.yaml);
-Postman and each `SLICE-XX-LOCAL.md` give executable flows. These contracts do not
-implement a browser, Service Worker, PWA installation, RTL layout or launch.
-The [handoff](HANDOFF.md) consolidates app/API/config pointers and06/07
-obligations; [traceability](TRACEABILITY.md) maps current evidence. Backend C3/C4
-and the independent final verdict passed; D delivery/code CI is complete.
-FINAL and publication own closure
-evidence. Stage06 follows the integrated workflow below; browser and launch duties remain open.
-The historical slice14 implementer measurement summary records99 passed local targets;
-see [verification](VERIFICATION.md#current-continuation-through-c4-2026-11-26).
-
-## Current design and implementation workflow
-
-The owner replaced the separate design contract on 2026-12-07. Stage06 researches,
-designs and implements the site from a new visual direction, presents a working
-prototype for owner approval, then completes the site autonomously. No prior
-design release or separate component-foundations approval is required. Read the
-[current handoff](HANDOFF.md#design-and-implementation-order) and reference
-[Frontend prompt](/home/mohammed/MyFiles/Rentiva/06-frontend/FRONTEND-PROMPT.md).
-
-These API contracts still govern data, money, permissions, state and caching.
-Compatible technical completions are delegated within stage06; material domain,
-security, privacy, breaking-contract or production changes remain owner decisions.
+How a client must use the API beyond what [openapi.yaml](openapi.yaml) states: money,
+dates, permissions, saved state and caching. The Postman collection in `postman/` has a
+runnable example of every flow, the rules behind them are in
+[ARCHITECTURE.md](ARCHITECTURE.md), and [RUNNING.md](RUNNING.md) starts a local server.
 
 ## Staff portal passkey verification
 
-The accounts preview enables the feature with `--staff-passkeys` on
-`http://localhost:8042`. The existing account session and staff grants are
+The feature is off by default. To try it locally set `STAFF_PORTAL_PASSKEYS=True`,
+`STAFF_PORTAL_ORIGIN=http://localhost:5173` and `STAFF_PORTAL_RP_ID=localhost` in
+`backend/.env`. The existing account session and staff grants are
 required. `GET /api/v1/staff/me/` remains the eligibility read.
 
 - `GET /api/v1/staff/verification/` returns the configured origin, the expiry,
@@ -60,12 +42,12 @@ minutes. Use a second enrolled authenticator for backup or use the command's
 `--recovery` option through the documented identity check to revoke old
 passkeys and portal sessions and issue a new code. Deliver the code privately.
 
-For the local accounts preview, run the command from `backend/` with the
-preview settings and the responsible manager and employee's account addresses.
+Run the command from `backend/` with the responsible manager's and employee's
+account addresses.
 The command prints the enrollment code to the operator's terminal.
 
 ```bash
-.venv/bin/python manage.py staff_passkey_enrollment --settings=config.accounts_preview \
+.venv/bin/python manage.py staff_passkey_enrollment \
   --operator manager@example.invalid --staff employee@example.invalid
 ```
 
@@ -88,7 +70,7 @@ Gmail or Google Workspace addresses can establish address ownership in this
 flow. For Google accounts with other email hosts, the API returns
 `google_email_not_authoritative` and the storefront offers email sign-in.
 
-## Catalog card image — NEED-001
+## Catalog card image
 
 `GET /api/v1/catalog/` (home/search/category filters) adds required read-only
 `card_image`: either `null` or `{ "position": 1, "labels": { "ar": "منظر أمامي",
@@ -114,8 +96,7 @@ UX/UI uses the field for home/search/category cards, treats bilingual labels as
 plain text, and plans a bundled image fallback for null and failed image loading.
 It does not infer stock/price from an image or cached content. No dimensions,
 thumbnail variants, campaign ranking or new cover-management control is added;
-existing editor image order controls selection. See [Postman30a/30b/33a](SLICE-02-LOCAL.md#need-001-card-image-follow-up)
-and follow-up report/UX handoff. This contract does not start design.
+existing editor image order controls selection. Postman requests 30a, 30b and 33a show it.
 
 ## Catalog availability filter
 
@@ -387,17 +368,10 @@ reset live carts/resources, navigate to signed-out state and fetch identity agai
 Do not render previous account data while fetching the next account. A deep link
 is a location, not permission. Offline UI must show unavailable private content,
 not stale identity/money/availability. SW version upgrades remove obsolete caches.
-Stage06 slice03 implements and checks this behavior for the account, cart and
-assistant. Account pages and mailed deep links have private no-store shell
+Account pages and mailed deep links have private no-store shell
 responses. Mail links suppress referrers and are omitted from access logs.
-Service Worker caching and update behavior belong to stage06 slice11.
 
-## Later gates
-
-After06 completion and before07 final documentation/readiness: separately approve
-provider/model/settings/access/cost, integrate/test the real assistant and obtain
-the owner's website review. The local fake is not that gate.07 still owns A17,
-service installation, launch/backup/rollback rehearsals and commercial approval.
+## Money and cancellation additions
 
 ### Refund destination verification before confirmation
 
@@ -440,7 +414,7 @@ Customer refund details and previews continue to show masked destinations.
 ### Top-up receiving instructions and one-step review
 
 `GET /api/v1/topups/instructions/` supplies the receiving institution, beneficiary
-and account when isolated top-ups are available. Its `channel` is null when
+and account when top-ups are available. Its `channel` is null when
 top-ups are closed. The legacy test instructions have a null channel ID.
 The top-up form passes the displayed `channel_id` with the evidence and saves
 that snapshot on the request. This also works after the instructions rotate
@@ -453,7 +427,7 @@ update includes the last observed `expected_channel_id` (null on first setup).
 The same saved values can be retried. A different edit against a replaced
 version returns `topup_channel_changed`. A previously registered receiving
 account retains its institution code across versions. The display name is
-editable. Currency remains the existing isolated USD configuration.
+editable. Currency remains the published USD configuration.
 
 Finance checks the receipt against the receiving institution's incoming record.
 `POST /api/v1/staff/topups/{topup_id}/review-and-approve/` takes its verified
@@ -483,7 +457,7 @@ optional for earlier API clients. A matching retry returns the saved
 correction. A zero deduction records the unresolved amount without creating a
 balance entry. Any remainder stays separate from the wallet balance.
 
-### Slice 05 — full cancellation grace
+### Full cancellation grace
 
 The staff settings endpoint accepts `configuration.cancellation.grace_minutes` for
 `settings.manage` only (integer 0–120, omitted section inherits, default 60, zero

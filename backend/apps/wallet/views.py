@@ -5,7 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.accounts.operating import current_operating_version, isolated_topup_currency
+from apps.accounts.operating import current_operating_version, topup_currency
 from apps.accounts.permissions import CanManageFinance, CanManageSettings
 
 from .models import LedgerEntry, TopUpRequest, Wallet
@@ -62,7 +62,7 @@ class TopUpInstructionsView(generics.GenericAPIView):
 
     def get(self, request, **kwargs):
         channel = None
-        if isolated_topup_currency(current_operating_version()):
+        if topup_currency(current_operating_version()):
             channel = channel_details(current_topup_channel())
         return Response(self.get_serializer({"channel": channel}).data)
 

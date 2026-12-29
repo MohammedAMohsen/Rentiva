@@ -29,7 +29,7 @@ from .test_fixtures import account, match_values, receipt, set_operating, upload
 API = "/api/v1"
 
 
-@override_settings(ISOLATED_TOPUPS=True)
+@override_settings(DEMO_MODE=True)
 class WalletTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
@@ -232,21 +232,20 @@ class WalletTests(APITestCase):
         approve_topup(self.finance, pending.public_id, pending.reviews.first().public_id)
         reconcile_wallet(pending.wallet_id)
 
-    @override_settings(ACCOUNTS_FINANCE_PREVIEW=True)
-    def test_accounts_preview_accepts_synthetic_topups_without_opening_rentals(self):
+    def test_demo_mode_alone_does_not_open_topups(self):
+        proof = self.proof()
         set_operating(self.manager, False)
-        version_id = OperatingState.objects.get().active_version_id
         self.assertEqual(
             self.client.get(f"{API}/operating-status/").json(),
-            {"rentals_enabled": False, "topups_enabled": True, "gateway_enabled": False},
+            {"rentals_enabled": False, "topups_enabled": False, "gateway_enabled": False},
         )
-        self.assertEqual(self.case().state, TopUpRequest.State.SUBMITTED)
-        self.assertEqual(OperatingState.objects.get().active_version_id, version_id)
-        self.assertFalse(LedgerEntry.objects.exists())
+        with self.assertRaises(CommercialOperationsDisabled):
+            submit_topup(self.owner, proof.public_id, 100, "008")
+        self.assertFalse(Wallet.objects.exists())
 
-    def test_missing_currency_or_isolated_flag_never_accepts_a_topup(self):
+    def test_missing_currency_or_demo_mode_never_accepts_a_topup(self):
         proof = self.proof()
-        with override_settings(ISOLATED_TOPUPS=False):
+        with override_settings(DEMO_MODE=False):
             with self.assertRaises(CommercialOperationsDisabled):
                 submit_topup(self.owner, proof.public_id, 100, "008")
             self.assertFalse(self.client.get(f"{API}/operating-status/").json()["topups_enabled"])

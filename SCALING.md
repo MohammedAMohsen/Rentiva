@@ -1,4 +1,4 @@
-> Rentiva keeps PostgreSQL as the authority. Basic readiness is `/api/ready/`; `/api/health/` monitors DB/cache dependency health. Redis degradation does not by itself withdraw the basic service. The domain scheduler, outage acceptance tests and deployment wiring remain in stages 05/07.
+> Rentiva keeps PostgreSQL as the authority. Basic readiness is `/api/ready/`; `/api/health/` monitors DB/cache dependency health. Redis degradation does not by itself withdraw the basic service.
 
 # What to add when you need it — and not before
 
@@ -297,7 +297,7 @@ Redis restart. `/api/health/` reports dependency degradation; use basic readines
 ### 12. Tests for your own apps
 
 **When:** from the first app you write.
-**Why:** the original base had 124 account tests; stage 04 now has 169 base/security tests. Product-domain rules still need stage 05 tests, and a green CI does not prove the complete system.
+**Why:** a green CI proves only the rules somebody wrote a test for.
 
 **What:** read `apps/accounts/tests.py` as a model: every class pins a
 **decision**, not a line. Test who has permission, what happens on bad input,

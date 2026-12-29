@@ -32,7 +32,7 @@ def operating_status():
     enabled = commercial_operations_enabled(version)
     return {
         "rentals_enabled": rentals_open(version),
-        "topups_enabled": bool(isolated_topup_currency(version)),
+        "topups_enabled": bool(topup_currency(version)),
         "gateway_enabled": bool(enabled and version.gateway_state == "enabled"),
     }
 
@@ -57,10 +57,8 @@ def lock_operating_state(*, require_open=True):
     return version
 
 
-def isolated_topup_currency(version):
-    if not version or not settings.ISOLATED_TOPUPS:
-        return None
-    if not (settings.ACCOUNTS_FINANCE_PREVIEW or commercial_operations_enabled(version)):
+def topup_currency(version):
+    if not settings.DEMO_MODE or not commercial_operations_enabled(version):
         return None
     currency = version.configuration.get("currency")
     if currency == {"code": "USD", "exponent": 2}:

@@ -1,4 +1,4 @@
-"""Record existing isolated slice benchmarks and focused query-growth checks.
+"""Record the timings of every scenario and the query-growth tests.
 
 Local implementer evidence only; no provider or deployment acceptance.
 """
@@ -14,7 +14,15 @@ from uuid import uuid4
 
 import psycopg
 from psycopg import sql
-from verify_backend import BACKEND, PYTHON, execute, local_connection, save, source_manifest
+from verify_backend import (
+    BACKEND,
+    PYTHON,
+    SCENARIOS,
+    execute,
+    local_connection,
+    save,
+    source_manifest,
+)
 
 QUERY_TESTS = (
     "apps.accounts.test_portals.PortalTests.test_dashboard_query_count_is_bounded_as_booking_and_message_history_grows",
@@ -85,12 +93,10 @@ def query_checks(output, secrets, report, connection):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--slices", type=int, nargs="+", default=list(range(1, 14)))
+    # The full journey checks behaviour only; it has no timings.
+    timed = [name for name in SCENARIOS if name != "full_journey"]
+    parser.add_argument("--scenarios", nargs="+", choices=timed, default=timed)
     options = parser.parse_args()
-    if len(set(options.slices)) != len(options.slices) or any(
-        number not in range(1, 14) for number in options.slices
-    ):
-        parser.error("Use distinct slice numbers from 1 to 13.")
     values, connection = local_connection()
     secrets = [values.get(name, "") for name in ("SECRET_KEY", "DB_PASSWORD", "EMAIL_PASS")]
     output = options.output.resolve()
@@ -99,7 +105,7 @@ def main():
         "actor": "implementer; not an independent review",
         "started_at_utc": datetime.now(UTC).isoformat(),
         "passed": False,
-        "requested_slices": options.slices,
+        "requested_scenarios": options.scenarios,
         "commands": [],
         "measurements": [],
         "source_before": source_manifest(),
@@ -109,20 +115,19 @@ def main():
         "load_average_start": os.getloadavg(),
         "protocol": "Existing domain fixtures; 20 warmups/100 samples per route, C1/C5 "
         "unless a runner explicitly declares a different stress case. HTTP timings include "
-        "lock waits; none are subtracted. See per-slice fixture, version and query evidence. "
+        "lock waits; none are subtracted. See per-scenario fixture, version and query evidence. "
         "Functional requests use Nginx; timed routes use local Gunicorn directly. "
         "No real provider, external billing or production capacity claim.",
     }
     try:
         query_checks(output, secrets, report, connection)
-        for number in options.slices:
-            label = f"slice{number:02}"
+        for label in dict.fromkeys(options.scenarios):
             directory = output / label
             directory.mkdir()
             runtime = directory / "runtime.json"
             execute(
                 label,
-                [str(PYTHON), f"scripts/verify_{label}.py", "--output", str(runtime)],
+                [str(PYTHON), f"scripts/scenario_{label}.py", "--output", str(runtime)],
                 os.environ.copy(),
                 output,
                 secrets,
@@ -138,7 +143,7 @@ def main():
             for measurement in result["benchmarks"]:
                 if measurement["p95_ms"] > measurement["target_p95_ms"]:
                     raise RuntimeError(f"{label} missed an approved p95 target.")
-                report["measurements"].append({"slice": number, **measurement})
+                report["measurements"].append({"scenario": label, **measurement})
             save(output / "results.json", report)
         report["passed"] = True
     finally:

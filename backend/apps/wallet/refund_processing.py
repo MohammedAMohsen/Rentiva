@@ -9,14 +9,14 @@ from apps.rentals.booking import BookingConflict
 
 from .ledger import validate_positive_minor
 from .models import FundingSource, RefundAttempt, RefundDestination, RefundMatch, RefundPart, Wallet
-from .refund_destinations import require_isolated_refunds
+from .refund_destinations import require_refunds_open
 from .refund_money import finish_part
 from .refunds import TERMINAL_STATES, refresh_refund_state, refund_attempt
 from .services import _validate_reference
 
 
 def locked_refund_part(actor, key, action, part_id, values):
-    require_isolated_refunds()
+    require_refunds_open()
     part = get_object_or_404(RefundPart.objects.select_related("refund__wallet"), pk=part_id)
     owner_id = part.refund.wallet.owner_id
     operation = refund_attempt(

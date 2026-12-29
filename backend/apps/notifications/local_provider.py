@@ -11,8 +11,8 @@ from .channels import ChannelResult
 
 
 def connect():
-    if not settings.ISOLATED_NOTIFICATIONS or not settings.NOTIFICATION_FAKE_ROOT:
-        raise RuntimeError("The local provider needs the isolated notification environment.")
+    if not settings.DEMO_MODE or not settings.NOTIFICATION_FAKE_ROOT:
+        raise RuntimeError("The local provider needs DEMO_MODE and NOTIFICATION_FAKE_ROOT.")
     root = Path(settings.NOTIFICATION_FAKE_ROOT)
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     root.chmod(0o700)

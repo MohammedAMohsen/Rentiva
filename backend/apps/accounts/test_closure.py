@@ -15,7 +15,7 @@ from .models import Profile, StaffAccess, User
 PASSWORD = "StrongClosurePass123"
 
 
-@override_settings(ISOLATED_ACCOUNT_CLOSURE=True, ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class AccountClosureTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -79,7 +79,7 @@ class AccountClosureTests(TestCase):
             ).status_code,
             400,
         )
-        with override_settings(ISOLATED_ACCOUNT_CLOSURE=False):
+        with override_settings(DEMO_MODE=False):
             self.assertEqual(self.close().status_code, 409)
         self.owner.set_unusable_password()
         self.owner.save(update_fields=["password"])

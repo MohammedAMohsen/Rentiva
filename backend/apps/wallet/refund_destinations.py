@@ -20,8 +20,8 @@ from .models import (
 from .services import _validate_reference
 
 
-def require_isolated_refunds():
-    if not settings.ISOLATED_REFUNDS:
+def require_refunds_open():
+    if not settings.DEMO_MODE:
         raise BookingConflict(
             "refund_channel_unavailable", "The isolated manual refund channel is disabled."
         )
@@ -58,7 +58,7 @@ def verify_refund_destination(
     expected_version,
     available=True,
 ):
-    require_isolated_refunds()
+    require_refunds_open()
     validate_destination_values(payer_reference, account, verification_reference, reason)
     if type(available) is not bool:
         raise ValidationError({"available": "Use a boolean availability status."})

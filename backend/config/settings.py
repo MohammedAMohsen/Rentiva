@@ -7,14 +7,12 @@ real behaviour changes are the `if not DEBUG` and `if TESTING` blocks below.
 import os
 import sys
 from datetime import timedelta
-from email.utils import parseaddr
 from pathlib import Path
 
 from celery.schedules import crontab
 from corsheaders.defaults import default_headers
-from django.core.exceptions import ImproperlyConfigured, ValidationError
-from django.core.validators import validate_email
-from dotenv import dotenv_values, load_dotenv
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 from config.storage import validate_media_roots
 
@@ -51,6 +49,16 @@ TESTING = (
 )
 
 DEBUG = env_bool('DEBUG', False)
+# Opens the features that only invented data may use: wallet top-ups, refunds,
+# inspection photos, account closure, support and domain notifications.
+# Tests start with it off and turn it on where they need it.
+DEMO_MODE = env_bool('DEMO_MODE') and not TESTING
+if DEMO_MODE and not DEBUG:
+    raise ImproperlyConfigured(
+        "DEMO_MODE=True cannot run with DEBUG=False: demo money and demo accounts "
+        "must never reach a live server. On a server, set DEMO_MODE=False in .env. "
+        "On your own machine, set DEBUG=True."
+    )
 STAFF_PORTAL_PASSKEYS = env_bool("STAFF_PORTAL_PASSKEYS")
 STAFF_PORTAL_ORIGIN = os.getenv("STAFF_PORTAL_ORIGIN", "")
 STAFF_PORTAL_RP_ID = os.getenv("STAFF_PORTAL_RP_ID", "")
@@ -244,13 +252,19 @@ DATABASES = {
 }
 
 READY_TIMEOUT_SECONDS = 2
-ACCOUNTS_MAIL_PREVIEW = (
-    DEBUG
-    and TESTING
-    and env_bool('RENTIVA_ACCOUNTS_PREVIEW')
-    and DATABASES['default']['NAME'] == 'rentiva_accounts_preview'
-)
-ACCOUNTS_SMTP_PREVIEW = ACCOUNTS_MAIL_PREVIEW and env_bool('RENTIVA_ACCOUNTS_SMTP')
+
+# DEBUG is on when a laptop points at a live database, so the address counts too.
+LOCAL_DATABASE_HOSTS = {'', 'localhost', '127.0.0.1', '::1'}
+if (
+    DEMO_MODE
+    and DATABASES['default']['HOST'] not in LOCAL_DATABASE_HOSTS
+    and not DATABASES['default']['HOST'].startswith('/')
+):
+    raise ImproperlyConfigured(
+        f"DEMO_MODE=True needs a database on this machine, but DB_HOST is "
+        f"{DATABASES['default']['HOST']}. Set DB_HOST=127.0.0.1 in .env, or set "
+        "DEMO_MODE=False to work with that database."
+    )
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -302,33 +316,25 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 # EMAIL_HOST keeps a default on purpose: unset, smtplib is handed None and
 # every send dies with the misleading "please run connect() first".
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-email_config = os.environ
-if ACCOUNTS_SMTP_PREVIEW:
-    email_config = dotenv_values(BASE_DIR / '.env', interpolate=False)
-    if not email_config.get('EMAIL_HOST'):
-        raise ImproperlyConfigured("Account preview SMTP requires EMAIL_HOST in backend/.env.")
-    if bool(email_config.get('EMAIL_USER')) != bool(email_config.get('EMAIL_PASS')):
-        raise ImproperlyConfigured("Set EMAIL_USER and EMAIL_PASS together in backend/.env.")
-    sender = email_config.get('DEFAULT_FROM_EMAIL') or email_config.get('EMAIL_USER') or ''
-    try:
-        validate_email(parseaddr(sender)[1])
-    except ValidationError:
-        raise ImproperlyConfigured(
-            "Set DEFAULT_FROM_EMAIL in backend/.env when EMAIL_USER is not an email address."
-        ) from None
-EMAIL_HOST = email_config.get('EMAIL_HOST', 'smtp.gmail.com')
-EMAIL_PORT = int(email_config.get('EMAIL_PORT', 587))
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = email_config.get('EMAIL_USER')
-EMAIL_HOST_PASSWORD = email_config.get('EMAIL_PASS')
+EMAIL_HOST_USER = os.getenv('EMAIL_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_PASS')
 EMAIL_TIMEOUT = 10
 # Its own variable: with a relay such as Resend the SMTP user is the word
 # "resend", while the sender must be an address on our own domain.
-DEFAULT_FROM_EMAIL = email_config.get('DEFAULT_FROM_EMAIL') or EMAIL_HOST_USER or 'no-reply@localhost'
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL') or EMAIL_HOST_USER or 'no-reply@localhost'
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
+# Demo accounts have invented addresses, so their mail goes to files. A real
+# send is an explicit choice: scripts/run_local.sh --smtp.
+DEMO_SMTP = DEMO_MODE and env_bool('DEMO_SMTP')
+if DEMO_MODE and not DEMO_SMTP:
+    EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+    EMAIL_FILE_PATH = BASE_DIR / '.local' / 'mail'
 # Print mail instead of needing an SMTP account to read an activation link.
-if DEBUG and not EMAIL_HOST_USER and not ACCOUNTS_SMTP_PREVIEW:
+elif DEBUG and not EMAIL_HOST_USER:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
@@ -593,9 +599,6 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 PRIVATE_DOWNLOAD_SECONDS = int(os.getenv('PRIVATE_DOWNLOAD_SECONDS', '300'))
-ISOLATED_TOPUPS = os.getenv('ISOLATED_TOPUPS', 'false').lower() == 'true'
-ACCOUNTS_FINANCE_PREVIEW = False
-ISOLATED_INSPECTION_PHOTOS = os.getenv('ISOLATED_INSPECTION_PHOTOS', 'false').lower() == 'true'
 PRIVATE_FILE_GRACE_SECONDS = int(os.getenv('PRIVATE_FILE_GRACE_SECONDS', '86400'))
 STAFF_INVITATION_SECONDS = int(os.getenv('STAFF_INVITATION_SECONDS', '86400'))
 GUEST_CART_SECONDS = int(os.getenv('GUEST_CART_SECONDS', '604800'))
@@ -695,22 +698,12 @@ if TESTING:
     # user per test.
     PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
 
-    CELERY_TASK_ALWAYS_EAGER = not ACCOUNTS_MAIL_PREVIEW
-    CELERY_TASK_EAGER_PROPAGATES = not ACCOUNTS_MAIL_PREVIEW
-    if not ACCOUNTS_SMTP_PREVIEW:
-        EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
-    if ACCOUNTS_MAIL_PREVIEW:
-        if not ACCOUNTS_SMTP_PREVIEW:
-            EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-            EMAIL_FILE_PATH = BASE_DIR / '.storefront-preview' / 'accounts' / 'mail'
-        LOGGING['loggers']['django.server'] = {'level': 'ERROR'}
+    CELERY_TASK_ALWAYS_EAGER = True
+    CELERY_TASK_EAGER_PROPAGATES = True
+    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 
     # Quiet by default. TEST_LOG=ERROR shows the traceback behind a 500.
     LOGGING['root']['level'] = os.getenv('TEST_LOG', 'CRITICAL')
-
-# Approved manual refunds and closure are confined to synthetic environments.
-ISOLATED_REFUNDS = env_bool("ISOLATED_REFUNDS")
-ISOLATED_ACCOUNT_CLOSURE = env_bool("ISOLATED_ACCOUNT_CLOSURE")
 
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["refund_action"] = "20/min"
 
@@ -723,19 +716,20 @@ CELERY_BEAT_SCHEDULE["purge-local-assistant-data"] = {
     "schedule": 600.0,
 }
 
-# Approved isolated support policy; production hours and evidence remain unconfigured.
-ISOLATED_SUPPORT = env_bool("ISOLATED_SUPPORT")
+# Used in demo mode only; the hours for real customers are not decided yet.
 SUPPORT_HOURS = {
     "timezone": "Asia/Gaza", "weekdays": [6, 0, 1, 2, 3],
     "opens": "09:00", "closes": "18:00", "holidays": ["2026-11-18"],
 }
 
-ISOLATED_NOTIFICATIONS = env_bool("ISOLATED_NOTIFICATIONS")
 BOOKING_CONFIRMATION_EMAIL_ENABLED = env_bool("BOOKING_CONFIRMATION_EMAIL_ENABLED")
 BOOKING_CHANGE_EMAIL_ENABLED = env_bool("BOOKING_CHANGE_EMAIL_ENABLED")
 NOTIFICATION_FAKE_ROOT = os.getenv("NOTIFICATION_FAKE_ROOT", "")
-if NOTIFICATION_FAKE_ROOT and not ISOLATED_NOTIFICATIONS:
-    raise ImproperlyConfigured("NOTIFICATION_FAKE_ROOT requires ISOLATED_NOTIFICATIONS.")
+if NOTIFICATION_FAKE_ROOT and not (DEMO_MODE or TESTING):
+    raise ImproperlyConfigured(
+        "NOTIFICATION_FAKE_ROOT replaces real mail with a simulator, so it needs "
+        "DEMO_MODE=True. Remove NOTIFICATION_FAKE_ROOT from .env to send real mail."
+    )
 NOTIFICATION_LOGO_URL = os.getenv(
     "NOTIFICATION_LOGO_URL", f"https://{DOMAIN}/static/brand/rentiva-logo-light.png",
 )

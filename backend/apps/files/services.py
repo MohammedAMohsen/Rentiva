@@ -55,19 +55,15 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
     transfer_proof = purpose == FileObject.Purpose.TRANSFER_PROOF
     inspection_photo = purpose == FileObject.Purpose.INSPECTION_PHOTO
     support_image = purpose == FileObject.Purpose.SUPPORT_IMAGE
-    if support_image and not settings.ISOLATED_SUPPORT:
+    evidence = transfer_proof or inspection_photo or support_image
+    if evidence and not settings.DEMO_MODE:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     if catalog_image and not has_grant(owner, "catalog.manage"):
         raise PermissionDenied("This action requires an explicit staff grant.")
-    if transfer_proof and not settings.ISOLATED_TOPUPS:
-        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
-    if inspection_photo and not settings.ISOLATED_INSPECTION_PHOTOS:
-        raise ValidationError({"purpose": ["This file purpose is not enabled."]})
     if inspection_photo and not has_grant(owner, "operations"):
         raise PermissionDenied("This action requires an explicit staff grant.")
     if inspection_photo != (booking_id is not None):
         raise ValidationError({"booking_id": ["Provide the booking for an inspection photo."]})
-    evidence = transfer_proof or inspection_photo or support_image
     directory = "catalog-derivatives" if catalog_image else "avatars"
     if transfer_proof:
         directory = "transfer-proofs"

@@ -48,7 +48,7 @@ from .tasks import scan_booking_no_shows
 from .test_capacity import make_model
 
 
-@override_settings(ISOLATED_INSPECTION_PHOTOS=True)
+@override_settings(DEMO_MODE=True)
 class BookingOperationsTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
@@ -231,7 +231,7 @@ class BookingOperationsTests(APITestCase):
 
     @override_settings(
         BOOKING_CHANGE_EMAIL_ENABLED=True, BOOKING_CONFIRMATION_EMAIL_ENABLED=False,
-        ISOLATED_NOTIFICATIONS=False, NOTIFICATION_FAKE_ROOT="",
+        NOTIFICATION_FAKE_ROOT="",
         EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     )
     def test_extension_receipt_shows_return_deadline_and_only_the_added_rent(self):
@@ -243,7 +243,9 @@ class BookingOperationsTests(APITestCase):
         )
         extended, _ = commit_change(self.owner, original.booking_id, preview.pk, "extend-mail")
         delivery = Delivery.objects.get(booking_receipt=True)
-        dispatch_delivery(delivery.pk)
+        # The receipt goes out on its own switch, without demo mode.
+        with override_settings(DEMO_MODE=False):
+            dispatch_delivery(delivery.pk)
         message, = mail.outbox
         self.assertEqual(message.to, [self.owner.email])
         self.assertIn(f"/account/bookings/{original.booking_id}", message.body)

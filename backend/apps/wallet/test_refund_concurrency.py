@@ -14,7 +14,7 @@ from .refunds import preview_refund, request_refund
 from .test_fixtures import account
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class RefundConcurrencyTests(TransactionTestCase):
     def setUp(self):
         self.owner = account("concurrent-refund-owner")

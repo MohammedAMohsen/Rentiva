@@ -157,7 +157,7 @@ class FundingProofRetentionReviewTests(TransactionTestCase):
         proof.refresh_from_db()
         self.assertEqual(proof.state, FileObject.State.READY)
 
-    @override_settings(ISOLATED_REFUNDS=True, ISOLATED_ACCOUNT_CLOSURE=True)
+    @override_settings(DEMO_MODE=True)
     def test_closure_winning_identity_lock_refuses_a_new_financial_claim(self):
         from rest_framework.exceptions import PermissionDenied
 
@@ -250,7 +250,7 @@ class FundingProofRetentionReviewTests(TransactionTestCase):
         self.assertEqual(LedgerEntry.objects.count(), before)
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class RefundReconciliationQueryReviewTests(TestCase):
     def test_reconciliation_queries_do_not_grow_with_refund_parts(self):
         from .refund_fixtures import refund_source
@@ -275,7 +275,7 @@ class RefundReconciliationQueryReviewTests(TestCase):
         self.assertEqual(len(many), len(first))
 
 
-@override_settings(ISOLATED_REFUNDS=True)
+@override_settings(DEMO_MODE=True)
 class RefundMatrixReviewTests(TestCase):
     def setUp(self):
         from .refund_fixtures import refund_source

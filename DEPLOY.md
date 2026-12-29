@@ -26,7 +26,7 @@ Rename the deployment files **before** you push:
 
 ```bash
 cd deploy
-# Template names are already rentiva; choose real domains in stage 07.
+# Template names are already rentiva; choose the real domains.
 # Review individual settings rather than running a global replacement.
 ```
 
@@ -307,7 +307,7 @@ pip-audit --strict -r requirements.txt
 The second is the only one that finds a hole in a library rather than in your
 code — a class of problem no human review catches.
 
-**Required before production deployment.** Upgrade Pillow to a published version that fixes [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), remove the temporary exception in `.github/workflows/ci.yml`, and run the strict audit without exclusions. Recheck avatar and catalog uploads, transfer receipts, inspection photos, and support images after upgrading. Review the complete gate and stage 07 rehearsal before deployment approval.
+**Required before production deployment.** Upgrade Pillow to a published version that fixes [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), remove the temporary exception in `.github/workflows/ci.yml`, and run the strict audit without exclusions. Recheck avatar and catalog uploads, transfer receipts, inspection photos, and support images after upgrading. Then run the full tests and the scenarios in [backend/scripts](backend/scripts/README.md).
 
 The temporary exception applies only to CI, only to this CVE on the reviewed pin `pillow==13.0.0`, and expires at **2027-01-09 00:00 UTC**. Rentiva's [image decoder](backend/apps/accounts/validators/image.py) allows JPEG, PNG and WebP. The [upload worker](backend/apps/files/services.py) uses it for profile and catalog images and for [image evidence](backend/apps/files/transfer_images.py). Those paths decode, orient, convert, resize where needed, and re-encode images. They contain no calls to the affected `PIL.ImageMath` operations or its `_imagingmath` extension. Current models use file references for uploads. The historical Django `ImageField` fields were removed. The exception leaves strict resolution and auditing of the remaining findings in place.
 
@@ -316,16 +316,15 @@ The temporary exception applies only to CI, only to this CVE on the reviewed pin
 Turn on the first item in [SCALING.md](SCALING.md) — Sentry. Without it you
 will not know about a 500 until a user complains.
 
-### Notification scanner preparation (stage 05 slice 11)
+### Notification scanner
 
 `deploy/systemd/rentiva-notifications.service` and `.timer` are unactivated
 preparation files. The command `python manage.py scan_deliveries` reads PostgreSQL
 without requiring Redis first; queue failure leaves durable pending work. It has
 no booking/refund/settlement/financial action authority. Existing Beat jobs remain.
-Stage 07 owns service installation, live-provider configuration, retention and
-operational monitoring. Do not enable these examples as part of a local test.
-The disposable [slice-11 exercise](docs/backend/SLICE-11-LOCAL.md) verifies the actual
-broker/worker/proxy recovery separately from deployment/restore acceptance A17.
+Install them when the owner approves a launch; `scripts/run_local.sh` runs the
+same scanner locally. `scripts/scenario_notifications.py` proves the recovery
+after a lost broker or worker.
 
 ### Booking receipts
 
@@ -340,8 +339,8 @@ default to false. Set the same values on all three processes.
 
 The booking transaction marks each eligible delivery at creation. Switching on a
 channel skips historical unmarked events, including changes made while disabled.
-Pending marked attempts resume after reactivation. The accounts preview enables
-both switches and captures mail locally unless started with `--smtp`.
+Pending marked attempts resume after reactivation. The local example turns both
+on; in demo mode their mail is saved in files unless you start with `--smtp`.
 
 The scanner recovers unqueued receipts and bounded retries after confirmed
 temporary rejection. An ambiguous SMTP result is held for review through the

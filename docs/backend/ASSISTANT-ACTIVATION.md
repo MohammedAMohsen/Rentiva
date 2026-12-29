@@ -1,14 +1,15 @@
 # Assistant activation handoff
 
+> The current assistant only. [Plan 02](../plans/02-assistant.md) replaces it and deletes this file.
+
 ## Groq chat in Frontend slice 02
 
 The owner selected Groq Free for the local provider trial on 2026-12-13.
 Create a key in [Groq Console](https://console.groq.com/keys) and save it as
 `GROQ_API_KEY` in the Git-ignored `backend/.env`. The operator keeps the Groq
 account on Free. Rentiva does not inspect or change the provider's billing plan.
-Run `bash backend/scripts/preview_storefront.sh --groq` from the product root.
-The launcher uses the isolated PostgreSQL preview and sends only the selected
-provider credential to Django. The regular preview keeps live providers disabled.
+Set `GROQ_ASSISTANT_ENABLED=True` in the same file and start
+`backend/scripts/run_local.sh`. Without that switch live providers stay disabled.
 
 Groq receives minimized briefs and up to five published search candidates, or
 the bounded public components of the requested package. The server calls
@@ -17,7 +18,7 @@ output. Rentiva owns all catalog reads, price and availability checks, and
 explicit cart requests. The live contract is `assistant-catalog-v1` with
 `mode=groq`. Groq enforces the account's Free plan limits. One assistant turn
 uses up to two provider requests. Rentiva applies its account and session quotas
-outside the isolated Groq preview. The local preview skips the minute, day,
+on a server. A local run skips the minute, day,
 session turn, and accumulated session token quotas. Execution deadlines and
 session ownership apply in both environments. A provider throttle uses the
 existing busy state. Testing uses synthetic rental briefs and data.
@@ -25,10 +26,7 @@ existing busy state. Testing uses synthetic rental briefs and data.
 ### Local conversation review, 2026-12-17
 
 The API remains `assistant-catalog-v1`. See the web review and replay
-cases. The accounts launcher uses the
-simulator by default. Add `--groq` after `--accounts` to use the live provider on
-8042 with the accounts preview data. The two previews keep separate databases.
-Never submit personal data to the external preview.
+cases. Never submit personal data to an external provider.
 
 A mounted chat sends `task` and at most four earlier successful user requests
 in reverse order (600 characters shared). It prioritizes recent corrections and
@@ -111,14 +109,11 @@ subprocess in its input pipe. The integration makes requests only to the
 Model terms and applicable retention remain subject to the account's
 [data controls](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 
-The local review launcher accepts `bash backend/scripts/preview_storefront.sh --claude DAILY_USD_CENTS`
-once the owner has approved an external trial and saved the key in
-`backend/.env`. Replace `DAILY_USD_CENTS` with the approved amount in US cents.
-It loads only the key from that file and continues to use the isolated preview
-database. Perform the first external smoke check with synthetic rental
+Once the owner has approved an external trial, save the key in `backend/.env`,
+set `CLAUDE_ASSISTANT_ENABLED=True` and set `CLAUDE_ASSISTANT_DAILY_USD_CENTS` to
+the approved amount in US cents. Perform the first external smoke check with synthetic rental
 descriptions. Test credentials, billing, response quality, latency and actual
-usage before approval of a wider rollout. The regular launcher keeps external
-requests disabled.
+usage before approval of a wider rollout.
 
 Claude turns reserve usage before each request using the documented
 [short-context text rates](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -245,5 +240,4 @@ checks below:
    final documentation and then seek stage 07 readiness/publication approval.
 
 No provider/model/tariff, external retention terms, external trial or expenditure
-is approved by S12-D1–D5. See [the full amended plan](BUILD-PLAN.md#slice-12-decisions-approved-on-2026-11-16--local-only)
-and [scheduled checkpoint](BUILD-PLAN.md#real-assistant-activation-checkpoint-after-stage-06).
+is approved here. [Plan 02](../plans/02-assistant.md) holds the current decisions.

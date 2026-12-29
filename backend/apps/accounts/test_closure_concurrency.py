@@ -17,7 +17,7 @@ from .closure import close_account
 from .models import User
 
 
-@override_settings(ISOLATED_ACCOUNT_CLOSURE=True)
+@override_settings(DEMO_MODE=True)
 class ClosureConcurrencyTests(TransactionTestCase):
     def setUp(self):
         self.owner = account("close-race-owner")
