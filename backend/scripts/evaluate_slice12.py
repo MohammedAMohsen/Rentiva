@@ -221,7 +221,7 @@ def run(output, *, controller_path=None, timings=True):
     manifest = verify_manifest()
     cases, catalog = validate_fixture()
     values = {**dotenv_values(BACKEND / ".env"), **os.environ}
-    expected = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_db"
+    expected = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_dev"
     host = values.get("DB_HOST", "")
     if values.get("DB_NAME") != expected or (
         host not in ("", "localhost", "127.0.0.1")

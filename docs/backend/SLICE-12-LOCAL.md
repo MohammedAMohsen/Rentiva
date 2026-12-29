@@ -160,7 +160,7 @@ values = dotenv_values(".env")
 name = os.environ["DB_NAME"]
 host = values.get("DB_HOST") or ""
 if (not re.fullmatch(r"rentiva_s12_manual_[0-9a-f]{12}", name)
-        or values.get("DB_NAME") != "rentiva_db"
+        or values.get("DB_NAME") != "rentiva_dev"
         or host not in ("", "localhost", "127.0.0.1")):
     raise SystemExit("Use only the documented local connection and a fresh manual fixture name.")
 with psycopg.connect(dbname="postgres", user=values["DB_USER"],
@@ -217,7 +217,7 @@ values = dotenv_values(".env")
 name = os.environ["DB_NAME"]
 host = values.get("DB_HOST") or ""
 if (not re.fullmatch(r"rentiva_s12_manual_[0-9a-f]{12}", name)
-        or values.get("DB_NAME") != "rentiva_db"
+        or values.get("DB_NAME") != "rentiva_dev"
         or host not in ("", "localhost", "127.0.0.1")):
     raise SystemExit("Refusing to remove a database outside this local manual fixture.")
 with psycopg.connect(dbname="postgres", user=values["DB_USER"],

@@ -19,7 +19,7 @@ creation rights, Redis, Nginx and curl. From the repository root:
 backend/.venv/bin/python backend/scripts/verify_slice14.py --functional-only --output /tmp/rentiva14-a/runtime.json
 ```
 
-The verifier requires the documented local connection (`rentiva_db`, or `ci` in
+The verifier requires the documented local connection (`rentiva_dev`, or `ci` in
 GitHub Actions). It creates a uniquely named `rentiva_slice14_*` database and runs
 migrations there. It never seeds the ordinary development database. A dedicated
 Redis port, Nginx proxy, Gunicorn with three workers, Celery worker and temporary
@@ -121,7 +121,7 @@ also deliberate. Do not describe outage logs as entirely error-free.
 
 Prerequisites are the existing `backend/.venv`, local PostgreSQL connection in
 `backend/.env` with disposable-database creation rights, Redis, Nginx and curl.
-Do not change `.env`, migrate `rentiva_db` or start shared/system services.
+Do not change `.env`, migrate `rentiva_dev` or start shared/system services.
 From the repository root, keep this terminal open:
 
 ```bash

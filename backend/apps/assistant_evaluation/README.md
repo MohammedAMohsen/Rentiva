@@ -20,7 +20,7 @@ backend/.venv/bin/python backend/scripts/evaluate_slice12.py --local-outcomes --
 
 The CLI reads the existing documented local PostgreSQL connection privately,
 creates a uniquely named disposable database, migrates and seeds it, then drops
-that database in `finally`. It does not migrate or seed `rentiva_db`. A local
+that database in `finally`. It does not migrate or seed `rentiva_dev`. A local
 database socket may require the environment's ordinary sandbox escalation.
 Do not rerun `--freeze`: it refuses to overwrite an existing manifest. Manifest
 verification fails if any frozen corpus, criterion or oracle byte changes.

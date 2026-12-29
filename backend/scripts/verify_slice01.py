@@ -360,7 +360,7 @@ def benchmark_routes(web_port, content, report, *, functional_only=False):
 
 def run(output, *, functional_only=False, catalog_scenario=None, scenario_name=None):
     values = {**dotenv_values(BACKEND / ".env"), **os.environ}
-    expected_database = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_db"
+    expected_database = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_dev"
     host = values.get("DB_HOST", "")
     local_socket = host.startswith("/") and Path(host).is_dir()
     if values.get("DB_NAME") != expected_database or (

@@ -20,7 +20,7 @@ Default `all` runs them sequentially, stopping at the first failure.
 
 The existing Python/PostgreSQL/Redis/Nginx/curl/gettext, Ruff and pip-audit setup
 is required, with a local role allowed to create disposable databases. Only the
-`rentiva_db` connection (or `ci` within GitHub Actions) and a local host/socket
+`rentiva_dev` connection (or `ci` within GitHub Actions) and a local host/socket
 are accepted. Strict pip-audit requires public PyPI/network access; it has no
 vulnerability exclusions and does not update requirements.
 

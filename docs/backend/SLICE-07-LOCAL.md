@@ -7,7 +7,7 @@ testing synthetic inspection photos.
 The verifier starts its own PostgreSQL database, Redis, Gunicorn, Nginx and
 Celery worker, sends the collection requests with `curl` and removes the
 database when it finishes. Use the local connection settings from
-[slice 05](SLICE-05-LOCAL.md), with `DB_NAME=rentiva_db` and a role that has
+[slice 05](SLICE-05-LOCAL.md), with `DB_NAME=rentiva_dev` and a role that has
 `CREATEDB`.
 
 ```bash

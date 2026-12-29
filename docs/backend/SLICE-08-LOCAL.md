@@ -3,7 +3,7 @@
 Use synthetic data and a disposable database. The verifier creates its own
 PostgreSQL database, Redis, Gunicorn, Nginx, Celery and private file directory,
 executes all 20 Postman requests with curl, checks the actual deadline worker,
-then removes the database. It never changes `rentiva_db`.
+then removes the database. It never changes `rentiva_dev`.
 
 From `backend/`, with the existing local development connection and a role
 with CREATEDB:

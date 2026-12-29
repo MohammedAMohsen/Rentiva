@@ -525,11 +525,15 @@ if not DEBUG and not TESTING:
 
 # One Redis, three databases: 1 cache, 2 Celery queue, 3 Celery results.
 REDIS_URL = os.getenv('REDIS_URL', 'redis://127.0.0.1:6379')
+# Another project may use the same Redis. Every key and the task queue carry
+# this name, so neither reads the other's cache or runs the other's tasks.
+REDIS_PREFIX = 'rentiva'
 
 CACHES = {
     'default': {
         'BACKEND': 'django_redis.cache.RedisCache',
         'LOCATION': f'{REDIS_URL}/1',
+        'KEY_PREFIX': REDIS_PREFIX,
         'OPTIONS': {
             'CLIENT_CLASS': 'django_redis.client.DefaultClient',
             # Every throttle reads the cache, so without this a Redis restart
@@ -552,6 +556,8 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
 
 CELERY_BROKER_URL = f'{REDIS_URL}/2'
 CELERY_RESULT_BACKEND = f'{REDIS_URL}/3'
+CELERY_RESULT_BACKEND_TRANSPORT_OPTIONS = {'global_keyprefix': f'{REDIS_PREFIX}:'}
+CELERY_TASK_DEFAULT_QUEUE = REDIS_PREFIX
 CELERY_TASK_ACKS_LATE = True
 # A task is handed out only when a worker is free, so one slow job does not
 # sit in a busy worker's queue while another idles.
@@ -559,7 +565,10 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_TASK_TIME_LIMIT = 300
 CELERY_TASK_SOFT_TIME_LIMIT = 240
 # With Redis down, .delay() raises instead of hanging the web request.
-CELERY_BROKER_TRANSPORT_OPTIONS = {'socket_timeout': 5}
+CELERY_BROKER_TRANSPORT_OPTIONS = {
+    'socket_timeout': 5,
+    'global_keyprefix': f'{REDIS_PREFIX}:',
+}
 
 # Development only: tasks run inline, no broker and no worker. On a server a
 # slow task would block the request and a failed one 500 a good signup.

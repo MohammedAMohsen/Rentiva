@@ -78,7 +78,7 @@ The success examples on requests 18 and 21 use `booking_refreshed_quote`. Prepar
 
 The 15-minute quote window uses the approved isolated calendar. If it elapses during a manual review, issue a new quote and use a fresh confirmation key. Client-supplied keys accept 1–128 ASCII letters, digits, hyphens or underscores. An exact replay uses the original key and request values. The operation lookup requires `action=booking_confirm` and the original owner's token.
 
-To run the disposable proxy/worker exercise from `backend/`, use a local PostgreSQL role with `CREATEDB`, set `DB_NAME=rentiva_db` and run:
+To run the disposable proxy/worker exercise from `backend/`, use a local PostgreSQL role with `CREATEDB`, set `DB_NAME=rentiva_dev` and run:
 
 ```bash
 .venv/bin/python scripts/verify_slice05.py --functional-only --output /tmp/rentiva-slice05.json

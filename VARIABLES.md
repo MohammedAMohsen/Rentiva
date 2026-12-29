@@ -13,10 +13,10 @@ Every example here is for an imaginary project called **Rentiva** on the domain
 |---|---|---|---|
 | `SECRET_KEY` | `change-me-...` | `Xk9mQ...` (50 random characters) | Signs tokens and sessions. One key shared by two projects means breaking into one opens the other |
 | `SITE_NAME` | `Rentiva` | `Rentiva` | Appears in the text of every email and in the API docs title |
-| `DB_NAME` | `rentiva_db` | `rentiva_db` | The database name |
-| `DB_USER` | `rentiva` | your user locally · `rentiva` on the server | The PostgreSQL user |
-| `DB_PASSWORD` | `change-me` | empty locally · a strong one on the server | Local `peer auth` asks for no password |
-| `DB_HOST` | `localhost` in the example | empty for a local Unix socket · `localhost` for local TCP | An empty value lets PostgreSQL use its default Unix socket directory |
+| `DB_NAME` | `rentiva_dev` | `rentiva_dev` locally · `rentiva` on the server | The database name. Tests create `test_rentiva_dev` themselves |
+| `DB_USER` | `rentiva` | `rentiva` | A role that owns Rentiva's databases only. PostgreSQL refuses to let it drop a database it does not own |
+| `DB_PASSWORD` | `change-me` | a long random value | The `rentiva` role signs in with a password, not with your system account |
+| `DB_HOST` | `127.0.0.1` | `127.0.0.1` | Password sign-in goes over local TCP. Empty means the Unix socket, where the system account name must match the role |
 | `FRONTEND_URL` | `localhost:5173` | `localhost:5173` locally · `rentiva.example.invalid` on the server | **No `http://`** — every mailed link is built from it |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1` | `rentiva.example.invalid,www.rentiva.example.invalid` | With `DEBUG=False` the project **refuses to start** if this is empty |
 

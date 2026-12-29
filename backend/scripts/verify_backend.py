@@ -46,7 +46,7 @@ def source_manifest():
 def local_connection():
     values = {**dotenv_values(BACKEND / ".env"), **os.environ}
     host = values.get("DB_HOST", "")
-    expected = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_db"
+    expected = "ci" if values.get("GITHUB_ACTIONS") == "true" else "rentiva_dev"
     if values.get("DB_NAME") != expected or not (
         host in ("", "localhost", "127.0.0.1") or (host.startswith("/") and Path(host).is_dir())
     ):

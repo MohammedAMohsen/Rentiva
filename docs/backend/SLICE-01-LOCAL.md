@@ -1,6 +1,6 @@
 # Slice 01 local and Postman guide
 
-Use isolated local accounts/files. The normal development database is `rentiva_db`; the verifier below creates a separate, uniquely named lab database and removes only that database and its own processes. It never enables commercial operations, contacts live mail or changes system services.
+Use isolated local accounts/files. The normal development database is `rentiva_dev`; the verifier below creates a separate, uniquely named lab database and removes only that database and its own processes. It never enables commercial operations, contacts live mail or changes system services.
 
 ## Reproduce the complete verification
 

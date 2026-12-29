@@ -7,7 +7,7 @@ cd backend
 .venv/bin/python scripts/verify_slice06.py --functional-only --output /tmp/rentiva-slice06.json
 ```
 
-Use the local connection settings described in [slice 05](SLICE-05-LOCAL.md). For the verifier set `DB_NAME=rentiva_db` with a local role that has `CREATEDB`; it creates a database with a generated name and leaves the configured database untouched. Omit `--functional-only` for timing measurements.
+Use the local connection settings described in [slice 05](SLICE-05-LOCAL.md). For the verifier set `DB_NAME=rentiva_dev` with a local role that has `CREATEDB`; it creates a database with a generated name and leaves the configured database untouched. Omit `--functional-only` for timing measurements.
 
 ## Manual Postman fixture
 
