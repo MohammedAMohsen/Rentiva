@@ -185,11 +185,17 @@ class PrepareDemoTests(TestCase):
 
     def test_an_account_without_a_saved_password_is_not_created(self):
         with (
-            patch("apps.rentals.demo.save_logins", side_effect=OSError),
+            patch("apps.rentals.management.commands.prepare_demo.save_logins", side_effect=OSError),
             self.assertRaises(OSError),
         ):
             self.prepare()
         self.assertFalse(User.objects.filter(email=demo_email("owner")).exists())
+
+    def test_a_failed_run_saves_no_passwords(self):
+        step = "apps.rentals.management.commands.prepare_demo.open_demo_operations"
+        with patch(step, side_effect=RuntimeError), self.assertRaises(RuntimeError):
+            self.prepare()
+        self.assertFalse(self.logins.exists())
 
     def test_a_renamed_account_keeps_working(self):
         self.prepare()

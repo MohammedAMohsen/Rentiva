@@ -10,6 +10,7 @@ from apps.rentals.demo import (
     demo_account,
     ensure_demo_accounts,
     open_demo_operations,
+    save_logins,
 )
 
 
@@ -54,6 +55,9 @@ class Command(BaseCommand):
             self.stdout.write(f"Created database {settings.DATABASES['default']['NAME']}.")
         call_command("migrate", interactive=False, verbosity=0)
         with transaction.atomic():
-            ensure_demo_accounts()
+            logins = ensure_demo_accounts()
             open_demo_operations(demo_account("owner"))
+            # Last, but inside the transaction: a failure on either side leaves
+            # no account without a saved password and no password without an account.
+            save_logins(logins)
         self.stdout.write(f"Demo ready. Logins: {LOGINS_FILE}")

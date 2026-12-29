@@ -321,6 +321,11 @@ The temporary exception applies only to CI, only to this CVE on the reviewed pin
 Turn on the first item in [SCALING.md](SCALING.md) — Sentry. Without it you
 will not know about a 500 until a user complains.
 
+### Uploads stuck after a Redis outage
+
+The worker resumes them every minute. To do it at once, or while the worker is
+down, run `python manage.py process_pending_files`.
+
 ### Notification scanner
 
 `deploy/systemd/rentiva-notifications.service` and `.timer` are unactivated

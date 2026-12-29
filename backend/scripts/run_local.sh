@@ -3,7 +3,7 @@
 # scanner and the website. Works from a fresh clone. Ctrl+C stops everything.
 #
 #   backend/scripts/run_local.sh            demo mail is saved in backend/.local/mail
-#   backend/scripts/run_local.sh --smtp     security mail and booking receipts are really sent
+#   backend/scripts/run_local.sh --smtp     security mail, staff invitations and booking receipts are really sent
 #   backend/scripts/run_local.sh --no-web   without the website
 set -euo pipefail
 umask 077
@@ -109,7 +109,7 @@ printf 'API docs  http://127.0.0.1:%s/api/schema/swagger-ui/\nAdmin     http://1
   "$api_port" "$api_port" "$admin"
 printf 'Logins    %s\n' "$state/demo-logins.txt"
 if [[ $smtp == True ]]; then
-  printf 'Mail      security mail and booking receipts are REALLY SENT; other kinds wait\n'
+  printf 'Mail      security mail, staff invitations and booking receipts are REALLY SENT; other kinds wait\n'
 else
   printf 'Mail      saved in %s\n' "$state/mail"
 fi

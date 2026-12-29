@@ -82,7 +82,7 @@ def demo_account(name):
 
 @transaction.atomic
 def ensure_demo_accounts():
-    """Create the missing accounts and save a working password for each one.
+    """Create the missing accounts and return the rows of the logins file.
 
     An account whose password is not in the logins file gets a new one, so losing
     the file or using a second clone never locks the developer out.
@@ -112,8 +112,7 @@ def ensure_demo_accounts():
         current[database, user.email] = password
     # Rows of other databases stay; closed or renamed accounts of this one go.
     others = {key: value for key, value in rows.items() if key[0] != database}
-    # Inside the transaction: no account may exist without a saved password.
-    save_logins({**others, **current})
+    return {**others, **current}
 
 
 def saved_logins():
