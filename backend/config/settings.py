@@ -254,17 +254,22 @@ DATABASES = {
 READY_TIMEOUT_SECONDS = 2
 
 # DEBUG is on when a laptop points at a live database, so the address counts too.
-LOCAL_DATABASE_HOSTS = {'', 'localhost', '127.0.0.1', '::1'}
-if (
-    DEMO_MODE
-    and DATABASES['default']['HOST'] not in LOCAL_DATABASE_HOSTS
-    and not DATABASES['default']['HOST'].startswith('/')
-):
-    raise ImproperlyConfigured(
-        f"DEMO_MODE=True needs a database on this machine, but DB_HOST is "
-        f"{DATABASES['default']['HOST']}. Set DB_HOST=127.0.0.1 in .env, or set "
-        "DEMO_MODE=False to work with that database."
-    )
+if DEMO_MODE:
+    # PostgreSQL's own client reads these too, and they can redirect any DB_HOST.
+    for name in ('PGHOSTADDR', 'PGSERVICE'):
+        if os.getenv(name):
+            raise ImproperlyConfigured(
+                f"DEMO_MODE=True needs a database on this machine, but {name} is set and can "
+                f"send the connection elsewhere. Remove {name} from the environment."
+            )
+    database_host = DATABASES['default']['HOST'] or os.getenv('PGHOST', '')
+    local_socket = database_host.startswith('/') and ',' not in database_host
+    if database_host not in {'', 'localhost', '127.0.0.1', '::1'} and not local_socket:
+        raise ImproperlyConfigured(
+            f"DEMO_MODE=True needs a database on this machine, but DB_HOST is "
+            f"{database_host}. Set DB_HOST=127.0.0.1 in .env, or set DEMO_MODE=False "
+            "to work with that database."
+        )
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},

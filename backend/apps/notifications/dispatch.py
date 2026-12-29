@@ -18,8 +18,14 @@ logger = logging.getLogger(__name__)
 RETRY_GAPS = (60, 300, 900, 3600, 21600)
 
 
+def every_kind_enabled():
+    # Demo mail goes to files. A real SMTP run keeps to the kinds a server may
+    # send, and the rest wait instead of failing in the closed channel.
+    return settings.DEMO_MODE and not settings.DEMO_SMTP
+
+
 def dispatchable_deliveries():
-    if settings.DEMO_MODE:
+    if every_kind_enabled():
         return Delivery.objects.all()
     scope = Q(notification__event__kind__startswith="security.")
     scope |= Q(notification__event__kind__in=enabled_receipt_kinds(), booking_receipt=True)
@@ -27,7 +33,7 @@ def dispatchable_deliveries():
 
 
 def enabled(identifier):
-    if settings.DEMO_MODE:
+    if every_kind_enabled():
         return True
     return dispatchable_deliveries().filter(pk=identifier).exists()
 

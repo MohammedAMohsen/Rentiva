@@ -72,51 +72,63 @@ def open_demo_operations(actor):
     return version
 
 
+def demo_account(name):
+    # The username is fixed; the owner of the demo may change the email.
+    return (
+        User.objects.filter(username=f"demo-{name}").first()
+        or User.objects.filter(email=demo_email(name)).first()
+    )
+
+
 @transaction.atomic
 def ensure_demo_accounts():
-    """Make every demo account usable and return the passwords that are new.
+    """Create the missing accounts and save a working password for each one.
 
     An account whose password is not in the logins file gets a new one, so losing
     the file or using a second clone never locks the developer out.
     """
-    saved = saved_logins()
-    passwords = {}
+    database = settings.DATABASES["default"]["NAME"]
+    rows = saved_logins()
+    current = {}
     for name, is_admin, grants in DEMO_ACCOUNTS:
-        email = demo_email(name)
-        user = User.objects.filter(email=email).first()
-        if user and email in saved:
-            continue
-        passwords[email] = token_urlsafe(12)
-        if user:
-            user.set_password(passwords[email])
+        user = demo_account(name)
+        saved = user and rows.get((database, user.email))
+        password = saved or token_urlsafe(12)
+        if user is None:
+            user = User.objects.create_user(
+                username=f"demo-{name}",
+                email=demo_email(name),
+                password=password,
+                first_name="Demo",
+                last_name=name.capitalize(),
+                is_staff=is_admin,
+                is_superuser=is_admin,
+            )
+            if grants:
+                StaffAccess.objects.update_or_create(user=user, defaults={"grants": sorted(grants)})
+        elif not saved:
+            user.set_password(password)
             user.save(update_fields=["password"])
-            continue
-        user = User.objects.create_user(
-            username=f"demo-{name}",
-            email=email,
-            password=passwords[email],
-            first_name="Demo",
-            last_name=name.capitalize(),
-            is_staff=is_admin,
-            is_superuser=is_admin,
-        )
-        if grants:
-            StaffAccess.objects.update_or_create(user=user, defaults={"grants": sorted(grants)})
-    return passwords
+        current[database, user.email] = password
+    # Rows of other databases stay; closed or renamed accounts of this one go.
+    others = {key: value for key, value in rows.items() if key[0] != database}
+    # Inside the transaction: no account may exist without a saved password.
+    save_logins({**others, **current})
 
 
 def saved_logins():
-    """Emails with a saved password for the current database."""
     if not LOGINS_FILE.exists():
-        return set()
+        return {}
     rows = [line.split() for line in LOGINS_FILE.read_text().splitlines()]
-    return {row[1] for row in rows if row and row[0] == settings.DATABASES["default"]["NAME"]}
+    return {(row[0], row[1]): row[2] for row in rows if len(row) == 3}
 
 
-def save_logins(passwords):
-    """Add new logins to a private file; passwords never reach the terminal or a log."""
+def save_logins(rows):
+    """Replace the private logins file; passwords never reach the terminal or a log."""
     LOGINS_FILE.parent.mkdir(mode=0o700, exist_ok=True)
-    descriptor = os.open(LOGINS_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-    with os.fdopen(descriptor, "a") as stream:
-        for email, password in passwords.items():
-            stream.write(f"{settings.DATABASES['default']['NAME']}  {email}  {password}\n")
+    draft = LOGINS_FILE.with_suffix(".new")
+    descriptor = os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(descriptor, "w") as stream:
+        for (database, email), password in rows.items():
+            stream.write(f"{database}  {email}  {password}\n")
+    draft.replace(LOGINS_FILE)

@@ -124,9 +124,14 @@ sudo chmod 600 /srv/rentiva/app/backend/.env
 cd /srv/rentiva/app/backend
 sudo -u rentiva .venv/bin/python manage.py migrate
 sudo -u rentiva .venv/bin/python manage.py backfill_profiles
-sudo -u rentiva .venv/bin/sudo -u rentiva .venv/bin/python manage.py collectstatic --noinput
+sudo -u rentiva .venv/bin/python manage.py collectstatic --noinput
 sudo -u rentiva .venv/bin/python manage.py createsuperuser
+sudo -u rentiva .venv/bin/python manage.py bootstrap_manager --email you@rentiva.example.invalid
 ```
+
+`createsuperuser` opens the admin panel only. `bootstrap_manager` gives that same
+account the staff grants to manage the team, settings, catalog and reports; that
+manager then invites everyone else from the site.
 
 ### 7. The services
 

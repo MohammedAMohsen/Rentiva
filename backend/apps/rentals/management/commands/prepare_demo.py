@@ -5,13 +5,11 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from psycopg import sql
 
-from apps.accounts.models import User
 from apps.rentals.demo import (
     LOGINS_FILE,
-    demo_email,
+    demo_account,
     ensure_demo_accounts,
     open_demo_operations,
-    save_logins,
 )
 
 
@@ -56,9 +54,6 @@ class Command(BaseCommand):
             self.stdout.write(f"Created database {settings.DATABASES['default']['NAME']}.")
         call_command("migrate", interactive=False, verbosity=0)
         with transaction.atomic():
-            passwords = ensure_demo_accounts()
-            open_demo_operations(User.objects.get(email=demo_email("owner")))
-            if passwords:
-                # Inside the transaction: no account may exist without a saved password.
-                save_logins(passwords)
+            ensure_demo_accounts()
+            open_demo_operations(demo_account("owner"))
         self.stdout.write(f"Demo ready. Logins: {LOGINS_FILE}")

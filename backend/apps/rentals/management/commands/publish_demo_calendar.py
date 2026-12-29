@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from rest_framework.exceptions import APIException
 
@@ -30,6 +31,8 @@ class Command(BaseCommand):
         parser.add_argument("--isolated", action="store_true", required=True)
 
     def handle(self, *args, **options):
+        if not settings.DEMO_MODE:
+            raise CommandError("This replaces the calendar and closes operations: demo mode only.")
         try:
             actor = User.objects.get(email=options["email"].lower())
             previous = current_operating_version()

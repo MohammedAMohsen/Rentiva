@@ -44,7 +44,7 @@ cd backend && .venv/bin/python scripts/scenario_topups.py --functional-only --ou
 | `verify_slice14` و`verify_slice14_lifecycle` | `scenario_full_journey` و`scenario_full_journey_closing` | رحلة عميل واحدة من التسجيل إلى الإغلاق | 430 |
 
 ما حُذف:
-- `manual_slice14.py`: كان يُبقي بيئة مؤقتة مفتوحة لتجربة Postman يدوياً، وليس فيه فحص. البديل `run_local.sh`، وعنوانه هو عنوان ملف بيئة Postman نفسه.
+- `manual_slice14.py`: كان يُبقي بيئة مؤقتة مفتوحة لتجربة Postman يدوياً. فحصاه (مؤقّت المطالبات ينبّه ولا يحصّل مالاً) موجودان في `scenario_full_journey_closing`. البديل `run_local.sh`، وعنوانه هو عنوان ملف بيئة Postman نفسه.
 - `preview_storefront.sh` و`seed_storefront_preview.py` و`seed_finance_preview.py` و`assistant_preview_env.py`: أوضاع المعاينة القديمة. البديل `run_local.sh` و`manage.py prepare_demo`، وبيانات الشريحة 3.
 
 مجلدات Postman ما زالت بأسماء `Slice NN` لأن السيناريوهات تبحث عنها بها. ترتيبها من عمل الشريحة 10.

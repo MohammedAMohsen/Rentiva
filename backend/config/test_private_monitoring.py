@@ -17,6 +17,8 @@ class PrivateMonitoringTests(SimpleTestCase):
                 {
                     "SENTRY_DSN": "https://public@example.invalid/1",
                     "DEBUG": "False",
+                    # A developer's .env turns this on, and a server refuses it.
+                    "DEMO_MODE": "False",
                     "ALLOWED_HOSTS": "example.com",
                     "PRIVATE_MEDIA_ROOT": "/tmp/rentiva-monitor-private",
                 },

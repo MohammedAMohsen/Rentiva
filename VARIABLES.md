@@ -36,9 +36,12 @@ Without it they are closed; [ARCHITECTURE.md](docs/backend/ARCHITECTURE.md#5-Ù…Ø
 lists the decision each one waits for.
 
 - Django refuses to start with it when `DEBUG=False`, or when `DB_HOST` is
-  another machine. The message says what to change.
+  another machine. `PGHOSTADDR` and `PGSERVICE` must be unset for the same
+  reason. The message says what to change. A tunnel to a remote database looks
+  local, so no setting can catch it.
 - Mail is saved in `backend/.local/mail`. `scripts/run_local.sh --smtp` sets
-  `DEMO_SMTP=True` for that run and really sends it.
+  `DEMO_SMTP=True` for that run: security mail and booking receipts are really
+  sent, as on a server, and the other kinds wait.
 - It does not open operations by itself: bookings and top-ups also need an
   approved operating version, which `manage.py prepare_demo` creates.
 - Tests ignore the value in `.env` and turn it on where they need it.

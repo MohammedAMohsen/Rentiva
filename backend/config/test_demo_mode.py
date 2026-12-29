@@ -63,6 +63,16 @@ class DemoModeStartupTests(SimpleTestCase):
             "DB_HOST is db.example.com", "Set DB_HOST=127.0.0.1 in .env",
         )
 
+    def test_demo_mode_refuses_other_ways_to_reach_another_machine(self):
+        for values, part in (
+            ({"DB_HOST": "/tmp,db.example.com"}, "DB_HOST is /tmp,db.example.com"),
+            ({"DB_HOST": "", "PGHOST": "db.example.com"}, "DB_HOST is db.example.com"),
+            ({"DB_HOST": "127.0.0.1", "PGHOSTADDR": "192.0.2.1"}, "Remove PGHOSTADDR"),
+            ({"DB_HOST": "127.0.0.1", "PGSERVICE": "live"}, "Remove PGSERVICE"),
+        ):
+            with self.subTest(values=values):
+                self.assert_refused(self.start(DEMO_MODE="True", DEBUG="True", **values), part)
+
     def test_demo_mode_starts_on_this_machine_and_keeps_mail_in_files(self):
         for host in ("", "localhost", "127.0.0.1", "::1", "/var/run/postgresql"):
             with self.subTest(host=host):

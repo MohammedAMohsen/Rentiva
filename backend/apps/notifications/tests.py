@@ -122,6 +122,18 @@ class DeliveryTests(TestCase):
             self.send(other)
         self.assertFalse(DeliveryAttempt.objects.filter(delivery=other).exists())
 
+    @override_settings(DEMO_SMTP=True)
+    def test_real_smtp_in_demo_mode_leaves_other_kinds_waiting(self):
+        delivery = self.intent()
+        self.send(delivery)
+        delivery.refresh_from_db()
+        self.assertEqual((delivery.state, delivery.attempts), ("pending", 0))
+        # The next run without --smtp sends it.
+        with override_settings(DEMO_SMTP=False):
+            self.send(delivery)
+        delivery.refresh_from_db()
+        self.assertEqual(delivery.state, "accepted")
+
     def test_known_temporary_failures_obey_all_five_gaps_and_six_cap(self):
         from .channels import ChannelResult
 

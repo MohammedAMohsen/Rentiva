@@ -2,12 +2,14 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from uuid import uuid4
 
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 from rest_framework.exceptions import ValidationError
+from rest_framework.test import APIClient
 
 from apps.accounts.closure import close_account
 from apps.accounts.models import OperatingState, OperatingVersion, User
@@ -17,7 +19,6 @@ from apps.files.services import create_upload
 from apps.notifications.dispatch import scan_deliveries
 from apps.support.hours import support_hours
 from apps.wallet.models import LedgerEntry
-from apps.wallet.refund_destinations import require_refunds_open
 from apps.wallet.services import approve_topup, match_transfer, submit_topup
 from apps.wallet.test_fixtures import account, match_values, upload_proof
 
@@ -41,13 +42,55 @@ class DemoModeOffTests(TestCase):
             self.assertIn("not enabled", str(refused.exception.detail["purpose"]))
         self.assertFalse(FileObject.objects.exists())
 
-    def test_topups_and_refunds_are_closed_even_with_approved_operations(self):
+    def test_topups_are_closed_even_with_approved_operations(self):
         self.assertIsNone(topup_currency(self.version))
         self.assertFalse(operating_status()["topups_enabled"])
-        with self.assertRaises(BookingConflict):
-            require_refunds_open()
+
+    def test_every_refund_action_is_closed(self):
+        # Unknown ids on purpose: 409 proves the gate answers before any lookup.
+        customer, finance = account("closed-customer"), account("closed-finance", "finance")
+        amount, preview = {"amount_minor": "100"}, {"preview_id": str(uuid4())}
+        identifier = uuid4()
+        part = f"staff/refund-parts/{identifier}"
+        destination = {
+            "transfer_reference": "ref-1", "payer_reference": "payer-1", "account": "test-1",
+            "verification_reference": "check-1", "reason": "Checked", "expected_version": 0,
+        }
+        match = {
+            "send_reference": str(uuid4()), "amount_minor": "100", "currency": "USD",
+            "destination_id": str(uuid4()), "outcome": "complete",
+            "verification_reference": "check-1", "reason": "Checked",
+        }
+        client = APIClient()
+        for actor, method, path, body in (
+            (customer, "post", "refunds/preview/", amount),
+            (customer, "post", "refunds/", preview),
+            (customer, "post", f"refunds/{identifier}/preview/", {}),
+            (customer, "post", f"refunds/{identifier}/consent/", preview),
+            (customer, "get", "refund-destination-reviews/", None),
+            (customer, "post", "refund-destination-reviews/", amount),
+            (customer, "post", "refund-destination-reviews/authorize/", preview),
+            (finance, "get", "staff/refund-destination-reviews/", None),
+            (finance, "post", "staff/refund-sources/1/destination/", destination),
+            (finance, "post", f"{part}/start/", {}),
+            (finance, "post", f"{part}/report/", {"outcome": "sent"}),
+            (finance, "post", f"{part}/match/", match),
+            (finance, "post", f"{part}/reject/", {"reason": "Never sent"}),
+        ):
+            with self.subTest(method=method, path=path):
+                client.force_authenticate(actor)
+                response = getattr(client, method)(
+                    f"/api/v1/{path}", body, format="json", HTTP_IDEMPOTENCY_KEY="closed-refund"
+                )
+                self.assertEqual(response.status_code, 409, response.data)
+                self.assertEqual(response.data["code"], "refund_channel_unavailable")
 
     def test_account_closure_is_closed(self):
+        client = APIClient()
+        client.force_authenticate(self.manager)
+        review = client.get("/api/v1/auth/users/closure/").data
+        self.assertFalse(review["eligible"])
+        self.assertIn("account_closure_unavailable", review["blockers"])
         self.manager.set_password("a-long-test-password")
         self.manager.save()
         with self.assertRaises(BookingConflict):
@@ -67,6 +110,9 @@ class DemoModeOffTests(TestCase):
         with self.assertRaises(CommandError) as refused:
             call_command("prepare_demo")
         self.assertIn("Set DEMO_MODE=True", str(refused.exception))
+        with self.assertRaises(CommandError):
+            call_command("publish_demo_calendar", self.manager.email, isolated=True)
+        self.assertEqual(OperatingState.objects.get().active_version_id, self.version.pk)
 
 
 @override_settings(DEMO_MODE=True)
@@ -139,11 +185,31 @@ class PrepareDemoTests(TestCase):
 
     def test_an_account_without_a_saved_password_is_not_created(self):
         with (
-            patch("apps.rentals.management.commands.prepare_demo.save_logins", side_effect=OSError),
+            patch("apps.rentals.demo.save_logins", side_effect=OSError),
             self.assertRaises(OSError),
         ):
             self.prepare()
         self.assertFalse(User.objects.filter(email=demo_email("owner")).exists())
+
+    def test_a_renamed_account_keeps_working(self):
+        self.prepare()
+        for name in ("owner", "customer"):
+            User.objects.filter(username=f"demo-{name}").update(email=f"new-{name}@example.test")
+        self.prepare()
+        self.assertEqual(User.objects.count(), 3)
+        rows = [line.split() for line in self.logins.read_text().splitlines()]
+        self.assertEqual(
+            sorted(email for _, email, _ in rows),
+            ["demo-finance@example.invalid", "new-customer@example.test", "new-owner@example.test"],
+        )
+        for _, email, password in rows:
+            self.assertTrue(User.objects.get(email=email).check_password(password))
+
+    def test_logins_of_other_databases_are_kept(self):
+        self.logins.parent.mkdir()
+        self.logins.write_text("another_db  someone@example.test  kept-password\n")
+        self.prepare()
+        self.assertIn("another_db  someone@example.test  kept-password", self.logins.read_text())
 
     def test_a_lost_logins_file_gets_new_working_passwords(self):
         self.prepare()
