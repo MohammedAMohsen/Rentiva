@@ -74,6 +74,10 @@
 | حساب التوافر | 10,000 محاولة أو 250 مللي ثانية، أيهما أسبق، ثم رفض آمن |
 | سلة الزائر والعرض | 7 أيام من آخر تعديل، و15 دقيقة من الإنشاء |
 
+الوحدة المتأخرة عند عميل تخرج وحدها من المخزون، وتبقى وحدات الطراز الأخرى متاحة.
+شروط الحجز القائم تبقى كما حُفظت، لكن أي موعد إرجاع **جديد** ومهلة الفحص يتبعان عطل التقويم الحالي أيضاً.
+يوم العمل في قوائم الفريق من منتصف الليل إلى منتصف الليل بتوقيت المقر.
+
 السلة والعرض لا يحجزان وحدة ولا مالاً. الموظف يجهّز عرض الهاتف، والعميل وحده يؤكده.
 
 ### الإلغاء وعدم الحضور
@@ -181,6 +185,8 @@
 | الضمان | الاختبار |
 |---|---|
 | آخر وحدة لا تُحجز مرتين | `rentals/test_booking.py::test_last_unit_is_committed_once` |
+| آخر وحدة مع تعديل متزامن، أو وحدة متأخرة، أو جدول مزدحم | `rentals/test_last_unit.py` |
+| فشل عند أي كتابة يبقي الحجز الأصلي | `rentals/test_changes.py::test_a_failure_at_any_write_leaves_the_original_booking_whole` |
 | التجهيز لا يضر حجزاً آخر | `rentals/test_operations.py::test_a2_preparation_preserves_the_other_booking` |
 | فشل في منتصف التأكيد لا يترك أثراً | `rentals/test_booking.py::test_a3_failing_after_rent_and_before_deposit_restores_sources` |
 | فشل التعديل يبقي الأصل | `rentals/test_changes.py::test_failed_change_preserves_booking_capacity_ledger_and_operation_key` |

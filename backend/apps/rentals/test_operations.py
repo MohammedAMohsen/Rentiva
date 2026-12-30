@@ -424,6 +424,25 @@ class BookingOperationsTests(APITestCase):
             )
             self.assertEqual(reply.data["count"], expected)
 
+    def test_extension_is_refused_on_a_holiday_added_after_booking(self):
+        revision = self.book()
+        self.handed_over(revision, [self.a])
+        holiday = self.calendar.next_workday(next_rental_day())
+        self.publish_calendar(holidays=[holiday.isoformat()])
+        self.client.force_authenticate(self.owner)
+
+        def extend(day):
+            return self.client.post(
+                self.owner_path(revision) + "preview/",
+                {"revision": 1, "action": "extend", "end_date": day.isoformat()},
+                format="json",
+            )
+
+        refused = extend(holiday)
+        self.assertEqual(refused.status_code, 400, refused.data)
+        self.assertIn("end_date", refused.data)
+        self.assertEqual(extend(self.calendar.next_workday(holiday)).status_code, 200)
+
     def test_inspection_deadline_skips_a_holiday_added_after_booking(self):
         revision = self.book()
         allocation = self.handed_over(revision, [self.a]).data["allocations"][0]["id"]
