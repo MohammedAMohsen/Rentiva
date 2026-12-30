@@ -232,8 +232,11 @@ class SeedDemoTests(TransactionTestCase):
         current = Booking.objects.select_related("current_revision")
         for state in ("handed_over", "partial_return", "confirmed", "preparing", "inspection"):
             booking = current.get(state=state)
+            # A booking nobody collected lasts until closing, two hours after its return time.
+            waiting = state in ("confirmed", "preparing")
             if state != "inspection":
-                self.assertGreater(booking.current_revision.due_at, now)
+                ends = booking.no_show_at if waiting else booking.current_revision.due_at
+                self.assertGreater(ends, now)
 
     def test_a_stopped_run_is_finished_by_the_next_one(self):
         finish = demo_catalog.finish_item
