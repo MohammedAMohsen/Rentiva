@@ -16,9 +16,24 @@ from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
 from .services import wake_after_commit
 
 
+def lock_reviewer(actor, identifier):
+    """Take the access rows in one step.
+
+    A digest also needs the row of its reader, who may be this reviewer. Asking for
+    that row later, after a shared lock, lets two requests wait for each other.
+    """
+    row = (
+        Delivery.objects.filter(pk=identifier)
+        .values_list("notification__recipient_id", "notification__event__kind")
+        .first()
+    )
+    readers = [row[0]] if row and row[1].startswith("staff.") else []
+    lock_access(actor, "notifications.review", targets=readers)
+
+
 @transaction.atomic
 def match_delivery(actor, identifier, *, attempt_id, outcome, reason, evidence):
-    lock_access(actor, "notifications.review")
+    lock_reviewer(actor, identifier)
     if (
         outcome not in ("accepted", "temporary", "permanent")
         or not reason.strip()
@@ -81,7 +96,7 @@ def next_digest_leader(delivery):
 @transaction.atomic
 def resend_delivery(actor, identifier, reason):
     """Give a stopped message six more tries, after its cause was repaired."""
-    lock_access(actor, "notifications.review")
+    lock_reviewer(actor, identifier)
     if not reason.strip():
         raise ValidationError({"reason": "Say what was repaired."})
     get_object_or_404(Delivery, pk=identifier)

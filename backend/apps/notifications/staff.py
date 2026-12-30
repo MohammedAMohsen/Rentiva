@@ -190,51 +190,61 @@ def notify_claim_due(case, revision):
 
 
 def question_round(conversation):
-    """Changes with each staff answer, so one question makes one notice, and the next another."""
+    """What must change before the same person is told again about the conversation.
+
+    One question makes one notice. An answer, a closing or reopening, and a new
+    assignment each start another.
+    """
     answered = (
         conversation.messages.filter(from_staff=True, internal=False)
         .order_by("-seq")
         .values_list("seq", flat=True)
         .first()
     )
-    return answered or 0
+    return conversation.pk, answered or 0, conversation.reviewed_at, conversation.visibility_version
 
 
 def notify_customer_waits(conversation):
     """The assigned agent answers. Without one, whoever assigns conversations acts."""
     from apps.accounts.access import has_grant
 
-    waiting = question_round(conversation)
     agent = conversation.assigned_to
     if agent and has_grant(agent, "support"):
         kind, grant, recipients = "staff.support_message", "support", [agent.pk]
-        parts = (conversation.pk, waiting, conversation.visibility_version)
     else:
         kind, grant, recipients = "staff.support_new", "support.assign", None
-        parts = (conversation.pk, waiting)
     notify_staff(
         kind,
         conversation.pk,
         grant,
-        occurrence_ref=occurrence(kind, *parts),
+        occurrence_ref=occurrence(kind, *question_round(conversation)),
         recipients=recipients,
         exclude=[conversation.owner_id],
     )
 
 
-def track_threats(threatened, now):
-    """Open a spell for each newly threatened booking, and end the spells that passed."""
+def track_threats(bookings, now):
+    """Open a spell for each newly threatened booking, and end the spells that passed.
+
+    A booking that could not be checked in time keeps the state it had. Otherwise a
+    slow minute and a fast one in turn would repeat the alert.
+    """
     with transaction.atomic():
         BookingThreat.objects.filter(ended_at__isnull=True).exclude(
-            booking__in=threatened
+            booking__in=[booking.pk for booking in bookings]
         ).update(ended_at=now)
-        for booking_id in threatened:
+        for booking in bookings:
+            if (
+                booking.unproved
+                and BookingThreat.objects.filter(booking=booking).exists()
+            ):
+                continue
             BookingThreat.objects.get_or_create(
-                booking_id=booking_id, ended_at=None, defaults={"started_at": now}
+                booking=booking, ended_at=None, defaults={"started_at": now}
             )
     return dict(
         BookingThreat.objects.filter(
-            ended_at__isnull=True, booking__in=threatened
+            ended_at__isnull=True, booking__in=[booking.pk for booking in bookings]
         ).values_list("booking_id", "pk")
     )
 
@@ -250,7 +260,7 @@ def scan_threatened_bookings():
 
     now = timezone.now()
     bookings = {booking.pk: booking for booking in threatened_now(now)}
-    threats = track_threats(list(bookings), now)
+    threats = track_threats(list(bookings.values()), now)
     for booking_id, threat in threats.items():
         booking = bookings[booking_id]
         urgent = booking.current_revision.pickup_at <= now + URGENT_WINDOW
