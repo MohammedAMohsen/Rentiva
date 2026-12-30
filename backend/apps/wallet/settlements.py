@@ -155,6 +155,49 @@ def _manual_lines(allocation, inspection, values):
     return lines
 
 
+def _returned_unit(booking, allocation_id, inspection_id):
+    """Load the returned unit with the inspection that supports this claim."""
+    allocation = get_object_or_404(
+        Allocation.objects.select_related("slot", "demand__booking__current_revision"),
+        pk=allocation_id,
+        demand__booking=booking,
+        handed_over_at__isnull=False,
+    )
+    returned = get_object_or_404(ReturnRecord, allocation=allocation)
+    inspection = latest_inspections([allocation.pk], Inspection.Kind.RETURN).get(allocation.pk)
+    if inspection is None:
+        raise ValidationError({"inspection": "Inspect the returned unit before publication."})
+    if inspection_id is not None:
+        # Repair can restore readiness while its original damage still needs financial review.
+        inspection = get_object_or_404(
+            Inspection, pk=inspection_id, allocation=allocation, kind=Inspection.Kind.RETURN
+        )
+    return allocation, returned, inspection
+
+
+def _claim_rows(allocation, returned, inspection, lines):
+    rows = _manual_lines(allocation, inspection, lines)
+    late, facts = late_assessment(allocation, returned)
+    if late:
+        rows.append((SettlementLine.Kind.LATE, late, "Saved daily rate after grace.", facts, []))
+    total = sum(row[1] for row in rows)
+    if total > MAX_MINOR:
+        raise ValidationError({"lines": "The total exceeds the supported amount."})
+    return rows, total
+
+
+def _save_lines(revision, rows):
+    for kind, amount, rationale, facts, photos in rows:
+        line = SettlementLine.objects.create(
+            revision=revision,
+            kind=kind,
+            amount_minor=amount,
+            rationale=rationale,
+            facts=facts,
+        )
+        line.evidence.set(photos)
+
+
 @transaction.atomic
 def publish_settlement(
     actor, key, *, booking_id, allocation_id, expected_revision, reason, lines, inspection_id=None
@@ -178,37 +221,16 @@ def publish_settlement(
         Booking.objects.select_for_update(of=("self",)).select_related("current_revision"),
         pk=booking_id,
     )
-    allocation = get_object_or_404(
-        Allocation.objects.select_related("slot", "demand__booking__current_revision"),
-        pk=allocation_id,
-        demand__booking=booking,
-        handed_over_at__isnull=False,
-    )
-    returned = get_object_or_404(ReturnRecord, allocation=allocation)
-    inspection = latest_inspections([allocation.pk], Inspection.Kind.RETURN).get(allocation.pk)
-    if inspection is None:
-        raise ValidationError({"inspection": "Inspect the returned unit before publication."})
-    if inspection_id is not None:
-        # Repair can restore readiness while its original damage still needs financial review.
-        inspection = get_object_or_404(
-            Inspection, pk=inspection_id, allocation=allocation, kind=Inspection.Kind.RETURN
-        )
+    allocation, returned, inspection = _returned_unit(booking, allocation_id, inspection_id)
     if not reason.strip():
         raise ValidationError({"reason": "Explain this assessment."})
     case, _ = SettlementCase.objects.get_or_create(booking=booking, allocation=allocation)
     previous = _current(case, expected_revision)
     now = timezone.now()
     local_day, deadline, zone = dispute_deadline(calendar_version, now)
-    rows = _manual_lines(allocation, inspection, lines)
-    late, facts = late_assessment(allocation, returned)
-    if late:
-        rows.append((SettlementLine.Kind.LATE, late, "Saved daily rate after grace.", facts, []))
-    total = sum(row[1] for row in rows)
-    if total > MAX_MINOR:
-        raise ValidationError({"lines": "The total exceeds the supported amount."})
+    rows, total = _claim_rows(allocation, returned, inspection, lines)
     wallet = Wallet.objects.select_for_update().filter(owner_id=booking.customer_id).first()
-    original = remaining_deposit(case, wallet)
-    available_hold = deposit_total(original)
+    available_hold = deposit_total(remaining_deposit(case, wallet))
     collected = net_collected(case)
     kept = min(available_hold, max(0, total - collected))
     independent = max(0, total - collected - kept)
@@ -228,15 +250,7 @@ def publish_settlement(
         held_minor=kept,
         independent_minor=independent,
     )
-    for kind, amount, rationale, facts, photos in rows:
-        line = SettlementLine.objects.create(
-            revision=revision,
-            kind=kind,
-            amount_minor=amount,
-            rationale=rationale,
-            facts=facts,
-        )
-        line.evidence.set(photos)
+    _save_lines(revision, rows)
     move_deposit(case, wallet, actor, revision, available_hold - kept)
     _independent(case, revision, independent, "under_review")
     for dispute in Dispute.objects.filter(revision__case=case, resolved_at__isnull=True):

@@ -9,6 +9,7 @@ from apps.files.storage import private_storage
 from apps.rentals.models import Booking, Inspection, OperationalIssue
 from apps.wallet.models import (
     Dispute,
+    FundingSource,
     IndependentSettlement,
     SettlementCase,
     SettlementDecision,
@@ -52,30 +53,32 @@ def booking_retained(booking):
     return any(value and value + timedelta(days=30) > timezone.now() for value in clocks)
 
 
-@transaction.atomic
-def cleanup_support_file(file_id):
-    attachment = (
-        Attachment.objects.select_related("message__conversation").filter(file_id=file_id).first()
+def _delete_stored_copies(item):
+    private_storage().delete(item.source_key)
+    private_storage().delete(item.storage_key)
+
+
+def _cleanup_unlinked(file_id):
+    item = (
+        FileObject.objects.select_for_update().filter(pk=file_id, purpose="support_image").first()
     )
-    if attachment is None:
-        item = (
-            FileObject.objects.select_for_update()
-            .filter(pk=file_id, purpose="support_image")
-            .first()
-        )
-        # Attachment linking uses this file lock. Recheck after waiting for it.
-        if item is None or Attachment.objects.filter(file=item).exists():
-            return False
-        if item.expires_at > timezone.now() or item.preservation_hold:
-            return False
-        if item.retained_until and item.retained_until > timezone.now():
-            return False
-        private_storage().delete(item.source_key)
-        private_storage().delete(item.storage_key)
-        item.delete()
-        return True
-    conversation = attachment.message.conversation
-    # Match domain transitions: identity, booking(s), wallet, conversation, file.
+    # Attachment linking uses this file lock. Recheck after waiting for it.
+    if item is None or Attachment.objects.filter(file=item).exists():
+        return False
+    if item.expires_at > timezone.now() or item.preservation_hold:
+        return False
+    if item.retained_until and item.retained_until > timezone.now():
+        return False
+    _delete_stored_copies(item)
+    item.delete()
+    return True
+
+
+def _lock_evidence_context(conversation):
+    """Lock what decides retention. None means a new booking appeared while waiting.
+
+    The order matches domain transitions: identity, booking(s), wallet, conversation, file.
+    """
     # Closure takes the exclusive identity lock before minimizing support.
     # A system cleanup must still run for banned or inactive owners.
     with transaction.get_connection().cursor() as cursor:
@@ -85,58 +88,71 @@ def cleanup_support_file(file_id):
     bookings = Booking.objects.filter(pk=conversation.booking_id)
     source = None
     if conversation.topup_id:
-        from apps.wallet.models import FundingSource
-
         source = FundingSource.objects.filter(transfer__topup_id=conversation.topup_id).first()
         if source:
             bookings = funding_bookings(source.pk)
     locked_bookings = list(bookings.select_for_update().order_by("pk"))
     wallet = Wallet.objects.select_for_update().filter(owner_id=conversation.owner_id).first()
     if source and set(funding_bookings(source.pk).values_list("pk", flat=True)) - {
-        b.pk for b in locked_bookings
+        booking.pk for booking in locked_bookings
     }:
-        return False
-    conversation = Conversation.objects.select_for_update().get(pk=conversation.pk)
-    item = FileObject.objects.select_for_update().get(pk=file_id)
-    now = timezone.now()
-    if (
+        return None
+    return locked_bookings, wallet, source
+
+
+def _attachment_retained(item, conversation, now):
+    return bool(
         item.state == "purged"
         or item.expires_at > now
         or item.preservation_hold
         or conversation.preservation_hold
-    ):
+        or (item.retained_until and item.retained_until > now)
+        or conversation.closed_at is None
+    )
+
+
+def _topup_retained(topup, now):
+    corrections = TopUpCorrection.objects.filter(topup=topup)
+    if topup.closed_at is None or corrections.filter(remainder_minor__gt=0).exists():
+        return True
+    clocks = (
+        topup.closed_at,
+        topup.reviews.aggregate(latest=Max("reviewed_at"))["latest"],
+        corrections.aggregate(latest=Max("created_at"))["latest"],
+    )
+    return any(value and value + timedelta(days=30) > now for value in clocks)
+
+
+@transaction.atomic
+def cleanup_support_file(file_id):
+    attachment = (
+        Attachment.objects.select_related("message__conversation").filter(file_id=file_id).first()
+    )
+    if attachment is None:
+        return _cleanup_unlinked(file_id)
+    context = _lock_evidence_context(attachment.message.conversation)
+    if context is None:
         return False
-    if item.retained_until and item.retained_until > now:
-        return False
-    if conversation.closed_at is None:
+    bookings, wallet, source = context
+    conversation = Conversation.objects.select_for_update().get(
+        pk=attachment.message.conversation_id
+    )
+    item = FileObject.objects.select_for_update().get(pk=file_id)
+    now = timezone.now()
+    if _attachment_retained(item, conversation, now):
         return False
     if wallet and refund_evidence_retained(wallet.pk, source_id=source.pk if source else None):
         return False
     if source and funding_case_evidence_retained(source.pk):
         return False
-    if conversation.topup_id:
-        topup = conversation.topup
-        if (
-            topup.closed_at is None
-            or TopUpCorrection.objects.filter(topup=topup, remainder_minor__gt=0).exists()
-        ):
-            return False
-        review = topup.reviews.aggregate(latest=Max("reviewed_at"))["latest"]
-        correction = TopUpCorrection.objects.filter(topup=topup).aggregate(
-            latest=Max("created_at")
-        )["latest"]
-        if any(
-            value and value + timedelta(days=30) > now
-            for value in (topup.closed_at, review, correction)
-        ):
-            return False
-    if any(booking_retained(booking) for booking in locked_bookings):
+    if conversation.topup_id and _topup_retained(conversation.topup, now):
+        return False
+    if any(booking_retained(booking) for booking in bookings):
         return False
     latest = max(value for value in (conversation.closed_at, conversation.reviewed_at) if value)
     if not conversation.minimized_at and latest + timedelta(days=30) > now:
         return False
-    private_storage().delete(item.source_key)
-    private_storage().delete(item.storage_key)
+    _delete_stored_copies(item)
     item.state = FileObject.State.PURGED
     item.save(update_fields=["state", "updated_at"])
     return True

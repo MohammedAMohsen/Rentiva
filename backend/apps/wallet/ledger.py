@@ -281,6 +281,23 @@ def release_hold(wallet_id, actor, hold_id, operation_ref, amount):
         return existing
     if amount > hold.remaining_minor:
         raise MoneyConflict()
+    allocations, original = _release_allocations(wallet, hold, amount)
+    hold.remaining_minor -= amount
+    hold.save(update_fields=["remaining_minor"])
+    return _write_entry(
+        wallet,
+        actor,
+        LedgerEntry.Kind.RELEASE,
+        operation_ref,
+        amount,
+        -amount,
+        allocations,
+        original=original,
+    )
+
+
+def _release_allocations(wallet, hold, amount):
+    """Move held money back to the sources it came from, oldest allocation first."""
     originals = list(
         hold.allocations.filter(entry__kind=LedgerEntry.Kind.HOLD)
         .annotate(released=Sum("reversals__amount_minor", default=0))
@@ -318,18 +335,7 @@ def release_hold(wallet_id, actor, hold_id, operation_ref, amount):
             break
     if remaining:
         raise LedgerBalanceError("Open allocations do not cover the hold.")
-    hold.remaining_minor -= amount
-    hold.save(update_fields=["remaining_minor"])
-    return _write_entry(
-        wallet,
-        actor,
-        LedgerEntry.Kind.RELEASE,
-        operation_ref,
-        amount,
-        -amount,
-        allocations,
-        original=originals[0].entry,
-    )
+    return allocations, originals[0].entry
 
 
 @transaction.atomic

@@ -61,14 +61,14 @@ def receipt_heading(revision):
     )
 
 
-def wallet_rows(revision, money):
+def wallet_rows(revision):
     if not revision.change_id:
         return [
-            (gettext("Rent paid"), money(revision.rent_minor)),
-            (gettext("Security deposit held"), money(revision.deposit_minor)),
+            (gettext("Rent paid"), money(revision, revision.rent_minor)),
+            (gettext("Security deposit held"), money(revision, revision.deposit_minor)),
             (
                 gettext("Total deducted from available balance"),
-                money(revision.rent_minor + revision.deposit_minor),
+                money(revision, revision.rent_minor + revision.deposit_minor),
             ),
         ]
 
@@ -81,7 +81,7 @@ def wallet_rows(revision, money):
         ("deposit_release_minor", gettext("Deposit released")),
     )
     rows = [
-        (label, money(difference[key]))
+        (label, money(revision, difference[key]))
         for key, label in movements
         if int(difference[key]) or (key == "fee_minor" and not revision.agreement["items"])
     ]
@@ -93,89 +93,117 @@ def wallet_rows(revision, money):
         amount = difference["wallet_credit_minor"]
     else:
         label, amount = gettext("No change to available balance"), 0
-    rows.append((label, money(amount)))
+    rows.append((label, money(revision, amount)))
     return rows
 
 
-def render_booking_receipt(delivery, language):
-    revision = receipt_revisions(delivery).select_related("change__base").get()
-    cancelled = not revision.agreement["items"]
-    schedule = revision.change.base if cancelled else revision
-    agreement = schedule.agreement
-    zone = ZoneInfo(agreement["timezone"])
-    start = schedule.pickup_at.astimezone(zone)
-    end = datetime.fromisoformat(agreement["pickup_ends_at"]).astimezone(zone)
-    due = schedule.due_at.astimezone(zone)
+def money(revision, minor):
+    value = Decimal(minor).scaleb(-revision.currency_exponent)
+    return f"{value:,.{revision.currency_exponent}f} {revision.currency}"
 
-    def money(minor):
-        value = Decimal(minor).scaleb(-revision.currency_exponent)
-        return f"{value:,.{revision.currency_exponent}f} {revision.currency}"
 
-    def equipment(items):
-        for item in items:
-            names = item["names"]
-            package = item.get("package_labels") or {}
-            yield {
+def equipment_rows(revision, items, language):
+    rows = []
+    for item in items:
+        names = item["names"]
+        package = item.get("package_labels") or {}
+        rows.append(
+            {
                 "name": names.get(language) or names.get("en") or names.get("ar") or item["model"],
                 "package": package.get(language) or package.get("en") or package.get("ar"),
                 "quantity": item["quantity"],
-                "rent": money(item["rent_minor"]),
+                "rent": money(revision, item["rent_minor"]),
             }
+        )
+    return rows
 
-    def quantities(lines):
-        return [
-            (line["model"], line["quantity"], line.get("package"), line.get("package_version"))
-            for line in lines
-        ]
 
-    items = list(equipment(agreement["items"]))
-    title, introduction = receipt_heading(revision)
-    previous = revision.change.base if revision.change_id else None
-    previous_period = ""
-    previous_items = []
-    if previous and not cancelled:
-        old_items = previous.agreement["items"]
-        if quantities(old_items) != quantities(agreement["items"]):
-            previous_items = list(equipment(old_items))
-        if previous.pickup_at != revision.pickup_at or previous.due_at != revision.due_at:
-            previous_period = (
-                f"{previous.pickup_at.astimezone(zone):%Y-%m-%d %H:%M} – "
-                f"{previous.due_at.astimezone(zone):%Y-%m-%d %H:%M}"
-            )
-    grace_end = grace_deadline(revision) if not cancelled else None
-    context = {
-        "site_name": settings.SITE_NAME,
-        "logo_url": email_logo_url(),
-        "title": title,
-        "introduction": introduction,
-        "version": revision.sequence,
-        "cancelled": cancelled,
-        "previous_period": previous_period,
-        "previous_items": previous_items,
-        "wallet_rows": wallet_rows(revision, money),
-        "updated": bool(previous and not cancelled),
-        "extended": bool(previous and revision.change.kind == BookingChange.Kind.EXTEND),
-        "lang": language,
-        "dir": "rtl" if language == "ar" else "ltr",
-        "align": "right" if language == "ar" else "left",
-        "opposite_align": "left" if language == "ar" else "right",
-        "reference": revision.booking_id,
-        "grace_end": grace_end.astimezone(zone).strftime("%Y-%m-%d %H:%M:%S") if grace_end else "",
+def quantities(items):
+    return [
+        (item["model"], item["quantity"], item.get("package"), item.get("package_version"))
+        for item in items
+    ]
+
+
+def previous_details(revision, zone, language):
+    """Show what an update replaced. A new or cancelled booking has nothing to compare."""
+    items = revision.agreement["items"]
+    if not revision.change_id or not items:
+        return {"previous_period": "", "previous_items": []}
+    previous = revision.change.base
+    old_items = previous.agreement["items"]
+    changed = quantities(old_items) != quantities(items)
+    period = ""
+    if previous.pickup_at != revision.pickup_at or previous.due_at != revision.due_at:
+        period = (
+            f"{previous.pickup_at.astimezone(zone):%Y-%m-%d %H:%M} – "
+            f"{previous.due_at.astimezone(zone):%Y-%m-%d %H:%M}"
+        )
+    return {
+        "previous_period": period,
+        "previous_items": equipment_rows(revision, old_items, language) if changed else [],
+    }
+
+
+def schedule_details(schedule, zone):
+    start = schedule.pickup_at.astimezone(zone)
+    end = datetime.fromisoformat(schedule.agreement["pickup_ends_at"]).astimezone(zone)
+    due = schedule.due_at.astimezone(zone)
+    return {
         "pickup_date": formats.date_format(start, "j F Y"),
         "pickup_time": f"{start:%H:%M} – {end:%H:%M}",
         "return_date": formats.date_format(due, "j F Y"),
         "return_time": f"{due:%H:%M}",
-        "items": items,
-        "rent": money(revision.rent_minor),
-        "deposit": money(revision.deposit_minor),
-        "has_deposit": bool(revision.deposit_minor and not previous),
+    }
+
+
+def page_details(language):
+    arabic = language == "ar"
+    return {
+        "site_name": settings.SITE_NAME,
+        "logo_url": email_logo_url(),
+        "lang": language,
+        "dir": "rtl" if arabic else "ltr",
+        "align": "right" if arabic else "left",
+        "opposite_align": "left" if arabic else "right",
+        "button": gettext("View booking"),
+        "fallback": gettext("If the button does not work, copy this address into your browser:"),
+        "notice": gettext("Sign in to view your booking and manage it."),
+    }
+
+
+def render_booking_receipt(delivery, language):
+    revision = receipt_revisions(delivery).select_related("change__base").get()
+    # A cancelled agreement is empty, so its receipt lists what was cancelled.
+    cancelled = not revision.agreement["items"]
+    updated = bool(revision.change_id and not cancelled)
+    schedule = revision.change.base if cancelled else revision
+    zone = ZoneInfo(schedule.agreement["timezone"])
+    grace_end = grace_deadline(revision) if not cancelled else None
+    title, introduction = receipt_heading(revision)
+    context = {
+        **page_details(language),
+        **schedule_details(schedule, zone),
+        **previous_details(revision, zone, language),
+        "title": title,
+        "introduction": introduction,
+        "version": revision.sequence,
+        "cancelled": cancelled,
+        "wallet_rows": wallet_rows(revision),
+        "updated": updated,
+        "extended": bool(
+            revision.change_id and revision.change.kind == BookingChange.Kind.EXTEND
+        ),
+        "reference": revision.booking_id,
+        "grace_end": grace_end.astimezone(zone).strftime("%Y-%m-%d %H:%M:%S") if grace_end else "",
+        "items": equipment_rows(revision, schedule.agreement["items"], language),
+        "rent": money(revision, revision.rent_minor),
+        "deposit": money(revision, revision.deposit_minor),
+        "has_deposit": bool(revision.deposit_minor and not revision.change_id),
         "link": (
             f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}"
             f"/account/bookings/{revision.booking_id}"
         ),
-        "button": gettext("View booking"),
-        "fallback": gettext("If the button does not work, copy this address into your browser:"),
-        "notice": gettext("Sign in to view your booking and manage it."),
     }
     return (
         f"{title} | {settings.SITE_NAME}",

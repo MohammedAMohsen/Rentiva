@@ -31,7 +31,9 @@ def masked_account(value):
     return "••••" + value[-4:]
 
 
-def validate_destination_values(payer_reference, account, verification_reference, reason):
+def validate_destination_values(
+    payer_reference, account, verification_reference, reason, available
+):
     for field, value in (
         ("payer_reference", payer_reference),
         ("account", account),
@@ -43,25 +45,11 @@ def validate_destination_values(payer_reference, account, verification_reference
         raise ValidationError({"account": "Use a synthetic test- account identifier."})
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 500:
         raise ValidationError({"reason": "Record the verification reason."})
-
-
-@transaction.atomic
-def verify_refund_destination(
-    actor,
-    source_id,
-    *,
-    transfer_reference,
-    payer_reference,
-    account,
-    verification_reference,
-    reason,
-    expected_version,
-    available=True,
-):
-    require_refunds_open()
-    validate_destination_values(payer_reference, account, verification_reference, reason)
     if type(available) is not bool:
         raise ValidationError({"available": "Use a boolean availability status."})
+
+
+def _lock_source(actor, source_id, transfer_reference):
     owner_id = get_object_or_404(FundingSource, pk=source_id).wallet.owner_id
     lock_access(actor, "finance", owners=[owner_id])
     wallet = Wallet.objects.select_for_update().get(owner_id=owner_id)
@@ -78,23 +66,44 @@ def verify_refund_destination(
         raise ValidationError(
             {"transfer_reference": "Match the trusted original synthetic transfer."}
         )
+    return wallet, source
+
+
+@transaction.atomic
+def verify_refund_destination(
+    actor,
+    source_id,
+    *,
+    transfer_reference,
+    payer_reference,
+    account,
+    verification_reference,
+    reason,
+    expected_version,
+    available=True,
+):
+    require_refunds_open()
+    validate_destination_values(
+        payer_reference, account, verification_reference, reason, available
+    )
+    wallet, source = _lock_source(actor, source_id, transfer_reference)
     payee = FundingPayee.objects.filter(source=source).first()
     current = RefundDestination.objects.filter(payee=payee).first() if payee else None
-    if current and (
-        current.account,
-        current.verification_reference,
-        current.reason,
-        current.payee.payer_reference,
-        current.available,
-    ) == (account, verification_reference, reason, payer_reference, available):
+    details = {
+        "account": account,
+        "verification_reference": verification_reference,
+        "reason": reason,
+        "available": available,
+    }
+    if (
+        current
+        and payee.payer_reference == payer_reference
+        and all(getattr(current, field) == value for field, value in details.items())
+    ):
         return current
     if expected_version != (current.version if current else 0):
         raise BookingConflict(
             "refund_destination_changed", "Review the current destination version."
-        )
-    if payee and payee.payer_reference != payer_reference:
-        raise ValidationError(
-            {"payer_reference": "A replacement must belong to the same original payee."}
         )
     if payee is None:
         payee = FundingPayee.objects.create(
@@ -104,34 +113,43 @@ def verify_refund_destination(
             verification_reference=verification_reference,
             actor=actor,
         )
+    elif payee.payer_reference != payer_reference:
+        raise ValidationError(
+            {"payer_reference": "A replacement must belong to the same original payee."}
+        )
     destination = RefundDestination.objects.create(
         payee=payee,
         version=expected_version + 1,
-        available=available,
-        account=account,
-        verification_reference=verification_reference,
-        reason=reason,
         actor=actor,
+        **details,
     )
-    # The existing consent covers the same account when only its evidence changes.
-    parts = RefundPart.objects.filter(source=source, state__in=["requested", "needs_consent"])
-    refund_ids = list(parts.values_list("refund_id", flat=True))
-    if destination.available:
-        same_account = RefundDestination.objects.filter(payee=payee, account=account).values("pk")
-        parts.filter(destination_id__in=same_account).update(state="requested")
-        parts.exclude(destination_id__in=same_account).update(state="needs_consent")
-    else:
-        parts.update(state="needs_consent")
-    from .refund_destination_reviews import complete_wallet_authorizations
-    from .refunds import refresh_refund_state
-
-    for refund in RefundRequest.objects.filter(pk__in=refund_ids):
-        refresh_refund_state(refund)
+    _refresh_consents(source, destination)
     AuditEvent.objects.create(
         actor=actor,
         action="refund.destination_verified",
         object_ref=str(destination.pk),
         changes={"source_id": source.pk, "version": destination.version},
     )
+    from .refund_destination_reviews import complete_wallet_authorizations
+
     complete_wallet_authorizations(wallet)
     return destination
+
+
+def _refresh_consents(source, destination):
+    """Ask the customer again only when an unsent part would go to another account."""
+    from .refunds import refresh_refund_state
+
+    parts = RefundPart.objects.filter(source=source, state__in=["requested", "needs_consent"])
+    refund_ids = list(parts.values_list("refund_id", flat=True))
+    if destination.available:
+        # The existing consent covers the same account when only its evidence changes.
+        same_account = RefundDestination.objects.filter(
+            payee=destination.payee, account=destination.account
+        ).values("pk")
+        parts.filter(destination_id__in=same_account).update(state="requested")
+        parts.exclude(destination_id__in=same_account).update(state="needs_consent")
+    else:
+        parts.update(state="needs_consent")
+    for refund in RefundRequest.objects.filter(pk__in=refund_ids):
+        refresh_refund_state(refund)

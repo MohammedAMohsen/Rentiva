@@ -46,6 +46,14 @@ REFERENCE_PATTERN = r"\A[A-Za-z0-9][A-Za-z0-9._/-]{0,119}\Z"
 PROOF_SALT = "rentiva.transfer-proof"
 PROOF_RETENTION = timedelta(days=30)
 HEADQUARTERS_ZONE = ZoneInfo("Asia/Gaza")
+TRANSFER_IDENTITY = (
+    "institution",
+    "receiving_account",
+    "currency",
+    "reference",
+    "amount_minor",
+    "transferred_on",
+)
 
 
 class TopUpConflict(APIException):
@@ -166,6 +174,46 @@ def _check_proof(proof):
         pass
 
 
+def _validate_transfer(reference, amount_minor, transferred_on):
+    if reference != "":
+        _validate_reference(reference, "reference")
+    if amount_minor is not None:
+        validate_positive_minor(amount_minor)
+    if transferred_on is not None and (
+        type(transferred_on) is not date
+        or transferred_on > timezone.localdate(timezone=HEADQUARTERS_ZONE)
+    ):
+        raise ValidationError({"transferred_on": "Use a transfer date no later than today."})
+
+
+def _transfer_matches(topup, values, previous):
+    """Decide whether the bank record proves this request, or the customer confirmed the gap."""
+    channel = channel_details(topup.channel)
+    identified = bool(
+        values["institution"] == channel["institution"]
+        and values["receiving_account"] == channel["receiving_account"]
+        and values["currency"] == topup.wallet.currency
+        and values["reference"]
+        and values["amount_minor"]
+        and values["transferred_on"]
+    )
+    discrepancy = (
+        values["amount_minor"] != topup.requested_minor
+        or values["reference"] != topup.submitted_reference
+    )
+    if values["customer_confirmed"] and not (
+        identified
+        and discrepancy
+        and values["note"]
+        and previous
+        and all(getattr(previous, field) == values[field] for field in TRANSFER_IDENTITY)
+    ):
+        raise ValidationError(
+            {"customer_confirmed": "Record the discrepancy, then document the customer's reply."}
+        )
+    return identified and (not discrepancy or values["customer_confirmed"])
+
+
 @transaction.atomic
 def match_transfer(
     actor,
@@ -188,15 +236,7 @@ def match_transfer(
         TopUpRequest.State.MATCHED,
     ):
         raise TopUpConflict()
-    if reference != "":
-        _validate_reference(reference, "reference")
-    if amount_minor is not None:
-        validate_positive_minor(amount_minor)
-    if transferred_on is not None and (
-        type(transferred_on) is not date
-        or transferred_on > timezone.localdate(timezone=HEADQUARTERS_ZONE)
-    ):
-        raise ValidationError({"transferred_on": "Use a transfer date no later than today."})
+    _validate_transfer(reference, amount_minor, transferred_on)
     proof = _locked_proof(topup)
     _check_proof(proof)
     values = {
@@ -215,35 +255,7 @@ def match_transfer(
         return topup
     if previous_review_id != (previous.public_id if previous else None):
         raise TopUpConflict()
-    channel = channel_details(topup.channel)
-    verified_scope = (
-        institution == channel["institution"]
-        and receiving_account == channel["receiving_account"]
-        and currency == topup.wallet.currency
-    )
-    identified = bool(verified_scope and reference and amount_minor and transferred_on)
-    discrepancy = amount_minor != topup.requested_minor or reference != topup.submitted_reference
-    if customer_confirmed and not (
-        identified
-        and discrepancy
-        and note
-        and previous
-        and all(
-            getattr(previous, field) == values[field]
-            for field in (
-                "institution",
-                "receiving_account",
-                "currency",
-                "reference",
-                "amount_minor",
-                "transferred_on",
-            )
-        )
-    ):
-        raise ValidationError(
-            {"customer_confirmed": "Record the discrepancy, then document the customer's reply."}
-        )
-    matched = identified and (not discrepancy or customer_confirmed)
+    matched = _transfer_matches(topup, values, previous)
     TransferReview.objects.create(topup=topup, actor=actor, matched=matched, **values)
     topup.state = TopUpRequest.State.MATCHED if matched else TopUpRequest.State.NEEDS_MATCHING
     topup.save(update_fields=["state"])

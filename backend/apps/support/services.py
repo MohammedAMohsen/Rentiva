@@ -74,32 +74,12 @@ def assign_conversation(actor, identifier, agent_id):
     return conversation
 
 
-@transaction.atomic
-def send_message(actor, identifier, key, body, *, files=(), internal=False, important=False):
-    conversation, staff = lock_conversation(actor, identifier, internal=internal)
-    if important and not staff:
-        raise ValidationError({"important": "Only assigned support may mark a reply important."})
-    if not key or len(key) > 100:
-        raise ValidationError({"Idempotency-Key": "Provide a key of at most 100 characters."})
-    if len(files) > 3 or len(set(files)) != len(files):
-        raise ValidationError({"files": "Choose up to three different images."})
-    digest = hashlib.sha256(
-        json.dumps(
-            [body, sorted(str(value) for value in files), internal, important],
-            separators=(",", ":"),
-        ).encode()
-    ).hexdigest()
-    existing = Message.objects.filter(
-        conversation=conversation, sender=actor, client_key=key
-    ).first()
-    if existing:
-        if existing.request_hash != digest:
-            raise BookingConflict(
-                "message_key_conflict", "This key already confirms another message."
-            )
-        return existing, False
-    if conversation.state == Conversation.State.CLOSED:
-        raise BookingConflict("conversation_closed", "Reopen this conversation before sending.")
+def _message_digest(body, files, internal, important):
+    values = [body, sorted(str(value) for value in files), internal, important]
+    return hashlib.sha256(json.dumps(values, separators=(",", ":")).encode()).hexdigest()
+
+
+def _lock_images(actor, files):
     images = list(
         FileObject.objects.select_for_update()
         .filter(
@@ -115,6 +95,45 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
         raise FileNotReady()
     if Attachment.objects.filter(file__in=images).exists():
         raise ValidationError({"files": "An image is already linked."})
+    return images
+
+
+def _announce_reply(conversation, message):
+    from apps.notifications.dispatch import wake_delivery
+
+    event = Event.objects.create(
+        kind="support.reply", resource_ref=conversation.pk, occurrence_ref=message.pk
+    )
+    notice = Notification.objects.create(event=event, recipient_id=conversation.owner_id)
+    delay = timedelta(0) if message.important else timedelta(minutes=15)
+    delivery = Delivery.objects.create(
+        notification=notice, channel="email", due_at=message.created_at + delay
+    )
+    transaction.on_commit(lambda: wake_delivery(delivery.pk))
+
+
+@transaction.atomic
+def send_message(actor, identifier, key, body, *, files=(), internal=False, important=False):
+    conversation, staff = lock_conversation(actor, identifier, internal=internal)
+    if important and not staff:
+        raise ValidationError({"important": "Only assigned support may mark a reply important."})
+    if not key or len(key) > 100:
+        raise ValidationError({"Idempotency-Key": "Provide a key of at most 100 characters."})
+    if len(files) > 3 or len(set(files)) != len(files):
+        raise ValidationError({"files": "Choose up to three different images."})
+    digest = _message_digest(body, files, internal, important)
+    existing = Message.objects.filter(
+        conversation=conversation, sender=actor, client_key=key
+    ).first()
+    if existing:
+        if existing.request_hash != digest:
+            raise BookingConflict(
+                "message_key_conflict", "This key already confirms another message."
+            )
+        return existing, False
+    if conversation.state == Conversation.State.CLOSED:
+        raise BookingConflict("conversation_closed", "Reopen this conversation before sending.")
+    images = _lock_images(actor, files)
     message = Message.objects.create(
         conversation=conversation,
         seq=conversation.next_seq,
@@ -132,17 +151,7 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
         conversation.state = Conversation.State.WAITING if staff else Conversation.State.OPEN
     conversation.save(update_fields=["next_seq", "state", "updated_at"])
     if staff and not internal:
-        event = Event.objects.create(
-            kind="support.reply", resource_ref=conversation.pk, occurrence_ref=message.pk
-        )
-        notice = Notification.objects.create(event=event, recipient_id=conversation.owner_id)
-        delivery = Delivery.objects.create(
-            notification=notice,
-            channel="email",
-            due_at=message.created_at + (timedelta(0) if important else timedelta(minutes=15)),
-        )
-        from apps.notifications.dispatch import wake_delivery
-        transaction.on_commit(lambda: wake_delivery(delivery.pk))
+        _announce_reply(conversation, message)
     audit(
         actor,
         "support.note" if internal else "support.reply",
