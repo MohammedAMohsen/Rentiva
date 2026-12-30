@@ -137,9 +137,13 @@ class SupportTests(TransactionTestCase):
         set_preservation_hold(self.manager, self.conversation.pk, True, "Private reason")
         assign_conversation(self.manager, self.conversation.pk, self.second.pk)
         after = customer_view()
-        # Reassignment replaces reading cursors. Everything else stays the same.
         self.assertEqual(before[0], after[0])
         self.assertEqual(before[1]["results"], after[1]["results"])
+        # A page the customer left open keeps loading after a reassignment.
+        resumed = self.request(
+            self.owner, "get", self.path(f"messages/?after={before[1]['after']}")
+        )
+        self.assertEqual(resumed.status_code, 200, resumed.data)
         self.assertEqual(before[2], after[2])
         send_message(self.second, self.conversation.pk, "reply", "Reply")
         self.assertGreater(customer_view()[0]["updated_at"], before[0]["updated_at"])

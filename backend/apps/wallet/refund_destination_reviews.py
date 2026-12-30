@@ -211,6 +211,17 @@ def finish_authorization(wallet, owner, review):
         review.save(update_fields=["refund"])
 
 
+def close_corrected_authorizations(topup):
+    """Ask for new consent when a correction removed money the customer agreed to use."""
+    source_id = FundingSource.objects.values_list("pk", flat=True).get(transfer__topup=topup)
+    for review in RefundDestinationReview.objects.filter(
+        wallet=topup.wallet, refund__isnull=True, authorization__isnull=False, change_reason="",
+    ).select_related("authorization"):
+        if any(row["source_id"] == source_id for row in review.authorization.parts):
+            review.change_reason = RefundDestinationReview.Change.BALANCE
+            review.save(update_fields=["change_reason"])
+
+
 def complete_wallet_authorizations(wallet):
     owner = wallet.owner
     if not owner.is_active or owner.is_banned or owner.closed_at:

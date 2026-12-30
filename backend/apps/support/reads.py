@@ -28,18 +28,18 @@ def message_rows(conversation, *, internal=False):
 
 @transaction.atomic
 def read_messages(actor, identifier, *, after=None, before=None, internal=False):
-    conversation, _ = lock_conversation(actor, identifier, internal=internal, read_only=True)
+    conversation, staff = lock_conversation(actor, identifier, internal=internal, read_only=True)
     if after and before:
         raise ValidationError("Choose after or before.")
     boundary = 0
     if after or before:
-        cursor = MessageCursor.objects.filter(
-            pk=after or before,
-            conversation=conversation,
-            viewer=actor,
-            internal=internal,
-            visibility_version=conversation.visibility_version,
-        ).first()
+        cursors = MessageCursor.objects.filter(
+            pk=after or before, conversation=conversation, viewer=actor, internal=internal
+        )
+        if staff:
+            # Reassignment ends an agent's reading position, never the customer's own.
+            cursors = cursors.filter(visibility_version=conversation.visibility_version)
+        cursor = cursors.first()
         if cursor is None:
             raise NotFound()
         boundary = cursor.boundary

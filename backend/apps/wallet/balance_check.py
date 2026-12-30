@@ -171,11 +171,16 @@ def check_wallet(wallet_id):
 
 def check_wallets():
     """Check every wallet in its own short transaction. Log wallet numbers, never identities."""
-    checked = different = 0
+    checked = different = failed = 0
     for wallet_id in Wallet.objects.order_by("pk").values_list("pk", flat=True).iterator():
-        differences = check_wallet(wallet_id)
+        try:
+            differences = check_wallet(wallet_id)
+        except Exception:
+            failed += 1
+            logger.exception("Wallet %s could not be checked.", wallet_id)
+            continue
         checked += 1
         different += bool(differences)
         for difference in differences:
             logger.error("Wallet %s: %s", wallet_id, difference)
-    return {"checked": checked, "different": different}
+    return {"checked": checked, "different": different, "failed": failed}

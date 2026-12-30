@@ -11,5 +11,5 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         result = check_wallets()
         self.stdout.write(json.dumps(result))
-        if result["different"]:
-            raise CommandError("Some wallets differ from their movements. See the log lines above.")
+        if result["different"] or result["failed"]:
+            raise CommandError("Some wallets differ or were not checked. See the log lines above.")

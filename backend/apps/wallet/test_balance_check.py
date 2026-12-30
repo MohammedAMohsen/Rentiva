@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from apps.rentals.booking_fixtures import fund_wallet
 
+from .balance_check import check_wallet
 from .models import (
     FundAllocation,
     FundingSource,
@@ -42,7 +43,7 @@ class BalanceCheckTests(TestCase):
 
     def test_matching_wallets_are_silent(self):
         with self.assertNoLogs("apps.wallet", "ERROR"):
-            self.assertEqual(check_wallet_balances(), {"checked": 2, "different": 0})
+            self.assertEqual(check_wallet_balances(), {"checked": 2, "different": 0, "failed": 0})
 
     def test_every_kind_of_difference_is_reported_and_none_is_corrected(self):
         entry = LedgerEntry.objects.get(wallet=self.wallet, kind="hold")
@@ -64,7 +65,7 @@ class BalanceCheckTests(TestCase):
                 row.update(**damage)
                 with self.assertLogs("apps.wallet", "ERROR") as logs:
                     result = check_wallet_balances()
-                self.assertEqual(result, {"checked": 2, "different": 1})
+                self.assertEqual(result, {"checked": 2, "different": 1, "failed": 0})
                 self.assertIn(f"Wallet {self.wallet.pk}: {expected}", "\n".join(logs.output))
                 self.assertNotIn(self.owner.email, "\n".join(logs.output))
                 self.assertEqual(row.values(*damage).get(), damage)
@@ -79,6 +80,22 @@ class BalanceCheckTests(TestCase):
         with self.assertLogs("apps.wallet", "ERROR") as logs, self.assertRaises(CommandError):
             call_command("check_wallet_balances", stdout=output)
         self.assertIn("recorded 699, movements give 700", logs.output[0])
+
+    def test_one_unreadable_wallet_does_not_stop_the_check(self):
+        def check(identifier):
+            if identifier == self.wallet.pk:
+                raise RuntimeError("Synthetic broken record")
+            return check_wallet(identifier)
+
+        with (
+            patch("apps.wallet.balance_check.check_wallet", side_effect=check),
+            self.assertLogs("apps.wallet", "ERROR"),
+        ):
+            self.assertEqual(
+                check_wallet_balances(), {"checked": 1, "different": 0, "failed": 1}
+            )
+            with self.assertRaises(CommandError):
+                call_command("check_wallet_balances", stdout=StringIO())
 
     def test_query_count_does_not_grow_with_movements(self):
         def queries():

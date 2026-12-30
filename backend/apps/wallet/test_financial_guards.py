@@ -206,6 +206,45 @@ class CorrectedSourceTests(GuardCase):
         path = f"{API}/refund-destination-reviews/{review.pk}/"
         self.assertEqual(self.client.get(path).data["state"], "balance_changed")
 
+    def test_an_authorization_on_a_corrected_source_frees_the_other_money(self):
+        wrong = fund_wallet(self.owner, self.finance, 300).sources.get()
+        path = "refund-destination-reviews/authorize/"
+        plan = preview_refund(self.owner, 100)
+        first = self.post(
+            self.owner, path, {"preview_id": str(plan["authorization_preview_id"])}
+        )
+        self.assertEqual(first.data["state"], "needs_review")
+        correct_topup(self.finance, wrong.transfer.topup.public_id, "The transfer never arrived")
+        good = fund_wallet(self.owner, self.finance, 500).sources.latest("pk")
+        self.client.force_authenticate(self.finance)
+        queue = self.client.get(f"{API}/staff/refund-destination-reviews/")
+        self.assertEqual(queue.data["count"], 0)
+        self.client.force_authenticate(self.owner)
+        stale = self.client.get(f"{API}/refund-destination-reviews/{first.data['id']}/")
+        self.assertEqual(stale.data["state"], "balance_changed")
+        plan = preview_refund(self.owner, 100)
+        again = self.post(
+            self.owner, path, {"preview_id": str(plan["authorization_preview_id"])}
+        )
+        self.assertEqual(again.data["state"], "needs_review", again.data)
+        self.client.force_authenticate(self.finance)
+        detail = self.client.get(f"{API}/staff/refund-destination-reviews/{again.data['id']}/")
+        self.assertEqual([row["source_id"] for row in detail.data["sources"]], [good.pk])
+
+    def test_a_correction_leaves_authorizations_on_other_sources_open(self):
+        fund_wallet(self.owner, self.finance, 300)
+        plan = preview_refund(self.owner, 100)
+        review = self.post(
+            self.owner,
+            "refund-destination-reviews/authorize/",
+            {"preview_id": str(plan["authorization_preview_id"])},
+        )
+        other = fund_wallet(self.owner, self.finance, 500).sources.latest("pk")
+        correct_topup(self.finance, other.transfer.topup.public_id, "The transfer never arrived")
+        self.client.force_authenticate(self.owner)
+        path = f"{API}/refund-destination-reviews/{review.data['id']}/"
+        self.assertEqual(self.client.get(path).data["state"], "needs_review")
+
     def test_an_authorization_never_reserves_corrected_money(self):
         source = fund_wallet(self.owner, self.finance, 300).sources.get()
         hold = create_hold(source.wallet_id, self.owner, "deposit", uuid4(), 200)

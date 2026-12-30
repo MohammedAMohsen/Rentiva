@@ -451,6 +451,9 @@ def correct_topup(actor, identifier, reason, expected_deductible_minor=None):
     )
     proof = _locked_proof(topup)
     _finish_case(topup, actor, proof, TopUpRequest.State.CORRECTED, keep_proof=remainder > 0)
+    from .refund_destination_reviews import close_corrected_authorizations
+
+    close_corrected_authorizations(topup)
     return topup
 
 
