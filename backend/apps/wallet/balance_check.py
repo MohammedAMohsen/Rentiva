@@ -175,9 +175,10 @@ def check_wallets():
     for wallet_id in Wallet.objects.order_by("pk").values_list("pk", flat=True).iterator():
         try:
             differences = check_wallet(wallet_id)
-        except Exception:
+        except Exception as error:
+            # A database error can quote row values, so log its type only.
             failed += 1
-            logger.exception("Wallet %s could not be checked.", wallet_id)
+            logger.error("Wallet %s was not checked: %s.", wallet_id, type(error).__name__)
             continue
         checked += 1
         different += bool(differences)

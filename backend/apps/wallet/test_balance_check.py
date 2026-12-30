@@ -89,13 +89,15 @@ class BalanceCheckTests(TestCase):
 
         with (
             patch("apps.wallet.balance_check.check_wallet", side_effect=check),
-            self.assertLogs("apps.wallet", "ERROR"),
+            self.assertLogs("apps.wallet", "ERROR") as logs,
         ):
             self.assertEqual(
                 check_wallet_balances(), {"checked": 1, "different": 0, "failed": 1}
             )
             with self.assertRaises(CommandError):
                 call_command("check_wallet_balances", stdout=StringIO())
+        self.assertIn("RuntimeError", logs.output[0])
+        self.assertNotIn("Synthetic broken record", "".join(logs.output))
 
     def test_query_count_does_not_grow_with_movements(self):
         def queries():
