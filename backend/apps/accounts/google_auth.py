@@ -106,12 +106,8 @@ def get_or_create_user_from_google(payload):
 
 
 def activate_unused_account(user):
-    """Activate a signup whose owner never opened the activation mail.
-
-    `last_login is None` narrows this to an account never used; one signed
-    into before was switched off deliberately.
-    """
-    if user.is_active or user.is_banned or user.closed_at or user.last_login is not None:
+    """Activate a signup whose owner never opened the activation mail."""
+    if user.is_active or user.is_disabled:
         return
     # The password goes, and this is the part that matters: an attacker can
     # register with somebody else's address and their own password, and the

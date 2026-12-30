@@ -14,7 +14,7 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 
 from apps.accounts.access import has_grant, lock_access
-from apps.accounts.models import Profile
+from apps.accounts.models import Profile, User
 from apps.accounts.validators.image import MAX_UPLOAD_SIZE, shrink
 
 from .models import FileObject
@@ -24,6 +24,7 @@ from .transfer_images import MAX_PROOF_BYTES, normalize_transfer_image
 logger = logging.getLogger(__name__)
 DOWNLOAD_SALT = "rentiva.private-file"
 CATALOG_PREVIEW_SALT = "rentiva.catalog-preview"
+MAX_UNUSED_FILES = 20
 
 # Kept at full resolution, because a person reads them during a review.
 EVIDENCE_PURPOSES = (
@@ -62,6 +63,12 @@ class UploadTooLarge(APIException):
     default_detail = "The file exceeds the upload limit."
 
 
+class TooManyUnusedFiles(APIException):
+    status_code = 409
+    default_code = "too_many_unused_files"
+    default_detail = "You have too many uploaded files that are not used yet. Try again later."
+
+
 def grace_deadline():
     return timezone.now() + timedelta(seconds=settings.PRIVATE_FILE_GRACE_SECONDS)
 
@@ -91,6 +98,21 @@ def read_upload(upload, limit):
     return source_bytes
 
 
+def check_unused_files(owner):
+    """Bound what one account can store. Staff uploads need a grant instead."""
+    # Parallel uploads count one after another.
+    User.objects.select_for_update(no_key=True).get(pk=owner.pk)
+    unused = FileObject.objects.filter(
+        owner=owner,
+        expires_at__gt=timezone.now(),
+        avatar_profiles__isnull=True,
+        topup__isnull=True,
+        attachment__isnull=True,
+    ).exclude(purpose__in=UPLOAD_GRANTS)
+    if unused.count() >= MAX_UNUSED_FILES:
+        raise TooManyUnusedFiles()
+
+
 def create_upload(owner, upload, purpose, *, booking_id=None):
     check_upload_purpose(owner, purpose, booking_id)
     source_bytes = read_upload(upload, upload_limit(purpose))
@@ -103,6 +125,8 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
 
             booking = lock_photo_booking(owner, booking_id)
         else:
+            if purpose not in UPLOAD_GRANTS:
+                check_unused_files(owner)
             lock_access(owner, UPLOAD_GRANTS.get(purpose))
         item = FileObject.objects.create(
             owner=owner,

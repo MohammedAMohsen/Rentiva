@@ -239,7 +239,7 @@ class ChangeEmailIsGuardedTests(TestCase):
     def test_the_endpoint_uses_the_tight_mail_budget(self):
         from apps.accounts.views import CustomUserViewSet
 
-        self.assertIn("change_email", CustomUserViewSet.MAIL_SENDING_ACTIONS)
+        self.assertIn("change_email", CustomUserViewSet.TIGHT_BUDGET_ACTIONS)
         view = CustomUserViewSet()
         view.action = "change_email"
         self.assertEqual(
@@ -1167,7 +1167,7 @@ class SignupIsRateLimitedTests(TestCase):
     def test_create_uses_the_auth_scope(self):
         from apps.accounts.views import CustomUserViewSet
 
-        self.assertIn("create", CustomUserViewSet.MAIL_SENDING_ACTIONS)
+        self.assertIn("create", CustomUserViewSet.TIGHT_BUDGET_ACTIONS)
         view = CustomUserViewSet()
         view.action = "create"
         self.assertEqual(

@@ -12,6 +12,7 @@ from django.contrib.admin.models import LogEntry
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
 from django.contrib.auth.models import Permission
+from django.db import transaction
 from rest_framework.exceptions import ValidationError as DRFValidationError
 from rest_framework_simplejwt.token_blacklist.admin import (
     BlacklistedTokenAdmin,
@@ -34,6 +35,7 @@ from .models import (
     StaffPortalSession,
     User,
 )
+from .services import revoke_all_tokens
 from .validators.user import validate_name, validate_username
 
 
@@ -117,15 +119,21 @@ class UserAdmin(BaseUserAdmin):
         return super().has_change_permission(request, obj)
 
     @admin.action(permissions=["change"], description="Ban selected users")
+    @transaction.atomic
     def ban_users(self, request, queryset):
-        """Both flags, in one action.
+        """Both flags, in one action, and the end of every session.
 
         `is_active` blocks the sign-in; `is_banned` stops an automatic path
         such as Google undoing it. Setting one alone is the mistake this
         action exists to prevent.
         """
-        updated = queryset.filter(closed_at__isnull=True).update(is_banned=True, is_active=False)
-        self.message_user(request, f"{updated} account(s) banned.")
+        accounts = list(queryset.filter(closed_at__isnull=True))
+        User.objects.filter(pk__in=[user.pk for user in accounts]).update(
+            is_banned=True, is_active=False
+        )
+        for user in accounts:
+            revoke_all_tokens(user)
+        self.message_user(request, f"{len(accounts)} account(s) banned.")
 
     @admin.action(permissions=["change"], description="Lift the ban on selected users")
     def unban_users(self, request, queryset):

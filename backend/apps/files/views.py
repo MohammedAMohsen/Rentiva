@@ -1,5 +1,5 @@
 from django.db import transaction
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import generics, status
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
@@ -19,7 +19,11 @@ class FileUploadView(generics.GenericAPIView):
     parser_classes = [MultiPartParser, FormParser]
     throttle_scope = "file_upload"
 
-    @extend_schema(responses={202: FileSerializer})
+    @extend_schema(responses={
+        202: FileSerializer,
+        409: OpenApiResponse(description="too_many_unused_files: 20 uploads are not used yet."),
+        413: OpenApiResponse(description="file_too_large"),
+    })
     def post(self, request, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)

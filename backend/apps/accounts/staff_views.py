@@ -1,5 +1,5 @@
 from django.db import transaction
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -34,7 +34,10 @@ class TeamGrantView(generics.GenericAPIView):
     permission_classes = [IsAuthenticated, CanManageTeam]
     serializer_class = GrantsSerializer
 
-    @extend_schema(responses=StaffSerializer)
+    @extend_schema(responses={
+        200: StaffSerializer,
+        404: OpenApiResponse(description="Not a team member. Send an invitation."),
+    })
     def put(self, request, user_id, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -78,7 +81,10 @@ class InvitationAcceptView(generics.GenericAPIView):
 class InvitationRevokeView(APIView):
     permission_classes = [IsAuthenticated, CanManageTeam]
 
-    @extend_schema(request=None, responses={204: None})
+    @extend_schema(request=None, responses={
+        204: None,
+        409: OpenApiResponse(description="invitation_accepted: change the member's grants."),
+    })
     def post(self, request, invitation_id, **kwargs):
         revoke_invitation(request.user, invitation_id)
         return Response(status=status.HTTP_204_NO_CONTENT)

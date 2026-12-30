@@ -4,7 +4,7 @@ from django.conf import settings
 from django.core import signing
 from django.db import transaction
 from django.utils import timezone
-from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
+from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 
 from .access import GRANTS, MANAGER_GRANTS, lock_access
 from .models import (
@@ -18,6 +18,12 @@ from .models import (
 )
 
 INVITATION_SALT = "rentiva.staff-invitation"
+
+
+class InvitationAccepted(APIException):
+    status_code = 409
+    default_code = "invitation_accepted"
+    default_detail = "This invitation was accepted. Change the member's grants in the team instead."
 
 
 def validate_grants(grants):
@@ -34,16 +40,18 @@ def set_staff_grants(actor, user_id, grants):
     lock_access(actor, "team.manage", targets=[user_id])
     if actor.pk == user_id:
         raise PermissionDenied("Ask another authorized manager to change your grants.")
-    access = StaffAccess.objects.filter(user_id=user_id).first()
+    # Joining takes an invitation the person accepts. The same answer for a
+    # customer and for no account keeps this from being a customer directory.
+    access = StaffAccess.objects.filter(user_id=user_id).exclude(grants=[]).first()
     if access is None:
         raise NotFound()
-    if User.objects.filter(pk=user_id, closed_at__isnull=False).exists():
-        raise PermissionDenied("A closed account cannot receive staff grants.")
     previous = access.grants
     access.grants = grants
     access.save(update_fields=["grants", "updated_at"])
     if previous != grants:
         StaffPortalSession.objects.filter(user_id=user_id).delete()
+        if set(previous) - set(grants):
+            cancel_pending_invitations(user_id)
         if "team.manage" in previous and "team.manage" not in grants:
             StaffPasskeyPermit.objects.filter(issued_by_id=user_id).delete()
     AuditEvent.objects.create(
@@ -53,6 +61,14 @@ def set_staff_grants(actor, user_id, grants):
         changes={"before": previous, "after": grants},
     )
     return access
+
+
+def cancel_pending_invitations(user_id):
+    """Otherwise an older invitation, accepted later, returns what was withdrawn."""
+    email = User.objects.values_list("email", flat=True).get(pk=user_id)
+    StaffInvitation.objects.filter(
+        email__iexact=email, accepted_at__isnull=True, revoked_at__isnull=True
+    ).update(revoked_at=timezone.now())
 
 
 @transaction.atomic
@@ -139,6 +155,8 @@ def revoke_invitation(actor, invitation_id):
     )
     if invitation is None:
         raise NotFound()
+    if invitation.accepted_at:
+        raise InvitationAccepted()
     invitation.revoked_at = timezone.now()
     invitation.save(update_fields=["revoked_at"])
     AuditEvent.objects.create(

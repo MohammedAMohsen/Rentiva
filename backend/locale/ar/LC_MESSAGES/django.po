@@ -1295,3 +1295,9 @@ msgstr "تعذّر توفير بعض المعدات. تجد أدناه المع�
 
 msgid "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies."
 msgstr "تنتهي مهلة إلغاء الحجز بالكامل مجانًا في الموعد التالي بتوقيت المقر. لا يُجدّد التعديل هذه المهلة، وتظلّ سياسة الاسترداد المعتادة سارية."
+
+msgid "This invitation was accepted. Change the member's grants in the team instead."
+msgstr "قُبلت هذه الدعوة من قبل. غيّر صلاحيات العضو من صفحة الفريق."
+
+msgid "You have too many uploaded files that are not used yet. Try again later."
+msgstr "لديك ملفات مرفوعة كثيرة لم تُستعمل بعد. حاول لاحقًا."

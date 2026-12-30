@@ -158,18 +158,21 @@ class CustomUserViewSet(UserViewSet):
             blockers.append("account_closure_unavailable")
         return Response({"eligible": not blockers, "blockers": blockers})
 
-    # These send mail, so they get the tight `auth` budget: on the general
-    # rate a stranger could fire 120 messages a minute from our own relay,
-    # which is how a sending domain gets blacklisted.
-    MAIL_SENDING_ACTIONS = frozenset({
+    # The tight `auth` budget. Most of these send mail: on the general rate a
+    # stranger could fire 120 messages a minute from our own relay, which is
+    # how a sending domain gets blacklisted. set_password and destroy check the
+    # current password, which a stolen access token could otherwise guess.
+    TIGHT_BUDGET_ACTIONS = frozenset({
         "create",
         "resend_activation",
         "reset_password",
         "change_email",
+        "set_password",
+        "destroy",
     })
 
     def get_throttles(self):
-        if self.action in self.MAIL_SENDING_ACTIONS or self.action == "destroy":
+        if self.action in self.TIGHT_BUDGET_ACTIONS:
             self.throttle_scope = "auth"
             return [ScopedRateThrottle()]
         return super().get_throttles()

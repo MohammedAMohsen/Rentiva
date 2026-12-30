@@ -59,6 +59,25 @@ registration stay in the same dialog.
 
 The workflow change does not alter any endpoint or implemented Backend behavior.
 
+## Accounts, team and upload limits
+
+- `POST auth/jwt/create/` with the right password answers 403 `account_inactive`
+  for a signup that never opened its activation mail (offer to resend it), and 403
+  `account_disabled` for an account that was banned or switched off (do not offer
+  it). A wrong password is always the same 401.
+- Banning an account ends its refresh sessions. After the ban is lifted the
+  person signs in again.
+- `POST auth/users/set_password/` shares the `auth` limit of 10 requests a minute.
+- `PUT staff/team/<user_id>/grants/` works only for a current team member. Any
+  other account is 404: send an invitation. A member left with no grants has left
+  the team and needs a new invitation to return.
+- Reducing a member's grants also revokes invitations still pending for them.
+- Revoking an invitation that was accepted is 409 `invitation_accepted`, and the
+  grants stay. Change them in the team.
+- `POST files/` answers 409 `too_many_unused_files` when the account has 20
+  personal uploads (avatar, transfer proof, support image) that are not used yet.
+  Unused files expire after a day. Catalog and inspection photos have no such limit.
+
 ## Google sign-in
 
 `GET /api/v1/google/config/` returns `{"client_id": null}` when Google sign-in

@@ -83,17 +83,29 @@ class User(AbstractUser):
             models.UniqueConstraint(Lower("email"), name="user_email_ci_unique"),
         ]
 
+    @property
+    def is_disabled(self):
+        """Switched off on purpose, unlike a signup still waiting for its mail.
+
+        An inactive account that has signed in before was active once, so
+        somebody turned it off; no activation path may turn it back on.
+        """
+        return bool(
+            self.is_banned or self.closed_at or (not self.is_active and self.last_login)
+        )
+
     @transaction.atomic
     def save(self, *args, **kwargs):
-        """A banned account cannot be active.
+        """A banned account cannot be active, and its sessions end.
 
         `is_banned` is also a checkbox on the admin edit page, and ticking it
         there left `is_active` alone — the account kept working. update_fields
         has to grow to match, or the change is computed and never written.
         """
-        if self.pk and User.objects.select_for_update(no_key=True).filter(
-            pk=self.pk
-        ).values_list("closed_at", flat=True).first():
+        stored = User.objects.select_for_update(no_key=True).filter(pk=self.pk).values(
+            "closed_at", "is_banned"
+        ).first()
+        if stored and stored["closed_at"]:
             raise PermissionDenied("A closed account cannot be modified or reopened.")
         if (self.is_banned or self.closed_at) and self.is_active:
             self.is_active = False
@@ -101,6 +113,11 @@ class User(AbstractUser):
             if update_fields is not None and "is_active" not in update_fields:
                 kwargs["update_fields"] = [*update_fields, "is_active"]
         super().save(*args, **kwargs)
+        if stored and self.is_banned and not stored["is_banned"]:
+            from .services import revoke_all_tokens
+
+            # Lifting the ban later must not revive a stolen session.
+            revoke_all_tokens(self)
 
     def __str__(self):
         return self.email

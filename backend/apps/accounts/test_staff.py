@@ -59,6 +59,7 @@ class StaffFoundationTests(TestCase):
 
     def test_team_mutation_uses_server_actor_and_is_audited(self):
         self.manager_login()
+        StaffAccess.objects.filter(user=self.customer).update(grants=["support"])
         response = self.client.put(
             f"/api/v1/staff/team/{self.customer.pk}/grants/",
             {"grants": ["operations"], "actor": self.customer.pk},

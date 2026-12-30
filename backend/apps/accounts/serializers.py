@@ -149,8 +149,8 @@ class ActivationSerializer(UidAndTokenSerializer):
             self.fail("invalid_token")
 
         # Activation sets is_active, which is what enforces a ban: without
-        # this a banned person only had to ask for a fresh link.
-        if self.user.is_banned or self.user.closed_at:
+        # this a disabled person only had to ask for a fresh link.
+        if self.user.is_disabled:
             self.fail("invalid_token")
 
         # Djoser refuses a link for an already-active account, and replacing
@@ -182,13 +182,13 @@ class LowercasedEmailSerializer(SendEmailResetSerializer):
         return value.lower()
 
     def get_user(self, is_active=True):
-        """No link of any kind goes to a banned account.
+        """No link of any kind goes to a disabled account.
 
         A resend-activation link sets is_active, the flag holding the ban.
         None makes the endpoint answer as it would for an unknown address.
         """
         user = super().get_user(is_active=is_active)
-        if user is not None and (user.is_banned or user.closed_at):
+        if user is not None and user.is_disabled:
             return None
         return user
 
@@ -251,7 +251,7 @@ class ConfirmEmailChangeSerializer(serializers.Serializer):
         if not email_change_token.check_token(user, attrs["token"]):
             self.fail("invalid_link")
         # Moving the address would free the banned one for a new signup.
-        if user.is_banned or user.closed_at:
+        if user.is_disabled:
             self.fail("invalid_link")
         if not user.pending_email:
             self.fail("no_pending_email")
@@ -390,8 +390,9 @@ class LoginSerializer(TokenObtainPairSerializer):
         except AuthenticationFailed:
             user = getattr(self, "user", None)
             if user is not None and not user.is_active:
-                # Both are is_active=False and must not read the same.
-                if user.is_banned:
+                # Both are is_active=False and must not read the same. Only
+                # the right password gets here, so neither tells a stranger.
+                if user.is_disabled:
                     raise AccountDisabled() from None
                 raise AccountInactive() from None
             raise

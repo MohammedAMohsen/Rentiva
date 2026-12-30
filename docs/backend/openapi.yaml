@@ -2218,6 +2218,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/File'
           description: ''
+        '409':
+          description: 'too_many_unused_files: 20 uploads are not used yet.'
+        '413':
+          description: file_too_large
   /api/v1/files/{file_id}/:
     get:
       operationId: files_retrieve
@@ -5401,6 +5405,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/Staff'
           description: ''
+        '404':
+          description: Not a team member. Send an invitation.
   /api/v1/staff/team/invitations/:
     get:
       operationId: staff_team_invitations_list
@@ -5467,6 +5473,8 @@ paths:
       responses:
         '204':
           description: No response body
+        '409':
+          description: 'invitation_accepted: change the member''s grants.'
   /api/v1/staff/team/invitations/accept/:
     post:
       operationId: staff_team_invitations_accept_create
