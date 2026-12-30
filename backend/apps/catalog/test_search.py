@@ -210,7 +210,7 @@ class DemoCatalogSearchTests(TestCase):
         client = APIClient()
         for query, quality in (
             ({}, None), ({"q": "  "}, None), ({"q": "drill"}, "good"),
-            ({"q": "كرسي للشاطئ"}, "weak"), ({"q": "سقالة"}, "none"),
+            ({"q": "projecter"}, "weak"), ({"q": "سقالة"}, "none"),
         ):
             with self.subTest(query=query):
                 response = client.get(CATALOG, query)
