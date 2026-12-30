@@ -49,7 +49,7 @@ def set_staff_grants(actor, user_id, grants):
     access.grants = grants
     if set(previous) - set(grants):
         access.withdrawn_at = timezone.now()
-        cancel_pending_invitations(user_id)
+        cancel_pending_invitations(access.user)
     access.save(update_fields=["grants", "withdrawn_at", "updated_at"])
     if previous != grants:
         StaffPortalSession.objects.filter(user_id=user_id).delete()
@@ -64,11 +64,29 @@ def set_staff_grants(actor, user_id, grants):
     return access
 
 
-def cancel_pending_invitations(user_id):
-    """Show the manager they are void; accept_invitation refuses them by date."""
-    email = User.objects.values_list("email", flat=True).get(pk=user_id)
+def cancel_pending_invitations(user):
+    """Cancel invitations to every address this person has held.
+
+    A former address is free for a new signup, and the withdrawal date on this
+    account would not stop that second account from accepting.
+    """
+    from apps.notifications.models import SecurityMessage
+
+    emails = {user.email}
+    # change_email goes to an address nobody has confirmed, maybe a stranger's.
+    emails.update(
+        SecurityMessage.objects.filter(owner=user)
+        .exclude(kind="change_email")
+        .values_list("recipient", flat=True)
+    )
+    # An address changed in the admin leaves no message, but may have joined here.
+    emails.update(
+        StaffInvitation.objects.filter(accepted_by=user).values_list("email", flat=True)
+    )
     StaffInvitation.objects.filter(
-        email__iexact=email, accepted_at__isnull=True, revoked_at__isnull=True
+        email__in=[email.lower() for email in emails],
+        accepted_at__isnull=True,
+        revoked_at__isnull=True,
     ).update(revoked_at=timezone.now())
 
 

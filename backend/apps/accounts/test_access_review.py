@@ -146,6 +146,43 @@ class WithdrawnAccessStaysWithdrawnTests(ReviewCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.grants(), [])
 
+    def change_address(self, email):
+        self.client.force_authenticate(self.user)
+        response = self.client.post(
+            "/api/v1/auth/users/change-email/",
+            {"email": email, "current_password": PASSWORD},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        uid, token = build_user_token(self.user, "confirm_email")
+        response = self.client.post(
+            "/api/v1/auth/users/confirm-email-change/", {"uid": uid, "token": token}, format="json"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+
+    def test_a_new_account_at_a_former_address_cannot_use_an_old_invitation(self):
+        first, middle = self.user.email, "middle@example.test"
+        self.join(["finance"])
+        pending = [invite_staff(self.manager, email, ["finance"]) for email in (first, middle)]
+        # The middle address accepted nothing; only the change itself records it.
+        self.change_address(middle)
+        self.change_address("last@example.test")
+        set_staff_grants(self.manager, self.user.pk, [])
+        for invitation in pending:
+            again = User.objects.create_user(
+                username=f"again{invitation.pk}", email=invitation.email
+            )
+            self.client.force_authenticate(again)
+            response = self.client.post(
+                "/api/v1/staff/team/invitations/accept/",
+                {"reference": invitation_reference(invitation)},
+                format="json",
+            )
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(StaffAccess.objects.get(user=again).grants, [])
+
     def test_only_a_reduction_cancels_and_only_that_persons_invitations(self):
         self.join(["finance"])
         mine = invite_staff(self.manager, self.user.email, ["support"])
