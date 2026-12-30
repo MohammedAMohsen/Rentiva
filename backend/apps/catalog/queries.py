@@ -1,10 +1,11 @@
+import re
 from functools import reduce
-from operator import or_
+from operator import and_, or_
 
 from django.conf import settings
 from django.contrib.postgres.expressions import ArraySubquery
 from django.db.models import Case, CharField, Exists, F, Func, OuterRef, Q, Subquery, Value, When
-from django.db.models.functions import JSONObject, Replace
+from django.db.models.functions import Concat, JSONObject, Replace
 from django.urls import reverse
 
 from apps.accounts.models import OperatingState
@@ -147,6 +148,33 @@ def fold(text, letters=SAME_LETTERS):
     return search_key(text).translate(str.maketrans(*letters))
 
 
+# What separates "الكاميرات" from "كاميرا" and "drilling" from "drill". Removed from both the
+# search and the category name, so the remainder only has to be equal, not meaningful.
+AFFIXES = r"{start}(و?ال|و)|(ات|ا|ه|ing|e|s)+{end}"
+
+
+def category_words(letters=SAME_LETTERS):
+    """The words of the category name without affixes, each between spaces."""
+    words = Func(
+        folded("category__label_key", letters),
+        Value(AFFIXES.format(start=r"\m", end=r"\M")), Value(""), Value("g"),
+        function="REGEXP_REPLACE", output_field=CharField(),
+    )
+    return Concat(Value(" "), words, Value(" "), output_field=CharField())
+
+
+def without_affixes(text):
+    return re.sub(AFFIXES.format(start=r"\b", end=r"\b"), "", text)
+
+
+def names_category(key):
+    """Match models whose category name contains every word of the search."""
+    words = without_affixes(key).split()
+    if not words:
+        return Q(pk__in=[])
+    return reduce(and_, (Q(category_words__contains=f" {word} ") for word in words))
+
+
 def identity_match(key, lookup):
     fields = ("sku_key", "folded_ar", "name_en_key", "slug")
     aliases = ModelAlias.objects.filter(model_id=OuterRef("pk")).alias(
@@ -246,6 +274,7 @@ def search_models(queryset, filters):
             folded_ar=folded("name_ar_key"),
             folded_category=folded("category__label_key"),
             folded_brand=folded("brand__label_key"),
+            category_words=category_words(),
         )
         name_or_taxonomy = Q()
         matching = Q()
@@ -267,10 +296,12 @@ def search_models(queryset, filters):
             return queryset.order_by(
                 Case(
                     When(identity_match(key, "exact"), then=Value(0)),
-                    When(identity_match(key, "startswith"), then=Value(1)),
-                    When(identity_match(key, "contains"), then=Value(2)),
-                    When(name_or_taxonomy, then=Value(3)),
-                    default=Value(4),
+                    # "camera" means the cameras before a "camera stand".
+                    When(names_category(key), then=Value(1)),
+                    When(identity_match(key, "startswith"), then=Value(2)),
+                    When(identity_match(key, "contains"), then=Value(3)),
+                    When(name_or_taxonomy, then=Value(4)),
+                    default=Value(5),
                 ),
                 "slug",
                 "pk",

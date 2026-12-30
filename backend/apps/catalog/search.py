@@ -21,7 +21,16 @@ from django.db.models import (
 )
 
 from .models import ModelAlias, Tag
-from .queries import SAME_LETTERS, filter_models, fold, folded, order_models, search_models
+from .queries import (
+    SAME_LETTERS,
+    category_words,
+    filter_models,
+    fold,
+    folded,
+    order_models,
+    search_models,
+    without_affixes,
+)
 
 # Letters often swapped in misspelled words and in foreign names: ماتور/ماطور, غارمن/قارمن/جارمن.
 SIMILAR_LETTERS = (SAME_LETTERS[0] + "ظطغقصذث", SAME_LETTERS[1] + "ضتججسدت")
@@ -49,7 +58,9 @@ def search_catalog(queryset, filters):
 
 def approximate_search(queryset, filters):
     words = query_words(filters["q"])
-    scores, complete = score_models(queryset, words) if words else ({}, set())
+    scores, complete, in_category = (
+        score_models(queryset, words) if words else ({}, set(), set())
+    )
     if not scores:
         return queryset.none(), NONE
     if complete:
@@ -60,6 +71,7 @@ def approximate_search(queryset, filters):
     found = queryset.filter(pk__in=kept)
     if filters.get("ordering", "relevance") == "relevance":
         found = found.order_by(
+            Case(When(pk__in=in_category, then=Value(0)), default=Value(1)),
             Case(*(When(pk=pk, then=Value(-scores[pk])) for pk in kept), output_field=FloatField()),
             "slug",
         )
@@ -77,36 +89,47 @@ def query_words(text):
 
 
 def score_models(queryset, words):
-    """Score each model by the share of the query's letters it matches, long words first."""
-    similarities = {
-        f"word_{index}": word_similarity(word) for index, word in enumerate(words)
-    }
+    """Score each model by the share of the query's letters it matches, long words first.
+
+    Return the scores, the models that match every word clearly, and those whose category
+    name resembles every word.
+    """
     rows = (
-        queryset.alias(search_text=folded(searchable_text(), SIMILAR_LETTERS))
+        queryset.alias(
+            category_words=category_words(SIMILAR_LETTERS),
+            search_text=folded(searchable_text(), SIMILAR_LETTERS),
+        )
         .order_by()
-        .values_list("pk", *similarities.values())
+        .values_list(
+            "pk",
+            *(word_similarity(word, "search_text") for word in words),
+            *(word_similarity(without_affixes(word) or word, "category_words") for word in words),
+        )
     )
     letters = sum(map(len, words))
-    scores, complete = {}, set()
-    for pk, *found in rows:
-        found = [value if value >= WORD_SIMILARITY else 0 for value in found]
+    scores, complete, in_category = {}, set(), set()
+    for pk, *similarities in rows:
+        found = [value if value >= WORD_SIMILARITY else 0 for value in similarities]
+        found, category = found[:len(words)], found[len(words):]
         score = sum(value * len(word) for value, word in zip(found, words, strict=True)) / letters
         if score >= MINIMUM_SCORE:
             scores[pk] = score
             if min(found) >= CLEAR_SIMILARITY:
                 complete.add(pk)
-    return scores, complete
+            if all(category):
+                in_category.add(pk)
+    return scores, complete, in_category
 
 
-def word_similarity(word):
+def word_similarity(word, text):
     # One wrong digit is a different model, so numbers are never guessed.
     if any(character.isdigit() for character in word):
         return Case(
-            When(search_text__contains=word, then=Value(1.0)),
+            When(**{f"{text}__contains": word}, then=Value(1.0)),
             default=Value(0.0),
             output_field=FloatField(),
         )
-    return TrigramStrictWordSimilarity(word, F("search_text"))
+    return TrigramStrictWordSimilarity(word, F(text))
 
 
 def searchable_text():
@@ -116,6 +139,8 @@ def searchable_text():
     return Func(
         Value(" "),
         "name_ar_key", "name_en_key", "sku_key", "brand__label_key", "category__label_key",
+        # "camra" is close to "camera", but not to "cameras".
+        category_words(),
         joined(aliases, "model_id", "normalized_value"),
         joined(tags, "equipment", "label_key"),
         function="CONCAT_WS",

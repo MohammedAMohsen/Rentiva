@@ -115,10 +115,41 @@ class DemoCatalogSearchTests(TestCase):
         # Otherwise a filter that removes the full match would leave a good label on the rest.
         full, partial = EquipmentModel.objects.order_by("pk")[:2]
         scores = {full.pk: 0.9, partial.pk: 0.8}
-        with patch("apps.catalog.search.score_models", return_value=(scores, {full.pk})):
+        with patch("apps.catalog.search.score_models", return_value=(scores, {full.pk}, set())):
             self.assertEqual(self.search("zzzz"), ([full.slug], "good"))
-        with patch("apps.catalog.search.score_models", return_value=(scores, set())):
+        with patch("apps.catalog.search.score_models", return_value=(scores, set(), set())):
             self.assertEqual(self.search("zzzz"), ([full.slug, partial.slug], "weak"))
+
+    def test_a_category_comes_before_a_part_of_another_items_alias(self):
+        cameras = {"cameras", "video-cameras", "action-cameras"}
+        lights = {"lighting", "light-power"}
+        for query, categories in (
+            # As written, in both languages, singular and plural.
+            ("camera", cameras), ("cameras", cameras), ("كاميرا", cameras), ("الكاميرات", cameras),
+            ("video", {"video-cameras"}), ("drones", {"drones"}), ("lens", {"lenses"}),
+            ("عدسة", {"lenses"}), ("light", lights), ("إضاءة", lights), ("tripods", {"tripods"}),
+            ("drill", {"drilling"}), ("تكسير", {"drilling"}), ("قص", {"cutting"}),
+            ("كهرباء", {"generators"}), ("مولد", {"generators"}), ("تنظيف", {"cleaning"}),
+            ("welding", {"welding"}), ("دهان", {"finishing"}), ("قياس", {"measuring"}),
+            ("microphone", {"microphones"}), ("mixer", {"mixers"}), ("تسجيل", {"recording"}),
+            ("speaker", {"speakers"}), ("سماعة", {"speakers"}), ("dj", {"dj"}), ("دي جي", {"dj"}),
+            ("عرض", {"projection"}), ("radio", {"crew-radios", "navigation"}),
+            ("خيام", {"tents"}), ("ملاحة", {"navigation"}), ("طبخ", {"cooking"}),
+            ("ماء", {"water"}), ("power", {"light-power"}), ("sleep", {"bags-sleep"}),
+            ("garden", {"garden"}), ("stargazing", {"stargazing"}),
+            # Misspelled.
+            ("camra", cameras), ("كامرا", cameras), ("كميرا", cameras), ("عدصة", {"lenses"}),
+            ("genrator", {"generators"}), ("مكروفون", {"microphones"}), ("speker", {"speakers"}),
+        ):
+            with self.subTest(query=query):
+                found, _ = search_catalog(model_cards(), {"q": query})
+                matches = [model.category.slug in categories for model in found]
+                self.assertTrue(matches and matches[0], [model.slug for model in found])
+                self.assertEqual(matches, sorted(matches, reverse=True))
+
+    def test_a_whole_alias_still_comes_before_the_category(self):
+        self.assertEqual(self.search("camera stand")[0][0], "manfrotto-190xb")
+        self.assertEqual(self.search("camera drone")[0][0], "dji-mavic-3-pro")
 
     def test_database_reads_arabic_letters(self):
         # A database created with the "C" locale would ignore every Arabic word.
