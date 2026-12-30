@@ -9184,7 +9184,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"count\": 2\n}"
+              "body": "{\n  \"count\": 3\n}"
             },
             {
               "name": "Bearer token missing",
@@ -19863,12 +19863,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"support_email\": false\n}"
+              "body": "{\n  \"support_email\": true,\n  \"pickup_reminder_email\": true,\n  \"staff_digest_email\": true\n}"
             }
           ]
         },
         {
-          "name": "08 Enable optional support email",
+          "name": "08 Choose support reply email",
           "request": {
             "method": "PATCH",
             "header": [
@@ -19878,7 +19878,7 @@
               }
             ],
             "url": "{{base_url}}/api/v1/notifications/preferences/",
-            "description": "Service and security mail remain independent. This updates the existing support preference and audit.",
+            "description": "On until the customer stops it. Money, security and return mail cannot be stopped.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -19911,7 +19911,7 @@
                   }
                 ],
                 "url": "{{base_url}}/api/v1/notifications/preferences/",
-                "description": "Service and security mail remain independent. This updates the existing support preference and audit.",
+                "description": "On until the customer stops it. Money, security and return mail cannot be stopped.",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
@@ -19940,7 +19940,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"support_email\": true\n}"
+              "body": "{\n  \"support_email\": true,\n  \"pickup_reminder_email\": true,\n  \"staff_digest_email\": true\n}"
             }
           ]
         },

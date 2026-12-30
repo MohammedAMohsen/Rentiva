@@ -150,7 +150,8 @@ def emit_reminder(identifier):
         occurrence_ref=reminder.pk,
         facts=reminder_facts(reminder),
     )
-    announce(event, [reminder.booking.customer_id])
+    # The scanner that issues reminders sends their mail in the same pass.
+    announce(event, [reminder.booking.customer_id], wake=False)
     reminder.event = event
     reminder.save(update_fields=["event"])
 

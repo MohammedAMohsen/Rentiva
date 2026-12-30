@@ -44,7 +44,7 @@ def wake_after_commit(delivery):
     transaction.on_commit(lambda: wake_delivery(delivery.pk))
 
 
-def announce(event, recipient_ids):
+def announce(event, recipient_ids, *, wake=True):
     """Put one event in each bell, and save the intent to mail it."""
     now = timezone.now()
     due_at = mail_due_at(event.kind, now)
@@ -56,7 +56,7 @@ def announce(event, recipient_ids):
             continue
         delivery = create_delivery(notice, due_at=due_at)
         # The scanner sends what is due later.
-        if due_at <= now:
+        if wake and due_at <= now:
             wake_after_commit(delivery)
     return notices
 

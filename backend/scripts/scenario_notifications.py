@@ -279,7 +279,7 @@ def verify_broker_outage(port, manager, owner, operations, finance, check, repor
     delivery = Delivery.objects.get(notification=notice)
     check(
         "outage leaves one site notice",
-        Notification.objects.filter(event__resource_ref=booking_id).count(),
+        Notification.objects.filter(event__resource_ref=booking_id, recipient=owner).count(),
         1,
     )
     check("outage delivery remains pending", delivery.state, "pending")

@@ -630,9 +630,7 @@ class DeliveryConcurrencyReviewTests(TransactionTestCase):
                 connections.close_all()
 
         with patch("apps.notifications.reminders.timezone.now", return_value=reminder.due_at):
-            # Hold the send that follows the commit: the worker below must meet the lock.
-            with patch("apps.notifications.dispatch.wake_delivery"):
-                emit_reminder(reminder.pk)
+            emit_reminder(reminder.pk)
             reminder.refresh_from_db()
             delivery = Delivery.objects.get(notification__event_id=reminder.event_id)
             with ThreadPoolExecutor(max_workers=1) as pool:
