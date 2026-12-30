@@ -1,0 +1,367 @@
+[
+ {
+  "id": "h01",
+  "q": "مسدس هوا ساخن",
+  "category": "typo_ar",
+  "expected": [
+   "einhell-th-ha-2000"
+  ],
+  "note": "بلا همزة"
+ },
+ {
+  "id": "h02",
+  "q": "اضائه للتصوير",
+  "category": "typo_ar",
+  "expected": [
+   "aputure-hr672c",
+   "godox-v350c"
+  ],
+  "note": "همزة وهاء خاطئتان؛ اللوح والفلاش"
+ },
+ {
+  "id": "h03",
+  "q": "كرسى ارضي",
+  "category": "typo_ar",
+  "expected": [
+   "helinox-ground-chair"
+  ],
+  "note": "ألف مقصورة وبلا همزة"
+ },
+ {
+  "id": "h04",
+  "q": "مشغل اصطوانات",
+  "category": "typo_ar",
+  "expected": [
+   "technics-sl-1200mk2"
+  ],
+  "note": "صاد بدل السين"
+ },
+ {
+  "id": "h05",
+  "q": "عدصه مقربه",
+  "category": "typo_ar",
+  "expected": [
+   "canon-rf-100-500"
+  ],
+  "note": "صاد بدل السين وهاء"
+ },
+ {
+  "id": "h06",
+  "q": "محطه طاقه",
+  "category": "typo_ar",
+  "expected": [
+   "jackery-explorer-1000"
+  ],
+  "note": "هاء بدل التاء المربوطة"
+ },
+ {
+  "id": "h07",
+  "q": "حفاره مجارى",
+  "category": "typo_ar",
+  "expected": [
+   "einhell-tc-ma-1300"
+  ],
+  "note": "هاء وألف مقصورة"
+ },
+ {
+  "id": "h08",
+  "q": "طقم طبح",
+  "category": "typo_ar",
+  "expected": [
+   "trangia-stove-set"
+  ],
+  "note": "حاء بدل الخاء"
+ },
+ {
+  "id": "h09",
+  "q": "مصجل صوت",
+  "category": "typo_ar",
+  "expected": [
+   "zoom-h5"
+  ],
+  "note": "صاد بدل السين"
+ },
+ {
+  "id": "h10",
+  "q": "نايكون",
+  "category": "brand_ar",
+  "expected": [
+   "nikon-z6-ii-kit"
+  ],
+  "note": "كتابة أخرى لنيكون"
+ },
+ {
+  "id": "h11",
+  "q": "ايبسون",
+  "category": "brand_ar",
+  "expected": [
+   "epson-eb-u04"
+  ],
+  "note": "كتابة أخرى لإبسون"
+ },
+ {
+  "id": "h12",
+  "q": "ديولت",
+  "category": "brand_ar",
+  "expected": [
+   "dewalt-dw030p"
+  ],
+  "note": "كتابة أخرى لديوالت"
+ },
+ {
+  "id": "h13",
+  "q": "جكري",
+  "category": "brand_ar",
+  "expected": [
+   "jackery-explorer-1000"
+  ],
+  "note": "جاكري بلا ألف"
+ },
+ {
+  "id": "h14",
+  "q": "بايونر",
+  "category": "brand_ar",
+  "expected": [
+   "pioneer-cdj-2000nxs2-pair"
+  ],
+  "note": "بايونير بلا ياء"
+ },
+ {
+  "id": "h15",
+  "q": "منفرتو",
+  "category": "brand_ar",
+  "expected": [
+   "manfrotto-190xb"
+  ],
+  "note": "مانفروتو بحروف ناقصة"
+ },
+ {
+  "id": "h16",
+  "q": "غودوكس",
+  "category": "brand_ar",
+  "expected": [
+   "godox-v350c"
+  ],
+  "note": "كتابة أخرى لجودكس"
+ },
+ {
+  "id": "h17",
+  "q": "ستيهل",
+  "category": "brand_ar",
+  "expected": [
+   "stihl-ms-192-c"
+  ],
+  "note": "كتابة أخرى لستيل"
+ },
+ {
+  "id": "h18",
+  "q": "ترايبود",
+  "category": "slang",
+  "expected": [
+   "manfrotto-190xb"
+  ],
+  "note": "حامل ثلاثي"
+ },
+ {
+  "id": "h19",
+  "q": "هيدفون",
+  "category": "slang",
+  "expected": [
+   "sennheiser-hd-200-pro"
+  ],
+  "note": "سماعة رأس"
+ },
+ {
+  "id": "h20",
+  "q": "فرد حراري",
+  "category": "slang",
+  "expected": [
+   "einhell-th-ha-2000"
+  ],
+  "note": "مسدس الهواء الساخن بالشامية"
+ },
+ {
+  "id": "h21",
+  "q": "جلاخة",
+  "category": "slang",
+  "expected": [
+   "metabo-wea-17-125-quick",
+   "makita-dga504"
+  ],
+  "note": "جلاخة الزاوية"
+ },
+ {
+  "id": "h22",
+  "q": "شفاط غبار",
+  "category": "slang",
+  "expected": [
+   "karcher-wd-3"
+  ],
+  "note": "مكنسة الورشة"
+ },
+ {
+  "id": "h23",
+  "q": "مايك ياقة",
+  "category": "slang",
+  "expected": [
+   "sennheiser-ew-100-g3"
+  ],
+  "note": "يشمل ميكروفون الياقة"
+ },
+ {
+  "id": "h24",
+  "q": "بابور غاز",
+  "category": "slang",
+  "expected": [
+   "campingaz-bleuet-micro-plus"
+  ],
+  "note": "موقد الغاز بالعامية"
+ },
+ {
+  "id": "h25",
+  "q": "لمبة راس",
+  "category": "slang",
+  "expected": [
+   "petzl-tikka"
+  ],
+  "note": "كشاف الرأس"
+ },
+ {
+  "id": "h26",
+  "q": "headlamp",
+  "category": "english",
+  "expected": [
+   "petzl-tikka"
+  ],
+  "note": "كشاف الرأس"
+ },
+ {
+  "id": "h27",
+  "q": "jigsaw",
+  "category": "english",
+  "expected": [
+   "makita-djv181"
+  ],
+  "note": "منشار الأركت"
+ },
+ {
+  "id": "h28",
+  "q": "tripod",
+  "category": "english",
+  "expected": [
+   "manfrotto-190xb"
+  ],
+  "note": "الحامل الثلاثي"
+ },
+ {
+  "id": "h29",
+  "q": "angle grindr",
+  "category": "english",
+  "expected": [
+   "metabo-wea-17-125-quick",
+   "makita-dga504"
+  ],
+  "note": "حرف ناقص"
+ },
+ {
+  "id": "h30",
+  "q": "camping stove",
+  "category": "english",
+  "expected": [
+   "campingaz-bleuet-micro-plus",
+   "trangia-stove-set"
+  ],
+  "note": "موقدا التخييم"
+ },
+ {
+  "id": "h31",
+  "q": "turntable",
+  "category": "english",
+  "expected": [
+   "technics-sl-1200mk2"
+  ],
+  "note": "مشغل الأسطوانات"
+ },
+ {
+  "id": "h32",
+  "q": "welding machine",
+  "category": "english",
+  "expected": [
+   "lincoln-power-mig-211i"
+  ],
+  "note": "ماكينة اللحام"
+ },
+ {
+  "id": "h33",
+  "q": "insta ٣٦٠",
+  "category": "mixed",
+  "expected": [
+   "insta360-x3"
+  ],
+  "note": "لاتيني ورقم عربي"
+ },
+ {
+  "id": "h34",
+  "q": "مسجل zoom h 5",
+  "category": "mixed",
+  "expected": [
+   "zoom-h5"
+  ],
+  "note": "موديل مفصول"
+ },
+ {
+  "id": "h35",
+  "q": "نيكون z6ii",
+  "category": "mixed",
+  "expected": [
+   "nikon-z6-ii-kit"
+  ],
+  "note": "موديل ملتصق"
+ },
+ {
+  "id": "h36",
+  "q": "فلاش v350",
+  "category": "mixed",
+  "expected": [
+   "godox-v350c"
+  ],
+  "note": "موديل ناقص الحرف"
+ },
+ {
+  "id": "h37",
+  "q": "لاسلكي uv5r",
+  "category": "mixed",
+  "expected": [
+   "baofeng-uv-5r"
+  ],
+  "note": "موديل بلا شرطات"
+ },
+ {
+  "id": "h38",
+  "q": "ميكروفون للغناء",
+  "category": "plain_ar",
+  "expected": [
+   "shure-sm58",
+   "shure-beta-58a"
+  ],
+  "note": "ميكروفونا الغناء"
+ },
+ {
+  "id": "h39",
+  "q": "فرشة للتخييم",
+  "category": "plain_ar",
+  "expected": [
+   "therm-a-rest-mattress"
+  ],
+  "note": "فرشة النوم الوحيدة"
+ },
+ {
+  "id": "h40",
+  "q": "مقياس الضوء",
+  "category": "plain_ar",
+  "expected": [
+   "sekonic-l-858d"
+  ],
+  "note": "جهاز قياس الضوء الوحيد"
+ }
+]

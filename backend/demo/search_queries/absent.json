@@ -1,0 +1,72 @@
+[
+ {
+  "id": "a01",
+  "q": "كمبريسر هوا",
+  "category": "absent",
+  "expected": [],
+  "note": "لا ضاغط هواء عندنا"
+ },
+ {
+  "id": "a02",
+  "q": "سقالة",
+  "category": "absent",
+  "expected": [],
+  "note": "لا سقالات"
+ },
+ {
+  "id": "a03",
+  "q": "سلم المنيوم",
+  "category": "absent",
+  "expected": [],
+  "note": "لا سلالم"
+ },
+ {
+  "id": "a04",
+  "q": "خلاطة باطون",
+  "category": "absent",
+  "expected": [],
+  "note": "لا خلاطات خرسانة"
+ },
+ {
+  "id": "a05",
+  "q": "بلايستيشن 5",
+  "category": "absent",
+  "expected": [],
+  "note": "لا أجهزة ألعاب"
+ },
+ {
+  "id": "a06",
+  "q": "ثلاجة رحلات",
+  "category": "absent",
+  "expected": [],
+  "note": "لا ثلاجات للتأجير"
+ },
+ {
+  "id": "a07",
+  "q": "نطيطة اطفال",
+  "category": "absent",
+  "expected": [],
+  "note": "لا ألعاب أطفال"
+ },
+ {
+  "id": "a08",
+  "q": "لابتوب",
+  "category": "absent",
+  "expected": [],
+  "note": "لا حواسيب"
+ },
+ {
+  "id": "a09",
+  "q": "3d printer",
+  "category": "absent",
+  "expected": [],
+  "note": "لا طابعات"
+ },
+ {
+  "id": "a10",
+  "q": "بسكليت",
+  "category": "absent",
+  "expected": [],
+  "note": "لا دراجات"
+ }
+]

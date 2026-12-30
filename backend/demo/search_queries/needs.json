@@ -1,0 +1,98 @@
+[
+ {
+  "id": "n01",
+  "q": "شي أقص فيه خشب",
+  "category": "need",
+  "expected": [
+   "makita-djv181",
+   "stihl-ms-192-c"
+  ],
+  "note": "الأركت للألواح ومنشار الأشجار للحطب"
+ },
+ {
+  "id": "n02",
+  "q": "كشاف للتخييم",
+  "category": "need",
+  "expected": [
+   "petzl-tikka"
+  ],
+  "note": "الكشاف الوحيد للمخيم"
+ },
+ {
+  "id": "n03",
+  "q": "بدي أكسر بلاط الحمام",
+  "category": "need",
+  "expected": [
+   "bosch-gbh-2-26-dfr",
+   "hilti-te-70"
+  ],
+  "note": "المطرقتان فيهما تكسير"
+ },
+ {
+  "id": "n04",
+  "q": "كهربا للمخيم بدون صوت",
+  "category": "need",
+  "expected": [
+   "jackery-explorer-1000",
+   "honda-eu2000i"
+  ],
+  "note": "المحطة صامتة والمولد هادئ"
+ },
+ {
+  "id": "n05",
+  "q": "بدي أسجل بودكاست بالبيت",
+  "category": "need",
+  "expected": [
+   "shure-sm7",
+   "rode-nt-usb"
+  ],
+  "note": "ميكروفونا البث والتسجيل المنزلي"
+ },
+ {
+  "id": "n06",
+  "q": "شي يوصل صوتي لـ 100 شخص",
+  "category": "need",
+  "expected": [
+   "jbl-eon-1500"
+  ],
+  "note": "سماعة حفلات"
+ },
+ {
+  "id": "n07",
+  "q": "أصور حالي وأنا ماشي",
+  "category": "need",
+  "expected": [
+   "dji-osmo-pocket-3",
+   "insta360-x3"
+  ],
+  "note": "تصوير ذاتي ثابت أثناء المشي"
+ },
+ {
+  "id": "n08",
+  "q": "كيف أشيل دهان قديم عن الباب",
+  "category": "need",
+  "expected": [
+   "einhell-th-ha-2000"
+  ],
+  "note": "يليّن الدهان القديم"
+ },
+ {
+  "id": "n09",
+  "q": "جهاز عشان ما نضيع بالجبل",
+  "category": "need",
+  "expected": [
+   "garmin-gpsmap-65s",
+   "garmin-etrex-30"
+  ],
+  "note": "جهازا الملاحة"
+ },
+ {
+  "id": "n10",
+  "q": "أنظف الحوش من الطين",
+  "category": "need",
+  "expected": [
+   "karcher-k5-smart-control"
+  ],
+  "note": "تزيل الطين عن الأرضيات"
+ }
+]

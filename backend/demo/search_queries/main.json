@@ -1,0 +1,571 @@
+[
+ {
+  "id": "q01",
+  "q": "كامره سوني",
+  "category": "typo_ar",
+  "expected": [
+   "sony-a7-iv-kit",
+   "sony-fx30-kit"
+  ],
+  "note": "كاميرتا سوني، بحذف الياء وهاء"
+ },
+ {
+  "id": "q02",
+  "q": "خيمه لشخصين",
+  "category": "typo_ar",
+  "expected": [
+   "hilleberg-nammatj-2",
+   "hilleberg-anaris"
+  ],
+  "note": "هاء بدل التاء المربوطة"
+ },
+ {
+  "id": "q03",
+  "q": "مكنسه ورشه",
+  "category": "typo_ar",
+  "expected": [
+   "karcher-wd-3"
+  ],
+  "note": "هاء بدل التاء المربوطة"
+ },
+ {
+  "id": "q04",
+  "q": "مولد كهربا هادي",
+  "category": "typo_ar",
+  "expected": [
+   "honda-eu2000i"
+  ],
+  "note": "بلا همزة؛ الموصوف بالهادئ"
+ },
+ {
+  "id": "q05",
+  "q": "ميكرفون لاسلكى",
+  "category": "typo_ar",
+  "expected": [
+   "sennheiser-ew-100-g3"
+  ],
+  "note": "واو ناقصة وألف مقصورة"
+ },
+ {
+  "id": "q06",
+  "q": "كشاف راس",
+  "category": "typo_ar",
+  "expected": [
+   "petzl-tikka"
+  ],
+  "note": "بلا همزة"
+ },
+ {
+  "id": "q07",
+  "q": "سماعه حفلاة",
+  "category": "typo_ar",
+  "expected": [
+   "jbl-eon-1500"
+  ],
+  "note": "خلط التاء والهاء"
+ },
+ {
+  "id": "q08",
+  "q": "عدسه مكرو",
+  "category": "typo_ar",
+  "expected": [
+   "canon-rf-100-macro"
+  ],
+  "note": "ألف ناقصة"
+ },
+ {
+  "id": "q09",
+  "q": "منشار اشحار",
+  "category": "typo_ar",
+  "expected": [
+   "stihl-ms-192-c"
+  ],
+  "note": "حاء بدل الجيم وبلا همزة"
+ },
+ {
+  "id": "q10",
+  "q": "غسالة ظغط",
+  "category": "typo_ar",
+  "expected": [
+   "karcher-k5-smart-control"
+  ],
+  "note": "ظاء بدل الضاد"
+ },
+ {
+  "id": "q11",
+  "q": "جهاز ملاحه",
+  "category": "typo_ar",
+  "expected": [
+   "garmin-gpsmap-65s",
+   "garmin-etrex-30"
+  ],
+  "note": "هاء بدل التاء المربوطة"
+ },
+ {
+  "id": "q12",
+  "q": "تلسكبوب",
+  "category": "typo_ar",
+  "expected": [
+   "celestron-c8"
+  ],
+  "note": "حرف زائد"
+ },
+ {
+  "id": "q13",
+  "q": "مطرقه دواره",
+  "category": "typo_ar",
+  "expected": [
+   "bosch-gbh-2-26-dfr",
+   "hilti-te-70"
+  ],
+  "note": "هاء بدل التاء، بلا شدة"
+ },
+ {
+  "id": "q14",
+  "q": "حقيبه ضهر",
+  "category": "typo_ar",
+  "expected": [
+   "deuter-futura-21-sl"
+  ],
+  "note": "ضاد بدل الظاء"
+ },
+ {
+  "id": "q15",
+  "q": "كنون ار 6",
+  "category": "brand_ar",
+  "expected": [
+   "canon-eos-r6-mark-ii-kit"
+  ],
+  "note": "كانون R6 بحروف عربية"
+ },
+ {
+  "id": "q16",
+  "q": "سوني الفا 7",
+  "category": "brand_ar",
+  "expected": [
+   "sony-a7-iv-kit"
+  ],
+  "note": "موديل محدد بلا همزة"
+ },
+ {
+  "id": "q17",
+  "q": "دريل بوش",
+  "category": "brand_ar",
+  "expected": [
+   "bosch-gbh-2-26-dfr"
+  ],
+  "note": "جهاز الثقب الوحيد من بوش"
+ },
+ {
+  "id": "q18",
+  "q": "مكيتا",
+  "category": "brand_ar",
+  "expected": [
+   "makita-dga504",
+   "makita-djv181",
+   "makita-ddf485"
+  ],
+  "note": "كل أجهزة ماكيتا"
+ },
+ {
+  "id": "q19",
+  "q": "قو برو",
+  "category": "brand_ar",
+  "expected": [
+   "gopro-hero-9"
+  ],
+  "note": "كتابة خليجية"
+ },
+ {
+  "id": "q20",
+  "q": "شور اس ام 58",
+  "category": "brand_ar",
+  "expected": [
+   "shure-sm58"
+  ],
+  "note": "لفظ حروف الموديل"
+ },
+ {
+  "id": "q21",
+  "q": "جي بي ال",
+  "category": "brand_ar",
+  "expected": [
+   "jbl-eon-1500"
+  ],
+  "note": "لفظ JBL"
+ },
+ {
+  "id": "q22",
+  "q": "مازج بيرنجر",
+  "category": "brand_ar",
+  "expected": [
+   "behringer-x32",
+   "behringer-xenyx-qx1202usb"
+  ],
+  "note": "مازجا بهرنجر"
+ },
+ {
+  "id": "q23",
+  "q": "كارتشر",
+  "category": "brand_ar",
+  "expected": [
+   "karcher-k5-smart-control",
+   "karcher-wd-3"
+  ],
+  "note": "جهازا كارشر"
+ },
+ {
+  "id": "q24",
+  "q": "سنهيزر",
+  "category": "brand_ar",
+  "expected": [
+   "sennheiser-mkh-416",
+   "sennheiser-ew-100-g3",
+   "sennheiser-hd-200-pro"
+  ],
+  "note": "كل أجهزة سنهايزر"
+ },
+ {
+  "id": "q25",
+  "q": "مفيك 3",
+  "category": "brand_ar",
+  "expected": [
+   "dji-mavic-3-pro"
+  ],
+  "note": "مافيك بلا ألف"
+ },
+ {
+  "id": "q26",
+  "q": "قارمن",
+  "category": "brand_ar",
+  "expected": [
+   "garmin-gpsmap-65s",
+   "garmin-etrex-30"
+  ],
+  "note": "جهازا غارمن بالقاف"
+ },
+ {
+  "id": "q27",
+  "q": "هيلتي",
+  "category": "slang",
+  "expected": [
+   "bosch-gbh-2-26-dfr",
+   "hilti-te-70"
+  ],
+  "note": "اسم عام للمطرقة الدوارة"
+ },
+ {
+  "id": "q28",
+  "q": "صاروخ",
+  "category": "slang",
+  "expected": [
+   "metabo-wea-17-125-quick",
+   "makita-dga504"
+  ],
+  "note": "جلاخة الزاوية"
+ },
+ {
+  "id": "q29",
+  "q": "مايك",
+  "category": "slang",
+  "expected": [
+   "shure-sm58",
+   "shure-sm57",
+   "shure-beta-58a",
+   "shure-sm7",
+   "akg-c414",
+   "sennheiser-mkh-416",
+   "rode-nt-usb",
+   "sennheiser-ew-100-g3"
+  ],
+  "note": "أي ميكروفون"
+ },
+ {
+  "id": "q30",
+  "q": "شادر",
+  "category": "slang",
+  "expected": [
+   "hilleberg-nammatj-2",
+   "hilleberg-anaris"
+  ],
+  "note": "خيمة"
+ },
+ {
+  "id": "q31",
+  "q": "درون",
+  "category": "slang",
+  "expected": [
+   "dji-mavic-3-pro"
+  ],
+  "note": "طائرة التصوير الوحيدة"
+ },
+ {
+  "id": "q32",
+  "q": "ماتور كهربا",
+  "category": "slang",
+  "expected": [
+   "honda-eu2000i",
+   "honda-eu3000is"
+  ],
+  "note": "مولد كهرباء"
+ },
+ {
+  "id": "q33",
+  "q": "وكي توكي",
+  "category": "slang",
+  "expected": [
+   "baofeng-uv-5r",
+   "motorola-tlkr-t40"
+  ],
+  "note": "أجهزة اللاسلكي"
+ },
+ {
+  "id": "q34",
+  "q": "بروجكتر",
+  "category": "slang",
+  "expected": [
+   "epson-eb-u04"
+  ],
+  "note": "جهاز العرض"
+ },
+ {
+  "id": "q35",
+  "q": "سبيكر",
+  "category": "slang",
+  "expected": [
+   "jbl-eon-1500"
+  ],
+  "note": "مكبر الصوت الوحيد"
+ },
+ {
+  "id": "q36",
+  "q": "شنيور",
+  "category": "slang",
+  "expected": [
+   "makita-ddf485",
+   "bosch-gbh-2-26-dfr"
+  ],
+  "note": "مثقاب باللهجة المصرية"
+ },
+ {
+  "id": "q37",
+  "q": "ميكسر صوت",
+  "category": "slang",
+  "expected": [
+   "behringer-x32",
+   "behringer-xenyx-qx1202usb",
+   "yamaha-mg10-2"
+  ],
+  "note": "كل المازجات"
+ },
+ {
+  "id": "q38",
+  "q": "مكينة رش مي للسيارة",
+  "category": "slang",
+  "expected": [
+   "karcher-k5-smart-control"
+  ],
+  "note": "غسالة الضغط"
+ },
+ {
+  "id": "q39",
+  "q": "drill",
+  "category": "english",
+  "expected": [
+   "makita-ddf485",
+   "bosch-gbh-2-26-dfr"
+  ],
+  "note": "أجهزة الثقب"
+ },
+ {
+  "id": "q40",
+  "q": "drone",
+  "category": "english",
+  "expected": [
+   "dji-mavic-3-pro"
+  ],
+  "note": "طائرة التصوير"
+ },
+ {
+  "id": "q41",
+  "q": "camra canon",
+  "category": "english",
+  "expected": [
+   "canon-eos-r6-mark-ii-kit"
+  ],
+  "note": "خطأ في camera"
+ },
+ {
+  "id": "q42",
+  "q": "wireless mic",
+  "category": "english",
+  "expected": [
+   "sennheiser-ew-100-g3"
+  ],
+  "note": "الميكروفون اللاسلكي الوحيد"
+ },
+ {
+  "id": "q43",
+  "q": "pressure washer",
+  "category": "english",
+  "expected": [
+   "karcher-k5-smart-control"
+  ],
+  "note": "غسالة الضغط"
+ },
+ {
+  "id": "q44",
+  "q": "projecter",
+  "category": "english",
+  "expected": [
+   "epson-eb-u04"
+  ],
+  "note": "خطأ شائع في projector"
+ },
+ {
+  "id": "q45",
+  "q": "tent 2 person",
+  "category": "english",
+  "expected": [
+   "hilleberg-nammatj-2",
+   "hilleberg-anaris"
+  ],
+  "note": "خيمة لشخصين"
+ },
+ {
+  "id": "q46",
+  "q": "chainsaw",
+  "category": "english",
+  "expected": [
+   "stihl-ms-192-c"
+  ],
+  "note": "منشار الأشجار"
+ },
+ {
+  "id": "q47",
+  "q": "generator honda",
+  "category": "english",
+  "expected": [
+   "honda-eu2000i",
+   "honda-eu3000is"
+  ],
+  "note": "مولدا هوندا"
+ },
+ {
+  "id": "q48",
+  "q": "telescop",
+  "category": "english",
+  "expected": [
+   "celestron-c8"
+  ],
+  "note": "حرف ناقص"
+ },
+ {
+  "id": "q49",
+  "q": "كاميرا a7iv",
+  "category": "mixed",
+  "expected": [
+   "sony-a7-iv-kit"
+  ],
+  "note": "موديل ملتصق"
+ },
+ {
+  "id": "q50",
+  "q": "مايك sm 58",
+  "category": "mixed",
+  "expected": [
+   "shure-sm58"
+  ],
+  "note": "موديل مفصول"
+ },
+ {
+  "id": "q51",
+  "q": "عدسة 24 70 سوني",
+  "category": "mixed",
+  "expected": [
+   "sony-fe-24-70-gm-ii"
+  ],
+  "note": "المدى بلا شرطة"
+ },
+ {
+  "id": "q52",
+  "q": "مولد eu2000",
+  "category": "mixed",
+  "expected": [
+   "honda-eu2000i"
+  ],
+  "note": "موديل ناقص الحرف"
+ },
+ {
+  "id": "q53",
+  "q": "عدسة ١٠٠-٥٠٠",
+  "category": "mixed",
+  "expected": [
+   "canon-rf-100-500"
+  ],
+  "note": "أرقام عربية"
+ },
+ {
+  "id": "q54",
+  "q": "هيلتي te70",
+  "category": "mixed",
+  "expected": [
+   "hilti-te-70"
+  ],
+  "note": "موديل ملتصق"
+ },
+ {
+  "id": "q55",
+  "q": "ميكسر x 32",
+  "category": "mixed",
+  "expected": [
+   "behringer-x32"
+  ],
+  "note": "موديل مفصول"
+ },
+ {
+  "id": "q56",
+  "q": "gopro هيرو ٩",
+  "category": "mixed",
+  "expected": [
+   "gopro-hero-9"
+  ],
+  "note": "لغتان ورقم عربي"
+ },
+ {
+  "id": "q57",
+  "q": "ماكينة لحام",
+  "category": "plain_ar",
+  "expected": [
+   "lincoln-power-mig-211i"
+  ],
+  "note": "جهاز اللحام الوحيد"
+ },
+ {
+  "id": "q58",
+  "q": "كرسي للشاطئ",
+  "category": "plain_ar",
+  "expected": [
+   "helinox-ground-chair"
+  ],
+  "note": "الكرسي الوحيد وهو للشاطئ"
+ },
+ {
+  "id": "q59",
+  "q": "متر ليزر",
+  "category": "plain_ar",
+  "expected": [
+   "dewalt-dw030p"
+  ],
+  "note": "جهاز القياس"
+ },
+ {
+  "id": "q60",
+  "q": "سماعة رأس",
+  "category": "plain_ar",
+  "expected": [
+   "sennheiser-hd-200-pro"
+  ],
+  "note": "سماعة الرأس الوحيدة"
+ }
+]
