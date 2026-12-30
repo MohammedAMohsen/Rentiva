@@ -75,7 +75,8 @@ The workflow change does not alter any endpoint or implemented Backend behavior.
 - Revoking an invitation that was accepted is 409 `invitation_accepted`, and the
   grants stay. Change them in the team.
 - `POST files/` answers 409 `too_many_unused_files` when the account has 20
-  personal uploads (avatar, transfer proof, support image) that are not used yet.
+  personal uploads (avatar, transfer proof, support image) that are not used yet,
+  rejected ones included.
   Unused files expire after a day. Catalog and inspection photos have no such limit.
 
 ## Google sign-in

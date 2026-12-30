@@ -47,11 +47,12 @@ def set_staff_grants(actor, user_id, grants):
         raise NotFound()
     previous = access.grants
     access.grants = grants
-    access.save(update_fields=["grants", "updated_at"])
+    if set(previous) - set(grants):
+        access.withdrawn_at = timezone.now()
+        cancel_pending_invitations(user_id)
+    access.save(update_fields=["grants", "withdrawn_at", "updated_at"])
     if previous != grants:
         StaffPortalSession.objects.filter(user_id=user_id).delete()
-        if set(previous) - set(grants):
-            cancel_pending_invitations(user_id)
         if "team.manage" in previous and "team.manage" not in grants:
             StaffPasskeyPermit.objects.filter(issued_by_id=user_id).delete()
     AuditEvent.objects.create(
@@ -64,7 +65,7 @@ def set_staff_grants(actor, user_id, grants):
 
 
 def cancel_pending_invitations(user_id):
-    """Otherwise an older invitation, accepted later, returns what was withdrawn."""
+    """Show the manager they are void; accept_invitation refuses them by date."""
     email = User.objects.values_list("email", flat=True).get(pk=user_id)
     StaffInvitation.objects.filter(
         email__iexact=email, accepted_at__isnull=True, revoked_at__isnull=True
@@ -126,6 +127,9 @@ def accept_invitation(actor, reference):
     if invitation.accepted_at or invitation.revoked_at or invitation.expires_at <= timezone.now():
         raise ValidationError({"reference": ["Invalid or expired invitation."]})
     access = StaffAccess.objects.get(user=current)
+    # Otherwise an older invitation would return what a manager withdrew.
+    if access.withdrawn_at and invitation.created_at <= access.withdrawn_at:
+        raise ValidationError({"reference": ["Invalid or expired invitation."]})
     previous = access.grants
     access.grants = sorted(set(previous) | set(invitation.grants))
     access.save(update_fields=["grants", "updated_at"])

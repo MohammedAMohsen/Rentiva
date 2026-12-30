@@ -7,6 +7,7 @@ from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import TestCase
+from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -121,6 +122,21 @@ class WithdrawnAccessStaysWithdrawnTests(ReviewCase):
         second = invite_staff(self.manager, self.user.email, ["finance"])
         self.join(["finance"])
         set_staff_grants(self.manager, self.user.pk, [])
+        self.client.force_authenticate(self.user)
+        response = self.client.post(
+            "/api/v1/staff/team/invitations/accept/",
+            {"reference": invitation_reference(second)},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.grants(), [])
+
+    def test_moving_the_address_away_and_back_does_not_save_an_invitation(self):
+        second = invite_staff(self.manager, self.user.email, ["finance"])
+        self.join(["finance"])
+        User.objects.filter(pk=self.user.pk).update(email="moved@example.test")
+        set_staff_grants(self.manager, self.user.pk, [])
+        User.objects.filter(pk=self.user.pk).update(email=second.email)
         self.client.force_authenticate(self.user)
         response = self.client.post(
             "/api/v1/staff/team/invitations/accept/",
@@ -260,3 +276,60 @@ class PasswordGuessingTests(ReviewCase):
             for _ in range(11)
         ]
         self.assertEqual(codes, [400] * 10 + [429])
+
+
+class AdminActiveCheckboxTests(ReviewCase):
+    """Switching an account off in the admin must hold even before its first sign-in."""
+
+    def setUp(self):
+        super().setUp()
+        owner = User.objects.create_superuser(
+            username="owner", email="owner@example.test", password=PASSWORD
+        )
+        self.client.force_login(owner)
+        self.path = reverse("admin:accounts_user_change", args=[self.user.pk])
+
+    def submit(self, **changes):
+        form = self.client.get(self.path).context["adminform"].form
+        data = {
+            "username": "ahmed", "email": self.user.email, "first_name": "Ahmed",
+            "last_name": "Ali", "pending_email": "",
+            "profile-TOTAL_FORMS": 1, "profile-INITIAL_FORMS": 1,
+            "profile-0-id": self.user.profile.pk, "profile-0-user": self.user.pk,
+            "profile-0-theme": "system",
+        }
+        flags = {name: form.initial[name] for name in ("is_active", "is_banned")} | changes
+        data |= {name: "on" for name, value in flags.items() if value}
+        response = self.client.post(self.path, data)
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+
+    def test_an_unused_account_switched_off_cannot_reopen_itself(self):
+        uid, token = build_user_token(self.user, "activate")
+        self.submit(is_active=False)
+        response = self.client.post(
+            "/api/v1/auth/users/activation/", {"uid": uid, "token": token}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        get_or_create_user_from_google({"email": self.user.email})
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+
+    def test_ticking_active_again_opens_it(self):
+        self.submit(is_active=False)
+        self.submit(is_active=True)
+        self.assertTrue(self.user.is_active)
+        self.assertFalse(self.user.is_banned)
+
+    def test_an_explicit_ban_still_works_from_the_same_form(self):
+        self.submit(is_banned=True)
+        self.assertTrue(self.user.is_banned)
+        self.assertFalse(self.user.is_active)
+
+    def test_lifting_bans_leaves_accounts_that_were_not_banned(self):
+        User.objects.filter(pk=self.user.pk).update(is_active=False, last_login=timezone.now())
+        model_admin = admin.site._registry[User]
+        with patch.object(model_admin, "message_user"):
+            model_admin.unban_users(None, User.objects.filter(pk=self.user.pk))
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)

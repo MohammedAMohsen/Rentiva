@@ -5,13 +5,19 @@ import time
 from datetime import timedelta
 from unittest.mock import patch
 
+from django.core.files.base import ContentFile
 from django.db import close_old_connections, connection, connections, transaction
 from django.test import TransactionTestCase, override_settings
 from django.utils import timezone
 from rest_framework.exceptions import NotFound, PermissionDenied
 
 from apps.files.models import FileObject
-from apps.files.services import cleanup_file, update_profile
+from apps.files.services import (
+    TooManyUnusedFiles,
+    cleanup_file,
+    create_upload,
+    update_profile,
+)
 
 from .access import MANAGER_GRANTS, lock_access
 from .google_auth import get_or_create_user_from_google
@@ -179,3 +185,19 @@ class AccessAndFileConcurrencyTests(TransactionTestCase):
         waiting.refresh_from_db()
         self.assertTrue(waiting.is_banned)
         self.assertFalse(waiting.is_active)
+
+    def test_parallel_uploads_cannot_pass_the_unused_file_limit_together(self):
+        owner = User.objects.create_user(username="uploader", email="u@example.test")
+
+        def upload():
+            return create_upload(owner, ContentFile(b"x", name="a"), "avatar")
+
+        with patch("apps.files.services.MAX_UNUSED_FILES", 1), patch(
+            "apps.files.services.store_source"
+        ):
+            with transaction.atomic():
+                upload()
+                thread, pid, result = self.start_thread(upload)
+                self.assert_waits_for_lock(pid)
+            self.assertIsInstance(self.finish_thread(thread, result), TooManyUnusedFiles)
+        self.assertEqual(FileObject.objects.filter(owner=owner).count(), 1)

@@ -118,6 +118,16 @@ class UserAdmin(BaseUserAdmin):
             return False
         return super().has_change_permission(request, obj)
 
+    def save_model(self, request, obj, form, change):
+        """The Active checkbox and the ban move together.
+
+        is_active=False alone looks like a signup that never opened its
+        activation mail, so the account could activate itself again.
+        """
+        if change and "is_active" in form.changed_data and "is_banned" not in form.changed_data:
+            obj.is_banned = not obj.is_active
+        super().save_model(request, obj, form, change)
+
     @admin.action(permissions=["change"], description="Ban selected users")
     @transaction.atomic
     def ban_users(self, request, queryset):
@@ -144,9 +154,10 @@ class UserAdmin(BaseUserAdmin):
         activation mail; turning it on here would grant a confirmed status
         nobody proved, so the ban lifts and it stays inactive.
         """
-        open_accounts = queryset.filter(closed_at__isnull=True)
-        lifted = open_accounts.update(is_banned=False)
-        restored = open_accounts.filter(last_login__isnull=False).update(is_active=True)
+        banned = queryset.filter(closed_at__isnull=True, is_banned=True)
+        accounts = User.objects.filter(pk__in=list(banned.values_list("pk", flat=True)))
+        lifted = accounts.update(is_banned=False)
+        restored = accounts.filter(last_login__isnull=False).update(is_active=True)
         self.message_user(
             request,
             f"{lifted} ban(s) lifted; {restored} account(s) reactivated. "

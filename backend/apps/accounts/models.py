@@ -160,6 +160,9 @@ class Profile(models.Model):
 class StaffAccess(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     grants = models.JSONField(default=list)
+    # The last time a manager took a grant away. Older invitations are void,
+    # whatever address the person had then or has now.
+    withdrawn_at = models.DateTimeField(null=True, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
