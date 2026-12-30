@@ -1,8 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+from itertools import count
 from threading import Event as ThreadEvent
 from unittest.mock import patch
 
+from django.apps import apps
 from django.core.cache import cache
 from django.db import connection, connections, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
@@ -46,13 +48,13 @@ class ReviewedChangesTests(APITestCase):
         cache.clear()
         self.client.force_authenticate(self.owner)
 
-    def book(self, quantity=1, *, key="original", start=None):
+    def book(self, quantity=1, *, key="original", start=None, end=None):
         start = start or next_rental_day()
         quote = create_phone_quote(
             self.ops,
             self.owner.pk,
             start,
-            start,
+            end or start,
             [{"model": self.item.slug, "quantity": quantity}],
             {"kind": "personal"},
         )
@@ -290,6 +292,93 @@ class ReviewedChangesTests(APITestCase):
         result = self.commit(preview)
         self.assertEqual(result.status_code, 201, result.data)
         reconcile_wallet(wallet.pk)
+
+    def test_a_failure_at_any_write_leaves_the_original_booking_whole(self):
+        def tables():
+            return {
+                model.__name__: sorted(map(repr, model.objects.order_by().values_list()))
+                for label in ("rentals", "wallet", "notifications")
+                for model in apps.get_app_config(label).get_models()
+            }
+
+        fund_wallet(self.owner, self.finance, 700)
+        fund_wallet(self.owner, self.finance, 9000)
+        original = self.book()
+        move = str(next_rental_day(8))
+        for kind, requested in (
+            ("cancel", {}),
+            ("amend", {"start_date": move, "end_date": move, "quantities": {self.key: 2}}),
+        ):
+            preview = preview_change(self.owner, original.booking_id, 1, kind, requested)
+            before = tables()
+            for failing in count(1):
+                writes = 0
+
+                def interrupt(execute, sql, params, many, context, failing=failing):
+                    nonlocal writes
+                    if sql.startswith(("INSERT", "UPDATE", "DELETE")):
+                        writes += 1
+                        if writes == failing:
+                            raise RuntimeError("Synthetic interruption")
+                    return execute(sql, params, many, context)
+
+                saved = transaction.savepoint()
+                try:
+                    with connection.execute_wrapper(interrupt):
+                        commit_change(self.owner, original.booking_id, preview.pk, f"cut-{kind}")
+                except RuntimeError:
+                    self.assertEqual(tables(), before, (kind, failing))
+                else:
+                    break
+                finally:
+                    transaction.savepoint_rollback(saved)
+            self.assertGreater(failing, 10)
+
+    def test_new_return_date_respects_a_holiday_added_after_booking(self):
+        fund_wallet(self.owner, self.finance, 9000)
+        original = self.book()
+        day = next_rental_day()
+        calendar = RentalCalendar.from_configuration({"calendar": DEMO_CALENDAR})
+        holiday = calendar.next_workday(day)
+        preview = self.preview(end_date=str(holiday))
+        with patch.dict(DEMO_CALENDAR, holidays=[str(day), str(holiday)]):
+            set_booking_gate(self.manager, True)
+        refused = self.preview(end_date=str(holiday))
+        self.assertEqual(refused.status_code, 400, refused.data)
+        self.assertIn("end_date", refused.data)
+        self.assertEqual(self.commit(preview).status_code, 400)
+        # The saved booking keeps its dates, price and pickup, even on the new holiday.
+        original.booking.refresh_from_db()
+        self.assertEqual(original.booking.current_revision_id, original.pk)
+        extra = self.preview(quantities=[{"line_key": self.key, "quantity": 2}])
+        self.assertEqual(extra.status_code, 200, extra.data)
+        later = self.preview(end_date=str(calendar.next_workday(holiday)))
+        self.assertEqual(later.status_code, 200, later.data)
+
+    def test_shortening_with_a_higher_quantity_frees_the_dropped_days(self):
+        fund_wallet(self.owner, self.finance, 19000)
+        day = next_rental_day()
+        original = self.book(end=next_rental_day(8))
+        old = CapacityDemand.objects.get().period
+        # One unit is needed elsewhere right after the shorter rental.
+        calendar = RentalCalendar.from_configuration({"calendar": DEMO_CALENDAR})
+        free_at = calendar.occupancy_end(day, 0)
+        Unit.objects.order_by("pk").first().blocks.create(
+            period=DateTimeTZRange(free_at, old.upper, "[)"),
+            kind="maintenance",
+            reason="Synthetic maintenance",
+        )
+        result = self.commit(self.preview(
+            end_date=str(day), quantities=[{"line_key": self.key, "quantity": 2}]
+        ))
+        self.assertEqual(result.status_code, 201, result.data)
+        self.assertEqual(result.data["rent_minor"], str(2 * 200))
+        demand = CapacityDemand.objects.get(active=True)
+        self.assertEqual((demand.quantity, demand.period.lower), (2, old.lower))
+        self.assertEqual(demand.period.upper, free_at)
+        self.assertGreater(free_at, datetime.fromisoformat(result.data["due_at"]))
+        original.refresh_from_db()
+        self.assertEqual(original.agreement["end_date"], str(next_rental_day(8)))
 
     def test_added_days_use_current_price_and_late_cancel_uses_first_saved_day(self):
         wallet = fund_wallet(self.owner, self.finance, 7000)

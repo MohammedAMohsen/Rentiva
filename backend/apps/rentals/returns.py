@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
+from apps.accounts.operating import current_operating_version
 from apps.notifications.services import record_result
 from apps.wallet.booking_adjustments import release_inspected_deposit
 from apps.wallet.ledger import LedgerBalanceError, lock_booking_wallet
@@ -52,7 +53,10 @@ def receive_unit(actor, booking_id, allocation_id):
         booking.current_revision.operating_version.configuration
     )
     returned_day = now.astimezone(calendar.zone).date()
-    inspect_day = calendar.next_workday(returned_day)
+    opening_days = RentalCalendar.current(
+        current_operating_version(), booking.current_revision.operating_version
+    )
+    inspect_day = opening_days.next_workday(returned_day)
     available_after = calendar.occupancy_end(
         returned_day, unit.model.handling_minutes, returned_at=now
     )
@@ -63,7 +67,7 @@ def receive_unit(actor, booking_id, allocation_id):
         actor=actor,
         returned_at=now,
         due_at=allocation.due_at,
-        inspect_by=calendar.instant(inspect_day, calendar.closes),
+        inspect_by=opening_days.instant(inspect_day, opening_days.closes),
     )
     allocation.active = False
     allocation.save(update_fields=["active"])

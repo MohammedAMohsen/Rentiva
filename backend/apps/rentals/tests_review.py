@@ -390,9 +390,13 @@ class OperationReviewTests(APITestCase):
         calendar = self.client.get(
             "/api/v1/staff/calendar/?start_date=9999-12-31&end_date=9999-12-31"
         )
+        first_day = self.client.get(
+            "/api/v1/staff/calendar/?start_date=0001-01-01&end_date=0001-01-01"
+        )
         malformed_id = self.client.post(
             self.staff_booking_path("-" * 36) + "handover/",
             {"revision": 1, "code": "11111111", "recipient_name": "Test Name"},
             format="json",
         )
         self.assertEqual((calendar.status_code, malformed_id.status_code), (400, 404))
+        self.assertEqual(first_day.status_code, 400)

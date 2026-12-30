@@ -100,7 +100,8 @@ def _dates(revision, requested, active, now):
         calendar.validate_dates(start, end, now)
         validate_open_windows(calendar, start, end)
     elif old_end != end:
-        if not (start <= end and calendar.is_open(end)):
+        opening_days = RentalCalendar.current(active, version)
+        if not (start <= end and calendar.is_open(end) and opening_days.is_open(end)):
             raise ValidationError({"end_date": "Choose an open return date on or after pickup."})
         days = (end - start).days + 1
         today = now.astimezone(calendar.zone).date()
@@ -136,10 +137,10 @@ def _period(row, model, start_at, end, old_end, calendar, *, moved, adds):
     if occupancy is None:
         raise BookingConflict("verification_unavailable", "Occupancy could not be verified.")
     if row and not moved:
-        if end < old_end and not adds:
-            occupancy = min(occupancy, row.period.upper)
-        else:
+        if end >= old_end:
             occupancy = max(occupancy, row.period.upper)
+        elif not adds:
+            occupancy = min(occupancy, row.period.upper)
     return DateTimeTZRange(start_at, occupancy, "[)")
 
 

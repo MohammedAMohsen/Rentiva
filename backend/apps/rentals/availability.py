@@ -90,7 +90,9 @@ def assignments_fit(periods, occupied, units, budget, *, pinned=(), selection=No
                 allowed = [pinned[position]]
             choices.append((position, period, allowed))
 
-    choices.sort(key=lambda item: len(item[2]))
+    # Forced choices first, then by start: any other order can exhaust the budget on a
+    # crowded schedule that does fit.
+    choices.sort(key=lambda item: (len(item[2]) > 1, item[1].lower))
     assigned = defaultdict(list)
     # Explicit stack keeps long chains within the same work budget.
     positions = [0] * len(choices)
@@ -166,7 +168,8 @@ def inventory_rows(requested, budget, cursor, exclude_booking):
                tstzrange(lower(period), least(available_after, upper(period)), '[)'), 0
         FROM candidates WHERE available_after > lower(period)
         UNION ALL
-        SELECT 'allocation', unit.model_id, allocation.demand_id, unit.id, allocation.period, 0
+        SELECT CASE WHEN allocation.handed_over_at IS NULL THEN 'allocation' ELSE 'rented' END,
+               unit.model_id, allocation.demand_id, unit.id, allocation.period, 0
         FROM envelope JOIN rentals_unit unit ON unit.model_id = envelope.model_id
         JOIN rentals_allocation allocation ON allocation.unit_id = unit.id
                                             AND allocation.period && envelope.period
@@ -238,7 +241,7 @@ def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
         elif kind == "block":
             occupied[unit].append(period)
         else:
-            allocations.append((model, demand, unit, period))
+            allocations.append((kind == "rented", model, demand, unit, period))
     if len(demands) > budget.attempts:
         raise SearchExhausted
 
@@ -247,11 +250,13 @@ def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
     ready = {unit for model_units in units.values() for unit in model_units}
     fixed = Counter()
     at_risk = set()
-    for model, demand, unit, period in allocations:
+    for rented, model, demand, unit, period in allocations:
         budget.remaining_ms()
         if demand in demands:
             demand_model, required, _ = demands[demand]
-            if (
+            # A rented unit is already with its customer. Being late takes that unit out of
+            # stock, but the rental needs no replacement and leaves the other units usable.
+            if not rented and (
                 demand_model != model
                 or unit not in ready
                 or period.lower > required.lower

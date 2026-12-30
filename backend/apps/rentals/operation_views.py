@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import time, timedelta
 
 from django.db.models import Exists, F, Q
 from django.utils import timezone
@@ -47,6 +47,11 @@ def operations_schedule():
     version = current_operating_version()
     calendar = RentalCalendar.from_configuration(version.configuration if version else {})
     return now, calendar
+
+
+def local_days(calendar, first, last):
+    """Bound whole local days. Opening hours can change while older bookings remain."""
+    return calendar.instant(first, time.min), calendar.instant(last + timedelta(days=1), time.min)
 
 
 def scheduled_bookings(now):
@@ -218,8 +223,7 @@ class StaffTodayView(generics.ListAPIView):
             return Booking.objects.none()
         now, calendar = operations_schedule()
         day = now.astimezone(calendar.zone).date()
-        start = calendar.instant(day, calendar.opens)
-        end = calendar.instant(day + timedelta(days=1), calendar.opens)
+        start, end = local_days(calendar, day, day)
         return scheduled_bookings(now).filter(
             Q(current_revision__pickup_at__gte=start, current_revision__pickup_at__lt=end)
             | Q(current_revision__due_at__gte=start, current_revision__due_at__lt=end)
@@ -242,8 +246,7 @@ class StaffCalendarView(generics.ListAPIView):
         serializer.is_valid(raise_exception=True)
         now, calendar = operations_schedule()
         dates = serializer.validated_data
-        start = calendar.instant(dates["start_date"], calendar.opens)
-        end = calendar.instant(dates["end_date"] + timedelta(days=1), calendar.opens)
+        start, end = local_days(calendar, dates["start_date"], dates["end_date"])
         return scheduled_bookings(now).filter(
             current_revision__pickup_at__lt=end, current_revision__due_at__gte=start
         )

@@ -44,6 +44,12 @@ class RentalCalendar:
             horizon_days=schedule["horizon_days"],
         )
 
+    @classmethod
+    def current(cls, active, saved):
+        """Follow today's opening days, which can change after a booking saved its version."""
+        published = active and active.configuration.get("calendar")
+        return cls.from_configuration((active if published else saved).configuration)
+
     def is_open(self, day):
         return day.weekday() in self.workdays and day not in self.holidays
 

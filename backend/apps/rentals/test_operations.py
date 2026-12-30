@@ -16,7 +16,7 @@ from django.utils import formats, timezone, translation
 from PIL import Image
 from rest_framework.test import APITestCase
 
-from apps.accounts.models import StaffAccess
+from apps.accounts.models import OperatingState, OperatingVersion, StaffAccess
 from apps.files.models import FileObject
 from apps.files.services import cleanup_file, process_file
 from apps.notifications.dispatch import dispatch_delivery
@@ -29,6 +29,7 @@ from .booking import BookingConflict, confirm_booking
 from .booking_fixtures import customer_fixture, fund_wallet, next_rental_day, set_booking_gate
 from .calendar import RentalCalendar
 from .changes import commit_change, mark_no_show, preview_change
+from .management.commands.publish_demo_calendar import DEMO_CALENDAR
 from .models import (
     Allocation,
     Booking,
@@ -371,6 +372,69 @@ class BookingOperationsTests(APITestCase):
         with self.assertNumQueries(6):
             detail = self.client.get(self.staff_path(revision))
         self.assertEqual(detail.data["items"][0]["model"], self.model.slug)
+
+    def test_late_customer_does_not_stop_another_confirmed_pickup(self):
+        spare = Unit.objects.create(model=self.model, asset_no="C")
+        self.other.first_name = "Waiting"
+        self.other.save(update_fields=["first_name"])
+        for customer in (self.owner, self.other):
+            fund_wallet(customer, self.finance, 9000)
+        late = self.book()
+        # Overlaps both rentals, and so connects them in the capacity check.
+        self.book(end=next_rental_day(8))
+        self.handed_over(late, [self.a])
+        Allocation.objects.update(due_at=timezone.now() - timedelta(minutes=5))
+        waiting = self.book(owner=self.other, end=next_rental_day(5))
+        self.assertEqual(self.prepare(waiting, [self.a]).data["code"], "allocation_conflict")
+        prepared = self.prepare(waiting, [spare])
+        self.assertEqual(prepared.status_code, 200, prepared.data)
+        with patch("apps.rentals.pickup.timezone.now", return_value=waiting.pickup_at):
+            code = self.code(waiting, prepared.data["prepared_at"], actor=self.other)
+            result = self.handover(waiting, code.data["code"])
+        self.assertEqual(result.status_code, 200, result.data)
+
+    def publish_calendar(self, **changes):
+        version = OperatingVersion.objects.create(
+            created_by=self.manager,
+            configuration={
+                **self.version.configuration, "calendar": {**DEMO_CALENDAR, **changes},
+            },
+            commercial_enabled=True,
+            policy_approved=True,
+            policy=self.version.policy,
+        )
+        OperatingState.objects.update(active_version=version)
+
+    def test_staff_day_is_a_local_day_even_after_opening_hours_change(self):
+        revision = self.book(end=next_rental_day(8))
+        day = next_rental_day()
+        self.publish_calendar(opens="10:00", pickup_start="10:00")
+        self.client.force_authenticate(self.ops)
+
+        def today(now):
+            with patch("apps.rentals.operation_views.timezone.now", return_value=now):
+                return self.client.get("/api/v1/staff/today/").data["count"]
+
+        self.assertEqual(today(revision.pickup_at + timedelta(minutes=5)), 1)
+        self.assertEqual(today(revision.pickup_at - timedelta(hours=20)), 0)
+        for shift, expected in ((-1, 0), (0, 1)):
+            query = (day + timedelta(days=shift)).isoformat()
+            reply = self.client.get(
+                f"/api/v1/staff/calendar/?start_date={query}&end_date={query}"
+            )
+            self.assertEqual(reply.data["count"], expected)
+
+    def test_inspection_deadline_skips_a_holiday_added_after_booking(self):
+        revision = self.book()
+        allocation = self.handed_over(revision, [self.a]).data["allocations"][0]["id"]
+        holiday = self.calendar.next_workday(next_rental_day())
+        self.publish_calendar(holidays=[holiday.isoformat()])
+        with patch("django.utils.timezone.now", return_value=revision.due_at):
+            self.client.post(self.staff_path(revision) + f"units/{allocation}/return/")
+        self.assertEqual(
+            ReturnRecord.objects.get().inspect_by.astimezone(self.calendar.zone).date(),
+            self.calendar.next_workday(holiday),
+        )
 
     def test_emergency_pickup_overlap_suspends_no_show(self):
         revision = self.book()

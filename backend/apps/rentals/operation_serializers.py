@@ -221,7 +221,9 @@ class CalendarQuerySerializer(serializers.Serializer):
 
     def validate(self, values):
         if (
-            values["end_date"] == date.max
+            # The surrounding local midnights must also exist in UTC.
+            values["start_date"] == date.min
+            or values["end_date"] == date.max
             or not 0 <= (values["end_date"] - values["start_date"]).days <= 30
         ):
             raise serializers.ValidationError({"end_date": "Choose a range of up to 31 days."})

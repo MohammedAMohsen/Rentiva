@@ -1,18 +1,21 @@
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from itertools import product
 from queue import Queue
+from random import Random
 from time import monotonic, sleep
 from unittest.mock import patch
 from uuid import uuid4
 
 from django.db import IntegrityError, connection, connections, transaction
 from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
-from django.test import TestCase, TransactionTestCase
+from django.test import SimpleTestCase, TestCase, TransactionTestCase
 
 from apps.accounts.models import User
 from apps.catalog.models import Brand, Category, EquipmentModel, Sector
 
-from .availability import check_availability
+from .availability import SearchBudget, assignments_fit, check_availability, overlaps
 from .models import Allocation, Booking, CapacityDemand, RentalSlot, Unit, UnitBlock
 
 START = datetime(2026, 11, 9, 7, tzinfo=UTC)
@@ -61,6 +64,68 @@ def allocate(demand, unit, *, ordinal=1, active=True):
     return Allocation.objects.create(
         demand=demand, slot=slot, unit=unit, period=demand.period, active=active
     )
+
+
+def crowded_periods(opening, closing, *, units):
+    """Fill every unit for weeks, leaving one unit free from opening to closing only."""
+    random = Random(5)
+    windows = []
+    for unit in range(units):
+        for start, step in ((opening, -1), (closing if unit == 0 else opening, 1)):
+            for _ in range(8):
+                length = timedelta(days=random.randint(1, 6), hours=random.randint(0, 9))
+                end = start + step * length
+                windows.append(DateTimeTZRange(min(start, end), max(start, end), "[)"))
+                start = end
+    random.shuffle(windows)
+    return windows
+
+
+class AssignmentSearchTests(SimpleTestCase):
+    def search(self, periods, occupied, units, selection=None):
+        budget = SearchBudget(10000, monotonic() + 5)
+        return assignments_fit(
+            [(item, 1) for item in periods], occupied, units, budget, selection=selection
+        )
+
+    def test_crowded_schedule_is_solved_without_giving_up(self):
+        windows = crowded_periods(START, START + timedelta(days=1), units=6)
+        request = period(0, 24)
+        self.assertTrue(self.search([request, *windows], defaultdict(list), range(6)))
+        self.assertFalse(self.search([request, request, *windows], defaultdict(list), range(6)))
+
+    def test_every_answer_matches_an_exhaustive_search(self):
+        random = Random(7)
+        answers = set()
+        for _ in range(400):
+            def window():
+                start = random.randint(0, 9)
+                return period(start, start + random.randint(1, 5))
+
+            periods = [window() for _ in range(random.randint(1, 5))]
+            occupied = defaultdict(list)
+            for unit in range(3):
+                occupied[unit] = [window() for _ in range(random.randint(0, 1))]
+            possible = any(
+                all(
+                    not any(overlaps(item, block) for block in occupied[unit])
+                    and not any(
+                        unit == other and overlaps(item, periods[index])
+                        for index, other in enumerate(choice[:position])
+                    )
+                    for position, (item, unit) in enumerate(zip(periods, choice, strict=True))
+                )
+                for choice in product(range(3), repeat=len(periods))
+            )
+            chosen = []
+            self.assertEqual(self.search(periods, occupied, range(3), chosen), possible)
+            answers.add(possible)
+            for index, unit in enumerate(chosen):
+                taken = [*occupied[unit]] + [
+                    periods[other] for other in range(index) if chosen[other] == unit
+                ]
+                self.assertFalse(any(overlaps(periods[index], other) for other in taken))
+        self.assertEqual(answers, {True, False})
 
 
 class CapacityTests(TestCase):
@@ -112,6 +177,30 @@ class CapacityTests(TestCase):
             {self.item.pk: (future, 2)}, attempts=10000, milliseconds=250
         )[self.item.pk]
         self.assertEqual((result.status, result.verified_quantity), ("unavailable", 1))
+
+    def test_late_unit_does_not_close_the_other_units_of_its_model(self):
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT statement_timestamp()")
+            now = cursor.fetchone()[0]
+
+        def hours(start, end):
+            return DateTimeTZRange(now + timedelta(hours=start), now + timedelta(hours=end), "[)")
+
+        late = allocate(make_demand(self.item, hours(-48, 15)), self.a)
+        # Overlaps the late rental, and so connects it to later requests.
+        make_demand(self.item, hours(-10, 100))
+        Unit.objects.create(model=self.item, asset_no="C")
+        for due_in in (1, -1):
+            with self.subTest(due_in=due_in):
+                late.handed_over_at = now - timedelta(hours=48)
+                late.due_at = now + timedelta(hours=due_in)
+                late.save(update_fields=["handed_over_at", "due_at"])
+                self.assertEqual(self.status(hours(90, 120)), "available")
+                self.assertEqual(self.status(hours(90, 120), 3), "unavailable")
+        # The late unit itself stays out: two of the three units remain.
+        self.assertEqual(self.status(hours(90, 120), 2), "unavailable")
+        self.assertEqual(self.status(hours(101, 120), 2), "available")
+        self.assertEqual(self.status(hours(101, 120), 3), "unavailable")
 
     def test_attempt_limit_and_statement_timeout_fail_closed(self):
         self.assertEqual(

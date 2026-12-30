@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from threading import Barrier
 from unittest.mock import patch
 
@@ -75,6 +75,32 @@ class CalendarTests(SimpleTestCase):
         self.assertEqual(
             self.calendar.occupancy_end(day, 121), datetime(2026, 11, 22, 7, tzinfo=UTC)
         )
+
+    def test_clock_changes_keep_local_hours_and_whole_days(self):
+        # Gaza moved to summer time on 28 March 2026 and back on 24 October.
+        for start, end, days, pickup_hour, return_hour, next_hour in (
+            (date(2026, 3, 26), date(2026, 3, 29), 4, 7, 13, 6),
+            (date(2026, 10, 22), date(2026, 10, 25), 4, 6, 14, 7),
+        ):
+            with self.subTest(start=start):
+                pickup = self.calendar.instant(start, self.calendar.pickup_start)
+                due = self.calendar.instant(end, self.calendar.return_due)
+                self.assertEqual((pickup.hour, due.hour), (pickup_hour, return_hour))
+                self.assertEqual(self.calendar.validate_dates(start, end, pickup), days)
+                # Two hours remain before closing on the return day; the rest moves on.
+                for minutes, later in ((120, 1), (121, 2)):
+                    free = self.calendar.occupancy_end(end, minutes)
+                    self.assertEqual(
+                        free, datetime.combine(end + timedelta(days=later), time(next_hour), UTC)
+                    )
+
+    def test_local_midnight_exists_where_the_clock_skips_it(self):
+        cairo = RentalCalendar.from_configuration(
+            {"calendar": {**DEMO_CALENDAR, "timezone": "Africa/Cairo"}}
+        )
+        skipped = cairo.instant(date(2026, 4, 24), time.min)
+        self.assertEqual(skipped, datetime(2026, 4, 23, 22, tzinfo=UTC))
+        self.assertEqual(skipped.astimezone(cairo.zone).date(), date(2026, 4, 24))
 
 
 class CartTests(TestCase):
