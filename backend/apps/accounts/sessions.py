@@ -40,6 +40,17 @@ def clear_refresh_cookie(response):
     response.cookies[settings.REFRESH_COOKIE_NAME]["secure"] = not settings.DEBUG
 
 
+def clear_guest_assistant(request, response):
+    """Forget the visitor's assistant data when the account behind a browser changes."""
+    from apps.assistant.identity import clear_guest_cookie, resolve_guest_principal
+    from apps.assistant.retention import clear_guest
+
+    guest = resolve_guest_principal(request)
+    if guest:
+        clear_guest(guest)
+    clear_guest_cookie(response)
+
+
 class CsrfProtectedSessionMixin:
     rotate_login_csrf = True
 
@@ -54,16 +65,7 @@ class CsrfProtectedSessionMixin:
             if token:
                 set_refresh_cookie(response, token)
                 if self.rotate_login_csrf:
-                    from apps.assistant.identity import (
-                        clear_guest_cookie,
-                        resolve_guest_principal,
-                    )
-                    from apps.assistant.retention import clear_guest
-
-                    principal = resolve_guest_principal(request)
-                    if principal:
-                        clear_guest(principal)
-                    clear_guest_cookie(response)
+                    clear_guest_assistant(request, response)
                     rotate_token(request._request)
         response["Cache-Control"] = "no-store"
         return response

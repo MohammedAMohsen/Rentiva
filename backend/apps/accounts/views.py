@@ -47,6 +47,7 @@ from .serializers import (
 from .services import change_user_email, confirm_user_email
 from .sessions import (
     CsrfProtectedSessionMixin,
+    clear_guest_assistant,
     clear_refresh_cookie,
     enforce_csrf,
     read_refresh_cookie,
@@ -143,13 +144,7 @@ class CustomUserViewSet(UserViewSet):
         response = Response(status=status.HTTP_204_NO_CONTENT)
         clear_refresh_cookie(response)
         clear_cart_cookie(response)
-        from apps.assistant.identity import clear_guest_cookie, resolve_guest_principal
-        from apps.assistant.retention import clear_guest
-
-        guest = resolve_guest_principal(request)
-        if guest:
-            clear_guest(guest)
-        clear_guest_cookie(response)
+        clear_guest_assistant(request, response)
         return response
 
     @extend_schema(responses=inline_serializer(name="AccountClosureReview", fields={
@@ -158,8 +153,6 @@ class CustomUserViewSet(UserViewSet):
     }))
     @action(detail=False, methods=["GET"], url_path="closure")
     def closure(self, request, **kwargs):
-        from django.conf import settings
-
         blockers = closure_blockers(request.user)
         if not settings.DEMO_MODE:
             blockers.append("account_closure_unavailable")
@@ -263,13 +256,7 @@ class CustomUserViewSet(UserViewSet):
         )
         clear_refresh_cookie(response)
         clear_cart_cookie(response)
-        from apps.assistant.identity import clear_guest_cookie, resolve_guest_principal
-        from apps.assistant.retention import clear_guest
-
-        guest = resolve_guest_principal(request)
-        if guest:
-            clear_guest(guest)
-        clear_guest_cookie(response)
+        clear_guest_assistant(request, response)
         return response
 
 

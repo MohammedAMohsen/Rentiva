@@ -25,6 +25,24 @@ logger = logging.getLogger(__name__)
 DOWNLOAD_SALT = "rentiva.private-file"
 CATALOG_PREVIEW_SALT = "rentiva.catalog-preview"
 
+# Kept at full resolution, because a person reads them during a review.
+EVIDENCE_PURPOSES = (
+    FileObject.Purpose.TRANSFER_PROOF,
+    FileObject.Purpose.INSPECTION_PHOTO,
+    FileObject.Purpose.SUPPORT_IMAGE,
+)
+UPLOAD_GRANTS = {
+    FileObject.Purpose.CATALOG_IMAGE: "catalog.manage",
+    FileObject.Purpose.INSPECTION_PHOTO: "operations",
+}
+DIRECTORIES = {
+    FileObject.Purpose.AVATAR: "avatars",
+    FileObject.Purpose.CATALOG_IMAGE: "catalog-derivatives",
+    FileObject.Purpose.TRANSFER_PROOF: "transfer-proofs",
+    FileObject.Purpose.INSPECTION_PHOTO: "inspection-photos",
+    FileObject.Purpose.SUPPORT_IMAGE: "support-images",
+}
+
 
 class FileNotReady(APIException):
     status_code = 409
@@ -48,73 +66,85 @@ def grace_deadline():
     return timezone.now() + timedelta(seconds=settings.PRIVATE_FILE_GRACE_SECONDS)
 
 
-def create_upload(owner, upload, purpose, *, booking_id=None):
+def check_upload_purpose(owner, purpose, booking_id):
     if purpose not in FileObject.Purpose.values:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
-    catalog_image = purpose == FileObject.Purpose.CATALOG_IMAGE
-    transfer_proof = purpose == FileObject.Purpose.TRANSFER_PROOF
-    inspection_photo = purpose == FileObject.Purpose.INSPECTION_PHOTO
-    support_image = purpose == FileObject.Purpose.SUPPORT_IMAGE
-    evidence = transfer_proof or inspection_photo or support_image
-    if evidence and not settings.DEMO_MODE:
+    if purpose in EVIDENCE_PURPOSES and not settings.DEMO_MODE:
         raise ValidationError({"purpose": ["This file purpose is not enabled."]})
-    if catalog_image and not has_grant(owner, "catalog.manage"):
+    grant = UPLOAD_GRANTS.get(purpose)
+    if grant and not has_grant(owner, grant):
         raise PermissionDenied("This action requires an explicit staff grant.")
-    if inspection_photo and not has_grant(owner, "operations"):
-        raise PermissionDenied("This action requires an explicit staff grant.")
-    if inspection_photo != (booking_id is not None):
+    if (purpose == FileObject.Purpose.INSPECTION_PHOTO) != (booking_id is not None):
         raise ValidationError({"booking_id": ["Provide the booking for an inspection photo."]})
-    directory = "catalog-derivatives" if catalog_image else "avatars"
-    if transfer_proof:
-        directory = "transfer-proofs"
-    if inspection_photo:
-        directory = "inspection-photos"
-    if support_image:
-        directory = "support-images"
-    limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
+
+
+def upload_limit(purpose):
+    return MAX_PROOF_BYTES if purpose in EVIDENCE_PURPOSES else MAX_UPLOAD_SIZE
+
+
+def read_upload(upload, limit):
     if upload.size > limit:
         raise UploadTooLarge()
     source_bytes = upload.read(limit + 1)
     if len(source_bytes) > limit:
         raise UploadTooLarge()
+    return source_bytes
+
+
+def create_upload(owner, upload, purpose, *, booking_id=None):
+    check_upload_purpose(owner, purpose, booking_id)
+    source_bytes = read_upload(upload, upload_limit(purpose))
+    evidence = purpose in EVIDENCE_PURPOSES
     # The browser's filename and MIME type never become a private storage key.
     identifier = uuid.uuid4()
     with transaction.atomic():
-        if inspection_photo:
+        if booking_id is not None:
             from apps.rentals.inspection_photos import lock_photo_booking
 
             booking = lock_photo_booking(owner, booking_id)
         else:
-            lock_access(owner, "catalog.manage" if catalog_image else None)
+            lock_access(owner, UPLOAD_GRANTS.get(purpose))
         item = FileObject.objects.create(
             owner=owner,
             public_id=identifier,
             purpose=purpose,
             source_key=f"quarantine/{identifier}.upload",
-            storage_key=f"{directory}/{identifier}." + ("png" if evidence else "webp"),
+            storage_key=f"{DIRECTORIES[purpose]}/{identifier}." + ("png" if evidence else "webp"),
             expires_at=timezone.now() + timedelta(hours=24) if evidence else grace_deadline(),
         )
-        if inspection_photo:
+        if booking_id is not None:
             from apps.rentals.models import InspectionPhoto
 
             InspectionPhoto.objects.create(file=item, booking=booking)
-
-        def store_source():
-            # A surrounding transaction may still roll back. Writing only
-            # after commit keeps every quarantine file attached to a durable row.
-            try:
-                private_storage().save(item.source_key, ContentFile(source_bytes))
-            except OSError:
-                FileObject.objects.filter(pk=item.pk).update(
-                    state=FileObject.State.REJECTED, error_code="storage_unavailable",
-                )
-                raise StorageUnavailable() from None
-            from .tasks import enqueue_file
-
-            enqueue_file(item.pk)
-
-        transaction.on_commit(store_source)
+        # A surrounding transaction may still roll back. Writing only after
+        # commit keeps every quarantine file attached to a durable row.
+        transaction.on_commit(lambda: store_source(item, source_bytes))
     return item
+
+
+def store_source(item, source_bytes):
+    from .tasks import enqueue_file
+
+    try:
+        private_storage().save(item.source_key, ContentFile(source_bytes))
+    except OSError:
+        FileObject.objects.filter(pk=item.pk).update(
+            state=FileObject.State.REJECTED, error_code="storage_unavailable",
+        )
+        raise StorageUnavailable() from None
+    enqueue_file(item.pk)
+
+
+def read_source(storage, item):
+    limit = upload_limit(item.purpose)
+    with storage.open(item.source_key, "rb") as original:
+        if original.size > limit:
+            raise ValidationError("The file exceeds the upload limit.")
+        source = original.read(limit + 1)
+    if len(source) > limit:
+        raise ValidationError("The file exceeds the upload limit.")
+    # The original extension is untrusted and is deliberately discarded.
+    return ContentFile(source, name="source.upload")
 
 
 @transaction.atomic
@@ -123,23 +153,12 @@ def process_file(file_id):
     if item is None or item.state != FileObject.State.PENDING or item.expires_at <= timezone.now():
         return
     storage = private_storage()
-    evidence = item.purpose in (
-        FileObject.Purpose.TRANSFER_PROOF, FileObject.Purpose.INSPECTION_PHOTO,
-        FileObject.Purpose.SUPPORT_IMAGE,
-    )
-    limit = MAX_PROOF_BYTES if evidence else MAX_UPLOAD_SIZE
+    evidence = item.purpose in EVIDENCE_PURPOSES
     try:
-        with storage.open(item.source_key, "rb") as original:
-            # The original extension is untrusted and is deliberately discarded.
-            # shrink() restricts the actual decoder before loading any pixels.
-            if original.size > limit:
-                raise ValidationError("The file exceeds the upload limit.")
-            source = original.read(limit + 1)
-        if len(source) > limit:
-            raise ValidationError("The file exceeds the upload limit.")
         # Read storage before decoding: an I/O failure is retryable; invalid
         # bytes decoded from memory are a content rejection.
-        contents = ContentFile(source, name="source.upload")
+        contents = read_source(storage, item)
+        # Both restrict the actual decoder before loading any pixels.
         image = normalize_transfer_image(contents) if evidence else shrink(contents, 512)
     except ValidationError:
         item.state = FileObject.State.REJECTED
@@ -344,6 +363,39 @@ def verified_image_response(item, *, filename):
     return response
 
 
+def lock_proof_owners(file_id):
+    """Match financial review's Booking -> Wallet -> File lock order.
+
+    False means a new allocation committed while we waited, so the caller must
+    retry later with all bookings locked.
+    """
+    from apps.wallet.models import FundingSource, TopUpRequest, Wallet
+    from apps.wallet.refund_retention import funding_bookings
+
+    wallet_id = (
+        TopUpRequest.objects.filter(evidence_id=file_id).values_list("wallet_id", flat=True).first()
+    )
+    if not wallet_id:
+        return True
+    source_id = (
+        FundingSource.objects.filter(transfer__topup__evidence_id=file_id)
+        .values_list("pk", flat=True)
+        .first()
+    )
+    locked_bookings = set()
+    if source_id:
+        locked_bookings = set(
+            funding_bookings(source_id)
+            .select_for_update()
+            .order_by("pk")
+            .values_list("pk", flat=True)
+        )
+    Wallet.objects.select_for_update().get(pk=wallet_id)
+    if not source_id:
+        return True
+    return set(funding_bookings(source_id).values_list("pk", flat=True)) <= locked_bookings
+
+
 @transaction.atomic
 def cleanup_file(file_id):
     if FileObject.objects.filter(pk=file_id, purpose=FileObject.Purpose.SUPPORT_IMAGE).exists():
@@ -355,34 +407,8 @@ def cleanup_file(file_id):
 
     if FileObject.objects.filter(pk=file_id, purpose=FileObject.Purpose.INSPECTION_PHOTO).exists():
         return cleanup_inspection_photo(file_id)
-    from apps.wallet.models import FundingSource, TopUpRequest, Wallet
-    from apps.wallet.refund_retention import funding_bookings
-
-    wallet_id = (
-        TopUpRequest.objects.filter(evidence_id=file_id).values_list("wallet_id", flat=True).first()
-    )
-    if wallet_id:
-        source_id = (
-            FundingSource.objects.filter(transfer__topup__evidence_id=file_id)
-            .values_list("pk", flat=True)
-            .first()
-        )
-        # Match financial review's Booking -> Wallet -> File lock order.
-        locked_bookings = set()
-        if source_id:
-            locked_bookings = set(
-                funding_bookings(source_id)
-                .select_for_update()
-                .order_by("pk")
-                .values_list("pk", flat=True)
-            )
-        Wallet.objects.select_for_update().get(pk=wallet_id)
-        if (
-            source_id
-            and set(funding_bookings(source_id).values_list("pk", flat=True)) - locked_bookings
-        ):
-            # A new allocation committed while we waited. Retry with all bookings locked.
-            return False
+    if not lock_proof_owners(file_id):
+        return False
     item = FileObject.objects.select_for_update().filter(pk=file_id).first()
     if item is None or item.expires_at > timezone.now():
         return False
