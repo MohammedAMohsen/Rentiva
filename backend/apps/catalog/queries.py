@@ -150,7 +150,7 @@ def fold(text, letters=SAME_LETTERS):
 
 # What separates "الكاميرات" from "كاميرا" and "drilling" from "drill". Removed from both the
 # search and the category name, so the remainder only has to be equal, not meaningful.
-AFFIXES = r"{start}(و?ال|و)|(ات|ا|ه|ing|e|s)+{end}"
+AFFIXES = r"{start}(و?ال|و)|(ات|ا|ء|ه|ing|e|s)+{end}"
 
 
 def category_words(letters=SAME_LETTERS):
