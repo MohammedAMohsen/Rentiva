@@ -3,6 +3,7 @@ from django.contrib import admin
 from config.admin_inspection import ReadOnlyInspectionAdmin
 
 from .models import (
+    BookingThreat,
     Delivery,
     DeliveryAttempt,
     DeliveryReconciliation,
@@ -33,7 +34,7 @@ class DeliveryAdmin(NotificationHistoryAdmin):
 admin.site.register((DeliveryAttempt, DeliveryReconciliation), NotificationHistoryAdmin)
 
 
-@admin.register(Event, Notification, Receipt, Reminder)
+@admin.register(BookingThreat, Event, Notification, Receipt, Reminder)
 class NotificationRecordAdmin(ReadOnlyInspectionAdmin):
     inspection_note = NotificationHistoryAdmin.inspection_note
 

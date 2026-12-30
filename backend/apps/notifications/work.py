@@ -13,6 +13,8 @@ from apps.wallet.models import (
     TopUpRequest,
 )
 
+from .models import BookingThreat
+
 
 def topup_waits(event):
     return TopUpRequest.objects.filter(
@@ -64,9 +66,10 @@ def inspection_waits(event):
 
 
 def booking_is_threatened(event):
-    from apps.rentals.operation_views import threatened_pickups
-
-    return threatened_pickups(timezone.now()).filter(pk=event.resource_ref).exists()
+    # The scan ends a threat within a minute of its repair.
+    return BookingThreat.objects.filter(
+        booking=event.resource_ref, ended_at__isnull=True
+    ).exists()
 
 
 def booking_is_open(event):
@@ -87,8 +90,11 @@ def conversation_has_no_agent(event):
     )
 
 
-def customer_waits(event):
-    return Conversation.objects.filter(pk=event.resource_ref, state="open").exists()
+def customer_waits_for(event, agent_id):
+    """After a reassignment the work belongs to the new agent, not to the old one."""
+    return Conversation.objects.filter(
+        pk=event.resource_ref, state="open", assigned_to=agent_id
+    ).exists()
 
 
 def mail_waits(event):
@@ -118,13 +124,15 @@ CHECKS = {
     "staff.booking_at_risk": booking_is_threatened,
     "staff.booking_confirmed": booking_is_open,
     "staff.support_new": conversation_has_no_agent,
-    "staff.support_message": customer_waits,
     "staff.mail_review": mail_waits,
     "staff.invitation_failed": invitation_waits,
 }
 
 
-def still_waits(event):
+def still_waits(notice):
     """A changed booking has no check: the change itself is the news."""
+    event = notice.event
+    if event.kind == "staff.support_message":
+        return customer_waits_for(event, notice.recipient_id)
     check = CHECKS.get(event.kind)
     return check(event) if check else True

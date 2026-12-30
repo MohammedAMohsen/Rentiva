@@ -1782,8 +1782,8 @@ msgid "Should be inspected by: %(time)s."
 msgstr "يجب فحصها قبل: %(time)s."
 
 #, python-format
-msgid "Pickup: %(time)s. Its equipment is late, blocked or out of service."
-msgstr "الاستلام: %(time)s. معداته متأخرة أو محجوبة أو خارج الخدمة."
+msgid "Pickup: %(time)s. Its equipment is not ready for it, or the shop is closed then."
+msgstr "الاستلام: %(time)s. معداته غير جاهزة له، أو المقر مغلق في موعده."
 
 msgid "Pickups tomorrow"
 msgstr "استلام الغد"

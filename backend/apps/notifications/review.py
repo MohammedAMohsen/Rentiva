@@ -8,8 +8,10 @@ from apps.accounts.models import AuditEvent
 from apps.rentals.booking import BookingConflict
 
 from .channels import ChannelResult
-from .dispatch import ROUND_ATTEMPTS, apply_result, delivery_row, enabled
+from .dispatch import ROUND_ATTEMPTS, apply_result, delivery_row, enabled, suppress
 from .eligibility import eligible, lock_context
+from .grouping import release_group
+from .kinds import STAFF_DIGEST
 from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
 from .services import wake_after_commit
 
@@ -43,8 +45,7 @@ def match_delivery(actor, identifier, *, attempt_id, outcome, reason, evidence):
     )
     apply_result(delivery, attempt, ChannelResult(outcome, evidence), timezone.now())
     if outcome != "accepted" and not eligible(delivery_row(identifier)):
-        delivery.state, delivery.outcome = "suppressed", "ineligible"
-        delivery.save(update_fields=["state", "outcome"])
+        suppress(delivery)
     AuditEvent.objects.create(
         actor=actor,
         action="notification.matched",
@@ -57,6 +58,24 @@ def match_delivery(actor, identifier, *, attempt_id, outcome, reason, evidence):
         },
     )
     return delivery
+
+
+def next_digest_leader(delivery):
+    """The stopped digest itself, or the first of its items that still needs mailing."""
+    items = list(
+        Delivery.objects.filter(grouped_into=delivery)
+        .select_related("notification__event", "notification__recipient")
+        .order_by("pk")
+    )
+    release_group(delivery)
+    if eligible(delivery):
+        return delivery
+    for item in items:
+        if eligible(item):
+            suppress(delivery)
+            item.state, item.grouped_into = Delivery.State.PENDING, None
+            return item
+    return None
 
 
 @transaction.atomic
@@ -80,10 +99,15 @@ def resend_delivery(actor, identifier, reason):
         )
     if not enabled(identifier):
         raise BookingConflict("delivery_switched_off", "Mail of this kind is switched off.")
-    now = timezone.now()
+    now, stopped_key = timezone.now(), delivery.logical_key
     # The words are prepared again: the address or the template may be what was repaired.
     delivery.payload_digest = ""
-    if not eligible(delivery, now=now):
+    if delivery.notification.event.kind in STAFF_DIGEST:
+        # Every item is judged again: some of the work may be finished or handed over.
+        delivery = next_digest_leader(delivery)
+    elif not eligible(delivery, now=now):
+        delivery = None
+    if delivery is None:
         raise BookingConflict(
             "delivery_no_longer_valid", "The person no longer needs this message."
         )
@@ -104,7 +128,7 @@ def resend_delivery(actor, identifier, reason):
     AuditEvent.objects.create(
         actor=actor,
         action="notification.resent",
-        object_ref=str(delivery.logical_key),
+        object_ref=str(stopped_key),
         changes={"reason": reason, "attempts": delivery.attempts},
     )
     wake_after_commit(delivery)

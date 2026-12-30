@@ -43,11 +43,15 @@ TIME_SUMMARIES = {
     "staff.booking_late": (gettext_lazy("Was due: %(time)s."), "due_at"),
     "staff.inspection_overdue": (gettext_lazy("Should be inspected by: %(time)s."), "inspect_by"),
     "staff.booking_at_risk": (
-        gettext_lazy("Pickup: %(time)s. Its equipment is late, blocked or out of service."),
+        gettext_lazy(
+            "Pickup: %(time)s. Its equipment is not ready for it, or the shop is closed then."
+        ),
         "pickup_at",
     ),
     "staff.booking_at_risk_urgent": (
-        gettext_lazy("Pickup: %(time)s. Its equipment is late, blocked or out of service."),
+        gettext_lazy(
+            "Pickup: %(time)s. Its equipment is not ready for it, or the shop is closed then."
+        ),
         "pickup_at",
     ),
 }

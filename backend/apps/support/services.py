@@ -66,18 +66,16 @@ def assign_conversation(actor, identifier, agent_id):
     Assignment.objects.filter(conversation=conversation, ended_at__isnull=True).update(
         ended_at=timezone.now()
     )
-    assignment = Assignment.objects.create(
-        conversation=conversation, agent_id=agent_id, changed_by=actor
-    )
+    Assignment.objects.create(conversation=conversation, agent_id=agent_id, changed_by=actor)
     conversation.assigned_to_id = agent_id
     conversation.visibility_version += 1
     # The customer sees updated_at, so work inside the team leaves it alone.
     conversation.save(update_fields=["assigned_to", "visibility_version"])
     audit(actor, "support.assigned", conversation, agent_id=agent_id)
-    if Message.objects.filter(conversation=conversation, internal=False).exists():
-        from apps.notifications.staff import notify_assigned
+    if conversation.state == Conversation.State.OPEN and conversation.next_seq > 1:
+        from apps.notifications.staff import notify_customer_waits
 
-        notify_assigned(conversation, assignment)
+        notify_customer_waits(conversation)
     return conversation
 
 
@@ -159,9 +157,9 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
     if staff and not internal:
         _announce_reply(conversation, message)
     elif not staff:
-        from apps.notifications.staff import notify_customer_message
+        from apps.notifications.staff import notify_customer_waits
 
-        notify_customer_message(conversation, message)
+        notify_customer_waits(conversation)
     audit(
         actor,
         "support.note" if internal else "support.reply",

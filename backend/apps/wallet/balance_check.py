@@ -233,8 +233,11 @@ def track_alert(wallet_id, signature, rows):
 
 @transaction.atomic
 def notify_finance():
-    """One message for every new alert. A run that stopped early is reported by the next."""
-    from apps.notifications.staff import notify_staff
+    """One message for every new alert. A run that stopped early is reported by the next.
+
+    An employee never gets a difference in their own wallet: a colleague handles it.
+    """
+    from apps.notifications.staff import grant_holders
 
     alerts = list(
         WalletAlert.objects.select_for_update(of=("self",))
@@ -243,7 +246,22 @@ def notify_finance():
     )
     if not alerts:
         return
-    created = notify_staff(
+    holders = set(grant_holders("finance"))
+    owners = {alert.wallet.owner_id for alert in alerts} & holders
+    told = tell_finance(alerts, sorted(holders - owners))
+    for owner_id in sorted(owners):
+        others = [alert for alert in alerts if alert.wallet.owner_id != owner_id]
+        told |= tell_finance(others, [owner_id])
+    # A difference that nobody else could be told about stays for the next run.
+    WalletAlert.objects.filter(pk__in=told).update(notified_at=timezone.now())
+
+
+def tell_finance(alerts, recipients):
+    from apps.notifications.staff import notify_staff
+
+    if not alerts or not recipients:
+        return set()
+    notify_staff(
         "staff.wallet_difference",
         uuid4(),
         "finance",
@@ -260,11 +278,9 @@ def notify_finance():
                 for alert in alerts[:ALERT_WALLETS]
             ],
         },
+        recipients=recipients,
     )
-    if created:
-        WalletAlert.objects.filter(pk__in=[alert.pk for alert in alerts]).update(
-            notified_at=timezone.now()
-        )
+    return {alert.pk for alert in alerts}
 
 
 def check_wallets():

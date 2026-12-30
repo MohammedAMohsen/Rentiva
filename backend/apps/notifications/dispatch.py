@@ -11,9 +11,9 @@ from kombu.exceptions import OperationalError
 
 from .channels import ChannelResult, match_attempt, send_message
 from .content import message_digest, render_message
-from .eligibility import eligible, lock_context
-from .grouping import group_events, group_support_replies
-from .kinds import mailed_kinds, reminders_enabled
+from .eligibility import eligible, lock_context, split_outdated_digest
+from .grouping import group_events, group_support_replies, release_group
+from .kinds import STAFF_DIGEST, mailed_kinds, reminders_enabled
 from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
 
 logger = logging.getLogger(__name__)
@@ -66,6 +66,15 @@ def prepare_message(delivery, now):
     delivery.save(update_fields=["state", "available_at", "outcome", "lease_until"])
 
 
+def suppress(delivery):
+    """Stop a message nobody needs. Work that joined a digest still gets its own turn."""
+    delivery.state, delivery.outcome = "suppressed", "ineligible"
+    delivery.lease_until = None
+    delivery.save(update_fields=["state", "outcome", "lease_until"])
+    if delivery.notification.event.kind in STAFF_DIGEST:
+        release_group(delivery)
+
+
 @transaction.atomic
 def begin_send(identifier, token=None):
     delivery = delivery_row(identifier)
@@ -80,10 +89,9 @@ def begin_send(identifier, token=None):
         return
     if delivery.due_at > now or (delivery.available_at and delivery.available_at > now):
         return
+    split_outdated_digest(delivery)
     if not eligible(delivery, now=now):
-        delivery.state, delivery.outcome = "suppressed", "ineligible"
-        delivery.lease_until = None
-        delivery.save(update_fields=["state", "outcome", "lease_until"])
+        suppress(delivery)
         return
     group_events(delivery, now)
     prepared = prepare_message(delivery, now)
@@ -197,8 +205,7 @@ def reconcile_delivery(identifier):
         delivery.save(update_fields=["reconciled_at"])
         apply_result(delivery, attempt, result, timezone.now())
         if result.outcome in ("temporary", "permanent") and not eligible(delivery_row(identifier)):
-            delivery.state, delivery.outcome = "suppressed", "ineligible"
-            delivery.save(update_fields=["state", "outcome"])
+            suppress(delivery)
         if result.outcome == "unknown":
             delivery.state = "needs_review"
             delivery.save(update_fields=["state"])
@@ -287,7 +294,11 @@ def scan_deliveries():
 
     if reminders_enabled():
         emit_due_reminders()
-    scan_failed_mail()
+    try:
+        scan_failed_mail()
+    except Exception:
+        # An alert about mail must never stop the mail.
+        logger.exception("Failed mail was not announced.")
     scope = dispatchable_deliveries()
     now = timezone.now()
     expired = list(

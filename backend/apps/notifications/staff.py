@@ -14,7 +14,7 @@ from django.utils import timezone
 from apps.accounts.models import OperatingState, User
 from apps.rentals.models import Booking
 
-from .models import Delivery, Event, Notification
+from .models import BookingThreat, Delivery, Event
 from .services import announce
 
 URGENT_WINDOW = timedelta(hours=24)
@@ -55,20 +55,10 @@ def notify_staff(
     facts=None,
     exclude=(),
     recipients=None,
-    while_unread=False,
 ):
     """Return True when a new event was created."""
     if recipients is None:
         recipients = grant_holders(grant, exclude=exclude)
-    if while_unread:
-        # An unread notice already points at this work, so ten messages make one notice.
-        told = Notification.objects.filter(
-            event__kind=kind,
-            event__resource_ref=resource_ref,
-            recipient__in=recipients,
-            read_at__isnull=True,
-        ).values_list("recipient_id", flat=True)
-        recipients = sorted(set(recipients) - set(told))
     if not recipients:
         return False
     event, created = Event.objects.get_or_create(
@@ -199,70 +189,80 @@ def notify_claim_due(case, revision):
     )
 
 
-def notify_customer_message(conversation, message):
+def question_round(conversation):
+    """Changes with each staff answer, so one question makes one notice, and the next another."""
+    answered = (
+        conversation.messages.filter(from_staff=True, internal=False)
+        .order_by("-seq")
+        .values_list("seq", flat=True)
+        .first()
+    )
+    return answered or 0
+
+
+def notify_customer_waits(conversation):
     """The assigned agent answers. Without one, whoever assigns conversations acts."""
     from apps.accounts.access import has_grant
 
+    waiting = question_round(conversation)
     agent = conversation.assigned_to
     if agent and has_grant(agent, "support"):
-        notify_staff(
-            "staff.support_message",
-            conversation.pk,
-            "support",
-            occurrence_ref=occurrence("staff.support_message", message.pk),
-            recipients=[agent.pk],
-            while_unread=True,
-        )
-        return
+        kind, grant, recipients = "staff.support_message", "support", [agent.pk]
+        parts = (conversation.pk, waiting, conversation.visibility_version)
+    else:
+        kind, grant, recipients = "staff.support_new", "support.assign", None
+        parts = (conversation.pk, waiting)
     notify_staff(
-        "staff.support_new",
+        kind,
         conversation.pk,
-        "support.assign",
-        occurrence_ref=occurrence("staff.support_new", message.pk),
+        grant,
+        occurrence_ref=occurrence(kind, *parts),
+        recipients=recipients,
         exclude=[conversation.owner_id],
-        while_unread=True,
     )
 
 
-def notify_assigned(conversation, assignment):
-    if conversation.assigned_to_id and conversation.state == "open":
-        notify_staff(
-            "staff.support_message",
-            conversation.pk,
-            "support",
-            occurrence_ref=occurrence("staff.support_message", "assignment", assignment.pk),
-            recipients=[conversation.assigned_to_id],
-            while_unread=True,
-        )
+def track_threats(threatened, now):
+    """Open a spell for each newly threatened booking, and end the spells that passed."""
+    with transaction.atomic():
+        BookingThreat.objects.filter(ended_at__isnull=True).exclude(
+            booking__in=threatened
+        ).update(ended_at=now)
+        for booking_id in threatened:
+            BookingThreat.objects.get_or_create(
+                booking_id=booking_id, ended_at=None, defaults={"started_at": now}
+            )
+    return dict(
+        BookingThreat.objects.filter(
+            ended_at__isnull=True, booking__in=threatened
+        ).values_list("booking_id", "pk")
+    )
 
 
 def scan_threatened_bookings():
     """Announce each booking that may not get its equipment.
 
     The first notice joins the digest. A booking still threatened a day before
-    pickup gets an urgent one of its own.
+    pickup gets an urgent one of its own. A repaired booking that breaks again
+    starts over.
     """
-    from apps.rentals.operation_views import threatened_pickups
+    from apps.rentals.threats import threatened_now
 
     now = timezone.now()
-    rows = {}
-    for booking in threatened_pickups(now):
+    bookings = {booking.pk: booking for booking in threatened_now(now)}
+    threats = track_threats(list(bookings), now)
+    for booking_id, threat in threats.items():
+        booking = bookings[booking_id]
         urgent = booking.current_revision.pickup_at <= now + URGENT_WINDOW
         kind = "staff.booking_at_risk_urgent" if urgent else "staff.booking_at_risk"
-        rows[occurrence(kind, booking.current_revision_id)] = (kind, booking)
-    known = set(
-        Event.objects.filter(occurrence_ref__in=rows).values_list("occurrence_ref", flat=True)
-    )
-    for reference, (kind, booking) in rows.items():
-        if reference not in known:
-            notify_staff(
-                kind,
-                booking.pk,
-                "operations",
-                occurrence_ref=reference,
-                facts=booking_times(booking),
-                exclude=[booking.customer_id],
-            )
+        notify_staff(
+            kind,
+            booking.pk,
+            "operations",
+            occurrence_ref=occurrence(kind, threat, booking.current_revision_id),
+            facts=booking_times(booking),
+            exclude=[booking.customer_id],
+        )
 
 
 def failed_deliveries():
@@ -346,7 +346,7 @@ def send_operations_summary():
 def summary_facts(now, tomorrow, calendar):
     from datetime import time
 
-    from apps.rentals.operation_views import threatened_pickups
+    from apps.rentals.threats import threatened_now
 
     start = calendar.instant(tomorrow, time())
     end = calendar.instant(tomorrow + timedelta(days=1), time())
@@ -370,7 +370,7 @@ def summary_facts(now, tomorrow, calendar):
             "due_at",
         ),
         "late": summary_section(out.filter(current_revision__due_at__lt=now), "due_at"),
-        "at_risk": summary_section(threatened_pickups(now), "pickup_at"),
+        "at_risk": summary_section(threatened_now(now), "pickup_at"),
     }
 
 

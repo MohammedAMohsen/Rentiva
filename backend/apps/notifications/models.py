@@ -178,6 +178,24 @@ class Reminder(models.Model):
         indexes = [models.Index(fields=["cancelled_at", "due_at"], name="reminder_due_idx")]
 
 
+class BookingThreat(models.Model):
+    """One spell in which a booking may not get its equipment. A new spell alerts again."""
+
+    booking = models.ForeignKey("rentals.Booking", on_delete=models.PROTECT)
+    started_at = models.DateTimeField()
+    ended_at = models.DateTimeField(null=True)
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["booking"],
+                condition=models.Q(ended_at__isnull=True),
+                name="one_open_booking_threat",
+            ),
+        ]
+
+
 class DeliveryReconciliation(models.Model):
     attempt = models.ForeignKey(DeliveryAttempt, on_delete=models.PROTECT, related_name="matches")
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)

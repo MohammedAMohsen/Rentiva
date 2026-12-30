@@ -12,6 +12,13 @@ from .models import Delivery, Event
 WAITING = ("pending", "queued")
 
 
+def release_group(delivery):
+    """Give each joined staff item back its own turn, to be judged again on its own."""
+    return Delivery.objects.filter(grouped_into=delivery, state="grouped").update(
+        state="pending", grouped_into=None
+    )
+
+
 def join(identifiers, delivery):
     Delivery.objects.filter(pk__in=identifiers, state__in=WAITING).update(
         state="grouped", grouped_into=delivery, lease_until=None, queue_token=None
@@ -46,6 +53,8 @@ def group_events(delivery, now):
         notification__recipient_id=delivery.notification.recipient_id,
         switched_on=delivery.switched_on,
         state__in=WAITING,
+        # A message that was already tried keeps its own group and its own retries.
+        payload_digest="",
     ).exclude(pk=delivery.pk)
     if kind in UNIT_EVENTS:
         # Everything recorded for the booking so far is part of the same visit.
@@ -55,13 +64,14 @@ def group_events(delivery, now):
         )
         join(list(same.values_list("pk", flat=True)), delivery)
     elif kind in STAFF_DIGEST:
-        from .eligibility import digest_item_waits
+        from .eligibility import current_grants, digest_item_waits
 
         rows = waiting.filter(
             notification__event__kind__in=STAFF_DIGEST, due_at__lte=now
         ).select_related("notification__event")
+        grants = current_grants(delivery.notification.recipient_id)
         # What is finished or read stays out, and is suppressed on its own turn.
-        join([row.pk for row in rows if digest_item_waits(row)], delivery)
+        join([row.pk for row in rows if digest_item_waits(row, grants)], delivery)
 
 
 def grouped_events(delivery):

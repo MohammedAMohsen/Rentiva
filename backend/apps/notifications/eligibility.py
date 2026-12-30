@@ -8,7 +8,7 @@ from apps.support.models import Conversation, SupportPreference
 from apps.support.services import eligible_support_deliveries
 
 from .booking_receipts import receipt_revisions
-from .grouping import grouped_events
+from .grouping import grouped_events, release_group
 from .kinds import BOOKING_RECEIPTS, STAFF_DIGEST, UNIT_EVENTS
 from .models import Delivery, Reminder
 from .reminders import reminder_is_useful
@@ -46,14 +46,32 @@ def stopped(owner_id, choice):
     return SupportPreference.objects.filter(owner_id=owner_id, **{choice: False}).exists()
 
 
-def digest_item_waits(delivery):
+def current_grants(user_id):
+    return set(
+        StaffAccess.objects.filter(user=user_id).values_list("grants", flat=True).first() or []
+    )
+
+
+def digest_item_waits(delivery, grants):
     """An unread notice whose work still waits and whose reader may still do it."""
     notice = delivery.notification
-    return (
-        notice.read_at is None
-        and has_grant(notice.recipient, notice.event.grant)
-        and still_waits(notice.event)
-    )
+    return notice.read_at is None and notice.event.grant in grants and still_waits(notice)
+
+
+def split_outdated_digest(delivery):
+    """A digest to retry may name work its reader lost. Then it is made again from the start.
+
+    Only a message that certainly did not arrive is retried, so new words are safe.
+    """
+    kind = delivery.notification.event.kind
+    if kind not in STAFF_DIGEST or not delivery.payload_digest:
+        return
+    grants = current_grants(delivery.notification.recipient_id)
+    if all(event.grant in grants for event in grouped_events(delivery)):
+        return
+    release_group(delivery)
+    delivery.payload_digest = ""
+    delivery.save(update_fields=["payload_digest"])
 
 
 def staff_mail_is_current(delivery):
@@ -62,11 +80,11 @@ def staff_mail_is_current(delivery):
         return not notice.event.grant or has_grant(notice.recipient, notice.event.grant)
     if stopped(notice.recipient_id, "staff_digest_email"):
         return False
+    grants = current_grants(notice.recipient_id)
     if not delivery.payload_digest:
-        return digest_item_waits(delivery)
+        return digest_item_waits(delivery, grants)
     # A retry repeats the first digest whole, so every grant in it must still hold.
-    grants = {event.grant for event in grouped_events(delivery)}
-    return all(has_grant(notice.recipient, grant) for grant in grants)
+    return all(event.grant in grants for event in grouped_events(delivery))
 
 
 def eligible(delivery, *, now=None):
