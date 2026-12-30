@@ -22,8 +22,9 @@ class CatalogSearchPagination(PageNumberPagination):
             "nullable": True,
             "enum": ["good", "weak", "none", None],
             "description": (
-                "good: the results match every word. weak: they match only part of the "
-                "search. none: there are no results. null: the request has no words. Offer "
+                "good: the results match every word. weak: they are a guess at a "
+                "misspelled word, or match only part of the search. none: there are no "
+                "results. null: the request has no words. Offer "
                 "the assistant clearly for weak and none."
             ),
         }

@@ -10,6 +10,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import StaffAccess, User
 from apps.accounts.operating import publish_operating_version
+from apps.rentals.availability import Availability
 from apps.rentals.management.commands.publish_demo_calendar import DEMO_CALENDAR, DEMO_CURRENCY
 from apps.rentals.models import Unit, UnitBlock
 
@@ -105,6 +106,20 @@ class DemoCatalogSearchTests(TestCase):
             with self.subTest(query=case["q"]):
                 self.assertIn(self.search(case["q"])[1], ("weak", "none"))
 
+    def test_a_distant_guess_is_never_a_good_match(self):
+        for query in ("fridge", "wedding", "oven", "microwave", "canoe", "fishing", "سيف"):
+            with self.subTest(query=query):
+                self.assertIn(self.search(query)[1], ("weak", "none"))
+
+    def test_partial_matches_do_not_join_results_that_match_every_word(self):
+        # Otherwise a filter that removes the full match would leave a good label on the rest.
+        full, partial = EquipmentModel.objects.order_by("pk")[:2]
+        scores = {full.pk: 0.9, partial.pk: 0.8}
+        with patch("apps.catalog.search.score_models", return_value=(scores, {full.pk})):
+            self.assertEqual(self.search("zzzz"), ([full.slug], "good"))
+        with patch("apps.catalog.search.score_models", return_value=(scores, set())):
+            self.assertEqual(self.search("zzzz"), ([full.slug, partial.slug], "weak"))
+
     def test_database_reads_arabic_letters(self):
         # A database created with the "C" locale would ignore every Arabic word.
         with connection.cursor() as cursor:
@@ -120,7 +135,7 @@ class DemoCatalogSearchTests(TestCase):
         with patch("apps.catalog.search.approximate_search", wraps=approximate_search) as approx:
             self.assertEqual(self.search("SM58"), (["shure-sm58"], "good"))
             approx.assert_not_called()
-            self.assertEqual(self.search("projecter"), (["epson-eb-u04"], "good"))
+            self.assertEqual(self.search("projecter"), (["epson-eb-u04"], "weak"))
             approx.assert_called_once()
 
     def test_the_article_and_preposition_do_not_hide_an_item(self):
@@ -240,6 +255,19 @@ class DiscoveryTests(TestCase):
             data = self.options(quantity=2).data
             check.assert_not_called()
         self.assertEqual((data["next_available"], data["searched_until"]), (None, None))
+
+    def test_a_day_that_could_not_be_verified_ends_the_search(self):
+        self.block(self.unit, NOW, datetime(2026, 11, 10, 18, tzinfo=UTC))
+        unknown = (1, None, {}, {self.item.pk: Availability("verification_unavailable")})
+        taken = (1, None, {}, {self.item.pk: Availability("unavailable")})
+        for answers, searched_until in (([unknown], None), ([taken, unknown], "2026-11-10")):
+            with (
+                self.subTest(answers=len(answers)),
+                patch("apps.catalog.discovery.date_availability", side_effect=answers),
+            ):
+                data = self.options().data
+                self.assertIsNone(data["next_available"])
+                self.assertEqual(data["searched_until"], searched_until)
 
     def test_alternatives_are_available_priced_and_closest_in_price(self):
         self.block(self.unit, NOW, datetime(2026, 11, 10, 6, tzinfo=UTC))

@@ -126,8 +126,8 @@ in Arabic letters. The page envelope adds a required `match_quality`:
 
 | Value | Meaning | What the page does |
 |---|---|---|
-| `good` | The results match every word | Show the results. The assistant stays a quiet option |
-| `weak` | The results match only part of the search, or are a distant guess | Show them as "closest results", and offer the assistant clearly |
+| `good` | The results contain every word, give or take a letter | Show the results. The assistant stays a quiet option |
+| `weak` | A guess at a misspelled word, or a match for only part of the search. Often right, never certain | Show the results as "closest results", and offer the assistant clearly |
 | `none` | Nothing to show, including after `available_only` or other filters | Offer the assistant clearly, with a way to clear the filters |
 | `null` | The request has no words | Nothing to say about quality |
 
@@ -143,9 +143,10 @@ dates (`quantity` defaults to 1) and returns `availability`, `verified_quantity`
 
 - `next_available`: the first later `{start_date, end_date}` of the same length with
   the whole quantity available, or `null`.
-- `searched_until`: the last pickup date that was checked. When `next_available` is
+- `searched_until`: the last pickup date that was verified. When `next_available` is
   `null` and this has a date, say "nothing free until that date". When both are `null`,
-  the shop owns fewer units than requested: suggest a smaller quantity.
+  promise nothing: too few units are in service for this quantity, or later dates could
+  not be verified. Suggest a smaller quantity if it was above one, or an alternative.
 - `alternatives`: up to four catalog cards of the same category, available for the same
   dates and quantity, closest daily price first.
 

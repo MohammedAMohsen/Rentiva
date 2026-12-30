@@ -27,9 +27,9 @@ from .queries import SAME_LETTERS, filter_models, fold, folded, order_models, se
 SIMILAR_LETTERS = (SAME_LETTERS[0] + "ظطغقصذث", SAME_LETTERS[1] + "ضتججسدت")
 # Below this a word shares too few letter groups to be the same word misspelled.
 WORD_SIMILARITY = 0.35
-# Closer guesses count as understood. The others are shown, but reported as weak: "ثلاجة"
-# (fridge) is as close to "طاقة" (power) as a real typing mistake is to its word.
-CLEAR_SIMILARITY = 0.4
+# Only a near-certain word counts as understood. Anything less is shown but reported as
+# weak: "fridge" is as close to "ridge" (a tent) as a real typing mistake is to its word.
+CLEAR_SIMILARITY = 0.7
 # The share of the query an item must cover to be shown, alone and next to the best item.
 MINIMUM_SCORE = 0.35
 SHARE_OF_BEST = 0.75
@@ -52,6 +52,9 @@ def approximate_search(queryset, filters):
     scores, complete = score_models(queryset, words) if words else ({}, set())
     if not scores:
         return queryset.none(), NONE
+    if complete:
+        # Partial matches would keep the good label if a later filter left only them.
+        scores = {pk: scores[pk] for pk in complete}
     best = max(scores.values())
     kept = [pk for pk, score in scores.items() if score >= best * SHARE_OF_BEST]
     found = queryset.filter(pk__in=kept)
@@ -62,7 +65,7 @@ def approximate_search(queryset, filters):
         )
     else:
         found = order_models(found, filters["ordering"])
-    return found, GOOD if complete.intersection(kept) else WEAK
+    return found, GOOD if complete else WEAK
 
 
 def query_words(text):

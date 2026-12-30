@@ -213,8 +213,9 @@ class AvailabilityOptionsSerializer(serializers.Serializer):
     searched_until = serializers.DateField(
         read_only=True, allow_null=True,
         help_text=(
-            "The last pickup date checked for next_available. Null when no later date was "
-            "checked: the item is available, or the shop owns fewer units than requested."
+            "The last pickup date verified for next_available. Null when no later date was "
+            "verified: the item is available, too few units are in service for the "
+            "quantity, or availability could not be verified."
         ),
     )
     alternatives = CatalogModelSerializer(

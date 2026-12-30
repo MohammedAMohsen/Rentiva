@@ -22,8 +22,8 @@ MAX_RENTED_WITH = 6
 def nearest_period(configuration, item, dates, now):
     """Find the first later period of the same length with the whole quantity available.
 
-    Return it with the last pickup date checked. Days that could not be verified are
-    skipped, never offered.
+    Return it with the last pickup date verified. The search ends at a day that could not
+    be verified, because a later period might then not be the first.
     """
     quantity = dates.get("quantity", 1)
     in_service = Unit.objects.filter(
@@ -32,7 +32,7 @@ def nearest_period(configuration, item, dates, now):
     if in_service.count() < quantity:
         return None, None
     start, end = dates["start_date"], dates["end_date"]
-    checked = start
+    checked = None
     deadline = monotonic() + SEARCH_SECONDS
     for days in range(1, configuration["calendar"]["horizon_days"] + 1):
         if monotonic() > deadline:
@@ -45,8 +45,11 @@ def nearest_period(configuration, item, dates, now):
         except ValidationError:
             # A closed day, an emergency closure, or past the booking horizon.
             continue
+        status = statuses[item.pk].status
+        if status == "verification_unavailable":
+            break
         checked = first
-        if statuses[item.pk].status == "available":
+        if status == "available":
             return {"start_date": first, "end_date": last}, checked
     return None, checked
 

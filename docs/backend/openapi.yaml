@@ -6823,9 +6823,9 @@ components:
           format: date
           readOnly: true
           nullable: true
-          description: 'The last pickup date checked for next_available. Null when
-            no later date was checked: the item is available, or the shop owns fewer
-            units than requested.'
+          description: 'The last pickup date verified for next_available. Null when
+            no later date was verified: the item is available, too few units are in
+            service for the quantity, or availability could not be verified.'
         alternatives:
           type: array
           items:
@@ -10039,9 +10039,10 @@ components:
             $ref: '#/components/schemas/CatalogModel'
         match_quality:
           nullable: true
-          description: 'good: the results match every word. weak: they match only
-            part of the search. none: there are no results. null: the request has
-            no words. Offer the assistant clearly for weak and none.'
+          description: 'good: the results match every word. weak: they are a guess
+            at a misspelled word, or match only part of the search. none: there are
+            no results. null: the request has no words. Offer the assistant clearly
+            for weak and none.'
           oneOf:
           - $ref: '#/components/schemas/MatchQualityEnum'
           - $ref: '#/components/schemas/NullEnum'
