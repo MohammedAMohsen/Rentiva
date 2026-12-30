@@ -30,7 +30,10 @@ class CatalogSchemaTests(SimpleTestCase):
         catalog = SchemaGenerator().get_schema(public=True)["paths"][CATALOG]["get"]
         params = {parameter["name"]: parameter for parameter in catalog["parameters"]}
         self.assertEqual(params["available_only"]["schema"], {"type": "boolean", "default": False})
-        self.assertIn("availability_search_too_broad", catalog["responses"]["400"]["description"])
+        page = SchemaGenerator().get_schema(public=True)["components"]["schemas"][
+            "PaginatedCatalogModelList"
+        ]
+        self.assertIn("match_quality", page["required"])
         result = catalog["responses"]["503"]["content"]["application/json"]["schema"]
         self.assertIn("availability_verification_unavailable", result["properties"]["code"]["enum"])
 
@@ -247,7 +250,8 @@ class CatalogTests(TestCase):
     def test_public_lists_filters_and_comparison_use_bounded_queries(self):
         self.create_model("first")
         self.create_model("second")
-        with self.assertNumQueries(2):
+        # One more than a list without words: whether anything matches as written.
+        with self.assertNumQueries(3):
             self.assertEqual(self.public.get(CATALOG, {"q": "canon"}).status_code, 200)
         with self.assertNumQueries(1):
             self.assertEqual(

@@ -1,3 +1,5 @@
+from itertools import batched
+
 from django.utils import timezone
 from drf_spectacular.utils import (
     OpenApiParameter,
@@ -14,10 +16,14 @@ from apps.accounts.operating import current_operating_version
 from apps.rentals.calendar import RentalSettingsUnavailable
 from apps.rentals.quotes import date_availability
 
+from .discovery import MAX_ALTERNATIVES, nearest_period, rented_with, similar_models
 from .images import open_model_image
 from .models import Brand, Category, EquipmentModel, Sector, SpecDefinition, Tag
-from .queries import model_cards, model_details, published_models, published_packages, search_models
+from .pagination import CatalogSearchPagination
+from .queries import model_cards, model_details, published_models, published_packages
+from .search import search_catalog
 from .serializers import (
+    AvailabilityOptionsSerializer,
     BrandSerializer,
     CatalogDatesSerializer,
     CatalogDetailSerializer,
@@ -27,19 +33,14 @@ from .serializers import (
     CategorySerializer,
     ComparisonSerializer,
     CurrentPolicySerializer,
+    RequiredDatesSerializer,
     SectorSerializer,
     SpecificationSerializer,
     TagSerializer,
 )
 
-# Verify at most five ordinary catalog pages with one call to the bounded solver.
-MAX_AVAILABILITY_SEARCH_MODELS = 50
-
-
-class AvailabilitySearchTooBroad(APIException):
-    status_code = 400
-    default_code = "availability_search_too_broad"
-    default_detail = "Narrow the catalog search before filtering by availability."
+# Each batch gets its own time and work limit, so a large catalog cannot exhaust one.
+AVAILABILITY_BATCH = 50
 
 
 class AvailabilityVerificationUnavailable(APIException):
@@ -67,11 +68,10 @@ def check_catalog_dates(items, dates):
 
 
 def available_models(queryset, dates):
-    candidates = list(queryset[: MAX_AVAILABILITY_SEARCH_MODELS + 1])
-    if len(candidates) > MAX_AVAILABILITY_SEARCH_MODELS:
-        raise AvailabilitySearchTooBroad()
+    candidates = list(queryset)
     try:
-        check_catalog_dates(candidates, dates)
+        for batch in batched(candidates, AVAILABILITY_BATCH, strict=False):
+            check_catalog_dates(batch, dates)
     except RentalSettingsUnavailable as error:
         raise AvailabilityVerificationUnavailable() from error
     if any(item.availability not in ("available", "unavailable") for item in candidates):
@@ -83,25 +83,23 @@ class CatalogListView(generics.ListAPIView):
     permission_classes = [AllowAny]
     throttle_scope = "search"
     serializer_class = CatalogModelSerializer
+    pagination_class = CatalogSearchPagination
 
     queryset = EquipmentModel.objects.none()
 
     @extend_schema(
         parameters=[CatalogQuerySerializer],
         description=(
-            "With available_only=true, verify up to "
-            f"{MAX_AVAILABILITY_SEARCH_MODELS} matching models, then paginate those "
+            "Words are matched as written. When nothing matches, the search tolerates "
+            "typing mistakes, and match_quality tells how well the results answer. "
+            "With available_only=true, verify every matching model, then paginate those "
             "verified available. Both dates are required. An incomplete verification "
             "does not return a count or partial results."
         ),
         responses={
             200: CatalogModelSerializer(many=True),
             400: OpenApiResponse(
-                response={"type": "object"},
-                description=(
-                    "Invalid query fields, or {detail, code} with "
-                    "code=availability_search_too_broad."
-                ),
+                response={"type": "object"}, description="Invalid query fields."
             ),
             503: OpenApiResponse(
                 response={
@@ -126,7 +124,7 @@ class CatalogListView(generics.ListAPIView):
         filters = CatalogQuerySerializer(data=request.query_params)
         filters.is_valid(raise_exception=True)
         values = filters.validated_data
-        queryset = search_models(model_cards(), values)
+        queryset, self.paginator.match_quality = search_catalog(model_cards(), values)
         if values["available_only"]:
             page = self.paginate_queryset(available_models(queryset, values))
         else:
@@ -150,6 +148,57 @@ class CatalogDetailView(generics.RetrieveAPIView):
         item = self.get_object()
         check_catalog_dates([item], dates.validated_data)
         return Response(self.get_serializer(item).data)
+
+
+class CatalogAvailabilityView(generics.GenericAPIView):
+    """Answer "is it available then?" and, when it is not, "what can I do instead?"."""
+
+    permission_classes = [AllowAny]
+    throttle_scope = "search"
+    serializer_class = AvailabilityOptionsSerializer
+    lookup_field = "slug"
+
+    def get_queryset(self):
+        return model_cards()
+
+    @extend_schema(parameters=[RequiredDatesSerializer])
+    def get(self, request, *args, **kwargs):
+        query = RequiredDatesSerializer(data=request.query_params)
+        query.is_valid(raise_exception=True)
+        dates = query.validated_data
+        item = self.get_object()
+        check_catalog_dates([item], dates)
+        item.next_available, item.searched_until, item.alternatives = None, None, []
+        if item.availability == "unavailable":
+            item.next_available, item.searched_until = nearest_period(
+                current_operating_version().configuration, item, dates, timezone.now()
+            )
+            similar = list(similar_models(item)[:AVAILABILITY_BATCH])
+            check_catalog_dates(similar, dates)
+            item.alternatives = [
+                model for model in similar if model.availability == "available"
+            ][:MAX_ALTERNATIVES]
+        return Response(self.get_serializer(item).data)
+
+
+class CatalogRentedWithView(generics.GenericAPIView):
+    permission_classes = [AllowAny]
+    pagination_class = None
+    serializer_class = CatalogModelSerializer
+    lookup_field = "slug"
+
+    def get_queryset(self):
+        return published_models()
+
+    @extend_schema(
+        parameters=[CatalogDatesSerializer], responses=CatalogModelSerializer(many=True)
+    )
+    def get(self, request, *args, **kwargs):
+        dates = CatalogDatesSerializer(data=request.query_params)
+        dates.is_valid(raise_exception=True)
+        items = list(rented_with(self.get_object()))
+        check_catalog_dates(items, dates.validated_data)
+        return Response(self.get_serializer(items, many=True).data)
 
 
 class ComparisonView(generics.GenericAPIView):

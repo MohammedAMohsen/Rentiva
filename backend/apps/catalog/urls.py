@@ -18,6 +18,7 @@ from .staff_views import (
     TagViewSet,
 )
 from .views import (
+    CatalogAvailabilityView,
     CatalogBrandView,
     CatalogCategoryView,
     CatalogDetailView,
@@ -25,6 +26,7 @@ from .views import (
     CatalogListView,
     CatalogPackageDetailView,
     CatalogPackageListView,
+    CatalogRentedWithView,
     CatalogSectorView,
     CatalogSpecificationView,
     CatalogTagView,
@@ -62,6 +64,16 @@ urlpatterns = [
     ),
     path("catalog/images/<uuid:file_id>/", CatalogImageView.as_view(), name="catalog-image"),
     path("catalog/<slug:slug>/", CatalogDetailView.as_view(), name="catalog-detail"),
+    path(
+        "catalog/<slug:slug>/availability/",
+        CatalogAvailabilityView.as_view(),
+        name="catalog-availability",
+    ),
+    path(
+        "catalog/<slug:slug>/rented-with/",
+        CatalogRentedWithView.as_view(),
+        name="catalog-rented-with",
+    ),
     path("policies/current/", CurrentPolicyView.as_view(), name="current-policy"),
     path("", include(staff.urls)),
 ]

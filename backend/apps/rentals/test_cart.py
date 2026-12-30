@@ -18,7 +18,7 @@ from apps.accounts.models import Profile, StaffAccess, User
 from apps.accounts.operating import publish_operating_version
 from apps.accounts.tokens import activation_token
 from apps.catalog.models import EquipmentModel, ModelImage, Package
-from apps.catalog.views import MAX_AVAILABILITY_SEARCH_MODELS
+from apps.catalog.views import AVAILABILITY_BATCH
 from apps.files.models import FileObject
 
 from .availability import Availability
@@ -595,24 +595,23 @@ class CartTests(TestCase):
                 self.assertIn("dates", response.data)
 
     @patch("apps.catalog.views.timezone.now", return_value=NOW)
-    def test_available_catalog_rejects_over_cap_before_solver(self, _):
-        EquipmentModel.objects.bulk_create(
+    def test_available_catalog_covers_every_model_beyond_one_batch(self, _):
+        models = EquipmentModel.objects.bulk_create(
             EquipmentModel(
                 category=self.item.category, brand=self.item.brand,
-                sku=f"CAP-{index}", sku_key=f"cap-{index}", slug=f"cap-{index}",
+                sku=f"BATCH-{index:03}", sku_key=f"batch-{index:03}", slug=f"batch-{index:03}",
                 names={"en": "Candidate", "ar": "معدّة"}, status="published",
             )
-            for index in range(MAX_AVAILABILITY_SEARCH_MODELS - 1)
+            for index in range(AVAILABILITY_BATCH + 5)
         )
+        Unit.objects.create(model=models[-1], asset_no="BATCH-LAST")
         query = {"available_only": "true", "start_date": MONDAY, "end_date": MONDAY}
-        with patch("apps.rentals.quotes.check_availability") as solver:
-            response = self.browser.get("/api/v1/catalog/", query)
-        self.assertEqual(response.status_code, 400, response.data)
-        self.assertEqual(response.data["code"], "availability_search_too_broad")
-        solver.assert_not_called()
-        narrowed = self.browser.get("/api/v1/catalog/", {**query, "q": "light"})
-        self.assertEqual(narrowed.status_code, 200, narrowed.data)
-        self.assertEqual([item["slug"] for item in narrowed.data["results"]], [self.light.slug])
+        response = self.browser.get("/api/v1/catalog/", query)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(
+            [item["slug"] for item in response.data["results"]],
+            [models[-1].slug, "camera", "light"],
+        )
 
     @patch("apps.catalog.views.timezone.now", return_value=NOW)
     def test_available_catalog_reports_unverified_instead_of_partial_results(self, _):

@@ -87,6 +87,11 @@ class CatalogDatesSerializer(serializers.Serializer):
         return values
 
 
+class RequiredDatesSerializer(CatalogDatesSerializer):
+    start_date = serializers.DateField()
+    end_date = serializers.DateField()
+
+
 class CatalogQuerySerializer(CatalogDatesSerializer):
     available_only = serializers.BooleanField(
         required=False,
@@ -189,6 +194,33 @@ class CatalogModelSerializer(serializers.ModelSerializer):
             "verified_quantity",
         )
         read_only_fields = fields
+
+
+class PeriodSerializer(serializers.Serializer):
+    start_date = serializers.DateField(read_only=True)
+    end_date = serializers.DateField(read_only=True)
+
+
+class AvailabilityOptionsSerializer(serializers.Serializer):
+    slug = serializers.SlugField(read_only=True)
+    availability = serializers.CharField(read_only=True)
+    availability_checked_at = serializers.DateTimeField(read_only=True)
+    verified_quantity = serializers.IntegerField(read_only=True, allow_null=True)
+    next_available = PeriodSerializer(
+        read_only=True, allow_null=True,
+        help_text="The first later period of the same length, when the item is unavailable.",
+    )
+    searched_until = serializers.DateField(
+        read_only=True, allow_null=True,
+        help_text=(
+            "The last pickup date checked for next_available. Null when no later date was "
+            "checked: the item is available, or the shop owns fewer units than requested."
+        ),
+    )
+    alternatives = CatalogModelSerializer(
+        read_only=True, many=True,
+        help_text="Available models of the same category for the same dates and quantity.",
+    )
 
 
 class PublicSpecificationSerializer(SpecificationSerializer):

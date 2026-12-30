@@ -118,6 +118,46 @@ It does not infer stock/price from an image or cached content. No dimensions,
 thumbnail variants, campaign ranking or new cover-management control is added;
 existing editor image order controls selection. Postman requests 30a, 30b and 33a show it.
 
+## Catalog search and match quality
+
+`GET /api/v1/catalog/?q=...` matches the words as written first. Only when nothing
+matches does it accept typing mistakes, Arabic spelling variants, and foreign names
+in Arabic letters. The page envelope adds a required `match_quality`:
+
+| Value | Meaning | What the page does |
+|---|---|---|
+| `good` | The results match every word | Show the results. The assistant stays a quiet option |
+| `weak` | The results match only part of the search, or are a distant guess | Show them as "closest results", and offer the assistant clearly |
+| `none` | Nothing to show, including after `available_only` or other filters | Offer the assistant clearly, with a way to clear the filters |
+| `null` | The request has no words | Nothing to say about quality |
+
+Every page of one search carries the same value. When opening the assistant, pass it
+the text the customer already typed. Numbers are never guessed: `te 71` does not turn
+into TE 70 silently, it returns `weak`.
+
+## Other options for an unavailable item
+
+`GET /api/v1/catalog/<slug>/availability/?start_date=&end_date=&quantity=` needs both
+dates (`quantity` defaults to 1) and returns `availability`, `verified_quantity`,
+`availability_checked_at`, and, only when the item is `unavailable`:
+
+- `next_available`: the first later `{start_date, end_date}` of the same length with
+  the whole quantity available, or `null`.
+- `searched_until`: the last pickup date that was checked. When `next_available` is
+  `null` and this has a date, say "nothing free until that date". When both are `null`,
+  the shop owns fewer units than requested: suggest a smaller quantity.
+- `alternatives`: up to four catalog cards of the same category, available for the same
+  dates and quantity, closest daily price first.
+
+Closed days and invalid periods return the same 400 fields as the catalog. This is
+information, not a reservation. It shares the `search` rate limit, so request it when
+the customer picks dates, not while typing.
+
+`GET /api/v1/catalog/<slug>/rented-with/` returns up to six catalog cards (a plain
+array): the accessories the shop chose for the item first, then its partners in
+published packages. Optional dates annotate each card with availability. An item with
+neither returns `[]`: hide the section.
+
 ## Catalog availability filter
 
 `GET /api/v1/catalog/?available_only=true&start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`
@@ -128,9 +168,8 @@ models. Its count and page links reflect the filtered set.
 
 - Both dates are required. The existing headquarters calendar rules and
   field-level validation errors apply.
-- At most 50 matching models can be checked together. A broader search returns
-  HTTP 400 with `code=availability_search_too_broad`. Narrow the search with
-  existing catalog filters before retrying.
+- Every matching model is checked, however large the catalog is. The former
+  `availability_search_too_broad` error no longer exists.
 - If the rental calendar is unavailable or any candidate cannot be verified,
   HTTP 503 returns `code=availability_verification_unavailable` without a count
   or partial results. Keep this state distinct from a successful empty list.

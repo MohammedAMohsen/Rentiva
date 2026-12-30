@@ -3,7 +3,7 @@ from operator import or_
 
 from django.conf import settings
 from django.contrib.postgres.expressions import ArraySubquery
-from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
+from django.db.models import Case, CharField, Exists, F, Func, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import JSONObject, Replace
 from django.urls import reverse
 
@@ -132,11 +132,26 @@ def model_details():
     )
 
 
-def identity_match(key, lookup):
-    fields = ("sku_key", "name_ar_key", "name_en_key", "slug")
-    aliases = ModelAlias.objects.filter(
-        model_id=OuterRef("pk"), **{f"normalized_value__{lookup}": key}
+# Arabic letters written interchangeably at the end of a word. Folded on both sides at
+# query time, because stored keys also serve uniqueness rules and exact comparisons.
+SAME_LETTERS = ("ةى", "هي")
+
+
+def folded(expression, letters=SAME_LETTERS):
+    return Func(
+        expression, *map(Value, letters), function="TRANSLATE", output_field=CharField()
     )
+
+
+def fold(text, letters=SAME_LETTERS):
+    return search_key(text).translate(str.maketrans(*letters))
+
+
+def identity_match(key, lookup):
+    fields = ("sku_key", "folded_ar", "name_en_key", "slug")
+    aliases = ModelAlias.objects.filter(model_id=OuterRef("pk")).alias(
+        folded_alias=folded("normalized_value")
+    ).filter(**{f"folded_alias__{lookup}": key})
     matches = [Q(**{f"{field}__{lookup}": key}) for field in fields]
     return reduce(or_, matches, Q(Exists(aliases)))
 
@@ -146,8 +161,9 @@ def compact_identity_match(key):
     if not compact:
         return Q(pk__in=[])
     aliases = ModelAlias.objects.filter(model_id=OuterRef("pk")).annotate(
-        compact_identity=Replace(Replace("normalized_value", Value(" "), Value("")),
-                                 Value("-"), Value(""))
+        compact_identity=Replace(
+            Replace(folded("normalized_value"), Value(" "), Value("")), Value("-"), Value("")
+        )
     ).filter(compact_identity__contains=compact)
     return (
         Q(compact_sku__contains=compact) | Q(compact_ar__contains=compact)
@@ -159,20 +175,19 @@ def name_or_taxonomy_match(token):
     return (
         identity_match(token, "contains")
         | Q(category__slug__contains=token)
-        | Q(category__label_key__contains=token)
+        | Q(folded_category__contains=token)
         | Q(brand__slug__contains=token)
-        | Q(brand__label_key__contains=token)
+        | Q(folded_brand__contains=token)
     )
 
 
 def tag_or_specification_match(token):
-    tags = Tag.objects.filter(equipment=OuterRef("pk")).filter(
-        Q(slug__contains=token) | Q(label_key__contains=token),
-    )
-    specs = SpecValue.objects.filter(
-        model_id=OuterRef("pk"),
-        normalized_value__contains=token,
-    )
+    tags = Tag.objects.filter(equipment=OuterRef("pk")).alias(
+        folded_label=folded("label_key")
+    ).filter(Q(slug__contains=token) | Q(folded_label__contains=token))
+    specs = SpecValue.objects.filter(model_id=OuterRef("pk")).alias(
+        folded_value=folded("normalized_value")
+    ).filter(folded_value__contains=token)
     return Q(Exists(tags)) | Q(Exists(specs))
 
 
@@ -200,7 +215,7 @@ def specification_match(key, value):
     )
 
 
-def search_models(queryset, filters):
+def filter_models(queryset, filters):
     for parameter, field in (
         ("sector", "category__sector__slug"),
         ("category", "category__slug"),
@@ -218,9 +233,20 @@ def search_models(queryset, filters):
         queryset = queryset.filter(
             Exists(specification_match(filters["spec_key"], filters["spec_value"]))
         )
+    return queryset
+
+
+def search_models(queryset, filters):
+    """Match every word as it is written. `search.search_catalog` adds tolerance for typos."""
+    queryset = filter_models(queryset, filters)
     ordering = filters.get("ordering", "relevance")
-    key = search_key(filters.get("q", ""))
+    key = fold(filters.get("q", ""))
     if key:
+        queryset = queryset.alias(
+            folded_ar=folded("name_ar_key"),
+            folded_category=folded("category__label_key"),
+            folded_brand=folded("brand__label_key"),
+        )
         name_or_taxonomy = Q()
         matching = Q()
         for token in dict.fromkeys(key.split()):
@@ -231,7 +257,7 @@ def search_models(queryset, filters):
         queryset = queryset.alias(
             compact_sku=Replace(Replace("sku_key", Value(" "), Value("")), Value("-"), Value("")),
             compact_ar=Replace(
-                Replace("name_ar_key", Value(" "), Value("")), Value("-"), Value("")
+                Replace("folded_ar", Value(" "), Value("")), Value("-"), Value("")
             ),
             compact_en=Replace(
                 Replace("name_en_key", Value(" "), Value("")), Value("-"), Value("")
@@ -249,6 +275,10 @@ def search_models(queryset, filters):
                 "slug",
                 "pk",
             )
+    return order_models(queryset, ordering)
+
+
+def order_models(queryset, ordering):
     if ordering in ("price", "-price"):
         price_order = F("daily_minor")
         price_order = (

@@ -1449,9 +1449,11 @@ paths:
   /api/v1/catalog/:
     get:
       operationId: catalog_list
-      description: With available_only=true, verify up to 50 matching models, then
-        paginate those verified available. Both dates are required. An incomplete
-        verification does not return a count or partial results.
+      description: Words are matched as written. When nothing matches, the search
+        tolerates typing mistakes, and match_quality tells how well the results answer.
+        With available_only=true, verify every matching model, then paginate those
+        verified available. Both dates are required. An incomplete verification does
+        not return a count or partial results.
       parameters:
       - in: query
         name: available_only
@@ -1573,7 +1575,7 @@ paths:
             application/json:
               schema:
                 type: object
-          description: Invalid query fields, or {detail, code} with code=availability_search_too_broad.
+          description: Invalid query fields.
         '503':
           content:
             application/json:
@@ -1628,6 +1630,88 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CatalogDetail'
+          description: ''
+  /api/v1/catalog/{slug}/availability/:
+    get:
+      operationId: catalog_availability_retrieve
+      description: Answer "is it available then?" and, when it is not, "what can I
+        do instead?".
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: quantity
+        schema:
+          type: integer
+          maximum: 10000
+          minimum: 1
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
+        required: true
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailabilityOptions'
+          description: ''
+  /api/v1/catalog/{slug}/rented-with/:
+    get:
+      operationId: catalog_rented_with_list
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: quantity
+        schema:
+          type: integer
+          maximum: 10000
+          minimum: 1
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CatalogModel'
           description: ''
   /api/v1/catalog/brands/:
     get:
@@ -6709,6 +6793,54 @@ components:
         * `available` - available
         * `unavailable` - unavailable
         * `verification_unavailable` - verification_unavailable
+    AvailabilityOptions:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        availability:
+          type: string
+          readOnly: true
+        availability_checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+        verified_quantity:
+          type: integer
+          readOnly: true
+          nullable: true
+        next_available:
+          allOf:
+          - $ref: '#/components/schemas/Period'
+          readOnly: true
+          nullable: true
+          description: The first later period of the same length, when the item is
+            unavailable.
+        searched_until:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+          description: 'The last pickup date checked for next_available. Null when
+            no later date was checked: the item is available, or the shop owns fewer
+            units than requested.'
+        alternatives:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogModel'
+          readOnly: true
+          description: Available models of the same category for the same dates and
+            quantity.
+      required:
+      - alternatives
+      - availability
+      - availability_checked_at
+      - next_available
+      - searched_until
+      - slug
+      - verified_quantity
     Avatar:
       type: object
       properties:
@@ -9301,6 +9433,12 @@ components:
         * `accepted` - accepted
         * `temporary` - temporary
         * `permanent` - permanent
+    MatchQualityEnum:
+      type: string
+      enum:
+      - good
+      - weak
+      - none
     MatchRequest:
       type: object
       properties:
@@ -9880,6 +10018,7 @@ components:
       required:
       - count
       - results
+      - match_quality
       properties:
         count:
           type: integer
@@ -9898,6 +10037,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CatalogModel'
+        match_quality:
+          nullable: true
+          description: 'good: the results match every word. weak: they match only
+            part of the search. none: there are no results. null: the request has
+            no words. Offer the assistant clearly for weak and none.'
+          oneOf:
+          - $ref: '#/components/schemas/MatchQualityEnum'
+          - $ref: '#/components/schemas/NullEnum'
     PaginatedCatalogPackageList:
       type: object
       required:
@@ -10772,6 +10919,20 @@ components:
       required:
       - expires_at
       - quote_id
+    Period:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date
+          readOnly: true
+        end_date:
+          type: string
+          format: date
+          readOnly: true
+      required:
+      - end_date
+      - start_date
     PeriodEnum:
       enum:
       - account
