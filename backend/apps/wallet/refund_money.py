@@ -2,8 +2,9 @@ import uuid
 
 from django.db import transaction
 
-from .ledger import LedgerBalanceError, _write_entry
-from .models import FundAllocation, Hold, LedgerEntry
+from .balance_check import refund_differences, wallet_differences
+from .ledger import LedgerBalanceError, _write_entry, raise_differences
+from .models import FundAllocation, Hold, LedgerEntry, Wallet
 
 
 def reserve_part(wallet, owner, refund, source, destination, consent, amount):
@@ -69,22 +70,5 @@ def finish_part(wallet, actor, part, source, *, sent):
 
 @transaction.atomic
 def reconcile_refunds(wallet_id):
-    from .ledger import reconcile_wallet
-    from .models import RefundPart
-
-    reconcile_wallet(wallet_id)
-    for part in RefundPart.objects.filter(refund__wallet_id=wallet_id).select_related(
-        "hold", "destination__payee", "attempt__match"
-    ):
-        expected = 0 if part.state in ("complete", "rejected") else part.amount_minor
-        if (
-            part.hold.remaining_minor != expected
-            or part.destination.payee.source_id != part.source_id
-        ):
-            raise LedgerBalanceError("Refund parts and their held source amounts disagree.")
-        if part.state == "complete" and (
-            not hasattr(part, "attempt")
-            or not hasattr(part.attempt, "match")
-            or part.attempt.match.outcome != "complete"
-        ):
-            raise LedgerBalanceError("A completed refund lacks a matched channel outcome.")
+    wallet = Wallet.objects.select_for_update().get(pk=wallet_id)
+    raise_differences(wallet_differences(wallet) + refund_differences(wallet))

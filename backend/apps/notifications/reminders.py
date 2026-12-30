@@ -1,3 +1,4 @@
+import logging
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
@@ -9,6 +10,8 @@ from apps.rentals.models import Allocation, Booking
 from apps.wallet.models import Dispute, SettlementCase, SettlementDecision
 
 from .models import Delivery, Event, Notification, Reminder
+
+logger = logging.getLogger(__name__)
 
 
 def sync_booking_reminders(booking_id):
@@ -169,8 +172,8 @@ def emit_reminder(identifier):
     reminder.save(update_fields=["event"])
 
 
-def emit_due_reminders():
-    identifiers = list(
+def due_reminders():
+    return list(
         Reminder.objects.filter(
             due_at__lte=timezone.now(),
             cancelled_at__isnull=True,
@@ -179,6 +182,12 @@ def emit_due_reminders():
         .order_by("due_at", "pk")
         .values_list("pk", flat=True)[:100]
     )
-    for identifier in identifiers:
-        emit_reminder(identifier)
-    return len(identifiers)
+
+
+def emit_due_reminders():
+    for identifier in due_reminders():
+        try:
+            emit_reminder(identifier)
+        except Exception:
+            # The scanner also carries account and booking mail, which must not wait.
+            logger.exception("Reminder %s was not issued.", identifier)

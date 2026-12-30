@@ -1,13 +1,23 @@
+import logging
+from datetime import timedelta
+
 from celery import shared_task
 from django.db import transaction
 from django.utils import timezone
 
-from .models import SettlementCase, SettlementDecision, SettlementRevision
+from .balance_check import check_wallets
+from .models import RefundAttempt, SettlementCase, SettlementDecision, SettlementRevision
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task
-def scan_settlement_deadlines():
-    due = (
+def check_wallet_balances():
+    return check_wallets()
+
+
+def due_settlements():
+    return (
         SettlementCase.objects.filter(
             current_revision__deadline_exclusive_at__lte=timezone.now(),
             current_revision__review_due=False,
@@ -16,8 +26,16 @@ def scan_settlement_deadlines():
         .order_by("current_revision__deadline_exclusive_at", "pk")
         .values_list("pk", flat=True)[:100]
     )
-    for case_id in due:
-        flag_settlement_review(str(case_id))
+
+
+@shared_task
+def scan_settlement_deadlines():
+    for case_id in due_settlements():
+        try:
+            flag_settlement_review(str(case_id))
+        except Exception:
+            # The next scan retries it. The cases behind it must not wait.
+            logger.exception("Settlement case %s was not flagged for review.", case_id)
 
 
 @shared_task
@@ -39,9 +57,6 @@ def flag_settlement_review(case_id):
 
 @shared_task
 def scan_refund_attempts():
-    from datetime import timedelta
-
-    from .models import RefundAttempt
     from .refund_processing import recover_refund_attempt
 
     count = 0
@@ -52,5 +67,8 @@ def scan_refund_attempts():
         .order_by("started_at", "pk")
         .values_list("pk", flat=True)[:100]
     ):
-        count += recover_refund_attempt(identifier)
+        try:
+            count += recover_refund_attempt(identifier)
+        except Exception:
+            logger.exception("Refund attempt %s was not moved to matching.", identifier)
     return count

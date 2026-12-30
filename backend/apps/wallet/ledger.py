@@ -1,9 +1,10 @@
 from django.db import transaction
-from django.db.models import Q, Sum
+from django.db.models import Sum
 from rest_framework.exceptions import APIException, NotFound, ValidationError
 
 from apps.accounts.access import lock_access
 
+from .balance_check import wallet_differences
 from .models import FundAllocation, FundingSource, Hold, LedgerEntry, Wallet
 
 MAX_MINOR = 2**63 - 1
@@ -334,47 +335,9 @@ def release_hold(wallet_id, actor, hold_id, operation_ref, amount):
 @transaction.atomic
 def reconcile_wallet(wallet_id):
     wallet = Wallet.objects.select_for_update().get(pk=wallet_id)
-    entries = wallet.entries.aggregate(
-        available=Sum("delta_available", default=0),
-        held=Sum("delta_held", default=0),
-    )
-    if entries != {"available": wallet.available_minor, "held": wallet.held_minor}:
-        raise LedgerBalanceError("Ledger and wallet disagree.")
-    allocations = FundAllocation.objects.filter(entry__wallet=wallet)
-    source_effects = {
-        source_id: (available, held)
-        for source_id, available, held in allocations.values("source_id")
-        .annotate(
-            available=_allocation_effect("delta_available"), held=_allocation_effect("delta_held")
-        )
-        .values_list("source_id", "available", "held")
-    }
-    sources = {
-        source_id: (available, held)
-        for source_id, available, held in wallet.sources.values_list(
-            "id", "available_minor", "held_minor"
-        )
-    }
-    if source_effects != sources:
-        raise LedgerBalanceError("Funding sources and ledger allocations disagree.")
-    if sum(amount[0] for amount in sources.values()) != wallet.available_minor:
-        raise LedgerBalanceError("The wallet available total does not match funding sources.")
-    if sum(amount[1] for amount in sources.values()) != wallet.held_minor:
-        raise LedgerBalanceError("The wallet held total does not match funding sources.")
-    hold_effects = dict(
-        allocations.filter(hold__isnull=False)
-        .values("hold_id")
-        .annotate(held=_allocation_effect("delta_held"))
-        .values_list("hold_id", "held")
-    )
-    holds = dict(wallet.holds.values_list("id", "remaining_minor"))
-    if hold_effects != holds or sum(holds.values()) != wallet.held_minor:
-        raise LedgerBalanceError("The wallet held total does not match open holds.")
+    raise_differences(wallet_differences(wallet))
 
 
-def _allocation_effect(delta):
-    return Sum("amount_minor", filter=Q(**{f"entry__{delta}__gt": 0}), default=0) - Sum(
-        "amount_minor",
-        filter=Q(**{f"entry__{delta}__lt": 0}),
-        default=0,
-    )
+def raise_differences(differences):
+    if differences:
+        raise LedgerBalanceError("; ".join(map(str, differences)))

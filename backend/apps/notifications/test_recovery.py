@@ -55,6 +55,16 @@ class RecoveryTests(TestCase):
         self.delivery.refresh_from_db()
         self.assertEqual((self.delivery.state, self.delivery.attempts), ("accepted", 1))
 
+    def test_broken_reminder_does_not_stop_the_mail_behind_it(self):
+        with (
+            override_settings(DEMO_MODE=True),
+            patch("apps.notifications.reminders.due_reminders", return_value=[uuid4()]),
+            patch("apps.notifications.dispatch.publish_delivery") as publish,
+            self.assertLogs("apps.notifications", "ERROR"),
+        ):
+            scan_deliveries()
+        publish.assert_called_once()
+
     def test_started_lease_expiry_is_unknown_and_not_permission_to_send_again(self):
         work = begin_send(self.delivery.pk)
         self.assertIsNotNone(work)

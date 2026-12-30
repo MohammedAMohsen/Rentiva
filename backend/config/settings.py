@@ -716,6 +716,11 @@ CELERY_BEAT_SCHEDULE["scan-refund-attempts"] = {
     "task": "apps.wallet.tasks.scan_refund_attempts", "schedule": crontab(minute="*/5"),
 }
 
+# Reports a wallet that disagrees with its movements. It never changes a balance.
+CELERY_BEAT_SCHEDULE["check-wallet-balances"] = {
+    "task": "apps.wallet.tasks.check_wallet_balances", "schedule": crontab(hour=5, minute=0),
+}
+
 CELERY_BEAT_SCHEDULE["purge-local-assistant-data"] = {
     "task": "apps.assistant.tasks.purge_assistant_data",
     "schedule": 600.0,
