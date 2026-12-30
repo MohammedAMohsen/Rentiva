@@ -1,15 +1,29 @@
 """Compare stored balances with the movements behind them. Differences are reported, not fixed."""
 
+import hashlib
+import json
 import logging
 from dataclasses import dataclass
+from uuid import uuid4
 
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.db.models import F, Q, Sum
 from django.db.models.functions import Abs, Greatest
+from django.utils import timezone
 
-from .models import FundAllocation, LedgerEntry, RefundPart, VerifiedTransfer, Wallet
+from .models import (
+    FundAllocation,
+    LedgerEntry,
+    RefundPart,
+    VerifiedTransfer,
+    Wallet,
+    WalletAlert,
+)
 
 logger = logging.getLogger(__name__)
+UNCHECKED = "unchecked"
+ALERT_ROWS = 10
+ALERT_WALLETS = 20
 
 
 @dataclass(frozen=True)
@@ -169,6 +183,90 @@ def check_wallet(wallet_id):
     ]
 
 
+def _gap(recorded, expected):
+    """How far apart two values are. Later movements change both sides and keep the gap."""
+    if isinstance(recorded, tuple) and isinstance(expected, tuple):
+        return [_gap(*pair) for pair in zip(recorded, expected, strict=True)]
+    if type(recorded) is int and type(expected) is int:
+        return recorded - expected
+    return [str(recorded), str(expected)]
+
+
+def _signature(differences):
+    gaps = [[row.subject, _gap(row.recorded, row.expected)] for row in differences]
+    return hashlib.sha256(json.dumps(gaps).encode()).hexdigest()
+
+
+def _is_money(row):
+    # A refund part also compares its state and its source number.
+    return not row.subject.startswith("refund part") or row.subject.endswith("hold")
+
+
+def _alert_rows(differences):
+    return [
+        {
+            "subject": row.subject,
+            "recorded": row.recorded,
+            "expected": row.expected,
+            "money": _is_money(row),
+        }
+        for row in differences[:ALERT_ROWS]
+    ]
+
+
+def track_alert(wallet_id, signature, rows):
+    """Open an alert for a new difference, keep a known one, and close a solved one."""
+    with transaction.atomic():
+        Wallet.objects.select_for_update().get(pk=wallet_id)
+        current = WalletAlert.objects.filter(wallet=wallet_id, closed_at__isnull=True).first()
+        if current and current.signature == signature:
+            return
+        now = timezone.now()
+        if current:
+            current.closed_at = now
+            current.save(update_fields=["closed_at"])
+        if signature:
+            WalletAlert.objects.create(
+                wallet_id=wallet_id, signature=signature, rows=rows, opened_at=now
+            )
+
+
+@transaction.atomic
+def notify_finance():
+    """One message for every new alert. A run that stopped early is reported by the next."""
+    from apps.notifications.staff import notify_staff
+
+    alerts = list(
+        WalletAlert.objects.select_for_update(of=("self",))
+        .select_related("wallet")
+        .filter(closed_at__isnull=True, notified_at__isnull=True)
+    )
+    if not alerts:
+        return
+    created = notify_staff(
+        "staff.wallet_difference",
+        uuid4(),
+        "finance",
+        facts={
+            "count": len(alerts),
+            "wallets": [
+                {
+                    "wallet": alert.wallet_id,
+                    "currency": alert.wallet.currency,
+                    "exponent": alert.wallet.exponent,
+                    "unchecked": alert.signature == UNCHECKED,
+                    "rows": alert.rows,
+                }
+                for alert in alerts[:ALERT_WALLETS]
+            ],
+        },
+    )
+    if created:
+        WalletAlert.objects.filter(pk__in=[alert.pk for alert in alerts]).update(
+            notified_at=timezone.now()
+        )
+
+
 def check_wallets():
     """Check every wallet in its own short transaction. Log wallet numbers, never identities."""
     checked = different = failed = 0
@@ -179,9 +277,21 @@ def check_wallets():
             # A database error can quote row values, so log its type only.
             failed += 1
             logger.error("Wallet %s was not checked: %s.", wallet_id, type(error).__name__)
+            save_alert(wallet_id, UNCHECKED, [])
             continue
         checked += 1
         different += bool(differences)
         for difference in differences:
             logger.error("Wallet %s: %s", wallet_id, difference)
+        signature = _signature(differences) if differences else ""
+        save_alert(wallet_id, signature, _alert_rows(differences))
+    notify_finance()
     return {"checked": checked, "different": different, "failed": failed}
+
+
+def save_alert(wallet_id, signature, rows):
+    try:
+        track_alert(wallet_id, signature, rows)
+    except DatabaseError as error:
+        # The log already has the difference. The next run tries the alert again.
+        logger.error("Wallet %s alert was not saved: %s.", wallet_id, type(error).__name__)

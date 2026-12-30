@@ -247,9 +247,17 @@ def update_unit_issue(allocation_id, kind):
         closed_at=None,
         defaults={"booking": booking, "opened_at": now},
     )
+    from apps.notifications.facts import late_facts
+    from apps.notifications.staff import notify_inspection_overdue, notify_late
+
     if created and kind == OperationalIssue.Kind.LATE:
         from uuid import NAMESPACE_URL, uuid5
+
         record_result(
             "booking.late", booking.pk, booking.customer_id,
             occurrence_ref=uuid5(NAMESPACE_URL, f"rentiva:operational-issue:{issue.pk}"),
+            facts=late_facts(allocation),
         )
+        notify_late(allocation)
+    elif created:
+        notify_inspection_overdue(allocation, allocation.return_record.inspect_by)

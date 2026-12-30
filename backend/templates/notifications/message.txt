@@ -1,8 +1,19 @@
-{{ site_name }}
-
-{{ body }}
-{% if schedule %}
-{{ schedule }}
-{% endif %}
-{{ notice }}
+{% load i18n %}{% autoescape off %}{{ title }}
+{{ document.summary }}
+{% if receipt_number %}
+{% translate "Receipt number" %} · {{ receipt_number }}
+{% endif %}{% if document.rows %}
+{% for label, value in document.rows %}{{ label }} · {{ value }}
+{% endfor %}{% endif %}{% if document.reason %}
+{{ document.reason_label }}: {{ document.reason }}
+{% endif %}{% if items %}
+{% for item in items %}• {{ item.title }}
+{% for line in item.lines %}  {{ line }}
+{% endfor %}{% if item.link %}  {{ item.link }}
+{% endif %}{% endfor %}{% endif %}{% for note in document.notes %}
+{{ note }}
+{% endfor %}
+{{ button }}
 {{ link }}
+{{ notice }}
+{% endautoescape %}

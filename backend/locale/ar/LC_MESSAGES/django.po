@@ -1301,3 +1301,566 @@ msgstr "قُبلت هذه الدعوة من قبل. غيّر صلاحيات ال
 
 msgid "You have too many uploaded files that are not used yet. Try again later."
 msgstr "لديك ملفات مرفوعة كثيرة لم تُستعمل بعد. حاول لاحقًا."
+
+msgid "We received your top-up request"
+msgstr "استلمنا طلب التعبئة"
+
+msgid "Your top-up was approved"
+msgstr "اعتُمدت تعبئتك"
+
+msgid "Your top-up was not approved"
+msgstr "لم تُعتمد تعبئتك"
+
+msgid "Your top-up was corrected"
+msgstr "صُحّحت تعبئتك"
+
+msgid "We received your refund request"
+msgstr "استلمنا طلب الاسترداد"
+
+msgid "Your refund needs your approval"
+msgstr "استردادك يحتاج موافقتك"
+
+msgid "Your refund was sent"
+msgstr "أُرسل استردادك"
+
+msgid "Your refund is being checked"
+msgstr "استردادك قيد التحقق"
+
+msgid "Your refund is complete"
+msgstr "اكتمل استردادك"
+
+msgid "Your refund was returned to your wallet"
+msgstr "عاد مبلغ الاسترداد إلى محفظتك"
+
+msgid "Some of your equipment is unavailable"
+msgstr "بعض معداتك غير متاحة"
+
+msgid "Your booking was closed because it was not picked up"
+msgstr "أُغلق حجزك لعدم الاستلام"
+
+msgid "You received your equipment"
+msgstr "استلمت معداتك"
+
+msgid "We received returned equipment"
+msgstr "استلمنا معدات مُرجعة"
+
+msgid "Your returned equipment was inspected"
+msgstr "فُحصت المعدات التي أرجعتها"
+
+msgid "Your equipment is late"
+msgstr "معداتك متأخرة"
+
+msgid "A claim was opened on your booking"
+msgstr "فُتحت مطالبة على حجزك"
+
+msgid "We received your objection"
+msgstr "استلمنا اعتراضك"
+
+msgid "Your claim was decided"
+msgstr "صدر القرار في المطالبة"
+
+msgid "Your equipment pickup is near"
+msgstr "اقترب موعد استلام معداتك"
+
+msgid "Your equipment is due back within a day"
+msgstr "موعد إرجاع معداتك خلال يوم"
+
+msgid "Your equipment is due back within two hours"
+msgstr "موعد إرجاع معداتك خلال ساعتين"
+
+msgid "Today is the last day to object"
+msgstr "اليوم آخر موعد للاعتراض"
+
+msgid "The support team replied to you"
+msgstr "رد عليك فريق الدعم"
+
+msgid "Late return"
+msgstr "تأخر في الإرجاع"
+
+msgid "Damage"
+msgstr "تلف"
+
+msgid "Missing items"
+msgstr "نقص"
+
+msgid "Returned in good condition"
+msgstr "أُرجعت بحالة جيدة"
+
+msgid "Damage recorded"
+msgstr "سُجّل تلف"
+
+msgid "Missing items recorded"
+msgstr "سُجّل نقص"
+
+#, python-format
+msgid "%(amount)s is reserved until it is sent to you."
+msgstr "حُجز مبلغ %(amount)s حتى يُرسل إليك."
+
+#, python-format
+msgid "The account for %(amount)s changed, so nothing is sent until you approve it."
+msgstr "تغيّر الحساب الذي سيُرسل إليه %(amount)s، فلن يُرسل شيء حتى توافق."
+
+#, python-format
+msgid "%(amount)s was sent. We will confirm when it arrives."
+msgstr "أُرسل مبلغ %(amount)s. سنؤكد لك عند وصوله."
+
+#, python-format
+msgid "We are checking whether %(amount)s was sent. Your money stays reserved until then."
+msgstr "نتحقق هل أُرسل مبلغ %(amount)s. يبقى مالك محجوزًا حتى ذلك الحين."
+
+#, python-format
+msgid "%(amount)s was sent to your account."
+msgstr "أُرسل مبلغ %(amount)s إلى حسابك."
+
+#, python-format
+msgid "%(amount)s is available in your wallet again."
+msgstr "أصبح مبلغ %(amount)s متاحًا في محفظتك من جديد."
+
+msgid "Your equipment is reserved. The receipt has the details."
+msgstr "معداتك محجوزة. التفاصيل في الإيصال."
+
+msgid "The new details and their effect on your wallet are ready."
+msgstr "التفاصيل الجديدة وأثرها على محفظتك جاهزة."
+
+msgid "The new return deadline is saved in your booking."
+msgstr "حُفظ موعد الإرجاع الجديد في حجزك."
+
+msgid "You no longer need to pick up the equipment."
+msgstr "لم تعد بحاجة إلى استلام المعدات."
+
+msgid "We could not provide part of your booking. See what changed and what was returned to you."
+msgstr "تعذّر علينا توفير جزء من حجزك. راجع ما تغيّر وما أُعيد إليك."
+
+msgid "The pickup window passed. See what was charged and what was returned to you."
+msgstr "انتهت فترة الاستلام. راجع ما احتُسب وما أُعيد إليك."
+
+#, python-format
+msgid "%(name)s is back with us. We will inspect it and tell you the result."
+msgstr "وصلت %(name)s إلينا. سنفحصها ونخبرك بالنتيجة."
+
+msgid "Open your account to read the reply."
+msgstr "افتح حسابك لقراءة الرد."
+
+msgid "If that was not you, reset it now and contact support."
+msgstr "إن لم تكن أنت، فأعد تعيينها الآن وتواصل مع الدعم."
+
+msgid "If that was not you, change your password now and contact support."
+msgstr "إن لم تكن أنت، فغيّر كلمة المرور الآن وتواصل مع الدعم."
+
+msgid "Transfer reference"
+msgstr "مرجع التحويل"
+
+msgid "Review and approve"
+msgstr "راجع ووافق"
+
+msgid "The destination account changed after you approved it."
+msgstr "تغيّر حساب الاستلام بعد موافقتك."
+
+msgid "The balance you approved it from changed."
+msgstr "تغيّر الرصيد الذي وافقت على السحب منه."
+
+msgid "News about the equipment in your booking"
+msgstr "مستجدات معدات حجزك"
+
+msgid "The details of each item are below."
+msgstr "تفاصيل كل قطعة أدناه."
+
+msgid "Open your account for the details."
+msgstr "افتح حسابك للاطلاع على التفاصيل."
+
+msgid "Available balance after this"
+msgstr "الرصيد المتاح بعد العملية"
+
+msgid "Top-up amount"
+msgstr "مبلغ التعبئة"
+
+#, python-format
+msgid "We are checking your transfer of %(amount)s."
+msgstr "نراجع تحويلك بمبلغ %(amount)s."
+
+#, python-format
+msgid "%(amount)s was added to your balance."
+msgstr "أُضيف %(amount)s إلى رصيدك."
+
+#, python-format
+msgid "%(amount)s was not added to your balance."
+msgstr "لم يُضف %(amount)s إلى رصيدك."
+
+#, python-format
+msgid "%(amount)s was taken back from your balance."
+msgstr "سُحب %(amount)s من رصيدك."
+
+msgid "Reason for the correction"
+msgstr "سبب التصحيح"
+
+msgid "The part not taken back was already used. The shop may contact you about it."
+msgstr "الجزء الذي لم يُسحب استُعمل من قبل. قد يتواصل معك المحل بشأنه."
+
+msgid "Reason"
+msgstr "السبب"
+
+#, python-format
+msgid "Your refund of %(amount)s stopped. Review it and approve it again."
+msgstr "توقف استردادك بمبلغ %(amount)s. راجعه ووافق عليه من جديد."
+
+#, python-format
+msgid "Return it by %(time)s."
+msgstr "أرجعها قبل %(time)s."
+
+msgid "This replaces an earlier inspection result."
+msgstr "هذه النتيجة تحل محل نتيجة فحص سابقة."
+
+#, python-format
+msgid "%(name)s: %(result)s."
+msgstr "%(name)s: %(result)s."
+
+#, python-format
+msgid "Was due: %(time)s"
+msgstr "كان الموعد: %(time)s"
+
+#, python-format
+msgid "%(name)s was due back on %(time)s. Return it or extend the rental."
+msgstr "كان موعد إرجاع %(name)s في %(time)s. أرجعها أو مدّد التأجير."
+
+msgid "The claim on your booking was updated"
+msgstr "حُدّثت المطالبة على حجزك"
+
+#, python-format
+msgid "The claim for %(name)s is %(amount)s. You can object before %(time)s."
+msgstr "قيمة المطالبة عن %(name)s هي %(amount)s. يمكنك الاعتراض قبل %(time)s."
+
+msgid "Review the claim"
+msgstr "راجع المطالبة"
+
+#, python-format
+msgid "Your objection to %(amount)s is recorded. A person will review it."
+msgstr "سُجّل اعتراضك على %(amount)s. سيراجعه موظف."
+
+msgid "Your reason"
+msgstr "سبب اعتراضك"
+
+#, python-format
+msgid "The final amount for %(name)s is %(amount)s."
+msgstr "المبلغ النهائي عن %(name)s هو %(amount)s."
+
+msgid "Reason for the decision"
+msgstr "سبب القرار"
+
+msgid "The amount still due is not taken from your wallet. The shop will contact you."
+msgstr "لا يُسحب المبلغ المتبقي عليك من محفظتك. سيتواصل معك المحل."
+
+#, python-format
+msgid "Pick up your equipment from %(start)s."
+msgstr "استلم معداتك ابتداءً من %(start)s."
+
+#, python-format
+msgid "You can object to the claim of %(amount)s before %(time)s."
+msgstr "يمكنك الاعتراض على مطالبة قيمتها %(amount)s قبل %(time)s."
+
+msgid "Taken back"
+msgstr "المبلغ المسحوب"
+
+msgid "Refund amount"
+msgstr "مبلغ الاسترداد"
+
+msgid "Destination account"
+msgstr "حساب الاستلام"
+
+#, python-format
+msgid "Note: %(text)s"
+msgstr "ملاحظة: %(text)s"
+
+#, python-format
+msgid "Deposit released: %(amount)s"
+msgstr "الضمان المحرر: %(amount)s"
+
+msgid "Its deposit stays held until the claim is settled."
+msgstr "يبقى ضمانها محجوزًا حتى تُسوّى المطالبة."
+
+#, python-format
+msgid "Late fee: %(amount)s for each day or part of a day, after the first hour"
+msgstr "رسم التأخر: %(amount)s عن كل يوم أو جزء منه، بعد الساعة الأولى"
+
+#, python-format
+msgid "Late days: %(days)s · Daily fee: %(amount)s"
+msgstr "أيام التأخر: %(days)s · الرسم اليومي: %(amount)s"
+
+msgid "Claim total"
+msgstr "إجمالي المطالبة"
+
+msgid "You can object before"
+msgstr "يمكنك الاعتراض قبل"
+
+msgid "Nothing is charged before the objection period ends and a person decides."
+msgstr "لا يُخصم شيء قبل انتهاء مهلة الاعتراض وصدور قرار من موظف."
+
+msgid "Amount you object to"
+msgstr "المبلغ الذي تعترض عليه"
+
+msgid "Final amount"
+msgstr "المبلغ النهائي"
+
+msgid "Pickup starts"
+msgstr "بداية الاستلام"
+
+msgid "Pickup ends"
+msgstr "نهاية الاستلام"
+
+msgid "Not taken back"
+msgstr "لم يُسحب"
+
+#, python-format
+msgid "With it: %(items)s"
+msgstr "معها: %(items)s"
+
+#, python-format
+msgid "Condition: %(text)s"
+msgstr "الحالة: %(text)s"
+
+msgid "Kept from the deposit until a decision"
+msgstr "محجوز من الضمان حتى صدور القرار"
+
+msgid "Above the deposit"
+msgstr "ما يزيد على الضمان"
+
+msgid "Taken from the deposit"
+msgstr "المخصوم من الضمان"
+
+msgid "Returned from an earlier charge"
+msgstr "المعاد من خصم سابق"
+
+msgid "Still due from you"
+msgstr "المتبقي عليك"
+
+#, python-format
+msgid "Received: %(time)s"
+msgstr "وقت الاستلام: %(time)s"
+
+msgid ", "
+msgstr "، "
+
+msgid "A top-up is waiting for review"
+msgstr "تعبئة تنتظر المراجعة"
+
+msgid "A refund is waiting to be sent"
+msgstr "استرداد ينتظر الإرسال"
+
+msgid "A refund account is waiting for checking"
+msgstr "حساب استرداد ينتظر التحقق"
+
+msgid "A refund needs matching"
+msgstr "استرداد يحتاج مطابقة"
+
+msgid "A customer objected to a claim"
+msgstr "عميل اعترض على مطالبة"
+
+msgid "A claim is waiting for a decision"
+msgstr "مطالبة تنتظر القرار"
+
+msgid "New booking"
+msgstr "حجز جديد"
+
+msgid "A booking changed"
+msgstr "تغيّر حجز"
+
+msgid "Equipment is late"
+msgstr "معدات متأخرة"
+
+msgid "An inspection is overdue"
+msgstr "فحص متأخر"
+
+msgid "A booking may not get its equipment"
+msgstr "حجز قد لا تتوفر معداته"
+
+msgid "Urgent: a booking within a day is at risk"
+msgstr "عاجل: حجز خلال يوم معداته مهددة"
+
+msgid "A conversation has no agent"
+msgstr "محادثة بلا موظف"
+
+msgid "A customer is waiting for your reply"
+msgstr "عميل ينتظر ردك"
+
+msgid "Mail needs review"
+msgstr "بريد يحتاج مراجعة"
+
+msgid "A staff invitation was not delivered"
+msgstr "لم تصل دعوة موظف"
+
+msgid "A wallet does not match its movements"
+msgstr "محفظة لا تطابق حركاتها"
+
+msgid "Your staff permissions changed"
+msgstr "تغيّرت صلاحياتك في الفريق"
+
+msgid "Operations for tomorrow"
+msgstr "عمليات الغد"
+
+#, python-format
+msgid "Amount: %(amount)s."
+msgstr "المبلغ: %(amount)s."
+
+#, python-format
+msgid "It is not known whether %(amount)s was sent. Match it with the channel record."
+msgstr "لا يُعرف هل أُرسل مبلغ %(amount)s. طابقه بسجل قناة الإرسال."
+
+#, python-format
+msgid "Changed. Pickup: %(time)s."
+msgstr "عُدّل. الاستلام: %(time)s."
+
+#, python-format
+msgid "Extended. Return: %(due)s."
+msgstr "مُدّد. الإرجاع: %(due)s."
+
+msgid "Cancelled."
+msgstr "أُلغي."
+
+msgid "Closed because it was not picked up."
+msgstr "أُغلق لعدم الاستلام."
+
+msgid "Assign it to an agent."
+msgstr "أسندها إلى موظف."
+
+msgid "Open the conversation to read it."
+msgstr "افتح المحادثة لقراءتها."
+
+msgid "Team"
+msgstr "الفريق"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Catalog"
+msgstr "الكتالوج"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Operations"
+msgstr "العمليات"
+
+msgid "Emergency closure"
+msgstr "الإغلاق الطارئ"
+
+msgid "Support"
+msgstr "الدعم"
+
+msgid "Assigning conversations"
+msgstr "إسناد المحادثات"
+
+msgid "Finance"
+msgstr "المالية"
+
+msgid "Exporting finance reports"
+msgstr "تصدير التقارير المالية"
+
+msgid "Mail review"
+msgstr "مراجعة البريد"
+
+msgid "Available balance"
+msgstr "الرصيد المتاح"
+
+msgid "Held balance"
+msgstr "الرصيد المحجوز"
+
+msgid "Total of open holds"
+msgstr "مجموع المبالغ المحجوزة المفتوحة"
+
+msgid "Refundable rent"
+msgstr "الأجرة القابلة للإعادة"
+
+#, python-format
+msgid "Pickup: %(time)s."
+msgstr "الاستلام: %(time)s."
+
+#, python-format
+msgid "Was due: %(time)s."
+msgstr "كان الموعد: %(time)s."
+
+#, python-format
+msgid "Should be inspected by: %(time)s."
+msgstr "يجب فحصها قبل: %(time)s."
+
+#, python-format
+msgid "Pickup: %(time)s. Its equipment is late, blocked or out of service."
+msgstr "الاستلام: %(time)s. معداته متأخرة أو محجوبة أو خارج الخدمة."
+
+msgid "Pickups tomorrow"
+msgstr "استلام الغد"
+
+msgid "Returns due tomorrow"
+msgstr "إرجاع الغد"
+
+msgid "Late now"
+msgstr "متأخر الآن"
+
+msgid "Bookings at risk"
+msgstr "حجوزات مهددة"
+
+msgid "A manager changed what you can do in the staff pages."
+msgstr "غيّر المدير ما يمكنك فعله في صفحات الفريق."
+
+msgid "This is what still waits for you in the staff pages."
+msgstr "هذا ما زال ينتظرك في صفحات الفريق."
+
+#, python-format
+msgid "%(name)s. Disputed amount: %(amount)s."
+msgstr "%(name)s. المبلغ المعترض عليه: %(amount)s."
+
+#, python-format
+msgid "%(name)s. The objection period ended. Claim total: %(amount)s."
+msgstr "%(name)s. انتهت مهلة الاعتراض. إجمالي المطالبة: %(amount)s."
+
+#, python-format
+msgid "Messages that stopped: %(count)s."
+msgstr "الرسائل المتوقفة: %(count)s."
+
+#, python-format
+msgid "%(email)s did not receive it. Revoke it and send a new one."
+msgstr "لم تصل إلى %(email)s. ألغها وأرسل دعوة جديدة."
+
+#, python-format
+msgid "Wallets to check: %(count)s. No balance was changed."
+msgstr "محافظ تحتاج مراجعة: %(count)s. لم يتغير أي رصيد."
+
+#, python-format
+msgid "Work waiting for you: %(count)s"
+msgstr "أعمال تنتظرك: %(count)s"
+
+msgid "The check only reports. The full list is in the server log."
+msgstr "الفحص يبلّغ فقط. القائمة الكاملة في سجل الخادم."
+
+msgid "This wallet could not be checked."
+msgstr "تعذّر فحص هذه المحفظة."
+
+msgid "Added"
+msgstr "أُضيف"
+
+msgid "Removed"
+msgstr "سُحب"
+
+msgid "You can stop this digest in your notification settings."
+msgstr "يمكنك إيقاف هذا الملخص من إعدادات الإشعارات."
+
+#, python-format
+msgid "%(subject)s: saved %(recorded)s, movements give %(expected)s"
+msgstr "%(subject)s: المحفوظ %(recorded)s، والحركات تعطي %(expected)s"
+
+#, python-format
+msgid "Wallet %(number)s"
+msgstr "المحفظة رقم %(number)s"
+
+msgid "Open the staff pages"
+msgstr "افتح صفحات الفريق"
+
+msgid "The pickup window passed. The equipment below is no longer reserved."
+msgstr "انتهت فترة الاستلام. المعدات أدناه لم تعد محجوزة لك."
+
+msgid "Your account was closed"
+msgstr "أُغلق حسابك"
+
+msgid "Your {site} account was closed at your request. Your name, phone and email were removed from the account. Booking and payment records are kept, because the shop must keep its accounts. This is the last message from this account."
+msgstr "أُغلق حسابك في {site} بناءً على طلبك. أُزيل اسمك وهاتفك وبريدك من الحساب. تبقى سجلات الحجز والدفع محفوظة، لأن المحل ملزم بحفظ حساباته. هذه آخر رسالة من هذا الحساب."
+
+msgid "Receipt number"
+msgstr "رقم الإيصال"

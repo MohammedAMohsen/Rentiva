@@ -336,20 +336,23 @@ Install them when the owner approves a launch; `scripts/run_local.sh` runs the
 same scanner locally. `scripts/scenario_notifications.py` proves the recovery
 after a lost broker or worker.
 
-### Booking receipts
+### Mail switches
 
-Apply notification migration `0006_delivery_booking_receipt`, then update Django,
+Apply the notification, support and wallet migrations, then update Django,
 Celery workers and the delivery scanner together. Use the authenticated SMTP
 configuration and the storefront host in `FRONTEND_URL`. The following switches
 default to false. Set the same values on all three processes.
 
 - `BOOKING_CONFIRMATION_EMAIL_ENABLED=True` enables the initial confirmation.
 - `BOOKING_CHANGE_EMAIL_ENABLED=True` enables committed amendments, extensions,
-  cancellations and full or partial cancellations by the company.
+  cancellations, bookings not picked up and cancellations by the company.
+- `HANDOVER_EMAIL_ENABLED`, `MONEY_EMAIL_ENABLED`, `CLAIM_EMAIL_ENABLED`,
+  `SUPPORT_EMAIL_ENABLED`, `STAFF_EMAIL_ENABLED` and `REMINDERS_ENABLED` are
+  described in [VARIABLES.md](VARIABLES.md).
 
-The booking transaction marks each eligible delivery at creation. Switching on a
+The event's transaction marks each eligible delivery at creation. Switching on a
 channel skips historical unmarked events, including changes made while disabled.
-Pending marked attempts resume after reactivation. The local example turns both
+Pending marked attempts resume after reactivation. The local example turns all
 on; in demo mode their mail is saved in files unless you start with `--smtp`.
 
 The scanner recovers unqueued receipts and bounded retries after confirmed

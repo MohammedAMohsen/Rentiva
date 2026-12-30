@@ -1,5 +1,7 @@
 """Track destination verification and honor a customer's exact refund authorization."""
 
+from uuid import uuid5
+
 from django.db import transaction
 from django.db.models import BigIntegerField, Case, F, OuterRef, Q, Subquery, Sum, Value, When
 from django.db.models.functions import Coalesce
@@ -8,6 +10,7 @@ from django.utils import timezone
 
 from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent
+from apps.notifications.services import record_result
 from apps.rentals.booking import BookingConflict
 
 from .ledger import validate_positive_minor
@@ -117,6 +120,7 @@ def request_destination_review(owner, amount_minor):
     if verified >= amount_minor:
         raise BookingConflict("refund_review_ready", "Review the now available refund preview.")
     review = RefundDestinationReview.objects.create(wallet=wallet, amount_minor=amount_minor)
+    notify_review_waiting(review)
     AuditEvent.objects.create(
         actor=owner, action="refund.destination_review_requested", object_ref=str(review.pk)
     )
@@ -164,7 +168,10 @@ def authorize_destination_review(owner, preview_id):
         changes={"preview_id": str(snapshot.pk)},
     )
     finish_authorization(wallet, owner, review)
-    return review_rows().get(pk=review.pk), existing is None
+    current = review_rows().get(pk=review.pk)
+    if existing is None and current.state == "needs_review":
+        notify_review_waiting(current)
+    return current, existing is None
 
 
 def finish_authorization(wallet, owner, review):
@@ -202,6 +209,7 @@ def finish_authorization(wallet, owner, review):
             plan.append(preview_part(row["source_id"], row["amount_minor"], destination))
     if review.change_reason:
         review.save(update_fields=["change_reason"])
+        tell_customer_plan_changed(review)
     elif len(plan) == len(snapshot.parts):
         preview = RefundPreview.objects.create(
             wallet=wallet, amount_minor=snapshot.amount_minor, parts=plan,
@@ -220,6 +228,34 @@ def close_corrected_authorizations(topup):
         if any(row["source_id"] == source_id for row in review.authorization.parts):
             review.change_reason = RefundDestinationReview.Change.BALANCE
             review.save(update_fields=["change_reason"])
+            tell_customer_plan_changed(review)
+
+
+def tell_customer_plan_changed(review):
+    """The approved plan stopped. Without this the customer would keep waiting for the money."""
+    record_result(
+        "refund.plan_changed",
+        review.pk,
+        review.wallet.owner_id,
+        occurrence_ref=uuid5(review.pk, f"plan-changed:{review.authorization_id}"),
+    )
+
+
+def notify_review_waiting(review):
+    from apps.notifications.staff import notify_staff
+
+    wallet = review.wallet
+    notify_staff(
+        "staff.refund_review_waiting",
+        review.pk,
+        "finance",
+        facts={
+            "currency": wallet.currency,
+            "exponent": wallet.exponent,
+            "amount_minor": review.amount_minor,
+        },
+        exclude=[wallet.owner_id],
+    )
 
 
 def complete_wallet_authorizations(wallet):

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.db import connection, transaction
@@ -6,6 +6,7 @@ from django.utils import timezone, translation
 from django.utils.crypto import salted_hmac
 
 from apps.accounts.emails import (
+    account_closed_message,
     activation_message,
     change_email_message,
     email_change_requested_message,
@@ -16,7 +17,10 @@ from apps.accounts.emails import (
 from apps.accounts.models import User
 
 from .branding import BrandedEmail
-from .models import Delivery, Event, Notification, SecurityMessage
+from .models import Event, Notification, SecurityMessage
+from .services import create_delivery, wake_after_commit
+
+CLOSURE_NOTICE_LIMIT = timedelta(days=7)
 
 
 def security_digest(user, kind):
@@ -36,23 +40,60 @@ def record_security(user_id, kind, *, old_email=None, new_email="", enqueue=True
         return
     if kind == "change_email" and not user.pending_email:
         return
-    timestamp = int((timezone.now().replace(tzinfo=None) - datetime(2001, 1, 1)).total_seconds())
     security = SecurityMessage.objects.create(
         owner=user,
         kind=kind,
         recipient=old_email or (user.pending_email if kind == "change_email" else user.email),
         new_email=new_email,
         state_digest=security_digest(user, kind),
-        token_timestamp=timestamp,
+        token_timestamp=token_clock(timezone.now()),
     )
     event = Event.objects.create(kind=f"security.{kind}", resource_ref=security.pk)
     notice = Notification.objects.create(event=event, recipient=user)
-    delivery = Delivery.objects.create(notification=notice, channel="email", due_at=timezone.now())
+    delivery = create_delivery(notice, due_at=timezone.now())
     if enqueue:
-        from .dispatch import wake_delivery
-
-        transaction.on_commit(lambda: wake_delivery(delivery.pk))
+        wake_after_commit(delivery)
     return delivery
+
+
+def token_clock(now):
+    return int((now.replace(tzinfo=None) - datetime(2001, 1, 1)).total_seconds())
+
+
+def record_closure(owner, email, language):
+    """Tell the address the account had. Closure already removed it from the account."""
+    security = SecurityMessage.objects.create(
+        owner=owner,
+        kind="account_closed",
+        recipient=email,
+        state_digest="",
+        token_timestamp=token_clock(owner.closed_at),
+    )
+    event = Event.objects.create(kind="security.account_closed", resource_ref=security.pk)
+    notice = Notification.objects.create(event=event, recipient=owner)
+    # The profile no longer knows the language, so the delivery keeps it.
+    wake_after_commit(create_delivery(notice, due_at=timezone.now(), language=language))
+
+
+def closure_notice_waits(identifier, owner):
+    security = SecurityMessage.objects.get(pk=identifier, owner=owner)
+    return bool(owner.closed_at and security.recipient)
+
+
+def forget_closed_address(identifier):
+    """The address stays only as long as the message needs it."""
+    SecurityMessage.objects.filter(pk=identifier).update(recipient="")
+
+
+def forget_old_closed_addresses():
+    """A message that never went out does not keep a closed account's address."""
+    return (
+        SecurityMessage.objects.filter(
+            kind="account_closed", created_at__lte=timezone.now() - CLOSURE_NOTICE_LIMIT
+        )
+        .exclude(recipient="")
+        .update(recipient="")
+    )
 
 
 def security_is_current(identifier, owner, now):
@@ -65,10 +106,7 @@ def security_is_current(identifier, owner, now):
         return False
     if security.kind == "change_email" and security.recipient != owner.pending_email:
         return False
-    age = (
-        int((now.replace(tzinfo=None) - datetime(2001, 1, 1)).total_seconds())
-        - security.token_timestamp
-    )
+    age = token_clock(now) - security.token_timestamp
     return 0 <= age <= settings.PASSWORD_RESET_TIMEOUT
 
 
@@ -89,6 +127,8 @@ def render_security_message(delivery, language):
             text, html = change_email_message(user, token_timestamp=security.token_timestamp)
         elif security.kind == "email_change_requested":
             text, html = email_change_requested_message(user, security.new_email)
+        elif security.kind == "account_closed":
+            text, html = account_closed_message(user)
         else:
             text, html = password_changed_message(user)
     message = BrandedEmail(

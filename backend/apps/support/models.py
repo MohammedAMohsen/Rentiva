@@ -118,6 +118,10 @@ class MessageCursor(models.Model):
 
 
 class SupportPreference(models.Model):
+    """The mail a person may stop. No row means every kind is on."""
+
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    email_enabled = models.BooleanField(default=False)
+    email_enabled = models.BooleanField(default=True)
+    pickup_reminder_email = models.BooleanField(default=True, db_default=True)
+    staff_digest_email = models.BooleanField(default=True, db_default=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -5,7 +5,7 @@ from smtplib import SMTPRecipientsRefused, SMTPResponseException
 from django.conf import settings
 from django.core.mail import get_connection
 
-from .models import enabled_receipt_kinds
+from .kinds import is_security, mail_switched_on
 
 logger = logging.getLogger(__name__)
 
@@ -29,18 +29,14 @@ def send_message(delivery, attempt, message):
         from .local_provider import accept_message
 
         return accept_message(delivery, attempt, message)
-    security = delivery.notification.event.kind.startswith("security.")
+    kind = delivery.notification.event.kind
     local_backend = settings.EMAIL_BACKEND in (
         "django.core.mail.backends.locmem.EmailBackend",
         "django.core.mail.backends.filebased.EmailBackend",
     )
-    receipt_smtp = (
-        not security
-        and settings.EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend"
-        and delivery.notification.event.kind in enabled_receipt_kinds()
-        and delivery.is_booking_receipt
-    )
-    if not (security or local_backend or receipt_smtp):
+    # Real mail needs the switch both when the event happened and now.
+    allowed = is_security(kind) or (delivery.switched_on and mail_switched_on(kind))
+    if not (allowed or local_backend):
         return ChannelResult("permanent", "channel-disabled")
     connection = get_connection(timeout=10)
     try:

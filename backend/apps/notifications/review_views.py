@@ -9,13 +9,14 @@ from rest_framework.response import Response
 from apps.accounts.access import has_grant, lock_access
 
 from .models import Delivery, DeliveryReconciliation
-from .review import match_delivery
+from .review import match_delivery, resend_delivery
 from .serializers import (
     DeliveryDetailSerializer,
     DeliverySerializer,
     DeliveryStatusSerializer,
     MatchSerializer,
     ReconciliationSerializer,
+    ResendSerializer,
 )
 
 
@@ -27,7 +28,7 @@ class DeliveryListView(generics.ListAPIView):
     def get_queryset(self):
         if not has_grant(self.request.user, "notifications.review"):
             raise PermissionDenied("An explicit delivery-review grant is required.")
-        return Delivery.objects.order_by("-due_at", "-pk")
+        return Delivery.objects.select_related("notification__event").order_by("-due_at", "-pk")
 
 
 class DeliveryDetailView(generics.RetrieveAPIView):
@@ -39,7 +40,7 @@ class DeliveryDetailView(generics.RetrieveAPIView):
     def get_queryset(self):
         if not has_grant(self.request.user, "notifications.review"):
             raise PermissionDenied("An explicit delivery-review grant is required.")
-        return Delivery.objects.prefetch_related("history")
+        return Delivery.objects.select_related("notification__event").prefetch_related("history")
 
 
 class DeliveryMatchesView(generics.ListAPIView):
@@ -65,6 +66,19 @@ class DeliveryMatchView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         delivery = match_delivery(request.user, delivery_id, **serializer.validated_data)
+        return Response(DeliverySerializer(delivery).data)
+
+
+class DeliveryResendView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = ResendSerializer
+    throttle_scope = "cart"
+
+    @extend_schema(responses=DeliverySerializer)
+    def post(self, request, delivery_id, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        delivery = resend_delivery(request.user, delivery_id, serializer.validated_data["reason"])
         return Response(DeliverySerializer(delivery).data)
 
 

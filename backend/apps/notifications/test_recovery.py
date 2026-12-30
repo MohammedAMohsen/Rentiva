@@ -193,15 +193,16 @@ class RecoveryTests(TestCase):
 
         client = APIClient()
         client.force_authenticate(self.owner)
-        with self.assertNumQueries(2):
+        # The grants are read once, because they decide the staff notices.
+        with self.assertNumQueries(3):
             response = client.get("/api/v1/notifications/")
         self.assertEqual(response.status_code, 200)
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(2):
             self.assertEqual(client.get("/api/v1/notifications/unread/").data, {"unread": 1})
         for _ in range(20):
             event = Event.objects.create(kind="topup.approved", resource_ref=uuid4())
             Notification.objects.create(event=event, recipient=self.owner)
-        with self.assertNumQueries(2):
+        with self.assertNumQueries(3):
             self.assertEqual(len(client.get("/api/v1/notifications/").data["results"]), 10)
         client.force_authenticate(self.reviewer)
         with self.assertNumQueries(3):

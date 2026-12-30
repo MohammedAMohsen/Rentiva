@@ -66,12 +66,18 @@ def assign_conversation(actor, identifier, agent_id):
     Assignment.objects.filter(conversation=conversation, ended_at__isnull=True).update(
         ended_at=timezone.now()
     )
-    Assignment.objects.create(conversation=conversation, agent_id=agent_id, changed_by=actor)
+    assignment = Assignment.objects.create(
+        conversation=conversation, agent_id=agent_id, changed_by=actor
+    )
     conversation.assigned_to_id = agent_id
     conversation.visibility_version += 1
     # The customer sees updated_at, so work inside the team leaves it alone.
     conversation.save(update_fields=["assigned_to", "visibility_version"])
     audit(actor, "support.assigned", conversation, agent_id=agent_id)
+    if Message.objects.filter(conversation=conversation, internal=False).exists():
+        from apps.notifications.staff import notify_assigned
+
+        notify_assigned(conversation, assignment)
     return conversation
 
 
@@ -100,17 +106,14 @@ def _lock_images(actor, files):
 
 
 def _announce_reply(conversation, message):
-    from apps.notifications.dispatch import wake_delivery
+    from apps.notifications.services import create_delivery, wake_after_commit
 
     event = Event.objects.create(
         kind="support.reply", resource_ref=conversation.pk, occurrence_ref=message.pk
     )
     notice = Notification.objects.create(event=event, recipient_id=conversation.owner_id)
     delay = timedelta(0) if message.important else timedelta(minutes=15)
-    delivery = Delivery.objects.create(
-        notification=notice, channel="email", due_at=message.created_at + delay
-    )
-    transaction.on_commit(lambda: wake_delivery(delivery.pk))
+    wake_after_commit(create_delivery(notice, due_at=message.created_at + delay))
 
 
 @transaction.atomic
@@ -155,6 +158,10 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
     conversation.save(update_fields=changed)
     if staff and not internal:
         _announce_reply(conversation, message)
+    elif not staff:
+        from apps.notifications.staff import notify_customer_message
+
+        notify_customer_message(conversation, message)
     audit(
         actor,
         "support.note" if internal else "support.reply",
@@ -195,18 +202,21 @@ def change_state(actor, identifier, state):
 
 
 @transaction.atomic
-def update_preference(actor, enabled):
+def update_preferences(actor, **choices):
+    """Save the kinds of mail a person stops or allows. Other kinds cannot be stopped."""
     lock_access(actor)
-    preference, _ = SupportPreference.objects.update_or_create(
-        owner=actor, defaults={"email_enabled": enabled}
-    )
+    preference, _ = SupportPreference.objects.update_or_create(owner=actor, defaults=choices)
     AuditEvent.objects.create(
         actor=actor,
         action="support.preference",
         object_ref=str(actor.pk),
-        changes={"email_enabled": enabled},
+        changes=choices,
     )
     return preference
+
+
+def update_preference(actor, enabled):
+    return update_preferences(actor, email_enabled=enabled)
 
 
 def eligible_support_deliveries(deliveries, *, now=None):
@@ -227,8 +237,8 @@ def eligible_support_deliveries(deliveries, *, now=None):
             notification__recipient__is_active=True,
             notification__recipient__is_banned=False,
             notification__recipient__closed_at__isnull=True,
-            notification__recipient__supportpreference__email_enabled=True,
         )
+        .exclude(notification__recipient__supportpreference__email_enabled=False)
         .exclude(state__in=["accepted", "suppressed"])
         .filter(Exists(unseen))
     )

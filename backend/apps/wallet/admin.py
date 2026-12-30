@@ -31,6 +31,7 @@ from .models import (
     TransferReview,
     VerifiedTransfer,
     Wallet,
+    WalletAlert,
 )
 
 
@@ -50,6 +51,7 @@ admin.site.register((
     Dispute, DisputeReview, FundingSource, FundAllocation, Hold, IndependentSettlement,
     RefundDestinationReview, SettlementLine, SettlementMovement, SettlementOperation,
     TopUpChannel, TopUpCorrection, TransferReview, VerifiedTransfer,
+    WalletAlert,
 ), FinancialHistoryAdmin)
 
 

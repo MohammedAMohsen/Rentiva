@@ -95,11 +95,11 @@ class ReminderTests(TestCase):
         self.assertEqual(reminder.expires_at, revision.pickup_at)
         sync_booking_reminders(revision.booking_id)
         self.assertEqual(Reminder.objects.count(), 1)
-        self.assertEqual(Notification.objects.count(), 1)
+        self.assertEqual(Notification.objects.filter(recipient=self.owner).count(), 1)
         with patch("apps.notifications.reminders.timezone.now", return_value=reminder.due_at):
             emit_due_reminders()
             emit_due_reminders()
-        self.assertEqual(Notification.objects.count(), 2)
+        self.assertEqual(Notification.objects.filter(recipient=self.owner).count(), 2)
         self.assertEqual(
             Delivery.objects.filter(notification__event__kind="reminder.pickup").count(), 1
         )

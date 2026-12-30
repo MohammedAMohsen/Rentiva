@@ -44,7 +44,8 @@ class TopUpReviewTests(APITestCase):
         self.assertEqual(replay.data["id"], first.data["id"])
         self.assertEqual(TopUpRequest.objects.count(), 1)
         self.assertFalse(LedgerEntry.objects.exists())
-        self.assertFalse(Event.objects.exists())
+        self.assertEqual(Event.objects.filter(kind="topup.submitted").count(), 1)
+        self.assertFalse(Event.objects.filter(kind="topup.approved").exists())
 
     def test_future_transfer_date_cannot_authorize_credit(self):
         submitted = self.client.post("/api/v1/topups/", self.body, format="json")

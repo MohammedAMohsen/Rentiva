@@ -11,11 +11,14 @@ from kombu.exceptions import OperationalError
 
 from .channels import ChannelResult, match_attempt, send_message
 from .content import message_digest, render_message
-from .eligibility import eligible, group_support_replies, lock_context
-from .models import Delivery, DeliveryAttempt, DeliveryReconciliation, enabled_receipt_kinds
+from .eligibility import eligible, lock_context
+from .grouping import group_events, group_support_replies
+from .kinds import mailed_kinds, reminders_enabled
+from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
 
 logger = logging.getLogger(__name__)
 RETRY_GAPS = (60, 300, 900, 3600, 21600)
+ROUND_ATTEMPTS = len(RETRY_GAPS) + 1
 PREPARATION_GAP = timedelta(minutes=15)
 PREPARATION_LIMIT = timedelta(days=1)
 
@@ -30,7 +33,7 @@ def dispatchable_deliveries():
     if every_kind_enabled():
         return Delivery.objects.all()
     scope = Q(notification__event__kind__startswith="security.")
-    scope |= Q(notification__event__kind__in=enabled_receipt_kinds(), booking_receipt=True)
+    scope |= Q(notification__event__kind__in=mailed_kinds(), switched_on=True)
     return Delivery.objects.filter(scope)
 
 
@@ -82,6 +85,7 @@ def begin_send(identifier, token=None):
         delivery.lease_until = None
         delivery.save(update_fields=["state", "outcome", "lease_until"])
         return
+    group_events(delivery, now)
     prepared = prepare_message(delivery, now)
     if prepared is None:
         return
@@ -91,7 +95,7 @@ def begin_send(identifier, token=None):
         delivery.state, delivery.outcome = "needs_review", "immutable_message_changed"
         delivery.save(update_fields=["state", "outcome"])
         return
-    if delivery.attempts >= 6:
+    if delivery.attempts >= delivery.attempt_limit:
         delivery.state, delivery.outcome = "needs_review", "attempts_exhausted"
         delivery.save(update_fields=["state", "outcome"])
         return
@@ -123,9 +127,14 @@ def apply_result(delivery, attempt, result, now):
     delivery.outcome = result.outcome
     if result.outcome == "accepted":
         delivery.state, delivery.accepted_at = "accepted", now
-    elif result.outcome == "temporary" and delivery.attempts < 6:
+        if delivery.notification.event.kind == "security.account_closed":
+            from .security import forget_closed_address
+
+            forget_closed_address(delivery.notification.event.resource_ref)
+    elif result.outcome == "temporary" and delivery.attempts < delivery.attempt_limit:
         delivery.state = "pending"
-        delivery.available_at = now + timedelta(seconds=RETRY_GAPS[delivery.attempts - 1])
+        tried = delivery.attempts - (delivery.attempt_limit - ROUND_ATTEMPTS)
+        delivery.available_at = now + timedelta(seconds=RETRY_GAPS[tried - 1])
     elif result.outcome == "unknown":
         delivery.state = "unknown"
     else:
@@ -274,9 +283,11 @@ def expire_attempt(identifier, now):
 
 def scan_deliveries():
     from .reminders import emit_due_reminders
+    from .staff import scan_failed_mail
 
-    if settings.DEMO_MODE:
+    if reminders_enabled():
         emit_due_reminders()
+    scan_failed_mail()
     scope = dispatchable_deliveries()
     now = timezone.now()
     expired = list(

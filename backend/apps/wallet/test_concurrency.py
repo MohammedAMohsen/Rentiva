@@ -76,11 +76,11 @@ class WalletConcurrencyTests(TransactionTestCase):
             FundingSource,
             LedgerEntry,
             FundAllocation,
-            Event,
-            Notification,
-            Delivery,
         ):
             self.assertEqual(model.objects.count(), 1, model.__name__)
+        approved = Event.objects.get(kind="topup.approved")
+        self.assertEqual(Notification.objects.filter(event=approved).count(), 1)
+        self.assertEqual(Delivery.objects.filter(notification__event=approved).count(), 1)
         self.assertCountEqual(
             Wallet.objects.values_list("available_minor", flat=True),
             [0, 12500],

@@ -3,7 +3,8 @@
 
 {% translate "Booking reference" %} · {{ reference }}
 {% translate "Booking version" %} · {{ version }}
-
+{% if receipt_number %}{% translate "Receipt number" %} · {{ receipt_number }}
+{% endif %}
 {% if previous_period or previous_items %}{% if previous_period %}{% translate "Previous rental period" %} · {{ previous_period }}
 {% endif %}{% if previous_items %}{% translate "Previous equipment" %}
 {% for line in previous_items %}• {{ line.name }}{% if line.package %} ({{ line.package }}){% endif %} × {{ line.quantity }}

@@ -232,6 +232,25 @@ class TopUpCorrection(models.Model):
         ]
 
 
+class WalletAlert(models.Model):
+    """A difference the finance team was told about. An open one is not repeated."""
+
+    wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT)
+    signature = models.CharField(max_length=64)
+    rows = models.JSONField(default=list)
+    opened_at = models.DateTimeField()
+    notified_at = models.DateTimeField(null=True)
+    closed_at = models.DateTimeField(null=True)
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["wallet"], condition=Q(closed_at__isnull=True), name="wallet_one_open_alert"
+            ),
+        ]
+
+
 from .refund_models import (  # noqa: E402,F401
     FundingPayee,
     RefundAttempt,

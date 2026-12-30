@@ -225,7 +225,10 @@ class WalletTests(APITestCase):
         self.assertEqual(TopUpRequest.objects.count(), 1)
         self.assertFalse(Wallet.objects.filter(owner=self.other).exists())
         self.assertFalse(LedgerEntry.objects.exists())
-        self.assertFalse(Event.objects.exists())
+        # Only the top-up accepted before the gate closed was announced.
+        self.assertEqual(
+            set(Event.objects.values_list("resource_ref", flat=True)), {pending.public_id}
+        )
         proof.refresh_from_db()
         self.assertFalse(proof.preservation_hold)
         match_transfer(self.finance, pending.public_id, **match_values())
@@ -404,8 +407,9 @@ class WalletTests(APITestCase):
         self.assertEqual(replayed["verified_minor"], result.json()["verified_minor"])
         self.assertEqual(VerifiedTransfer.objects.get().canonical_reference, "000071")
         self.assertEqual(LedgerEntry.objects.count(), 1)
-        self.assertEqual(Notification.objects.get().recipient, self.owner)
-        self.assertEqual(Delivery.objects.get().state, "pending")
+        approved = Notification.objects.get(event__kind="topup.approved")
+        self.assertEqual(approved.recipient, self.owner)
+        self.assertEqual(approved.delivery_set.get().state, "pending")
         self.as_user(self.owner)
         owner_view = self.case_detail(topup).json()
         self.assertNotIn("review", owner_view)
@@ -444,14 +448,18 @@ class WalletTests(APITestCase):
         topup.refresh_from_db()
         self.assertEqual(topup.state, TopUpRequest.State.MATCHED)
         self.assertTrue(topup.evidence.preservation_hold)
-        for model in (VerifiedTransfer, FundingSource, LedgerEntry, Event, Notification, Delivery):
+        for model in (VerifiedTransfer, FundingSource, LedgerEntry):
             self.assertFalse(model.objects.exists())
+        approved = Event.objects.filter(kind="topup.approved")
+        self.assertFalse(approved.exists())
         self.assertFalse(AuditEvent.objects.filter(action="topup.approved").exists())
         # Financial decisions only record work in PostgreSQL in this slice.
         with patch("kombu.Producer.publish", side_effect=OSError) as publish:
             approve_topup(self.finance, topup.public_id, review_id)
             publish.assert_not_called()
-        self.assertEqual(Delivery.objects.count(), 1)
+        self.assertEqual(
+            Delivery.objects.filter(notification__event__in=approved.all()).count(), 1
+        )
         reconcile_wallet(topup.wallet_id)
 
     def test_corrupt_proof_stops_approval_and_download(self):
@@ -478,7 +486,7 @@ class WalletTests(APITestCase):
         for _ in range(2):
             result = self.finance_action(topup, "reject", {"reason": "No matching test transfer"})
             self.assertEqual(result.status_code, 200)
-        self.assertEqual(Event.objects.get().kind, "topup.rejected")
+        self.assertEqual(Event.objects.filter(kind="topup.rejected").count(), 1)
         self.assertFalse(FundingSource.objects.exists())
         self.assertFalse(LedgerEntry.objects.exists())
         self.as_user(self.owner)

@@ -74,6 +74,9 @@ def scan_operational_issues():
         update_unit_issue(allocation_id, OperationalIssue.Kind.LATE)
     for allocation_id in inspection_ids:
         update_unit_issue(allocation_id, OperationalIssue.Kind.INSPECTION_OVERDUE)
+    from apps.notifications.staff import scan_threatened_bookings
+
+    scan_threatened_bookings()
 
 
 @shared_task

@@ -178,6 +178,7 @@ def submit_topup(
         submitted_reference=submitted_reference,
         channel=submission_channel(channel_id),
     )
+    record_result("topup.submitted", topup.public_id, owner.pk)
     return topup, True
 
 

@@ -97,6 +97,22 @@ def threatened_bookings(now):
     )
 
 
+def closed_at_pickup():
+    # The uncorrelated guard is explained in scheduled_bookings.
+    return Exists(EmergencyClosure.objects.all()) & overlaps_saved_pickup()
+
+
+def threatened_pickups(now):
+    """Bookings not picked up yet that may not get their equipment."""
+    return (
+        Booking.objects.filter(state__in=OPEN_BOOKINGS, no_show_at__gt=now)
+        .select_related("current_revision")
+        .alias(saved_pickup_window=saved_pickup_window())
+        .filter(Q(pk__in=threatened_bookings(now)) | closed_at_pickup())
+        .order_by("current_revision__pickup_at", "pk")
+    )
+
+
 def scheduled_bookings(now):
     issues = OperationalIssue.objects.filter(closed_at__isnull=True).order_by().values("booking_id")
     # An uncorrelated guard avoids checking an empty closure table for every booking.

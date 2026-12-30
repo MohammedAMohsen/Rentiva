@@ -726,6 +726,14 @@ CELERY_BEAT_SCHEDULE["purge-local-assistant-data"] = {
     "schedule": 600.0,
 }
 
+# Runs often and sends once a day, after 08:00 at the rental location.
+CELERY_BEAT_SCHEDULE["send-operations-summary"] = {
+    "task": "apps.notifications.tasks.send_operations_summary", "schedule": crontab(minute="*/15"),
+}
+CELERY_BEAT_SCHEDULE["forget-closed-addresses"] = {
+    "task": "apps.notifications.tasks.forget_closed_addresses", "schedule": crontab(hour=4, minute=45),
+}
+
 # Used in demo mode only; the hours for real customers are not decided yet.
 SUPPORT_HOURS = {
     "timezone": "Asia/Gaza", "weekdays": [6, 0, 1, 2, 3],
@@ -734,6 +742,13 @@ SUPPORT_HOURS = {
 
 BOOKING_CONFIRMATION_EMAIL_ENABLED = env_bool("BOOKING_CONFIRMATION_EMAIL_ENABLED")
 BOOKING_CHANGE_EMAIL_ENABLED = env_bool("BOOKING_CHANGE_EMAIL_ENABLED")
+# The kinds behind each switch are listed in apps/notifications/kinds.py.
+HANDOVER_EMAIL_ENABLED = env_bool("HANDOVER_EMAIL_ENABLED")
+MONEY_EMAIL_ENABLED = env_bool("MONEY_EMAIL_ENABLED")
+CLAIM_EMAIL_ENABLED = env_bool("CLAIM_EMAIL_ENABLED")
+SUPPORT_EMAIL_ENABLED = env_bool("SUPPORT_EMAIL_ENABLED")
+STAFF_EMAIL_ENABLED = env_bool("STAFF_EMAIL_ENABLED")
+REMINDERS_ENABLED = env_bool("REMINDERS_ENABLED")
 NOTIFICATION_FAKE_ROOT = os.getenv("NOTIFICATION_FAKE_ROOT", "")
 if NOTIFICATION_FAKE_ROOT and not (DEMO_MODE or TESTING):
     raise ImproperlyConfigured(

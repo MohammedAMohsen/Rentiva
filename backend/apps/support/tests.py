@@ -313,6 +313,9 @@ class SupportTests(TransactionTestCase):
         message, _ = send_message(self.agent, self.conversation.pk, "reply", "Reply")
         delivery = Delivery.objects.select_related("notification__event").get()
         self.assertEqual(delivery.due_at, message.created_at + timedelta(minutes=15))
+        # The mail is on until the customer stops it.
+        self.assertTrue(eligible_support_email(delivery, now=delivery.due_at))
+        update_preference(self.owner, False)
         self.assertFalse(eligible_support_email(delivery, now=delivery.due_at))
         update_preference(self.owner, True)
         self.assertFalse(
@@ -353,7 +356,11 @@ class SupportTests(TransactionTestCase):
         self.owner.save()
         close_account(self.owner, "ClosurePass123")
         self.assertFalse(
-            eligible_support_email(Delivery.objects.select_related("notification__event").get())
+            eligible_support_email(
+                Delivery.objects.select_related("notification__event").get(
+                    notification__event__kind="support.reply"
+                )
+            )
         )
         self.assertEqual(Message.objects.get().body, "")
 

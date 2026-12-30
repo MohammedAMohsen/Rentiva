@@ -73,7 +73,13 @@ other projects included.
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS` | The SMTP account. Locally they are used only with `--smtp`. For Gmail use an app password. With `DEBUG=True`, no demo mode and no `EMAIL_USER`, mail is printed to the terminal |
 | `DEFAULT_FROM_EMAIL` | The visible sender. Empty = `EMAIL_USER` |
 | `BOOKING_CONFIRMATION_EMAIL_ENABLED` | Receipt for a new booking. Works on a server without demo mode |
-| `BOOKING_CHANGE_EMAIL_ENABLED` | Receipts for changes, extensions and cancellations. The same |
+| `BOOKING_CHANGE_EMAIL_ENABLED` | Receipts for changes, extensions, cancellations and bookings not picked up. The same |
+| `HANDOVER_EMAIL_ENABLED` | Handover, returned units, inspections and late equipment. The same |
+| `MONEY_EMAIL_ENABLED` | Top-ups and refunds. Both features are closed outside demo mode |
+| `CLAIM_EMAIL_ENABLED` | Claims, objections and decisions |
+| `SUPPORT_EMAIL_ENABLED` | An unread support reply, without its text |
+| `STAFF_EMAIL_ENABLED` | The half-hourly staff digest, the morning summary and urgent alerts. The bell works without it |
+| `REMINDERS_ENABLED` | Pickup, return and objection reminders, in the bell and by mail. Always on in demo mode |
 | `NOTIFICATION_LOGO_URL` | Optional HTTPS address of the logo in mail. Default: `https://FRONTEND_URL/static/brand/rentiva-logo-light.png` |
 | `NOTIFICATION_FAKE_ROOT` | Optional, for tests: a private folder for a mail simulator that can lose or refuse messages. Needs `DEMO_MODE` |
 

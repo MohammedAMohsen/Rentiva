@@ -39,6 +39,8 @@ def send_staff_invitation(invitation_id):
             return
         invitation.delivery_state = "sending"
         invitation.save(update_fields=["delivery_state"])
+    from apps.notifications.staff import notify_invitation_failed
+
     reference = invitation_reference(invitation)
     # Send outside the row lock. An unknown result is not permission to resend;
     # the manager can revoke this invitation and issue a fresh one after review.
@@ -50,7 +52,9 @@ def send_staff_invitation(invitation_id):
     try:
         message.send(fail_silently=False)
     except (OSError, SMTPException):
-        StaffInvitation.objects.filter(pk=invitation.pk).update(delivery_state="needs_review")
+        with transaction.atomic():
+            StaffInvitation.objects.filter(pk=invitation.pk).update(delivery_state="needs_review")
+            notify_invitation_failed(invitation)
         logger.warning("Staff invitation %s needs delivery review.", invitation_id)
         return
     StaffInvitation.objects.filter(pk=invitation.pk).update(

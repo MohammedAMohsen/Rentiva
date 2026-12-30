@@ -305,7 +305,25 @@ def consent_refund(owner, key, refund_id, preview_id):
         object_ref=str(refund.pk),
         changes={"preview_id": str(preview.pk)},
     )
+    notify_refund_waiting_again(refund, preview)
     return refund
+
+
+def notify_refund_waiting_again(refund, preview):
+    from apps.notifications.staff import notify_staff, occurrence
+
+    notify_staff(
+        "staff.refund_waiting",
+        refund.pk,
+        "finance",
+        occurrence_ref=occurrence("staff.refund_waiting", preview.pk),
+        facts={
+            "currency": refund.wallet.currency,
+            "exponent": refund.wallet.exponent,
+            "amount_minor": preview.amount_minor,
+        },
+        exclude=[refund.wallet.owner_id],
+    )
 
 
 def refresh_refund_state(refund):

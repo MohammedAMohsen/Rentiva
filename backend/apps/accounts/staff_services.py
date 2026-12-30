@@ -61,6 +61,9 @@ def set_staff_grants(actor, user_id, grants):
         object_ref=str(user_id),
         changes={"before": previous, "after": grants},
     )
+    from apps.notifications.staff import notify_grants_changed
+
+    notify_grants_changed(user_id, set(previous), set(grants))
     return access
 
 
@@ -162,6 +165,9 @@ def accept_invitation(actor, reference):
         object_ref=str(invitation.public_id),
         changes={"grants": invitation.grants},
     )
+    from apps.notifications.staff import notify_grants_changed
+
+    notify_grants_changed(current.pk, set(previous), set(access.grants))
     return access
 
 

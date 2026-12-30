@@ -8,6 +8,7 @@ from .models import (
     DeliveryReconciliation,
     Event,
     Notification,
+    Receipt,
     Reminder,
     SecurityMessage,
 )
@@ -32,7 +33,7 @@ class DeliveryAdmin(NotificationHistoryAdmin):
 admin.site.register((DeliveryAttempt, DeliveryReconciliation), NotificationHistoryAdmin)
 
 
-@admin.register(Event, Notification, Reminder)
+@admin.register(Event, Notification, Receipt, Reminder)
 class NotificationRecordAdmin(ReadOnlyInspectionAdmin):
     inspection_note = NotificationHistoryAdmin.inspection_note
 

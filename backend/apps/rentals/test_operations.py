@@ -243,7 +243,7 @@ class BookingOperationsTests(APITestCase):
             self.owner, original.booking_id, 1, "extend", {"end_date": str(next_day)},
         )
         extended, _ = commit_change(self.owner, original.booking_id, preview.pk, "extend-mail")
-        delivery = Delivery.objects.get(booking_receipt=True)
+        delivery = Delivery.objects.get(notification__event__kind="booking.extended")
         # The receipt goes out on its own switch, without demo mode.
         with override_settings(DEMO_MODE=False):
             dispatch_delivery(delivery.pk)

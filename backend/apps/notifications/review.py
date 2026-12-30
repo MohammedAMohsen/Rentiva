@@ -8,9 +8,10 @@ from apps.accounts.models import AuditEvent
 from apps.rentals.booking import BookingConflict
 
 from .channels import ChannelResult
-from .dispatch import apply_result, delivery_row
+from .dispatch import ROUND_ATTEMPTS, apply_result, delivery_row, enabled
 from .eligibility import eligible, lock_context
 from .models import Delivery, DeliveryAttempt, DeliveryReconciliation
+from .services import wake_after_commit
 
 
 @transaction.atomic
@@ -55,4 +56,56 @@ def match_delivery(actor, identifier, *, attempt_id, outcome, reason, evidence):
             "evidence": evidence,
         },
     )
+    return delivery
+
+
+@transaction.atomic
+def resend_delivery(actor, identifier, reason):
+    """Give a stopped message six more tries, after its cause was repaired."""
+    lock_access(actor, "notifications.review")
+    if not reason.strip():
+        raise ValidationError({"reason": "Say what was repaired."})
+    get_object_or_404(Delivery, pk=identifier)
+    lock_context(delivery_row(identifier))
+    Delivery.objects.select_for_update().get(pk=identifier)
+    delivery = delivery_row(identifier)
+    if delivery.state != Delivery.State.NEEDS_REVIEW:
+        raise BookingConflict(
+            "delivery_not_stopped", "Only a message that needs review can be sent again."
+        )
+    if delivery.history.filter(outcome__in=["started", "unknown"]).exists():
+        raise BookingConflict(
+            "delivery_match_required",
+            "The last attempt may have arrived. Match its result before sending again.",
+        )
+    if not enabled(identifier):
+        raise BookingConflict("delivery_switched_off", "Mail of this kind is switched off.")
+    now = timezone.now()
+    # The words are prepared again: the address or the template may be what was repaired.
+    delivery.payload_digest = ""
+    if not eligible(delivery, now=now):
+        raise BookingConflict(
+            "delivery_no_longer_valid", "The person no longer needs this message."
+        )
+    delivery.state, delivery.outcome = Delivery.State.PENDING, "resend_requested"
+    delivery.attempt_limit = delivery.attempts + ROUND_ATTEMPTS
+    delivery.due_at, delivery.available_at, delivery.review_alerted_at = now, None, None
+    delivery.save(
+        update_fields=[
+            "payload_digest",
+            "state",
+            "outcome",
+            "attempt_limit",
+            "due_at",
+            "available_at",
+            "review_alerted_at",
+        ]
+    )
+    AuditEvent.objects.create(
+        actor=actor,
+        action="notification.resent",
+        object_ref=str(delivery.logical_key),
+        changes={"reason": reason, "attempts": delivery.attempts},
+    )
+    wake_after_commit(delivery)
     return delivery

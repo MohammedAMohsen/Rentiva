@@ -251,7 +251,7 @@ class SmtpOutcomeReviewTests(SimpleTestCase):
 @override_settings(DEMO_MODE=True)
 class RefundNotificationLinkReviewTests(TestCase):
     def test_part_outcome_opens_the_owner_refund_and_rechecks_resource_access(self):
-        from apps.notifications.content import resource_path
+        from apps.notifications.links import page_path
         from apps.notifications.models import Notification
         from apps.wallet.refund_fixtures import refund_source
         from apps.wallet.refund_processing import report_refund_part, start_refund_part
@@ -268,8 +268,8 @@ class RefundNotificationLinkReviewTests(TestCase):
         start_refund_part(finance, "review11-start", part.pk)
         report_refund_part(finance, "review11-sent", part.pk, "sent")
         notice = Notification.objects.select_related("event").get(event__kind="refund.sent")
-        path = resource_path(notice.event)
-        self.assertEqual(path, f"/api/v1/refunds/{refund.pk}/")
+        self.assertEqual(page_path(notice.event), f"/account/wallet/refunds/{refund.pk}")
+        path = f"/api/v1/refunds/{refund.pk}/"
         client = APIClient()
         client.force_authenticate(owner)
         self.assertEqual(client.get(path).status_code, 200)
@@ -497,7 +497,11 @@ class DeliveryConcurrencyReviewTests(TransactionTestCase):
             self.assertIsNone(future.result(timeout=10))
         self.owner.refresh_from_db()
         self.assertIsNotNone(self.owner.closed_at)
-        self.assertFalse(SecurityMessage.objects.filter(owner=self.owner).exists())
+        # Only the closing notice exists, and it forgot the address once it was sent.
+        self.assertEqual(
+            list(SecurityMessage.objects.filter(owner=self.owner).values_list("kind", "recipient")),
+            [("account_closed", "")],
+        )
 
     def test_two_workers_waiting_for_one_delivery_create_one_attempt(self):
         from apps.notifications.dispatch import begin_send
@@ -626,7 +630,9 @@ class DeliveryConcurrencyReviewTests(TransactionTestCase):
                 connections.close_all()
 
         with patch("apps.notifications.reminders.timezone.now", return_value=reminder.due_at):
-            emit_reminder(reminder.pk)
+            # Hold the send that follows the commit: the worker below must meet the lock.
+            with patch("apps.notifications.dispatch.wake_delivery"):
+                emit_reminder(reminder.pk)
             reminder.refresh_from_db()
             delivery = Delivery.objects.get(notification__event_id=reminder.event_id)
             with ThreadPoolExecutor(max_workers=1) as pool:

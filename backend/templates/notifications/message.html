@@ -1,5 +1,31 @@
 {% extends "emails/base.html" %}
+{% load i18n %}
+
 {% block content %}
-<p>{{ body }}</p>
-{% if schedule %}<p dir="ltr">{{ schedule }}</p>{% endif %}
+<p style="margin:0 0 16px;">{{ document.summary }}</p>
+{% if receipt_number %}
+<p style="margin:0 0 12px;font-size:13px;">{% translate "Receipt number" %} · <strong dir="ltr">{{ receipt_number }}</strong></p>
+{% endif %}
+{% if document.rows %}
+<table class="mail-notes" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f7fc" style="background-color:#f5f7fc;border:1px solid #e4eaf3;border-radius:10px;font-size:14px;line-height:1.55;">
+  {% for label, value in document.rows %}
+  <tr>
+    <td width="50%" align="{{ align }}" valign="top" style="padding:9px 12px;{% if not forloop.first %}border-top:1px solid #d8e1ee;{% endif %}">{{ label }}</td>
+    <td align="{{ opposite_align }}" valign="top" style="padding:9px 12px;font-weight:bold;overflow-wrap:anywhere;word-break:break-word;{% if not forloop.first %}border-top:1px solid #d8e1ee;{% endif %}"><bdi>{{ value }}</bdi></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% if document.reason %}
+<p style="margin:16px 0 0;font-size:14px;"><strong>{{ document.reason_label }}</strong><br><span dir="auto">{{ document.reason }}</span></p>
+{% endif %}
+{% for item in items %}
+<div class="mail-line" style="margin:14px 0 0;padding:0 0 12px;border-bottom:1px solid #e4eaf3;font-size:14px;line-height:1.6;">
+  <strong dir="auto">{% if item.link %}<a class="mail-link" href="{{ item.link }}" style="color:#324b73;text-decoration:underline;">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</strong>
+  {% for line in item.lines %}<br><span>{{ line }}</span>{% endfor %}
+</div>
+{% endfor %}
+{% for note in document.notes %}
+<p style="margin:14px 0 0;font-size:13px;">{{ note }}</p>
+{% endfor %}
 {% endblock %}

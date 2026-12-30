@@ -42,6 +42,7 @@ def scan_settlement_deadlines():
 @transaction.atomic
 def flag_settlement_review(case_id):
     # Publication and financial decisions serialize on the booking, not on a timer.
+    from apps.notifications.staff import notify_claim_due
     from apps.rentals.models import Booking
 
     case = SettlementCase.objects.get(pk=case_id)
@@ -53,6 +54,7 @@ def flag_settlement_review(case_id):
         and not SettlementDecision.objects.filter(revision=revision).exists()
     ):
         SettlementRevision.objects.filter(pk=revision.pk).update(review_due=True)
+        notify_claim_due(case, revision)
 
 
 @shared_task

@@ -2525,6 +2525,11 @@ paths:
         description: رقم الصفحة ضمن النتائج المقسمة.
         schema:
           type: integer
+      - in: query
+        name: unread
+        schema:
+          type: boolean
+        description: true lists unread notifications only.
       tags:
       - notifications
       security:
@@ -2597,6 +2602,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotificationPreference'
+          description: ''
+  /api/v1/notifications/read-all/:
+    post:
+      operationId: notifications_read_all_create
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadAllRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReadAllRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReadAllRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unread'
           description: ''
   /api/v1/notifications/unread/:
     get:
@@ -4708,6 +4740,39 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedReconciliationList'
           description: ''
+  /api/v1/staff/deliveries/{delivery_id}/resend/:
+    post:
+      operationId: staff_deliveries_resend_create
+      parameters:
+      - in: path
+        name: delivery_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResendRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResendRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+          description: ''
   /api/v1/staff/deliveries/status/:
     get:
       operationId: staff_deliveries_status_retrieve
@@ -6783,6 +6848,14 @@ components:
         * `temporary` - Temporary
         * `permanent` - Permanent
         * `unknown` - Unknown
+    AudienceEnum:
+      enum:
+      - customer
+      - staff
+      type: string
+      description: |-
+        * `customer` - customer
+        * `staff` - staff
     AvailabilityEnum:
       enum:
       - available
@@ -7882,6 +7955,24 @@ components:
       - labels
       - sector
       - slug
+    CategoryEnum:
+      enum:
+      - money
+      - booking
+      - claim
+      - support
+      - security
+      - team
+      - account
+      type: string
+      description: |-
+        * `money` - money
+        * `booking` - booking
+        * `claim` - claim
+        * `support` - support
+        * `security` - security
+        * `team` - team
+        * `account` - account
     CategoryRequest:
       type: object
       properties:
@@ -8588,6 +8679,9 @@ components:
           type: string
           format: uuid
           readOnly: true
+        kind:
+          type: string
+          readOnly: true
         channel:
           allOf:
           - $ref: '#/components/schemas/DeliveryChannel'
@@ -8633,6 +8727,7 @@ components:
       - due_at
       - grouped_into_id
       - id
+      - kind
       - lease_until
       - logical_key
       - outcome
@@ -8651,6 +8746,9 @@ components:
         logical_key:
           type: string
           format: uuid
+          readOnly: true
+        kind:
+          type: string
           readOnly: true
         channel:
           allOf:
@@ -8703,6 +8801,7 @@ components:
       - grouped_into_id
       - history
       - id
+      - kind
       - lease_until
       - logical_key
       - outcome
@@ -9106,6 +9205,14 @@ components:
       - configured
       - next_opening
       - open
+    ImportanceEnum:
+      enum:
+      - normal
+      - high
+      type: string
+      description: |-
+        * `normal` - normal
+        * `high` - high
     Independent:
       type: object
       properties:
@@ -9688,6 +9795,7 @@ components:
       - slug
     Notification:
       type: object
+      description: The parts of a notification that come from its document.
       properties:
         id:
           type: integer
@@ -9695,6 +9803,22 @@ components:
         kind:
           type: string
           readOnly: true
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        importance:
+          $ref: '#/components/schemas/ImportanceEnum'
+        audience:
+          $ref: '#/components/schemas/AudienceEnum'
+        title:
+          type: string
+        body:
+          type: string
+        link:
+          type: string
+          description: A page path on the site, never an API path.
+        receipt_number:
+          type: string
+          nullable: true
         resource_id:
           type: string
           format: uuid
@@ -9714,19 +9838,30 @@ components:
           readOnly: true
           nullable: true
       required:
+      - audience
+      - body
+      - category
       - created_at
       - id
+      - importance
       - kind
+      - link
       - occurrence_id
       - read_at
+      - receipt_number
       - resource_id
+      - title
     NotificationPreference:
       type: object
+      description: Mail a person may stop. Money, security and return mail is not
+        here on purpose.
       properties:
         support_email:
           type: boolean
-      required:
-      - support_email
+        pickup_reminder_email:
+          type: boolean
+        staff_digest_email:
+          type: boolean
     NullEnum:
       enum:
       - null
@@ -10842,8 +10977,14 @@ components:
             $ref: '#/components/schemas/AccessoryRequest'
     PatchedNotificationPreferenceRequest:
       type: object
+      description: Mail a person may stop. Money, security and return mail is not
+        here on purpose.
       properties:
         support_email:
+          type: boolean
+        pickup_reminder_email:
+          type: boolean
+        staff_digest_email:
           type: boolean
     PatchedPrivateProfileRequest:
       type: object
@@ -11757,6 +11898,15 @@ components:
       - rent_minor
       - revision
       - superseded
+    ReadAllRequest:
+      type: object
+      properties:
+        up_to:
+          type: integer
+          minimum: 1
+          description: The newest notification id the person has been shown.
+      required:
+      - up_to
     ReceiptRequest:
       type: object
       properties:
@@ -12433,6 +12583,15 @@ components:
       - held_minor
       - metric
       - state
+    ResendRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - reason
     ResultEnum:
       enum:
       - clear

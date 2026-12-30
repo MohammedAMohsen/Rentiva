@@ -1,5 +1,4 @@
 from datetime import datetime
-from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
@@ -11,7 +10,11 @@ from apps.rentals.cancellation import grace_deadline
 from apps.rentals.models import BookingChange, Revision
 
 from .branding import email_logo_url
-from .models import BOOKING_CHANGES, BOOKING_CONFIRMED
+from .formatting import fact_money
+from .formatting import money as format_money
+from .kinds import BOOKING_CHANGES, BOOKING_CONFIRMED
+from .links import page_path, site_url
+from .models import Receipt
 
 
 def receipt_revisions(delivery):
@@ -39,6 +42,11 @@ def receipt_heading(revision):
                 "This receipt records your booking at confirmation. "
                 "Open your booking for the latest details."
             ),
+        )
+    if revision.change.kind == BookingChange.Kind.NO_SHOW:
+        return (
+            gettext("Your booking was closed because it was not picked up"),
+            gettext("The pickup window passed. The equipment below is no longer reserved."),
         )
     if not revision.agreement["items"]:
         return (
@@ -98,8 +106,7 @@ def wallet_rows(revision):
 
 
 def money(revision, minor):
-    value = Decimal(minor).scaleb(-revision.currency_exponent)
-    return f"{value:,.{revision.currency_exponent}f} {revision.currency}"
+    return format_money(minor, revision.currency, revision.currency_exponent)
 
 
 def equipment_rows(revision, items, language):
@@ -181,6 +188,13 @@ def render_booking_receipt(delivery, language):
     zone = ZoneInfo(schedule.agreement["timezone"])
     grace_end = grace_deadline(revision) if not cancelled else None
     title, introduction = receipt_heading(revision)
+    event = delivery.notification.event
+    rows = wallet_rows(revision)
+    if "available_minor" in event.facts:
+        rows.append(
+            (gettext("Available balance after this"), fact_money(event.facts, "available_minor"))
+        )
+    receipt = Receipt.objects.filter(event=event).first()
     context = {
         **page_details(language),
         **schedule_details(schedule, zone),
@@ -189,7 +203,8 @@ def render_booking_receipt(delivery, language):
         "introduction": introduction,
         "version": revision.sequence,
         "cancelled": cancelled,
-        "wallet_rows": wallet_rows(revision),
+        "wallet_rows": rows,
+        "receipt_number": receipt.number if receipt else "",
         "updated": updated,
         "extended": bool(
             revision.change_id and revision.change.kind == BookingChange.Kind.EXTEND
@@ -200,10 +215,7 @@ def render_booking_receipt(delivery, language):
         "rent": money(revision, revision.rent_minor),
         "deposit": money(revision, revision.deposit_minor),
         "has_deposit": bool(revision.deposit_minor and not revision.change_id),
-        "link": (
-            f"{settings.EMAIL_FRONTEND_PROTOCOL}://{settings.DOMAIN}"
-            f"/account/bookings/{revision.booking_id}"
-        ),
+        "link": site_url(page_path(event)),
     }
     return (
         f"{title} | {settings.SITE_NAME}",

@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 from django.db.models import Count, Q
 from django.utils import timezone
 
-from apps.notifications.models import Notification
+from apps.notifications.bell import visible_notifications
 from apps.rentals.booking_views import current_bookings
 from apps.rentals.models import Booking
 from apps.support.models import Message
@@ -60,9 +60,7 @@ def customer_dashboard(owner):
     return {
         **portal_metadata(),
         **counts,
-        "unread_notifications": Notification.objects.filter(
-            recipient=owner, read_at__isnull=True
-        ).count(),
+        "unread_notifications": visible_notifications(owner).filter(read_at__isnull=True).count(),
         "unseen_support_replies": replies.count(),
         "open_settlements": cases.count(),
         "bookings": rows,

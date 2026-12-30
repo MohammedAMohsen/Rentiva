@@ -101,8 +101,13 @@ class DemoModeOffTests(TestCase):
     def test_support_hours_and_reminders_are_closed(self):
         self.assertFalse(support_hours()["configured"])
         with patch("apps.notifications.reminders.emit_due_reminders") as reminders:
-            scan_deliveries()
-        reminders.assert_not_called()
+            with override_settings(REMINDERS_ENABLED=False):
+                scan_deliveries()
+            reminders.assert_not_called()
+            # A server opens them with a switch, not with demo mode.
+            with override_settings(REMINDERS_ENABLED=True):
+                scan_deliveries()
+            reminders.assert_called_once()
 
     def test_operations_cannot_be_opened_by_the_demo_helper(self):
         with self.assertRaises(RuntimeError):

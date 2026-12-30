@@ -8,6 +8,7 @@
     {% translate "Booking reference" %}<br>
     <strong dir="ltr" style="display:inline-block;max-width:100%;word-break:break-all;">{{ reference }}</strong><br>
     {% translate "Booking version" %} · {{ version }}
+    {% if receipt_number %}<br>{% translate "Receipt number" %} · <strong dir="ltr">{{ receipt_number }}</strong>{% endif %}
   </td></tr>
 </table>
 

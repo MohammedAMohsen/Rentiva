@@ -25,13 +25,16 @@ from apps.wallet.test_fixtures import account
 from .channels import send_message
 from .dispatch import dispatch_delivery, scan_deliveries
 from .eligibility import eligible
-from .models import BOOKING_CONFIRMED, Delivery, Event, Notification
+from .kinds import BOOKING_CONFIRMED
+from .models import Delivery, Event, Notification
 from .services import record_result
 
 
 @override_settings(
     BOOKING_CONFIRMATION_EMAIL_ENABLED=True,
     BOOKING_CHANGE_EMAIL_ENABLED=True,
+    MONEY_EMAIL_ENABLED=False,
+    STAFF_EMAIL_ENABLED=False,
     DEMO_MODE=False,
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     NOTIFICATION_FAKE_ROOT="",
@@ -76,7 +79,7 @@ class BookingReceiptTests(TestCase):
             self.assertFalse(created)
         publish.assert_called_once()
         delivery.refresh_from_db()
-        self.assertTrue(delivery.booking_receipt)
+        self.assertTrue(delivery.switched_on)
         self.assertEqual(delivery.state, "queued")
 
         cancelled = preview_change(self.customer, revision.booking_id, 1, "cancel", {})
@@ -129,7 +132,7 @@ class BookingReceiptTests(TestCase):
             self.assertTrue(created)
             _, created = commit_change(self.customer, booking_id, last.pk, "cancel-receipt")
             self.assertFalse(created)
-        deliveries = Delivery.objects.filter(booking_receipt=True).exclude(
+        deliveries = Delivery.objects.filter(switched_on=True).exclude(
             notification__event__kind=BOOKING_CONFIRMED
         ).order_by("-pk")
         self.assertEqual(deliveries.count(), 2)
@@ -221,7 +224,7 @@ class BookingReceiptTests(TestCase):
         preview = preview_change(self.customer, original.booking_id, 1, "cancel", {})
         commit_change(self.customer, original.booking_id, preview.pk, "disabled-cancel")
         delivery = Delivery.objects.get(notification__event__kind="booking.cancelled")
-        self.assertFalse(delivery.booking_receipt)
+        self.assertFalse(delivery.switched_on)
         with override_settings(BOOKING_CHANGE_EMAIL_ENABLED=True):
             dispatch_delivery(delivery.pk)
         self.assertEqual(len(mail.outbox), 0)
@@ -233,9 +236,9 @@ class BookingReceiptTests(TestCase):
         commit_change(self.customer, original.booking_id, preview.pk, "channel-cancel")
         delivery = Delivery.objects.get(notification__event__kind="booking.cancelled")
         with patch("apps.notifications.channels.get_connection") as connection:
-            delivery.booking_receipt = False
+            delivery.switched_on = False
             self.assertEqual(send_message(delivery, None, None).outcome, "permanent")
-            delivery.booking_receipt = True
+            delivery.switched_on = True
             with self.settings(BOOKING_CHANGE_EMAIL_ENABLED=False):
                 self.assertEqual(send_message(delivery, None, None).outcome, "permanent")
             delivery.notification.event.kind = "topup.approved"
@@ -269,7 +272,7 @@ class BookingReceiptTests(TestCase):
         self.assertIn('lang="en" dir="ltr"', message.alternatives[0].content)
         self.assertEqual(
             list(Delivery.objects.filter(notification__in=[legacy, unrelated]).values_list(
-                "state", "booking_receipt"
+                "state", "switched_on"
             )),
             [("pending", False), ("pending", False)],
         )
@@ -279,7 +282,7 @@ class BookingReceiptTests(TestCase):
         notice = Notification.objects.create(event=event, recipient=foreign)
         wrong = Delivery.objects.create(
             notification=notice, channel=receipt.channel, due_at=receipt.due_at,
-            booking_receipt=True,
+            switched_on=True,
         )
         dispatch_delivery(wrong.pk)
         wrong.refresh_from_db()

@@ -3,28 +3,15 @@ import uuid
 from django.conf import settings
 from django.db import models
 
-BOOKING_CONFIRMED = "booking.confirmed"
-BOOKING_CHANGES = {
-    "booking.changed": "amend",
-    "booking.extended": "extend",
-    "booking.cancelled": "cancel",
-    "booking.company_inability": "company_inability",
-}
-
-
-def enabled_receipt_kinds():
-    kinds = set()
-    if settings.BOOKING_CONFIRMATION_EMAIL_ENABLED:
-        kinds.add(BOOKING_CONFIRMED)
-    if settings.BOOKING_CHANGE_EMAIL_ENABLED:
-        kinds.update(BOOKING_CHANGES)
-    return kinds
-
 
 class Event(models.Model):
     kind = models.CharField(max_length=40)
     resource_ref = models.UUIDField()
     occurrence_ref = models.UUIDField(null=True, unique=True)
+    # What the document says, saved with the event: later balances never change it.
+    facts = models.JSONField(default=dict)
+    # A staff event is visible only while its reader holds this grant.
+    grant = models.CharField(max_length=40, blank=True, default="", db_default="")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -35,6 +22,17 @@ class Event(models.Model):
                 name="unique_resource_event",
             ),
         ]
+
+
+class Receipt(models.Model):
+    """The printed number of a money event. Numbers never repeat, and may skip."""
+
+    event = models.OneToOneField(Event, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def number(self):
+        return f"RC-{self.created_at:%Y}-{self.pk:06d}"
 
 
 class Notification(models.Model):
@@ -88,12 +86,11 @@ class Delivery(models.Model):
     accepted_at = models.DateTimeField(null=True)
     reconciled_at = models.DateTimeField(null=True)
     grouped_into = models.ForeignKey("self", null=True, on_delete=models.PROTECT)
-    booking_receipt = models.BooleanField(default=False, db_default=False, editable=False)
-
-    @property
-    def is_booking_receipt(self):
-        kind = self.notification.event.kind
-        return self.booking_receipt and (kind == BOOKING_CONFIRMED or kind in BOOKING_CHANGES)
+    # Saved with the event, so opening a switch later never mails old events.
+    switched_on = models.BooleanField(default=False, db_default=False, editable=False)
+    # Six tries, and six more each time a reviewer sends the message again.
+    attempt_limit = models.PositiveSmallIntegerField(default=6, db_default=6, editable=False)
+    review_alerted_at = models.DateTimeField(null=True, editable=False)
 
     class Meta:
         constraints = [
@@ -101,7 +98,8 @@ class Delivery(models.Model):
                 fields=["notification", "channel"], name="unique_notice_channel"
             ),
             models.CheckConstraint(
-                condition=models.Q(attempts__lte=6), name="delivery_attempt_cap"
+                condition=models.Q(attempts__lte=models.F("attempt_limit")),
+                name="delivery_attempt_cap",
             ),
         ]
         indexes = [
@@ -137,7 +135,7 @@ class DeliveryAttempt(models.Model):
                 name="delivery_one_unresolved_attempt",
             ),
             models.CheckConstraint(
-                condition=models.Q(number__gte=1, number__lte=6), name="delivery_attempt_range"
+                condition=models.Q(number__gte=1), name="delivery_attempt_range"
             ),
         ]
 

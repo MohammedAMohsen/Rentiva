@@ -121,8 +121,10 @@ def minimize_closed_account(owner, closed_at):
     from apps.support.retention import minimize_support
 
     minimize_support(owner, closed_at)
-    from apps.notifications.models import SecurityMessage
+    from apps.notifications.models import Event, SecurityMessage
     SecurityMessage.objects.filter(owner=owner).update(recipient="", new_email="", state_digest="")
+    # A document's saved words can hold a transfer reference or a written reason.
+    Event.objects.filter(notification__recipient=owner, grant="").update(facts={})
     owner.closed_at = closed_at
     owner.first_name = owner.last_name = ""
     owner.pending_email = owner.pending_email_set_at = owner.last_login = None
@@ -189,8 +191,14 @@ def close_account(actor, current_password):
         raise error
     now = timezone.now()
     from apps.assistant.retention import clear_account
+    from apps.notifications.security import record_closure
+
+    from .emails import language_for
+
     clear_account(owner, unlink=True)
+    email, language = owner.email, language_for(owner)
     minimize_closed_account(owner, now)
+    record_closure(owner, email, language)
     AuditEvent.objects.create(
         actor=owner,
         action="account.closed",

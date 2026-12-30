@@ -118,11 +118,11 @@ class DeliveryTests(TestCase):
         self.assertEqual(DeliveryAttempt.objects.count(), 0)
         self.assertEqual(Notification.objects.count(), 1)
         other = self.intent(self.other)
-        with override_settings(DEMO_MODE=False):
+        with override_settings(DEMO_MODE=False, MONEY_EMAIL_ENABLED=False):
             self.send(other)
         self.assertFalse(DeliveryAttempt.objects.filter(delivery=other).exists())
 
-    @override_settings(DEMO_SMTP=True)
+    @override_settings(DEMO_SMTP=True, MONEY_EMAIL_ENABLED=False)
     def test_real_smtp_in_demo_mode_leaves_other_kinds_waiting(self):
         delivery = self.intent()
         self.send(delivery)
@@ -244,8 +244,8 @@ class DeliveryTests(TestCase):
         from .branding import LOGO_ID
 
         for locale, direction, expected in (
-            ("ar", "rtl", "يوجد تحديث"),
-            ("en", "ltr", "An update is available"),
+            ("ar", "rtl", "اعتُمدت تعبئتك"),
+            ("en", "ltr", "Your top-up was approved"),
         ):
             with self.subTest(locale=locale):
                 Profile.objects.filter(user=self.owner).update(preferred_language=locale)
@@ -260,4 +260,6 @@ class DeliveryTests(TestCase):
                 self.assertTrue(any(
                     part["Content-ID"] == f"<{LOGO_ID}>" for part in message.message().walk()
                 ))
-                self.assertIn("/api/v1/topups/", message.body)
+                page = f"/account/wallet/topups/{delivery.notification.event.resource_ref}"
+                self.assertIn(page, message.body)
+                self.assertNotIn("/api/", message.body + html)

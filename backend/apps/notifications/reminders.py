@@ -5,11 +5,10 @@ from zoneinfo import ZoneInfo
 from django.db import transaction
 from django.utils import timezone
 
-from apps.rentals.calendar import RentalCalendar
 from apps.rentals.models import Allocation, Booking
 from apps.wallet.models import Dispute, SettlementCase, SettlementDecision
 
-from .models import Delivery, Event, Notification, Reminder
+from .models import Event, Reminder
 
 logger = logging.getLogger(__name__)
 
@@ -125,31 +124,15 @@ def reminder_is_useful(reminder, now):
     )
 
 
-def reminder_schedule(reminder):
-    if reminder.settlement_revision_id:
-        revision = reminder.settlement_revision
-        deadline = revision.deadline_exclusive_at.astimezone(ZoneInfo(revision.timezone))
-        return (
-            f"{revision.deadline_local_date.isoformat()} / "
-            f"{deadline.isoformat()} ({revision.timezone})"
-        )
-    revision = reminder.revision
-    calendar = RentalCalendar.from_configuration(revision.operating_version.configuration)
-    if reminder.kind == "pickup":
-        end = datetime.fromisoformat(revision.agreement["pickup_ends_at"])
-        return (
-            f"{revision.pickup_at.astimezone(calendar.zone).isoformat()} – "
-            f"{end.astimezone(calendar.zone).isoformat()} ({calendar.zone.key})"
-        )
-    return f"{reminder.expires_at.astimezone(calendar.zone).isoformat()} ({calendar.zone.key})"
-
-
 @transaction.atomic
 def emit_reminder(identifier):
     reminder = Reminder.objects.select_related("booking").get(pk=identifier)
     # Domain writers already hold the booking lock before touching reminders.
     Booking.objects.select_for_update().get(pk=reminder.booking_id)
     reminder = Reminder.objects.select_for_update().get(pk=identifier)
+    from .facts import reminder_facts
+    from .services import announce
+
     now = timezone.now()
     if reminder.event_id or reminder.due_at > now:
         return
@@ -165,9 +148,9 @@ def emit_reminder(identifier):
             else reminder.booking_id
         ),
         occurrence_ref=reminder.pk,
+        facts=reminder_facts(reminder),
     )
-    notice = Notification.objects.create(event=event, recipient_id=reminder.booking.customer_id)
-    Delivery.objects.create(notification=notice, channel="email", due_at=now)
+    announce(event, [reminder.booking.customer_id])
     reminder.event = event
     reminder.save(update_fields=["event"])
 

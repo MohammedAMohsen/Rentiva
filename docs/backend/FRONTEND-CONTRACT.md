@@ -182,6 +182,29 @@ models. Its count and page links reflect the filtered set.
 The [Postman collection](../../postman/Rentiva.postman_collection.json) includes
 example 03/01a for filtering and the missing-dates response.
 
+## Notifications
+
+`GET /api/v1/notifications/` lists the newest first; `?unread=true` lists unread only.
+Each row is ready to show: `title` and `body` in the account's saved language, `link`
+(a site page, never an API path), `category` (`money`, `booking`, `claim`, `support`,
+`security`, `team`, `account`), `importance` (`high` asks for action or attention) and
+`audience` (`customer` or `staff`). `receipt_number` is null unless money moved.
+Choose icons by `category` or `kind`; never parse the text.
+
+- Poll `GET notifications/unread/` for the counter. There is no WebSocket.
+- `POST notifications/read-all/` needs `up_to`, the newest id on screen, so a notice
+  that arrived meanwhile stays unread. It returns the new counter.
+- A staff notice leaves the list when its grant is withdrawn; its id then gives 404.
+- Sign-in links (activation, password reset, address confirmation) are never listed.
+- Links that have no better page yet: claims open the booking, support opens `/account`,
+  mail review and conversations for staff open `/staff`.
+- `GET`/`PATCH notifications/preferences/` has `support_email`, `pickup_reminder_email`
+  and `staff_digest_email`, all true until changed. Send only what changes. Show the last
+  one to staff only. Money, security, return and objection mail cannot be stopped.
+- `POST staff/deliveries/{id}/resend/` with a `reason` sends stopped mail again. Stable
+  codes: `delivery_not_stopped`, `delivery_match_required`, `delivery_switched_off`,
+  `delivery_no_longer_valid`.
+
 ## Portal data
 
 `GET /api/v1/dashboard/` requires the active owner. It returns upcoming/active

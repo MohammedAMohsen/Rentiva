@@ -211,7 +211,8 @@ class BookingTests(APITestCase):
         self.assertEqual(CapacityDemand.objects.get().booking_id, Booking.objects.get().pk)
         self.assertEqual(RentalSlot.objects.count(), 1)
         self.assertFalse(Allocation.objects.exists())
-        self.assertEqual(Delivery.objects.get().state, "pending")
+        receipt = Delivery.objects.get(notification__event__kind="booking.confirmed")
+        self.assertEqual(receipt.state, "pending")
         self.assertEqual(
             self.client.get(API + "/notifications/").data["results"][0]["resource_id"], booking_id
         )
@@ -290,7 +291,11 @@ class BookingTests(APITestCase):
                 self.assertEqual(self.client.get(API + path).status_code, 401)
         self.assertEqual(self.confirm(quote).status_code, 401)
         self.assertEqual(
-            (Booking.objects.count(), OperationIntent.objects.count(), Event.objects.count()),
+            (
+                Booking.objects.count(),
+                OperationIntent.objects.count(),
+                Event.objects.filter(kind="booking.confirmed").count(),
+            ),
             (1, 1, 1),
         )
 
@@ -473,7 +478,8 @@ class BookingTests(APITestCase):
             self.assertEqual(self.client.get(API + "/bookings/").status_code, 200)
         with self.assertNumQueries(2):
             self.assertEqual(self.client.get(f"{API}/bookings/{booked}/").status_code, 200)
-        with self.assertNumQueries(2):
+        # The third query reads the current grants, which decide the staff notices.
+        with self.assertNumQueries(3):
             self.assertEqual(self.client.get(API + "/notifications/").status_code, 200)
 
     def test_confirmation_rate_is_per_account_and_leaves_result_reads_available(self):
@@ -580,7 +586,8 @@ class ConfirmationRaceTests(TransactionTestCase):
             self.race([(self.first, quote, "a"), (self.first, quote, "a")]),
             {"created", "recovered"},
         )
-        self.assertEqual((Booking.objects.count(), Event.objects.count()), (1, 1))
+        confirmed = Event.objects.filter(kind="booking.confirmed")
+        self.assertEqual((Booking.objects.count(), confirmed.count()), (1, 1))
 
     def test_quote_expiring_while_wallet_is_locked_requires_new_review(self):
         wallet = fund_wallet(self.first, self.manager, 1100)

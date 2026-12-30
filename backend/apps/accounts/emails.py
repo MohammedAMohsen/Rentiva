@@ -64,6 +64,7 @@ SUBJECTS = {
     "password_changed": gettext_noop("Your password was changed"),
     "email_change_requested": gettext_noop("Someone asked to change your email address"),
     "change_email": gettext_noop("Confirm your new email address"),
+    "account_closed": gettext_noop("Your account was closed"),
 }
 
 
@@ -166,5 +167,18 @@ def change_email_message(user, *, token_timestamp=None):
             "You asked to change the address on your {site} account "
             "to this one. Open the link below to confirm it. "
             "Your current address stays in use until confirmation."
+        ),
+    )
+
+
+def account_closed_message(user):
+    # Goes to the address the account had. It has no link: there is nothing left to open.
+    return _render(
+        user,
+        "account_closed",
+        body=gettext_noop(
+            "Your {site} account was closed at your request. Your name, phone and email "
+            "were removed from the account. Booking and payment records are kept, because the "
+            "shop must keep its accounts. This is the last message from this account."
         ),
     )

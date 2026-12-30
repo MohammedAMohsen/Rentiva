@@ -1,4 +1,5 @@
 import re
+from uuid import uuid5
 
 from django.conf import settings
 from django.db import transaction
@@ -7,6 +8,7 @@ from rest_framework.exceptions import ValidationError
 
 from apps.accounts.access import lock_access, refuse_own_account
 from apps.accounts.models import AuditEvent
+from apps.notifications.services import record_result
 from apps.rentals.booking import BookingConflict
 
 from .models import (
@@ -143,6 +145,7 @@ def _refresh_consents(source, destination):
     from .refunds import refresh_refund_state
 
     parts = RefundPart.objects.filter(source=source, state__in=["requested", "needs_consent"])
+    agreed = set(parts.filter(state="requested").values_list("pk", flat=True))
     refund_ids = list(parts.values_list("refund_id", flat=True))
     if destination.available:
         # The existing consent covers the same account when only its evidence changes.
@@ -153,5 +156,18 @@ def _refresh_consents(source, destination):
         parts.exclude(destination_id__in=same_account).update(state="needs_consent")
     else:
         parts.update(state="needs_consent")
-    for refund in RefundRequest.objects.filter(pk__in=refund_ids):
+    # The refund waits for the customer now, so the customer has to know.
+    stopped = set(
+        RefundPart.objects.filter(pk__in=agreed, state="needs_consent").values_list(
+            "refund_id", flat=True
+        )
+    )
+    for refund in RefundRequest.objects.filter(pk__in=refund_ids).select_related("wallet"):
         refresh_refund_state(refund)
+        if refund.pk in stopped:
+            record_result(
+                "refund.needs_consent",
+                refund.pk,
+                refund.wallet.owner_id,
+                occurrence_ref=uuid5(refund.pk, f"needs-consent:{destination.pk}"),
+            )
