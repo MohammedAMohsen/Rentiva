@@ -185,66 +185,50 @@ def replace_accessories(item, values):
     ModelAccessory.objects.bulk_create([ModelAccessory(model=item, **entry) for entry in values])
 
 
-@transaction.atomic
-def save_equipment(actor, values, pk=None):
-    lock_access(actor, "catalog.manage")
-    values = values.copy()
-    aliases = values.pop("aliases", None)
-    specifications = values.pop("specifications", None)
-    accessories = values.pop("accessories", None)
-    tags = values.pop("tags", None)
-    if set(values) - {
-        "sku",
-        "slug",
-        "category",
-        "brand",
-        "names",
-        "description",
-        "guide",
-        "handling_minutes",
-        "requires_pickup_id",
-        "policy",
-    }:
-        raise ValidationError({"model": "Unsupported equipment fields."})
-    category = values.get("category")
-    if category:
-        category = Category.objects.select_for_update().get(pk=category.pk)
-        if category.archived:
-            raise ValidationError({"category": "Choose an active category."})
-    item = EquipmentModel()
-    if pk:
-        # Cross-linked accessory edits take the same model order as packages.
-        model_ids = {pk, *(entry["accessory_model"].pk for entry in accessories or ())}
-        models = {
-            model.pk: model
-            for model in EquipmentModel.objects.select_for_update()
-            .filter(pk__in=model_ids)
-            .order_by("pk")
-        }
-        if pk not in models:
-            raise NotFound()
-        item = models[pk]
+EQUIPMENT_FIELDS = {
+    "sku", "slug", "category", "brand", "names", "description", "guide",
+    "handling_minutes", "requires_pickup_id", "policy",
+}
+RESERVED_SLUGS = {
+    "compare", "snapshot", "sectors", "categories", "brands", "tags",
+    "specifications", "packages", "images",
+}
+
+
+def lock_category(category):
+    category = Category.objects.select_for_update().get(pk=category.pk)
+    if category.archived:
+        raise ValidationError({"category": "Choose an active category."})
+    return category
+
+
+def lock_equipment(pk, accessories):
+    # Cross-linked accessory edits take the same model order as packages.
+    model_ids = {pk, *(entry["accessory_model"].pk for entry in accessories or ())}
+    models = {
+        model.pk: model
+        for model in EquipmentModel.objects.select_for_update()
+        .filter(pk__in=model_ids)
+        .order_by("pk")
+    }
+    if pk not in models:
+        raise NotFound()
+    return models[pk]
+
+
+def check_equipment_edit(item, values, category, specifications):
     if item.status == CatalogStatus.ARCHIVED:
         raise ValidationError({"model": "Archived models cannot be edited."})
-    if pk and values.get("sku", item.sku) != item.sku:
+    if item.pk and values.get("sku", item.sku) != item.sku:
         raise ValidationError({"sku": "An equipment model keeps its original SKU."})
-    if values.get("slug") in {
-        "compare",
-        "snapshot",
-        "sectors",
-        "categories",
-        "brands",
-        "tags",
-        "specifications",
-        "packages",
-        "images",
-    }:
+    if values.get("slug") in RESERVED_SLUGS:
         raise ValidationError({"slug": "This slug is reserved for a catalog route."})
-    if pk and category and category.pk != item.category_id and specifications is None:
-        if item.specifications.exists():
-            raise ValidationError({"specifications": "Supply specifications for the new category."})
-    for field, value in values.items():
-        setattr(item, field, value)
+    recategorized = item.pk and category and category.pk != item.category_id
+    if recategorized and specifications is None and item.specifications.exists():
+        raise ValidationError({"specifications": "Supply specifications for the new category."})
+
+
+def set_equipment_keys(item):
     item.sku_key = search_key(item.sku)
     item.name_ar_key = search_key(item.names["ar"])
     item.name_en_key = search_key(item.names["en"])
@@ -255,6 +239,9 @@ def save_equipment(actor, values, pk=None):
     ):
         if not key or len(key) > limit:
             raise ValidationError({field: "Use searchable text within the field limit."})
+
+
+def store_equipment(item):
     try:
         with transaction.atomic():
             item.save()
@@ -264,6 +251,25 @@ def save_equipment(actor, values, pk=None):
             raise
         field = "sku" if "_sku" in cause.diag.constraint_name else "slug"
         raise ValidationError({field: "This value is already in use."}) from None
+
+
+@transaction.atomic
+def save_equipment(actor, values, pk=None):
+    lock_access(actor, "catalog.manage")
+    values = values.copy()
+    aliases = values.pop("aliases", None)
+    specifications = values.pop("specifications", None)
+    accessories = values.pop("accessories", None)
+    tags = values.pop("tags", None)
+    if set(values) - EQUIPMENT_FIELDS:
+        raise ValidationError({"model": "Unsupported equipment fields."})
+    category = lock_category(values["category"]) if values.get("category") else None
+    item = lock_equipment(pk, accessories) if pk else EquipmentModel()
+    check_equipment_edit(item, values, category, specifications)
+    for field, value in values.items():
+        setattr(item, field, value)
+    set_equipment_keys(item)
+    store_equipment(item)
     if tags is not None:
         item.tags.set(tags)
     if aliases is not None:

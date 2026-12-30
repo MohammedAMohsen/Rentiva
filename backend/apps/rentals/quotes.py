@@ -145,6 +145,42 @@ def validate_cart_increases(cart, choices, previous, original_period):
                 raise CartCapacityError(code, blocked)
 
 
+def priced_item(line, slug, quantity, essential, model, availability, model_quantity, days):
+    """Describe one cart component, with its current terms while the model has a price."""
+    item = {
+        "cart_line": str(line.public_id),
+        "model": slug,
+        "quantity": quantity,
+        "package": line.package_version.package.slug if line.package_version_id else None,
+        "package_version": line.package_version.version if line.package_version_id else None,
+        "essential": essential,
+        "availability": availability.status,
+        "requested_model_quantity": model_quantity,
+        "verified_model_quantity": availability.verified_quantity,
+    }
+    if line.package_version_id:
+        item["package_labels"] = line.package_version.labels
+        if line.package_version.package.status != CatalogStatus.PUBLISHED:
+            item["availability"] = "unavailable"
+            item["verified_model_quantity"] = None
+    if model and model.price_version is not None:
+        item.update(
+            model_id=model.pk,
+            sku=model.sku,
+            names=model.names,
+            specifications=model.public_specifications,
+            accessories=model.public_accessories,
+            price_version=model.price_version,
+            daily_minor=str(model.daily_minor),
+            unit_deposit_minor=str(model.deposit_minor),
+            rent_minor=str(model.daily_minor * days * quantity),
+            deposit_minor=str(model.deposit_minor * quantity),
+            model_policy_id=model.policy_id,
+            model_terms=model.policy.terms if model.policy else None,
+        )
+    return item
+
+
 def price_cart(cart, lines, version, now):
     configuration = version.configuration if version else {}
     currency = configuration.get("currency")
@@ -165,49 +201,16 @@ def price_cart(cart, lines, version, now):
         configuration, eligible, cart.start_date, cart.end_date, now
     )
     items = []
-    rent = deposit = 0
     for line, model_id, slug, quantity, essential in expanded:
-        availability = statuses.get(model_id, Availability("unavailable"))
-        item = {
-            "cart_line": str(line.public_id),
-            "model": slug,
-            "quantity": quantity,
-            "package": line.package_version.package.slug if line.package_version_id else None,
-            "package_version": line.package_version.version if line.package_version_id else None,
-            "essential": essential,
-            "availability": availability.status,
-            "requested_model_quantity": quantities[model_id],
-            "verified_model_quantity": availability.verified_quantity,
-        }
-        if line.package_version_id:
-            item["package_labels"] = line.package_version.labels
-            if line.package_version.package.status != CatalogStatus.PUBLISHED:
-                item["availability"] = "unavailable"
-                item["verified_model_quantity"] = None
-        model = models.get(model_id)
-        if model and model.price_version is not None:
-            line_rent = model.daily_minor * days * quantity
-            line_deposit = model.deposit_minor * quantity
-            rent += line_rent
-            deposit += line_deposit
-            item.update(
-                model_id=model.pk,
-                sku=model.sku,
-                names=model.names,
-                specifications=model.public_specifications,
-                accessories=model.public_accessories,
-                price_version=model.price_version,
-                daily_minor=str(model.daily_minor),
-                unit_deposit_minor=str(model.deposit_minor),
-                rent_minor=str(line_rent),
-                deposit_minor=str(line_deposit),
-                model_policy_id=model.policy_id,
-                model_terms=model.policy.terms if model.policy else None,
-            )
-            if model_id in periods:
-                item["occupancy_ends_at"] = periods[model_id][0].upper.isoformat()
+        item = priced_item(
+            line, slug, quantity, essential, models.get(model_id),
+            statuses.get(model_id, Availability("unavailable")), quantities[model_id], days,
+        )
+        if model_id in periods:
+            item["occupancy_ends_at"] = periods[model_id][0].upper.isoformat()
         items.append(item)
-
+    rent = sum(int(item.get("rent_minor", 0)) for item in items)
+    deposit = sum(int(item.get("deposit_minor", 0)) for item in items)
     if rent + deposit > MAX_MINOR:
         raise ValidationError({"cart": "The rent and deposit exceed the supported total."})
 

@@ -122,17 +122,8 @@ def verify_assignment(booking, proposals, *, suggest=False):
     )
 
 
-@transaction.atomic
-def prepare_booking(actor, booking_id, sequence, preparation):
-    from .inspection_photos import link_inspection_photos
-
-    booking = lock_operation_booking(actor, booking_id)
-    _assert_current(booking, sequence)
-    assignments = {slot: details["unit_id"] for slot, details in preparation.items()}
-    unit_ids = set(assignments.values())
-    units = lock_operation_units(booking, unit_ids)
-    if booking.no_show_at is None or booking.no_show_at <= timezone.now():
-        raise BookingConflict("pickup_day_ended", "The pickup day has ended.")
+def propose_assignments(booking, assignments, units):
+    """Match every booked slot with a unit of its model, in slot order."""
     demands = {
         demand.line_key: demand
         for demand in CapacityDemand.objects.filter(booking=booking, active=True)
@@ -144,37 +135,36 @@ def prepare_booking(actor, booking_id, sequence, preparation):
     )
     if set(assignments) != {slot_id for slot_id, _ in slots}:
         raise ValidationError({"assignments": "Assign one unit to every current booking slot."})
-    if unit_ids - units.keys():
+    if set(assignments.values()) - units.keys():
         raise ValidationError({"assignments": "Choose units from the booked models."})
-    proposals = []
+    proposed = []
     for slot_id, line_key in sorted(slots):
-        demand = demands[line_key]
-        unit = units[assignments[slot_id]]
+        demand, unit = demands[line_key], units[assignments[slot_id]]
         if unit.model_id != demand.model_id:
             raise ValidationError(
                 {"assignments": "Choose a unit of the model booked for that slot."}
             )
-        proposals.append((slot_id, demand.model_id, demand.period, unit.pk))
-    verify_assignment(booking, proposals, suggest=True)
+        proposed.append(
+            Allocation(demand=demand, slot_id=slot_id, unit=unit, period=demand.period)
+        )
+    return proposed
 
-    existing = {row.slot_id: row for row in active_allocations(booking)}
-    to_replace = [row.pk for slot, row in existing.items() if assignments.get(slot) != row.unit_id]
-    Allocation.objects.filter(pk__in=to_replace).update(active=False)
-    Allocation.objects.bulk_create(
-        [
-            Allocation(
-                demand=demands[line_key],
-                slot_id=slot,
-                unit_id=assignments[slot],
-                period=demands[line_key].period,
-            )
-            for slot, line_key in sorted(slots)
-            if slot not in existing or existing[slot].unit_id != assignments[slot]
-        ]
-    )
-    allocations = list(active_allocations(booking).order_by("pk"))
+
+def replace_allocations(booking, proposed):
+    current = {row.slot_id: row for row in active_allocations(booking)}
+    wanted = {row.slot_id: row.unit_id for row in proposed}
+    kept = {slot for slot, row in current.items() if wanted.get(slot) == row.unit_id}
+    Allocation.objects.filter(
+        pk__in=[row.pk for slot, row in current.items() if slot not in kept]
+    ).update(active=False)
+    Allocation.objects.bulk_create([row for row in proposed if row.slot_id not in kept])
+    return list(active_allocations(booking).order_by("pk"))
+
+
+def record_preparation(actor, booking, allocations, preparation, units, now):
+    from .inspection_photos import link_inspection_photos
+
     previous = latest_inspections([row.pk for row in allocations], Inspection.Kind.HANDOVER)
-    now = timezone.now()
     for allocation in allocations:
         values = dict(preparation[allocation.slot_id])
         values.pop("unit_id")
@@ -190,6 +180,25 @@ def prepare_booking(actor, booking_id, sequence, preparation):
             **values,
         )
         link_inspection_photos(actor, booking, inspection, photos)
+
+
+@transaction.atomic
+def prepare_booking(actor, booking_id, sequence, preparation):
+    booking = lock_operation_booking(actor, booking_id)
+    _assert_current(booking, sequence)
+    assignments = {slot: details["unit_id"] for slot, details in preparation.items()}
+    units = lock_operation_units(booking, set(assignments.values()))
+    if booking.no_show_at is None or booking.no_show_at <= timezone.now():
+        raise BookingConflict("pickup_day_ended", "The pickup day has ended.")
+    proposed = propose_assignments(booking, assignments, units)
+    verify_assignment(
+        booking,
+        [(row.slot_id, row.demand.model_id, row.period, row.unit_id) for row in proposed],
+        suggest=True,
+    )
+    allocations = replace_allocations(booking, proposed)
+    now = timezone.now()
+    record_preparation(actor, booking, allocations, preparation, units, now)
     booking.state = Booking.State.PREPARING
     # This timestamp is also the customer's preparation version. Keep it
     # distinct when two preparations share a clock tick or the clock moves back.

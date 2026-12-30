@@ -54,7 +54,8 @@ def local_days(calendar, first, last):
     return calendar.instant(first, time.min), calendar.instant(last + timedelta(days=1), time.min)
 
 
-def scheduled_bookings(now):
+def threatened_bookings(now):
+    """Bookings whose model lost capacity. The assignment service still proves feasibility."""
     unavailable = (
         Unit.objects.filter(
             Q(physical_state=Unit.State.MAINTENANCE)
@@ -74,8 +75,7 @@ def scheduled_bookings(now):
         .values("unit__model_id")
     )
     future = CapacityDemand.objects.filter(active=True, period__endswith__gt=now).order_by()
-    # Flag potential risks here. The assignment service still proves feasibility.
-    threatened = (
+    return (
         future.filter(Q(model_id__in=unavailable) | Q(model_id__in=late))
         .values(
             "booking_id",
@@ -95,6 +95,9 @@ def scheduled_bookings(now):
             all=True,
         )
     )
+
+
+def scheduled_bookings(now):
     issues = OperationalIssue.objects.filter(closed_at__isnull=True).order_by().values("booking_id")
     # An uncorrelated guard avoids checking an empty closure table for every booking.
     # Keep it in the same SQL statement so a new closure is never hidden by a cached read.
@@ -108,7 +111,7 @@ def scheduled_bookings(now):
         .alias(saved_pickup_window=saved_pickup_window())
         .annotate(
             at_risk=(
-                Q(pk__in=threatened)
+                Q(pk__in=threatened_bookings(now))
                 | Q(pk__in=issues)
                 | closure_risk
             )

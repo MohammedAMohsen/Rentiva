@@ -98,6 +98,95 @@ def receive_unit(actor, booking_id, allocation_id):
     return returned, True
 
 
+def check_correction(allocation, previous, values):
+    """A correction names the inspection it replaces, before the unit goes out again."""
+    if values.get("supersedes") != (previous.pk if previous else None):
+        raise BookingConflict("inspection_changed", "Review the current inspection.")
+    if bool(previous) != bool(values.get("correction_reason", "")):
+        raise ValidationError(
+            {"correction_reason": "Provide a reason when correcting an inspection."}
+        )
+    if (
+        previous
+        and Inspection.objects.filter(
+            allocation__unit_id=allocation.unit_id,
+            allocation__handed_over_at__gt=allocation.handed_over_at,
+            kind=Inspection.Kind.HANDOVER,
+        ).exists()
+    ):
+        raise BookingConflict(
+            "unit_reassigned", "Record a new operational issue for the current unit."
+        )
+
+
+def check_accessories(allocation, values):
+    if values["result"] not in Inspection.Result.values:
+        raise ValidationError({"result": "Choose a valid inspection result."})
+    handover = latest_inspections([allocation.pk], Inspection.Kind.HANDOVER)[allocation.pk]
+    missing = Counter(handover.accessories) - Counter(values["accessories"])
+    if values["result"] == Inspection.Result.CLEAR and missing:
+        raise ValidationError({"accessories": "Account for the accessories recorded at handover."})
+
+
+def open_issue(booking, allocation, kind, now):
+    OperationalIssue.objects.get_or_create(
+        allocation=allocation,
+        kind=kind,
+        closed_at=None,
+        defaults={"booking": booking, "opened_at": now},
+    )
+
+
+def update_issues(booking, allocation, returned, previous, result, now):
+    issues = OperationalIssue.objects.filter(allocation=allocation, closed_at__isnull=True)
+    issues.filter(kind=OperationalIssue.Kind.INSPECTION_OVERDUE).update(closed_at=now)
+    if previous and result != previous.result:
+        issues.filter(kind=previous.result, kind__in=CLAIM_KINDS).update(closed_at=now)
+    if elapsed_with_return_access(returned.due_at, returned.returned_at) > timedelta(hours=1):
+        open_issue(booking, allocation, OperationalIssue.Kind.LATE_REVIEW, now)
+    if result != Inspection.Result.CLEAR:
+        open_issue(booking, allocation, result, now)
+
+
+def unit_state_after(unit, previous, result):
+    if result != Inspection.Result.CLEAR:
+        retired = unit.physical_state == Unit.State.RETIRED
+        return unit.physical_state if retired else Unit.State.MAINTENANCE
+    repaired = (
+        previous
+        and previous.result != Inspection.Result.CLEAR
+        and unit.physical_state == Unit.State.MAINTENANCE
+    )
+    if unit.physical_state == Unit.State.INSPECTION or repaired:
+        return Unit.State.READY
+    return unit.physical_state
+
+
+def release_clear_deposit(actor, booking, allocation, inspected):
+    if (
+        OperationalIssue.objects.filter(
+            allocation=allocation, kind__in=CLAIM_KINDS, closed_at__isnull=True
+        ).exists()
+        or SettlementCase.objects.filter(allocation=allocation).exists()
+    ):
+        return
+    wallet = lock_booking_wallet(booking.customer)
+    if wallet is None and allocation.slot.deposit_minor:
+        raise LedgerBalanceError("The deposit wallet is missing.")
+    release_inspected_deposit(wallet, actor, booking.pk, allocation.slot_id, inspected.pk)
+
+
+def close_inspected_booking(booking, now):
+    if booking.state != Booking.State.INSPECTION:
+        return
+    returned = ReturnRecord.objects.filter(allocation__demand__booking=booking)
+    if returned.exclude(allocation__inspections__kind=Inspection.Kind.RETURN).exists():
+        return
+    booking.state = Booking.State.CLOSED
+    booking.closed_at = now
+    booking.save(update_fields=["state", "closed_at"])
+
+
 @transaction.atomic
 def inspect_return(actor, booking_id, allocation_id, values):
     booking = lock_operation_booking(actor, booking_id, check_closure=True)
@@ -106,32 +195,9 @@ def inspect_return(actor, booking_id, allocation_id, values):
     unit = _lock_return_unit(allocation)
     now = timezone.now()
     previous = latest_inspections([allocation.pk], Inspection.Kind.RETURN).get(allocation.pk)
-    expected = values.get("supersedes")
-    reason = values.get("correction_reason", "")
-    if expected != (previous.pk if previous else None):
-        raise BookingConflict("inspection_changed", "Review the current inspection.")
-    if bool(previous) != bool(reason):
-        raise ValidationError(
-            {"correction_reason": "Provide a reason when correcting an inspection."}
-        )
-    if (
-        previous
-        and Inspection.objects.filter(
-            allocation__unit_id=unit.pk,
-            allocation__handed_over_at__gt=allocation.handed_over_at,
-            kind=Inspection.Kind.HANDOVER,
-        ).exists()
-    ):
-        raise BookingConflict(
-            "unit_reassigned", "Record a new operational issue for the current unit."
-        )
+    check_correction(allocation, previous, values)
+    check_accessories(allocation, values)
     result = values["result"]
-    if result not in Inspection.Result.values:
-        raise ValidationError({"result": "Choose a valid inspection result."})
-    handover = latest_inspections([allocation.pk], Inspection.Kind.HANDOVER)[allocation.pk]
-    missing = Counter(handover.accessories) - Counter(values["accessories"])
-    if result == Inspection.Result.CLEAR and missing:
-        raise ValidationError({"accessories": "Account for the accessories recorded at handover."})
     inspected = Inspection.objects.create(
         allocation=allocation,
         actor=actor,
@@ -143,63 +209,17 @@ def inspect_return(actor, booking_id, allocation_id, values):
         customer_note=values.get("customer_note", ""),
         team_note=values.get("team_note", ""),
         supersedes=previous,
-        correction_reason=reason,
+        correction_reason=values.get("correction_reason", ""),
     )
     link_inspection_photos(actor, booking, inspected, values.get("photos", []))
-    OperationalIssue.objects.filter(
-        allocation=allocation, kind=OperationalIssue.Kind.INSPECTION_OVERDUE, closed_at__isnull=True
-    ).update(closed_at=now)
-    pending_issues = OperationalIssue.objects.filter(
-        allocation=allocation,
-        kind__in=CLAIM_KINDS,
-        closed_at__isnull=True,
-    )
-    if previous and result != previous.result:
-        pending_issues.filter(kind=previous.result).update(closed_at=now)
-    if elapsed_with_return_access(returned.due_at, returned.returned_at) > timedelta(hours=1):
-        OperationalIssue.objects.get_or_create(
-            allocation=allocation,
-            kind=OperationalIssue.Kind.LATE_REVIEW,
-            closed_at=None,
-            defaults={"booking": booking, "opened_at": now},
-        )
+    update_issues(booking, allocation, returned, previous, result, now)
     if result == Inspection.Result.CLEAR:
-        if unit.physical_state == Unit.State.INSPECTION or (
-            previous
-            and previous.result in (Inspection.Result.DAMAGED, Inspection.Result.MISSING)
-            and unit.physical_state == Unit.State.MAINTENANCE
-        ):
-            unit.physical_state = Unit.State.READY
-        if not pending_issues.exists() and not SettlementCase.objects.filter(
-            allocation=allocation
-        ).exists():
-            wallet = lock_booking_wallet(booking.customer)
-            if wallet is None and allocation.slot.deposit_minor:
-                raise LedgerBalanceError("The deposit wallet is missing.")
-            release_inspected_deposit(wallet, actor, booking.pk, allocation.slot_id, inspected.pk)
-    else:
-        if unit.physical_state != Unit.State.RETIRED:
-            unit.physical_state = Unit.State.MAINTENANCE
-        OperationalIssue.objects.get_or_create(
-            allocation=allocation,
-            kind=result,
-            closed_at=None,
-            defaults={"booking": booking, "opened_at": now},
-        )
+        release_clear_deposit(actor, booking, allocation, inspected)
+    unit.physical_state = unit_state_after(unit, previous, result)
     unit.latest_return_inspection = inspected
     unit.condition_version = uuid4()
     unit.save(update_fields=["physical_state", "latest_return_inspection", "condition_version"])
-    if (
-        booking.state == Booking.State.INSPECTION
-        and not ReturnRecord.objects.filter(
-            allocation__demand__booking=booking,
-        )
-        .exclude(allocation__inspections__kind=Inspection.Kind.RETURN)
-        .exists()
-    ):
-        booking.state = Booking.State.CLOSED
-        booking.closed_at = now
-        booking.save(update_fields=["state", "closed_at"])
+    close_inspected_booking(booking, now)
     record_result(
         "booking.unit_inspected", booking.pk, booking.customer_id, occurrence_ref=inspected.pk
     )

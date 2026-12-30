@@ -124,6 +124,37 @@ def download_inspection_photo(actor, file_id, reference):
     return response
 
 
+def evidence_in_use(booking, now):
+    """Keep photos while the booking, a claim or a dispute is open, and for a while after."""
+    if booking.closed_at is None:
+        return True
+    cases = SettlementCase.objects.filter(booking=booking)
+    if (
+        cases.filter(independent__amount_minor__gt=0).exclude(independent__state="closed").exists()
+        or cases.exclude(current_revision__decision__isnull=False).exists()
+        or Dispute.objects.filter(
+            revision__case__booking=booking, resolved_at__isnull=True
+        ).exists()
+    ):
+        return True
+    claims = OperationalIssue.objects.filter(booking=booking, kind__in=CLAIM_KINDS)
+    if claims.filter(closed_at__isnull=True).exists():
+        return True
+    last_review = claims.aggregate(latest=Max("closed_at"))["latest"]
+    last_correction = Inspection.objects.filter(
+        allocation__demand__booking=booking,
+        kind=Inspection.Kind.RETURN,
+        supersedes__isnull=False,
+    ).aggregate(latest=Max("recorded_at"))["latest"]
+    last_decision = SettlementDecision.objects.filter(revision__case__booking=booking).aggregate(
+        latest=Max("decided_at")
+    )["latest"]
+    retention_start = max(
+        value for value in (booking.closed_at, last_review, last_correction, last_decision) if value
+    )
+    return retention_start + PHOTO_RETENTION > now
+
+
 def cleanup_inspection_photo(file_id):
     booking_id = (
         InspectionPhoto.objects.filter(file_id=file_id).values_list("booking_id", flat=True).first()
@@ -159,33 +190,7 @@ def cleanup_inspection_photo(file_id):
         photo.delete()
         item.delete()
         return True
-    if booking.closed_at is None:
-        return False
-    cases = SettlementCase.objects.filter(booking=booking)
-    if (
-        cases.filter(independent__amount_minor__gt=0).exclude(independent__state="closed").exists()
-        or cases.exclude(current_revision__decision__isnull=False).exists()
-        or Dispute.objects.filter(
-            revision__case__booking=booking, resolved_at__isnull=True
-        ).exists()
-    ):
-        return False
-    claims = OperationalIssue.objects.filter(booking=booking, kind__in=CLAIM_KINDS)
-    if claims.filter(closed_at__isnull=True).exists():
-        return False
-    last_review = claims.aggregate(latest=Max("closed_at"))["latest"]
-    last_correction = Inspection.objects.filter(
-        allocation__demand__booking=booking,
-        kind=Inspection.Kind.RETURN,
-        supersedes__isnull=False,
-    ).aggregate(latest=Max("recorded_at"))["latest"]
-    last_decision = SettlementDecision.objects.filter(revision__case__booking=booking).aggregate(
-        latest=Max("decided_at")
-    )["latest"]
-    retention_start = max(
-        value for value in (booking.closed_at, last_review, last_correction, last_decision) if value
-    )
-    if retention_start + PHOTO_RETENTION > now:
+    if evidence_in_use(booking, now):
         return False
     storage.delete(item.storage_key)
     item.state = FileObject.State.PURGED

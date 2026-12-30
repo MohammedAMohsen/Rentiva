@@ -225,7 +225,7 @@ def check_availability_groups(
     return results
 
 
-def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
+def load_inventory(requested, budget, cursor, exclude_booking):
     demands = {}
     units = defaultdict(list)
     occupied = defaultdict(list)
@@ -244,9 +244,13 @@ def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
             allocations.append((kind == "rented", model, demand, unit, period))
     if len(demands) > budget.attempts:
         raise SearchExhausted
-
     for model_units in units.values():
         model_units.sort()
+    return demands, units, occupied, allocations
+
+
+def apply_allocations(demands, units, occupied, allocations, budget):
+    """Occupy assigned units. Return how many each demand has, and models needing a new unit."""
     ready = {unit for model_units in units.values() for unit in model_units}
     fixed = Counter()
     at_risk = set()
@@ -266,7 +270,14 @@ def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
                 at_risk.add(demand_model)
             fixed[demand] += 1
         occupied[unit].append(period)
+    return fixed, at_risk
 
+
+def load_and_check(requested, budget, cursor, exclude_booking, pinned, suggest):
+    demands, units, occupied, allocations = load_inventory(
+        requested, budget, cursor, exclude_booking
+    )
+    fixed, at_risk = apply_allocations(demands, units, occupied, allocations, budget)
     periods = {model: list(proposed) for model, proposed in requested.items()}
     for demand, (model, period, quantity) in sorted(demands.items()):
         budget.remaining_ms()

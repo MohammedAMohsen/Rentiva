@@ -134,21 +134,25 @@ def verify_quote(quote, selection, lines, version, expected_revision):
         raise quote_changed(preview=preview)
 
 
+def confirmed_agreement(snapshot, confirmed_at):
+    # The clock starts on confirmation. Never mutate the quote the customer reviewed.
+    rules = snapshot["cancellation"]
+    if not rules.get("grace_minutes"):
+        return snapshot
+    deadline = min(
+        confirmed_at + timedelta(minutes=rules["grace_minutes"]),
+        datetime.fromisoformat(snapshot["pickup_starts_at"]),
+    )
+    return dict(snapshot, cancellation=dict(rules, grace_ends_at=deadline.isoformat()))
+
+
 def record_booking(quote, version):
-    snapshot = quote.agreement
-    start, end = (date.fromisoformat(snapshot[key]) for key in ("start_date", "end_date"))
+    start = date.fromisoformat(quote.agreement["start_date"])
     calendar = RentalCalendar.from_configuration(version.configuration)
     booking = Booking.objects.create(
         customer_id=quote.customer_id, no_show_at=calendar.instant(start, calendar.closes)
     )
-    # The clock starts on confirmation. Never mutate the quote the customer reviewed.
-    rules = snapshot["cancellation"]
-    if rules.get("grace_minutes"):
-        deadline = min(
-            booking.created_at + timedelta(minutes=rules["grace_minutes"]),
-            datetime.fromisoformat(snapshot["pickup_starts_at"]),
-        )
-        snapshot = dict(snapshot, cancellation=dict(rules, grace_ends_at=deadline.isoformat()))
+    snapshot = confirmed_agreement(quote.agreement, booking.created_at)
     revision = Revision.objects.create(
         booking=booking,
         sequence=1,
@@ -163,6 +167,14 @@ def record_booking(quote, version):
         deposit_minor=quote.deposit_minor,
         agreement=snapshot,
     )
+    segments = record_lines(revision)
+    booking.current_revision = revision
+    booking.save(update_fields=["current_revision"])
+    return revision, segments
+
+
+def record_lines(revision):
+    booking, items = revision.booking, revision.agreement["items"]
     lines = BookingLine.objects.bulk_create(
         BookingLine(
             revision=revision,
@@ -174,7 +186,7 @@ def record_booking(quote, version):
             rent_minor=int(item["rent_minor"]),
             deposit_minor=int(item["deposit_minor"]),
         )
-        for item in snapshot["items"]
+        for item in items
     )
     CapacityDemand.objects.bulk_create(
         CapacityDemand(
@@ -186,7 +198,7 @@ def record_booking(quote, version):
                 revision.pickup_at, datetime.fromisoformat(item["occupancy_ends_at"]), "[)"
             ),
         )
-        for line, item in zip(lines, snapshot["items"], strict=True)
+        for line, item in zip(lines, items, strict=True)
     )
     slots = RentalSlot.objects.bulk_create(
         RentalSlot(
@@ -196,23 +208,28 @@ def record_booking(quote, version):
         for line in lines
         for ordinal in range(1, line.quantity + 1)
     )
-    details = {
-        line.line_key: (line, item) for line, item in zip(lines, snapshot["items"], strict=True)
-    }
-    segments = PriceSegment.objects.bulk_create(
+    details = {line.line_key: (line, item) for line, item in zip(lines, items, strict=True)}
+    return PriceSegment.objects.bulk_create(
         PriceSegment(
             line=details[slot.line_key][0],
             slot=slot,
-            start_date=start,
-            end_date=end,
+            start_date=date.fromisoformat(revision.agreement["start_date"]),
+            end_date=date.fromisoformat(revision.agreement["end_date"]),
             daily_minor=int(details[slot.line_key][1]["daily_minor"]),
             price_version=details[slot.line_key][1]["price_version"],
         )
         for slot in slots
     )
-    booking.current_revision = revision
-    booking.save(update_fields=["current_revision"])
-    return revision, segments
+
+
+def require_phone(actor):
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT phone FROM accounts_profile WHERE user_id = %s FOR SHARE", [actor.pk]
+        )
+        contact = cursor.fetchone()
+    if not contact or not contact[0]:
+        raise BookingConflict("phone_required", "Complete the account phone before confirming.")
 
 
 @transaction.atomic
@@ -248,14 +265,7 @@ def confirm_booking(actor, quote_id, revision, key):
     quote = quotes.select_for_update().get()
     if Revision.objects.filter(quote=quote).exists():
         raise BookingConflict("quote_consumed", "This quote has already been confirmed.")
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SELECT phone FROM accounts_profile WHERE user_id = %s FOR SHARE", [actor.pk]
-        )
-        contact = cursor.fetchone()
-    if not contact or not contact[0]:
-        raise BookingConflict("phone_required", "Complete the account phone before confirming.")
-
+    require_phone(actor)
     selection, lines = quote_choices(quote)
     if quote.cart_id and (
         selection.revision != quote.revision

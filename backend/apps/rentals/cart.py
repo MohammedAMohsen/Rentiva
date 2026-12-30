@@ -166,71 +166,75 @@ def cart_snapshot(cart, lines=None, *, merge_page=1):
     return snapshot
 
 
-def resolve_lines(inputs, existing):
-    existing = {line.public_id: line for line in existing}
-    models = {
-        model.slug: model
-        for model in published_models().filter(
-            slug__in={item["model"] for item in inputs if "model" in item}
-        )
-    }
-    packages = {
-        package.slug: package
-        for package in published_packages().filter(
-            slug__in={item["package"] for item in inputs if "package" in item}
-        )
-    }
-    version_ids = {
-        existing[item["id"]].package_version_id
-        for item in inputs
-        if "excluded_optional" in item and item.get("id") in existing
-    } - {None}
-    optional_by_version = {}
+def optional_components(version_ids):
+    optional = defaultdict(set)
     for version_id, slug in PackageComponent.objects.filter(
         package_version_id__in=version_ids, essential=False
     ).values_list("package_version_id", "model__slug"):
-        optional_by_version.setdefault(version_id, set()).add(slug)
+        optional[version_id].add(slug)
+    return optional
+
+
+def exclusions(requested, optional):
+    excluded = sorted(set(requested))
+    if set(excluded) - optional:
+        raise ValidationError({"lines": "Only optional package components can be excluded."})
+    return excluded
+
+
+def retained_line(item, existing, optional_by_version):
+    line = existing.pop(item["id"], None)
+    if line is None:
+        raise ValidationError({"lines": "Choose each retained line once from this cart."})
+    line.quantity = item["quantity"]
+    if "excluded_optional" in item:
+        if line.package_version_id is None:
+            raise ValidationError({"lines": "Only package components can be excluded."})
+        line.excluded_optional = exclusions(
+            item["excluded_optional"], optional_by_version[line.package_version_id]
+        )
+    return line
+
+
+def new_package_line(item, package):
+    if package is None:
+        raise ValidationError({"lines": "Choose a published package."})
+    version = package.current_version
+    if item.get("package_version", version.version) != version.version:
+        raise ValidationError({"lines": "The package changed. Review its current version."})
+    optional = {row["model"] for row in package.public_components if not row["essential"]}
+    version.package = package
+    return CartLine(
+        package_version=version,
+        quantity=item["quantity"],
+        excluded_optional=exclusions(item.get("excluded_optional", []), optional),
+    )
+
+
+def resolve_lines(inputs, existing):
+    existing = {line.public_id: line for line in existing}
+    models = published_models().in_bulk(
+        {item["model"] for item in inputs if "model" in item}, field_name="slug"
+    )
+    packages = published_packages().in_bulk(
+        {item["package"] for item in inputs if "package" in item}, field_name="slug"
+    )
+    optional_by_version = optional_components({
+        existing[item["id"]].package_version_id
+        for item in inputs
+        if "excluded_optional" in item and item.get("id") in existing
+    } - {None})
     result = []
     for item in inputs:
-        quantity = item["quantity"]
         if "id" in item:
-            line = existing.pop(item["id"], None)
-            if line is None:
-                raise ValidationError({"lines": "Choose each retained line once from this cart."})
-            line.quantity = quantity
-            if "excluded_optional" in item:
-                if line.package_version_id is None:
-                    raise ValidationError({"lines": "Only package components can be excluded."})
-                excluded = sorted(set(item["excluded_optional"]))
-                if set(excluded) - optional_by_version.get(line.package_version_id, set()):
-                    raise ValidationError(
-                        {"lines": "Only optional package components can be excluded."}
-                    )
-                line.excluded_optional = excluded
+            line = retained_line(item, existing, optional_by_version)
         elif "model" in item:
             model = models.get(item["model"])
             if model is None:
                 raise ValidationError({"lines": "Choose a published model."})
-            line = CartLine(model=model, quantity=quantity)
+            line = CartLine(model=model, quantity=item["quantity"])
         else:
-            package = packages.get(item["package"])
-            if package is None:
-                raise ValidationError({"lines": "Choose a published package."})
-            version = package.current_version
-            if item.get("package_version", version.version) != version.version:
-                raise ValidationError({"lines": "The package changed. Review its current version."})
-            excluded = sorted(set(item.get("excluded_optional", [])))
-            optional = {row["model"] for row in package.public_components if not row["essential"]}
-            if set(excluded) - optional:
-                raise ValidationError(
-                    {"lines": "Only optional package components can be excluded."}
-                )
-            version.package = package
-            line = CartLine(
-                package_version=version,
-                quantity=quantity,
-                excluded_optional=excluded,
-            )
+            line = new_package_line(item, packages.get(item["package"]))
         result.append(line)
     return result
 

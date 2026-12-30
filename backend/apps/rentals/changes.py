@@ -211,7 +211,6 @@ def _lock_inventory(booking, requested):
 
 
 def _record_lines(revision, plan):
-    booking_id = revision.booking_id
     lines = BookingLine.objects.bulk_create(
         [
             BookingLine(
@@ -228,27 +227,7 @@ def _record_lines(revision, plan):
             for line, item in zip(plan.lines, plan.agreement["items"], strict=True)
         ]
     )
-    last = dict(
-        RentalSlot.objects.filter(booking_id=booking_id)
-        .values("line_key")
-        .annotate(last=Max("ordinal"))
-        .values_list("line_key", "last")
-    )
-    new_slots = []
-    for line in plan.lines:
-        for proposal in line.slots:
-            if proposal.slot is None:
-                last[line.key] = last.get(line.key, 0) + 1
-                new_slots.append(
-                    RentalSlot(
-                        booking_id=booking_id,
-                        line_key=line.key,
-                        ordinal=last[line.key],
-                        deposit_minor=proposal.deposit,
-                    )
-                )
-    RentalSlot.objects.bulk_create(new_slots)
-    pending_slots = iter(new_slots)
+    pending_slots = iter(_record_new_slots(revision.booking_id, plan))
     segments, rent_parts, deposit_parts = [], [], []
     for line, booked in zip(plan.lines, lines, strict=True):
         for proposal in line.slots:
@@ -269,26 +248,52 @@ def _record_lines(revision, plan):
                 if proposal.slot is None and index == 0 and proposal.deposit:
                     deposit_parts.append((segment, proposal.deposit))
     PriceSegment.objects.bulk_create(segments)
+    return rent_parts, deposit_parts
 
-    if plan.extensions is not None:
-        extended = list(Allocation.objects.filter(pk__in=plan.extensions).order_by("pk"))
-        periods_by_demand = {}
-        for allocation in extended:
-            allocation.period = plan.extensions[allocation.pk]
-            allocation.due_at = revision.due_at
-            periods_by_demand[allocation.demand_id] = allocation.period
-        Allocation.objects.bulk_update(extended, ["period", "due_at"])
-        CapacityDemand.objects.bulk_update(
-            [CapacityDemand(pk=pk, period=period) for pk, period in periods_by_demand.items()],
-            ["period"],
-        )
-        OperationalIssue.objects.filter(
-            allocation_id__in=plan.extensions,
-            kind=OperationalIssue.Kind.LATE,
-            closed_at__isnull=True,
-        ).update(closed_at=timezone.now())
-        return rent_parts, deposit_parts
 
+def _record_new_slots(booking_id, plan):
+    last = dict(
+        RentalSlot.objects.filter(booking_id=booking_id)
+        .values("line_key")
+        .annotate(last=Max("ordinal"))
+        .values_list("line_key", "last")
+    )
+    slots = []
+    for line in plan.lines:
+        for proposal in line.slots:
+            if proposal.slot is None:
+                last[line.key] = last.get(line.key, 0) + 1
+                slots.append(
+                    RentalSlot(
+                        booking_id=booking_id,
+                        line_key=line.key,
+                        ordinal=last[line.key],
+                        deposit_minor=proposal.deposit,
+                    )
+                )
+    return RentalSlot.objects.bulk_create(slots)
+
+
+def _extend_commitments(revision, extensions):
+    extended = list(Allocation.objects.filter(pk__in=extensions).order_by("pk"))
+    periods_by_demand = {}
+    for allocation in extended:
+        allocation.period = extensions[allocation.pk]
+        allocation.due_at = revision.due_at
+        periods_by_demand[allocation.demand_id] = allocation.period
+    Allocation.objects.bulk_update(extended, ["period", "due_at"])
+    CapacityDemand.objects.bulk_update(
+        [CapacityDemand(pk=pk, period=period) for pk, period in periods_by_demand.items()],
+        ["period"],
+    )
+    OperationalIssue.objects.filter(
+        allocation_id__in=extensions,
+        kind=OperationalIssue.Kind.LATE,
+        closed_at__isnull=True,
+    ).update(closed_at=timezone.now())
+
+
+def _replace_commitments(booking_id, lines):
     Allocation.objects.filter(demand__booking_id=booking_id, active=True).update(active=False)
     CapacityDemand.objects.filter(booking_id=booking_id, active=True).update(active=False)
     CapacityDemand.objects.bulk_create(
@@ -300,15 +305,21 @@ def _record_lines(revision, plan):
                 quantity=len(line.slots),
                 period=line.period,
             )
-            for line in plan.lines
+            for line in lines
         ]
     )
-    return rent_parts, deposit_parts
+
+
+def _balances(wallet):
+    if wallet is None:
+        return 0, 0, 0
+    return wallet.available_minor, wallet.held_minor, wallet.refundable_rent_minor
 
 
 def _apply(booking, change, plan, refunds, releases, wallet, actor):
     prior = booking.current_revision
     agreement = plan.agreement
+    extends = plan.extensions is not None
     revision = Revision.objects.create(
         booking=booking,
         change=change,
@@ -324,56 +335,55 @@ def _apply(booking, change, plan, refunds, releases, wallet, actor):
         agreement=agreement,
     )
     rent_parts, deposit_parts = _record_lines(revision, plan)
+    if extends:
+        _extend_commitments(revision, plan.extensions)
+    else:
+        _replace_commitments(booking.pk, plan.lines)
     # Validate the actual wallet movement against the accepted preview inside the transaction.
     reviewed = change.difference
-    credit = int(reviewed["wallet_credit_minor"]) - int(reviewed["amount_due_minor"])
-    available = wallet.available_minor if wallet else 0
-    held = wallet.held_minor if wallet else 0
-    refundable = wallet.refundable_rent_minor if wallet else 0
+    available, held, refundable = _balances(wallet)
     expected = (
-        available + credit,
+        available + int(reviewed["wallet_credit_minor"]) - int(reviewed["amount_due_minor"]),
         held + revision.deposit_minor - prior.deposit_minor,
-        refundable + (revision.rent_minor - prior.rent_minor if plan.extensions is None else 0),
+        refundable + (0 if extends else revision.rent_minor - prior.rent_minor),
     )
     post_booking_adjustment(
         wallet, actor, revision, prior.rent_minor, refunds, releases, rent_parts, deposit_parts,
-        refundable=plan.extensions is None,
+        refundable=not extends,
     )
-    posted = (
-        wallet.available_minor, wallet.held_minor, wallet.refundable_rent_minor
-    ) if wallet else (0, 0, 0)
-    if posted != expected:
+    if _balances(wallet) != expected:
         raise LedgerBalanceError("The wallet movement differs from the reviewed booking change.")
-    if change.kind == BookingChange.Kind.EXTEND:
-        booking.current_revision = revision
-        booking.save(update_fields=["current_revision"])
-        record_result("booking.extended", booking.pk, booking.customer_id, occurrence_ref=change.pk)
-        return revision
-    if change.kind == BookingChange.Kind.NO_SHOW:
-        state, event = Booking.State.NO_SHOW, "booking.no_show"
-    elif change.kind == BookingChange.Kind.COMPANY_INABILITY:
-        state = Booking.State.CONFIRMED if plan.lines else Booking.State.CANCELLED
-        event = "booking.company_inability"
-    elif not plan.lines:
-        state, event = Booking.State.CANCELLED, "booking.cancelled"
-    else:
-        state, event = Booking.State.CONFIRMED, "booking.changed"
     booking.current_revision = revision
+    if extends:
+        booking.save(update_fields=["current_revision"])
+        event = "booking.extended"
+    else:
+        event = _update_booking(booking, change.kind, plan)
+    record_result(event, booking.pk, booking.customer_id, occurrence_ref=change.pk)
+    return revision
+
+
+def _update_booking(booking, kind, plan):
+    """Move the booking to the state that follows the change. Return the event to announce."""
+    state = Booking.State.CONFIRMED if plan.lines else Booking.State.CANCELLED
+    event = "booking.changed" if plan.lines else "booking.cancelled"
+    if kind == BookingChange.Kind.NO_SHOW:
+        state, event = Booking.State.NO_SHOW, "booking.no_show"
+    elif kind == BookingChange.Kind.COMPANY_INABILITY:
+        event = "booking.company_inability"
     booking.state = state
-    calendar = RentalCalendar.from_configuration(plan.version.configuration)
-    booking.no_show_at = (
-        calendar.instant(date.fromisoformat(agreement["start_date"]), calendar.closes)
-        if plan.lines
-        else None
-    )
+    booking.no_show_at = None
+    if plan.lines:
+        calendar = RentalCalendar.from_configuration(plan.version.configuration)
+        booking.no_show_at = calendar.instant(
+            date.fromisoformat(plan.agreement["start_date"]), calendar.closes
+        )
     booking.prepared_at = None
-    terminal = state in (Booking.State.CANCELLED, Booking.State.NO_SHOW)
-    booking.closed_at = timezone.now() if terminal else None
+    booking.closed_at = None if state == Booking.State.CONFIRMED else timezone.now()
     booking.save(
         update_fields=["current_revision", "state", "no_show_at", "prepared_at", "closed_at"],
     )
-    record_result(event, booking.pk, booking.customer_id, occurrence_ref=change.pk)
-    return revision
+    return event
 
 
 def _intent(actor, key, action, payload):
