@@ -147,6 +147,14 @@ class DemoCatalogSearchTests(TestCase):
                 self.assertTrue(matches and matches[0], [model.slug for model in found])
                 self.assertEqual(matches, sorted(matches, reverse=True))
 
+    def test_the_closest_name_stays_first_inside_the_category(self):
+        for query, first in (
+            ("camera", "canon-eos-r6-mark-ii-kit"), ("نوم", "therm-a-rest-mattress"),
+            ("record", "zoom-h5"), ("drill", "makita-ddf485"), ("طبخ", "trangia-stove-set"),
+        ):
+            with self.subTest(query=query):
+                self.assertEqual(self.search(query)[0][0], first)
+
     def test_a_whole_alias_still_comes_before_the_category(self):
         self.assertEqual(self.search("camera stand")[0][0], "manfrotto-190xb")
         self.assertEqual(self.search("camera drone")[0][0], "dji-mavic-3-pro")

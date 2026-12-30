@@ -155,24 +155,32 @@ AFFIXES = r"{start}(و?ال|و)|(ات|ا|ه|ing|e|s)+{end}"
 
 def category_words(letters=SAME_LETTERS):
     """The words of the category name without affixes, each between spaces."""
-    words = Func(
-        folded("category__label_key", letters),
-        Value(AFFIXES.format(start=r"\m", end=r"\M")), Value(""), Value("g"),
+    words = affixless(folded("category__label_key", letters))
+    return Concat(Value(" "), words, Value(" "), output_field=CharField())
+
+
+def affixless(expression):
+    return Func(
+        expression, Value(AFFIXES.format(start=r"\m", end=r"\M")), Value(""), Value("g"),
         function="REGEXP_REPLACE", output_field=CharField(),
     )
-    return Concat(Value(" "), words, Value(" "), output_field=CharField())
 
 
 def without_affixes(text):
     return re.sub(AFFIXES.format(start=r"\b", end=r"\b"), "", text)
 
 
-def names_category(key):
-    """Match models whose category name contains every word of the search."""
+def category_order(key):
+    """Put the category the search names first, then those with its words in their name."""
     words = without_affixes(key).split()
     if not words:
-        return Q(pk__in=[])
-    return reduce(and_, (Q(category_words__contains=f" {word} ") for word in words))
+        return Value(2)
+    contained = reduce(and_, (Q(category_words__contains=f" {word} ") for word in words))
+    return Case(
+        When(category_slug="-".join(words), then=Value(0)),
+        When(contained, then=Value(1)),
+        default=Value(2),
+    )
 
 
 def identity_match(key, lookup):
@@ -275,6 +283,7 @@ def search_models(queryset, filters):
             folded_category=folded("category__label_key"),
             folded_brand=folded("brand__label_key"),
             category_words=category_words(),
+            category_slug=affixless(F("category__slug")),
         )
         name_or_taxonomy = Q()
         matching = Q()
@@ -294,14 +303,14 @@ def search_models(queryset, filters):
         ).filter(matching | compact_identity_match(key))
         if ordering == "relevance":
             return queryset.order_by(
+                Case(When(identity_match(key, "exact"), then=Value(0)), default=Value(1)),
+                # "camera" means the cameras before a "camera stand".
+                category_order(key),
                 Case(
-                    When(identity_match(key, "exact"), then=Value(0)),
-                    # "camera" means the cameras before a "camera stand".
-                    When(names_category(key), then=Value(1)),
-                    When(identity_match(key, "startswith"), then=Value(2)),
-                    When(identity_match(key, "contains"), then=Value(3)),
-                    When(name_or_taxonomy, then=Value(4)),
-                    default=Value(5),
+                    When(identity_match(key, "startswith"), then=Value(1)),
+                    When(identity_match(key, "contains"), then=Value(2)),
+                    When(name_or_taxonomy, then=Value(3)),
+                    default=Value(4),
                 ),
                 "slug",
                 "pk",
