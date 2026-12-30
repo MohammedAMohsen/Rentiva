@@ -46,7 +46,8 @@ def send_message(delivery, attempt, message):
     try:
         connection.open()
     except SMTPResponseException as error:
-        return rejection(error.smtp_code)
+        # The server refused us, not this message. A corrected password lets it go out.
+        return ChannelResult("temporary", f"smtp-not-opened:{error.smtp_code}")
     except OSError:
         return ChannelResult("temporary", "connection-not-opened")
     try:

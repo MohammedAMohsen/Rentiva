@@ -121,6 +121,29 @@ class SupportTests(TransactionTestCase):
             404,
         )
 
+    def test_team_only_actions_do_not_change_what_the_customer_sees(self):
+        from .services import set_preservation_hold
+
+        def customer_view():
+            return [
+                self.request(self.owner, "get", path).data
+                for path in (self.path(), self.path("messages/"), "/api/v1/conversations/")
+            ]
+
+        create_conversation(self.owner)
+        send_message(self.owner, self.conversation.pk, "question", "Question")
+        before = customer_view()
+        send_message(self.agent, self.conversation.pk, "note", "Private", internal=True)
+        set_preservation_hold(self.manager, self.conversation.pk, True, "Private reason")
+        assign_conversation(self.manager, self.conversation.pk, self.second.pk)
+        after = customer_view()
+        # Reassignment replaces reading cursors. Everything else stays the same.
+        self.assertEqual(before[0], after[0])
+        self.assertEqual(before[1]["results"], after[1]["results"])
+        self.assertEqual(before[2], after[2])
+        send_message(self.second, self.conversation.pk, "reply", "Reply")
+        self.assertGreater(customer_view()[0]["updated_at"], before[0]["updated_at"])
+
     def test_fetch_does_not_acknowledge_and_first_display_is_stable(self):
         message, _ = send_message(self.owner, self.conversation.pk, "customer", "Question")
         self.request(self.agent, "get", "/api/v1/conversations/")

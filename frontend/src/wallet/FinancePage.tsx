@@ -274,7 +274,7 @@ function TopupReview({ data }: { data: StaffTopup }) {
         operation.fail(t.confirmedEvidenceRequired)
         return
       }
-      const shouldCredit = customer_confirmed || (reference === data.submitted_reference && amount_minor === data.requested_minor)
+      const shouldCredit = customer_confirmed || (reference.toUpperCase() === data.submitted_reference.toUpperCase() && amount_minor === data.requested_minor)
       focus.remember()
       setConfirmation({
         method: 'review-and-approve', title: shouldCredit ? t.approve : t.recordDifference,

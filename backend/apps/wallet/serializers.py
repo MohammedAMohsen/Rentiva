@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from .ledger import MAX_MINOR, validate_positive_minor
 from .models import LedgerEntry, TopUpRequest, TransferReview
+from .references import clean_reference
 from .services import REFERENCE_PATTERN, proof_descriptor
 from .topup_channels import channel_details
 
@@ -33,6 +34,13 @@ class TransferReferenceField(serializers.RegexField):
         if not isinstance(data, str):
             raise serializers.ValidationError("Use a string for the transfer reference.")
         return super().to_internal_value(data)
+
+
+class BankReferenceField(TransferReferenceField):
+    """Accept the reference as people copy it, and keep one clean form."""
+
+    def to_internal_value(self, data):
+        return super().to_internal_value(clean_reference(data) if isinstance(data, str) else data)
 
 
 class WalletSerializer(serializers.Serializer):
@@ -78,7 +86,7 @@ class TopUpInstructionsSerializer(serializers.Serializer):
 
 class ReviewAndApproveTopUpSerializer(serializers.Serializer):
     previous_review_id = serializers.UUIDField(allow_null=True, default=None)
-    reference = TransferReferenceField()
+    reference = BankReferenceField()
     amount_minor = PositiveMinorUnitsField()
     transferred_on = serializers.DateField()
     customer_confirmed = serializers.BooleanField(default=False)
@@ -89,7 +97,7 @@ class TopUpSubmitSerializer(serializers.Serializer):
     channel_id = serializers.UUIDField(allow_null=True, required=False)
     evidence_id = serializers.UUIDField()
     requested_minor = PositiveMinorUnitsField()
-    submitted_reference = TransferReferenceField()
+    submitted_reference = BankReferenceField()
 
 
 class MatchTransferSerializer(serializers.Serializer):
@@ -97,7 +105,7 @@ class MatchTransferSerializer(serializers.Serializer):
     institution = serializers.CharField(max_length=40)
     receiving_account = serializers.CharField(max_length=40, trim_whitespace=False)
     currency = serializers.RegexField(r"\A[A-Z]{3}\Z", trim_whitespace=False)
-    reference = TransferReferenceField(allow_blank=True, default="")
+    reference = BankReferenceField(allow_blank=True, default="")
     amount_minor = PositiveMinorUnitsField(allow_null=True, default=None)
     transferred_on = serializers.DateField(allow_null=True, default=None)
     customer_confirmed = serializers.BooleanField(default=False)

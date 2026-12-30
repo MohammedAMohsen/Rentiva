@@ -202,14 +202,16 @@ class SmtpOutcomeReviewTests(SimpleTestCase):
             "Synthetic notice", "Synthetic body", "sender@example.test", ["owner@example.test"]
         )
 
-    def test_explicit_open_rejections_keep_their_permanent_or_temporary_meaning(self):
+    def test_a_refused_connection_or_password_says_nothing_about_the_message(self):
         from apps.notifications.channels import send_message
 
-        for error, expected in (
-            (SMTPConnectError(554, b"Synthetic permanent rejection"), "permanent"),
-            (SMTPAuthenticationError(454, b"Synthetic temporary auth failure"), "temporary"),
+        expected = "temporary"
+        for error in (
+            SMTPConnectError(554, b"Synthetic permanent rejection"),
+            SMTPAuthenticationError(454, b"Synthetic temporary auth failure"),
+            SMTPAuthenticationError(535, b"Synthetic wrong password"),
         ):
-            with self.subTest(expected=expected):
+            with self.subTest(code=error.smtp_code):
                 backend = Mock()
                 backend.open.side_effect = error
                 with patch("apps.notifications.channels.get_connection", return_value=backend):

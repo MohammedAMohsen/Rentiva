@@ -3,12 +3,21 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
+from apps.accounts.access import refuse_own_account
 from apps.accounts.models import AuditEvent
 from apps.notifications.services import record_result
 from apps.rentals.booking import BookingConflict
 
 from .ledger import validate_positive_minor
-from .models import FundingSource, RefundAttempt, RefundDestination, RefundMatch, RefundPart, Wallet
+from .models import (
+    FundingSource,
+    RefundAttempt,
+    RefundDestination,
+    RefundMatch,
+    RefundPart,
+    TopUpRequest,
+    Wallet,
+)
 from .refund_destinations import require_refunds_open
 from .refund_money import finish_part
 from .refunds import TERMINAL_STATES, refresh_refund_state, refund_attempt
@@ -22,6 +31,7 @@ def locked_refund_part(actor, key, action, part_id, values):
     operation = refund_attempt(
         actor, action, key, {"part_id": part_id, **values}, finance=True, owners=[owner_id]
     )
+    refuse_own_account(actor, owner_id)
     wallet = Wallet.objects.select_for_update().get(pk=part.refund.wallet_id)
     part = RefundPart.objects.select_related("refund", "destination__payee", "consent").get(
         pk=part_id
@@ -39,12 +49,20 @@ def complete_operation(operation, part):
 
 @transaction.atomic
 def start_refund_part(actor, key, part_id):
-    operation, _, part, _ = locked_refund_part(actor, key, "start", part_id, {})
+    operation, _, part, source = locked_refund_part(actor, key, "start", part_id, {})
     if operation.part_id:
         return part
     if hasattr(part, "attempt"):
         # Even another key can only recover the durable attempt, never send again.
         return complete_operation(operation, part)
+    topup = source.transfer.topup
+    if topup.state == TopUpRequest.State.CORRECTED:
+        raise BookingConflict(
+            "refund_source_corrected",
+            "The top-up behind this part was corrected, so its money cannot be sent out. "
+            "Reject this part to return the amount to the wallet. Other parts can continue.",
+            topup_id=str(topup.public_id),
+        )
     current = RefundDestination.objects.filter(payee=part.destination.payee).first()
     if (
         part.state != "requested"

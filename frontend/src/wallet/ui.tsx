@@ -88,6 +88,9 @@ export function moneyError(error: unknown, t: ReturnType<typeof useMoneyCopy>) {
     case 'insufficient_funds': return t.insufficient
     case 'refund_review_ready': return t.destinationReviewReady
     case 'refund_authorization_pending': return t.refundAuthorizationAlreadyPending
+    case 'refund_source_corrected':
+      return error.body && typeof error.body === 'object' && 'topup_id' in error.body ? t.partSourceCorrected : t.balanceCorrected
+    case 'own_account_refused': return t.ownAccount
     case 'refund_already_requested': return t.refundAlreadyRequested
     case 'refund_match_reference_used': return t.matchReferenceUsed
     case 'refund_channel_unavailable': return t.channel
@@ -139,6 +142,13 @@ export function Timeline({ stage, labels, state }: { stage: number; labels: stri
   </ol>
 }
 
+// The server cleans references the same way. Doing it here keeps the pattern check from refusing them.
+function cleanReference(value: string) {
+  return value.replace(/[\s\p{Cf}]/gu, '')
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
+}
+
 export function ReferenceField({ label, name, defaultValue, required = true, readOnly, hint }: {
   label: string; name: string; defaultValue?: string; required?: boolean; readOnly?: boolean; hint?: string
 }) {
@@ -146,6 +156,10 @@ export function ReferenceField({ label, name, defaultValue, required = true, rea
   return <label className="account-field" htmlFor={id}><span>{label}</span>
     <input id={id} name={name} dir="ltr" spellCheck={false} autoComplete="off" pattern={referencePattern.replace('/', '\\/')}
       defaultValue={defaultValue} required={required} readOnly={readOnly} maxLength={120}
+      onInput={({ currentTarget: input }) => {
+        const clean = cleanReference(input.value)
+        if (clean !== input.value) input.value = clean
+      }}
       aria-describedby={hint ? `${id}-hint` : undefined} />
     {hint && <small className="muted" id={`${id}-hint`}>{hint}</small>}
   </label>

@@ -313,7 +313,7 @@ class WalletTests(APITestCase):
             {
                 "evidence_id": str(proof.public_id),
                 "requested_minor": "10",
-                "submitted_reference": " 000071",
+                "submitted_reference": "000071?",
             },
             format="json",
         )

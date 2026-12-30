@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from celery import current_app
 from django.conf import settings
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.db.models import F, Q
 from django.utils import timezone
 from kombu.exceptions import OperationalError
@@ -16,6 +16,8 @@ from .models import Delivery, DeliveryAttempt, DeliveryReconciliation, enabled_r
 
 logger = logging.getLogger(__name__)
 RETRY_GAPS = (60, 300, 900, 3600, 21600)
+PREPARATION_GAP = timedelta(minutes=15)
+PREPARATION_LIMIT = timedelta(days=1)
 
 
 def every_kind_enabled():
@@ -44,6 +46,23 @@ def delivery_row(identifier):
     ).get(pk=identifier)
 
 
+def prepare_message(delivery, now):
+    try:
+        return render_message(delivery)
+    except DatabaseError:
+        raise
+    except Exception as error:
+        # The error text can quote private values, so log its type only.
+        logger.error("Delivery %s was not prepared: %s.", delivery.pk, type(error).__name__)
+    if now - delivery.due_at >= PREPARATION_LIMIT:
+        delivery.state = "needs_review"
+    else:
+        # A faulty release can be fixed within a day without losing account mail.
+        delivery.state, delivery.available_at = "pending", now + PREPARATION_GAP
+    delivery.outcome, delivery.lease_until = "not_prepared", None
+    delivery.save(update_fields=["state", "available_at", "outcome", "lease_until"])
+
+
 @transaction.atomic
 def begin_send(identifier, token=None):
     delivery = delivery_row(identifier)
@@ -63,7 +82,10 @@ def begin_send(identifier, token=None):
         delivery.lease_until = None
         delivery.save(update_fields=["state", "outcome", "lease_until"])
         return
-    message, language = render_message(delivery)
+    prepared = prepare_message(delivery, now)
+    if prepared is None:
+        return
+    message, language = prepared
     digest = message_digest(message)
     if delivery.payload_digest and delivery.payload_digest != digest:
         delivery.state, delivery.outcome = "needs_review", "immutable_message_changed"
@@ -154,12 +176,14 @@ def reconcile_delivery(identifier):
         attempt = DeliveryAttempt.objects.select_for_update().get(pk=attempt.pk)
         if attempt.outcome != "unknown" or delivery.attempts != attempt.number:
             return
-        DeliveryReconciliation.objects.create(
-            attempt=attempt,
-            source="provider",
-            outcome=result.outcome,
-            evidence=result.reference,
-        )
+        # SMTP never answers about the past. Record that once, not every minute.
+        if result.outcome != "unknown" or not attempt.matches.filter(source="provider").exists():
+            DeliveryReconciliation.objects.create(
+                attempt=attempt,
+                source="provider",
+                outcome=result.outcome,
+                evidence=result.reference,
+            )
         delivery.reconciled_at = timezone.now()
         delivery.save(update_fields=["reconciled_at"])
         apply_result(delivery, attempt, result, timezone.now())

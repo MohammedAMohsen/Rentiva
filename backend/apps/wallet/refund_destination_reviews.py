@@ -19,14 +19,21 @@ from .models import (
     RefundRequest,
 )
 from .refund_destinations import require_refunds_open
-from .refunds import latest_destinations, lock_refund_wallet, preview_part, reserve_refund
+from .refunds import (
+    genuine_sources,
+    latest_destinations,
+    lock_refund_wallet,
+    preview_part,
+    require_refundable,
+    reserve_refund,
+)
 
 
 def review_sources(*, available_only=True):
     latest_destination = RefundDestination.objects.filter(
         payee__source_id=OuterRef("pk")
     ).order_by("-version")
-    queryset = FundingSource.objects.all()
+    queryset = genuine_sources(FundingSource.objects.all())
     if available_only:
         queryset = queryset.filter(available_minor__gt=0)
     return queryset.annotate(
@@ -35,24 +42,29 @@ def review_sources(*, available_only=True):
     )
 
 
-def review_rows():
-    qualified_balance = (
-        review_sources()
-        .filter(wallet_id=OuterRef("wallet_id"), destination_available=True)
-        .order_by()
-        .values("wallet_id")
-        .annotate(total=Sum("available_minor"))
-        .values("total")
+def _wallet_total(sources):
+    return Coalesce(
+        Subquery(
+            sources.filter(wallet_id=OuterRef("wallet_id"))
+            .order_by()
+            .values("wallet_id")
+            .annotate(total=Sum("available_minor"))
+            .values("total")
+        ),
+        Value(0),
+        output_field=BigIntegerField(),
     )
+
+
+def review_rows():
     return RefundDestinationReview.objects.select_related("wallet").annotate(
-        verified_minor=Coalesce(
-            Subquery(qualified_balance), Value(0), output_field=BigIntegerField(),
-        )
+        refundable_minor=_wallet_total(genuine_sources(FundingSource.objects.all())),
+        verified_minor=_wallet_total(review_sources().filter(destination_available=True)),
     ).annotate(
         state=Case(
             When(refund__isnull=False, then=Value("refund_requested")),
             When(~Q(change_reason=""), then=F("change_reason")),
-            When(wallet__available_minor__lt=F("amount_minor"), then=Value("balance_changed")),
+            When(refundable_minor__lt=F("amount_minor"), then=Value("balance_changed")),
             When(authorization__isnull=False, then=Value("needs_review")),
             When(verified_minor__gte=F("amount_minor"), then=Value("ready")),
             default=Value("needs_review"),
@@ -98,10 +110,7 @@ def request_destination_review(owner, amount_minor):
     review = existing.first()
     if review:
         return review, False
-    if wallet.available_minor < amount_minor:
-        raise BookingConflict(
-            "insufficient_funds", "The available balance cannot cover this refund."
-        )
+    require_refundable(wallet, amount_minor)
     verified = review_sources().filter(wallet=wallet, destination_available=True).aggregate(
         total=Sum("available_minor", default=0)
     )["total"]
@@ -164,7 +173,10 @@ def finish_authorization(wallet, owner, review):
     source_ids = [row["source_id"] for row in snapshot.parts]
     sources = {
         source.pk: source for source in
-        wallet.sources.select_for_update().filter(pk__in=source_ids).order_by("pk")
+        genuine_sources(wallet.sources)
+        .select_for_update(of=("self",))
+        .filter(pk__in=source_ids)
+        .order_by("pk")
     }
     plan = []
     if wallet.available_minor < snapshot.amount_minor or any(

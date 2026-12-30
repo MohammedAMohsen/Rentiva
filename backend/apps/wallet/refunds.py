@@ -4,6 +4,7 @@ from datetime import timedelta
 from hashlib import sha256
 
 from django.db import transaction
+from django.db.models import Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
@@ -21,12 +22,34 @@ from .models import (
     RefundOperation,
     RefundPreview,
     RefundRequest,
+    TopUpRequest,
     Wallet,
 )
 from .refund_destinations import masked_account, require_refunds_open
 from .refund_money import reserve_part
 
 TERMINAL_STATES = ("complete", "rejected")
+
+
+def genuine_sources(sources):
+    """Leave out top-ups that were corrected: their transfer did not prove real money."""
+    return sources.exclude(transfer__topup__state=TopUpRequest.State.CORRECTED)
+
+
+def require_refundable(wallet, amount):
+    if wallet.available_minor < amount:
+        raise BookingConflict(
+            "insufficient_funds", "The available balance cannot cover this refund."
+        )
+    refundable = genuine_sources(wallet.sources).aggregate(
+        total=Sum("available_minor", default=0)
+    )["total"]
+    if refundable < amount:
+        raise BookingConflict(
+            "refund_source_corrected",
+            "Part of the balance came from a corrected top-up and cannot be sent out.",
+            refundable_minor=str(refundable),
+        )
 
 
 def refund_attempt(actor, action, key, values, *, finance=False, owners=()):
@@ -74,7 +97,13 @@ def preview_part(source_id, amount, destination):
 
 
 def available_plan(wallet, amount, *, include_unverified=False):
-    sources = list(wallet.sources.select_for_update().filter(available_minor__gt=0).order_by("pk"))
+    # The wallet lock already keeps a correction from changing the top-up state.
+    sources = list(
+        genuine_sources(wallet.sources)
+        .select_for_update(of=("self",))
+        .filter(available_minor__gt=0)
+        .order_by("pk")
+    )
     destinations = latest_destinations([row.pk for row in sources])
     sources.sort(key=lambda row: (row.available_since, row.pk))
     parts = []
@@ -139,10 +168,7 @@ def preview_refund(owner, amount_minor=None, *, refund_id=None):
             raise BookingConflict("refund_state_conflict", "There are no unsent parts to review.")
     else:
         validate_positive_minor(amount_minor)
-        if wallet.available_minor < amount_minor:
-            raise BookingConflict(
-                "insufficient_funds", "The available balance cannot cover this refund."
-            )
+        require_refundable(wallet, amount_minor)
         parts, remaining = available_plan(wallet, amount_minor, include_unverified=True)
         pending = [row for row in parts if row.get("requires_verification")]
         if remaining:

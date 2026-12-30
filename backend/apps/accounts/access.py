@@ -22,6 +22,17 @@ GRANTS = (
 MANAGER_GRANTS = ("team.manage", "settings.manage", "catalog.manage", "reports.view")
 
 
+class OwnAccountRefused(PermissionDenied):
+    default_code = "own_account_refused"
+    default_detail = "A colleague must handle your own top-up, refund or claim."
+
+
+def refuse_own_account(actor, owner_id):
+    """Nobody decides about their own money, the shop owner included."""
+    if actor.pk == owner_id:
+        raise OwnAccountRefused()
+
+
 def has_grant(user, grant):
     if not user.is_authenticated or not user.is_active or user.is_banned:
         return False

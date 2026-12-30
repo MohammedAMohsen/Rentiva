@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.db.models.functions import Upper
 
 
 class Wallet(models.Model):
@@ -104,8 +105,11 @@ class VerifiedTransfer(models.Model):
 
     class Meta:
         constraints = [
+            # One bank reference stays one transfer in any letter case.
             models.UniqueConstraint(
-                fields=["institution", "receiving_account", "canonical_reference"],
+                "institution",
+                "receiving_account",
+                Upper("canonical_reference"),
                 name="verified_transfer_identity",
             ),
             models.CheckConstraint(

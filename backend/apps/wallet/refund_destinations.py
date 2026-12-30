@@ -5,7 +5,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import ValidationError
 
-from apps.accounts.access import lock_access
+from apps.accounts.access import lock_access, refuse_own_account
 from apps.accounts.models import AuditEvent
 from apps.rentals.booking import BookingConflict
 
@@ -17,6 +17,7 @@ from .models import (
     RefundRequest,
     Wallet,
 )
+from .references import same_reference
 from .services import _validate_reference
 
 
@@ -52,6 +53,7 @@ def validate_destination_values(
 def _lock_source(actor, source_id, transfer_reference):
     owner_id = get_object_or_404(FundingSource, pk=source_id).wallet.owner_id
     lock_access(actor, "finance", owners=[owner_id])
+    refuse_own_account(actor, owner_id)
     wallet = Wallet.objects.select_for_update().get(owner_id=owner_id)
     source = get_object_or_404(
         FundingSource.objects.select_for_update().select_related("transfer"),
@@ -61,7 +63,7 @@ def _lock_source(actor, source_id, transfer_reference):
     if (
         wallet.currency != "USD"
         or wallet.exponent != 2
-        or source.transfer.canonical_reference != transfer_reference
+        or not same_reference(source.transfer.canonical_reference, transfer_reference)
     ):
         raise ValidationError(
             {"transfer_reference": "Match the trusted original synthetic transfer."}

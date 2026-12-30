@@ -69,7 +69,8 @@ def assign_conversation(actor, identifier, agent_id):
     Assignment.objects.create(conversation=conversation, agent_id=agent_id, changed_by=actor)
     conversation.assigned_to_id = agent_id
     conversation.visibility_version += 1
-    conversation.save(update_fields=["assigned_to", "visibility_version", "updated_at"])
+    # The customer sees updated_at, so work inside the team leaves it alone.
+    conversation.save(update_fields=["assigned_to", "visibility_version"])
     audit(actor, "support.assigned", conversation, agent_id=agent_id)
     return conversation
 
@@ -147,9 +148,11 @@ def send_message(actor, identifier, key, body, *, files=(), internal=False, impo
     )
     Attachment.objects.bulk_create([Attachment(file=image, message=message) for image in images])
     conversation.next_seq += 1
+    changed = ["next_seq"]
     if not internal:
         conversation.state = Conversation.State.WAITING if staff else Conversation.State.OPEN
-    conversation.save(update_fields=["next_seq", "state", "updated_at"])
+        changed += ["state", "updated_at"]
+    conversation.save(update_fields=changed)
     if staff and not internal:
         _announce_reply(conversation, message)
     audit(
@@ -256,7 +259,7 @@ def set_preservation_hold(actor, identifier, enabled, reason):
         raise ValidationError({"reason": "Document the preservation decision."})
     conversation.preservation_hold = enabled
     conversation.reviewed_at = timezone.now()
-    conversation.save(update_fields=["preservation_hold", "reviewed_at", "updated_at"])
+    conversation.save(update_fields=["preservation_hold", "reviewed_at"])
     # The protected audit stores the reason, never message content or transfer references.
     audit(actor, "support.preservation", conversation, enabled=enabled, reason=reason)
     return conversation

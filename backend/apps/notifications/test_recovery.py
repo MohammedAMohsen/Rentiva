@@ -22,6 +22,7 @@ from .dispatch import (
 from .local_provider import acceptance_count, configure
 from .models import Delivery, DeliveryAttempt, Event, Notification
 from .review import match_delivery
+from .security import record_security
 
 
 @override_settings(DEMO_MODE=True)
@@ -54,6 +55,70 @@ class RecoveryTests(TestCase):
         dispatch_delivery(self.delivery.pk, str(old_token))
         self.delivery.refresh_from_db()
         self.assertEqual((self.delivery.state, self.delivery.attempts), ("accepted", 1))
+
+    def test_mail_waits_for_a_corrected_smtp_password(self):
+        from smtplib import SMTPAuthenticationError
+        from unittest.mock import Mock
+
+        delivery = record_security(self.owner.pk, "reset_password", enqueue=False)
+        backend = Mock()
+        backend.open.side_effect = SMTPAuthenticationError(535, b"Synthetic wrong password")
+        with (
+            override_settings(EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend"),
+            patch("apps.notifications.channels.get_connection", return_value=backend),
+        ):
+            dispatch_delivery(delivery.pk)
+            delivery.refresh_from_db()
+            self.assertEqual(delivery.state, "pending")
+            backend.open.side_effect = None
+            backend.send_messages.return_value = 1
+            Delivery.objects.filter(pk=delivery.pk).update(available_at=None)
+            dispatch_delivery(delivery.pk)
+        delivery.refresh_from_db()
+        self.assertEqual((delivery.state, delivery.attempts), ("accepted", 2))
+
+    def test_unanswered_matching_is_recorded_once_until_the_result_changes(self):
+        work = begin_send(self.delivery.pk)
+        expire_attempt(self.delivery.pk, work[1].lease_until)
+        for _ in range(3):
+            reconcile_delivery(self.delivery.pk)
+        self.assertEqual(work[1].matches.count(), 1)
+        self.delivery.refresh_from_db()
+        self.assertEqual((self.delivery.state, self.delivery.outcome), ("needs_review", "unknown"))
+        with patch(
+            "apps.notifications.dispatch.match_attempt",
+            return_value=ChannelResult("accepted", "provider:1"),
+        ):
+            reconcile_delivery(self.delivery.pk)
+        self.assertEqual(
+            list(work[1].matches.order_by("pk").values_list("outcome", flat=True)),
+            ["unknown", "accepted"],
+        )
+
+    def test_mail_that_cannot_be_prepared_retries_for_a_day_then_needs_review(self):
+        def broken_send():
+            with (
+                patch(
+                    "apps.notifications.dispatch.render_message",
+                    side_effect=KeyError("private-value"),
+                ),
+                self.assertLogs("apps.notifications", "ERROR") as logs,
+            ):
+                dispatch_delivery(self.delivery.pk)
+            self.assertNotIn("private-value", "".join(logs.output))
+            self.delivery.refresh_from_db()
+
+        broken_send()
+        self.assertEqual((self.delivery.state, self.delivery.attempts), ("pending", 0))
+        self.assertGreater(self.delivery.available_at, timezone.now() + timedelta(minutes=14))
+        Delivery.objects.filter(pk=self.delivery.pk).update(
+            due_at=timezone.now() - timedelta(days=1), available_at=None
+        )
+        broken_send()
+        self.assertEqual(
+            (self.delivery.state, self.delivery.outcome), ("needs_review", "not_prepared")
+        )
+        self.assertEqual(DeliveryAttempt.objects.count(), 0)
 
     def test_broken_reminder_does_not_stop_the_mail_behind_it(self):
         with (

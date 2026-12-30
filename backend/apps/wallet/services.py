@@ -5,11 +5,12 @@ from zoneinfo import ZoneInfo
 from django.conf import settings
 from django.core import signing
 from django.db import IntegrityError, transaction
+from django.db.models.functions import Upper
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 
-from apps.accounts.access import lock_access
+from apps.accounts.access import lock_access, refuse_own_account
 from apps.accounts.models import AuditEvent
 from apps.accounts.operating import (
     CommercialOperationsDisabled,
@@ -34,6 +35,7 @@ from .models import (
     VerifiedTransfer,
     Wallet,
 )
+from .references import clean_reference, same_reference
 from .topup_channels import (
     INSTITUTION as INSTITUTION,
 )
@@ -67,15 +69,53 @@ class TransferAlreadyVerified(APIException):
     default_code = "transfer_already_verified"
     default_detail = "This transfer has already been verified."
 
+    def __init__(self, transfer=None):
+        if transfer is None:
+            super().__init__()
+            return
+        super().__init__(
+            {
+                "detail": (
+                    f"Transfer {transfer.canonical_reference} was already credited to another "
+                    "top-up. Spaces, letter case and Arabic digits do not make it a new transfer."
+                )
+            }
+        )
+        self.detail["reference"] = transfer.canonical_reference
+        self.detail["topup_id"] = str(transfer.topup.public_id)
+
 
 def _validate_reference(reference, field):
     if not isinstance(reference, str) or re.fullmatch(REFERENCE_PATTERN, reference) is None:
         raise ValidationError({field: "Enter a valid synthetic transfer reference."})
 
 
+def _credited_transfer(institution, receiving_account, reference):
+    return (
+        VerifiedTransfer.objects.select_related("topup")
+        .annotate(identity=Upper("canonical_reference"))
+        .filter(
+            institution=institution,
+            receiving_account=receiving_account,
+            identity=clean_reference(reference).upper(),
+        )
+        .first()
+    )
+
+
+def _same_values(review, values, fields):
+    return all(
+        same_reference(review.reference, values[field])
+        if field == "reference"
+        else getattr(review, field) == values[field]
+        for field in fields
+    )
+
+
 def _replay_submission(existing, amount, reference, channel_id):
     if (
-        (existing.requested_minor, existing.submitted_reference) != (amount, reference)
+        existing.requested_minor != amount
+        or not same_reference(existing.submitted_reference, reference)
         or (channel_id is not USE_CURRENT_CHANNEL and existing.channel_id != channel_id)
     ):
         raise TopUpConflict()
@@ -88,6 +128,7 @@ def submit_topup(
 ):
     lock_access(owner)
     validate_positive_minor(requested_minor)
+    submitted_reference = clean_reference(submitted_reference)
     _validate_reference(submitted_reference, "submitted_reference")
     try:
         currency = topup_currency(lock_operating_state(require_open=False))
@@ -141,11 +182,13 @@ def submit_topup(
 
 
 def _locked_case(actor, identifier):
+    """Lock the case for a decision. The finance employee must not own it."""
     owner_id = (
         TopUpRequest.objects.filter(public_id=identifier)
         .values_list("wallet__owner_id", flat=True).first()
     )
     lock_access(actor, "finance", owners=[owner_id] if owner_id else [])
+    refuse_own_account(actor, owner_id)
     wallet_id = (
         TopUpRequest.objects.filter(public_id=identifier)
         .values_list("wallet_id", flat=True)
@@ -199,14 +242,14 @@ def _transfer_matches(topup, values, previous):
     )
     discrepancy = (
         values["amount_minor"] != topup.requested_minor
-        or values["reference"] != topup.submitted_reference
+        or not same_reference(values["reference"], topup.submitted_reference)
     )
     if values["customer_confirmed"] and not (
         identified
         and discrepancy
         and values["note"]
         and previous
-        and all(getattr(previous, field) == values[field] for field in TRANSFER_IDENTITY)
+        and _same_values(previous, values, TRANSFER_IDENTITY)
     ):
         raise ValidationError(
             {"customer_confirmed": "Record the discrepancy, then document the customer's reply."}
@@ -236,6 +279,7 @@ def match_transfer(
         TopUpRequest.State.MATCHED,
     ):
         raise TopUpConflict()
+    reference = clean_reference(reference)
     _validate_transfer(reference, amount_minor, transferred_on)
     proof = _locked_proof(topup)
     _check_proof(proof)
@@ -294,21 +338,24 @@ def approve_topup(actor, identifier, review_id):
     if review.evidence_checksum != proof.checksum:
         raise TopUpConflict()
     try:
-        transfer = VerifiedTransfer.objects.create(
-            topup=topup,
-            review=review,
-            institution=review.institution,
-            receiving_account=review.receiving_account,
-            canonical_reference=review.reference,
-            amount_minor=review.amount_minor,
-        )
+        with transaction.atomic():
+            transfer = VerifiedTransfer.objects.create(
+                topup=topup,
+                review=review,
+                institution=review.institution,
+                receiving_account=review.receiving_account,
+                canonical_reference=review.reference,
+                amount_minor=review.amount_minor,
+            )
     except IntegrityError as error:
         # The global constraint arbitrates between wallets locked by different requests.
         if (
             getattr(getattr(error.__cause__, "diag", None), "constraint_name", None)
             == "verified_transfer_identity"
         ):
-            raise TransferAlreadyVerified() from None
+            raise TransferAlreadyVerified(
+                _credited_transfer(review.institution, review.receiving_account, review.reference)
+            ) from None
         raise
     credit_transfer(topup.wallet, actor, transfer)
     _finish_case(topup, actor, proof, TopUpRequest.State.APPROVED)
@@ -327,15 +374,14 @@ def review_and_approve_topup(actor, identifier, previous_review_id, **verified):
     }
     if topup.state in (TopUpRequest.State.APPROVED, TopUpRequest.State.CORRECTED):
         review = topup.verified_transfer.review
-        if all(getattr(review, field) == value for field, value in values.items()):
+        if _same_values(review, values, values):
             return topup
         raise TopUpConflict()
-    if VerifiedTransfer.objects.filter(
-        institution=values["institution"],
-        receiving_account=values["receiving_account"],
-        canonical_reference=values["reference"],
-    ).exists():
-        raise TransferAlreadyVerified()
+    credited = _credited_transfer(
+        values["institution"], values["receiving_account"], values["reference"]
+    )
+    if credited:
+        raise TransferAlreadyVerified(credited)
 
     topup = match_transfer(actor, identifier, previous_review_id=previous_review_id, **values)
     if topup.state == TopUpRequest.State.MATCHED:

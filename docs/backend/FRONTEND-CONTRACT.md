@@ -477,6 +477,28 @@ optional for earlier API clients. A matching retry returns the saved
 correction. A zero deduction records the unresolved amount without creating a
 balance entry. Any remainder stays separate from the wallet balance.
 
+### One transfer, corrected money and own accounts
+
+Bank references (`submitted_reference`, `reference`, `transfer_reference`) accept
+spaces, invisible direction marks and Arabic digits. The server removes the
+spaces and marks, writes digits as 0-9 and returns the clean form. Letter case is
+kept for display and ignored when comparing, so `TX-ab12` and `tx-AB12` are one
+transfer. A second top-up for a credited transfer returns
+`409 transfer_already_verified` with the recorded `reference` and the `topup_id`
+of the credited top-up. Both fields go to finance only.
+
+A corrected top-up no longer funds refunds. Starting an unsent refund part from
+it returns `409 refund_source_corrected` with its `topup_id`. Finance rejects
+that part and its amount returns to the wallet. Other parts continue. Refund
+previews and verification requests skip corrected sources. When the rest of the
+balance is not enough they return the same code with `refundable_minor`, the
+amount that can still be sent.
+
+Nobody decides about their own money, the shop owner included. Matching,
+approving, rejecting or correcting one's own top-up, verifying a destination,
+processing a refund part, and publishing or deciding a claim return
+`403 own_account_refused`. A colleague with the `finance` grant does it.
+
 ### Full cancellation grace
 
 The staff settings endpoint accepts `configuration.cancellation.grace_minutes` for

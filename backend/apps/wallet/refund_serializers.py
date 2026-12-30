@@ -9,7 +9,12 @@ from .models import (
     RefundRequest,
 )
 from .refund_destination_reviews import sources_to_review
-from .serializers import MinorUnitsField, PositiveMinorUnitsField, TransferReferenceField
+from .serializers import (
+    BankReferenceField,
+    MinorUnitsField,
+    PositiveMinorUnitsField,
+    TransferReferenceField,
+)
 
 
 class RefundAmountSerializer(serializers.Serializer):
@@ -21,7 +26,7 @@ class RefundConfirmSerializer(serializers.Serializer):
 
 
 class RefundDestinationInputSerializer(serializers.Serializer):
-    transfer_reference = TransferReferenceField()
+    transfer_reference = BankReferenceField()
     payer_reference = TransferReferenceField()
     account = TransferReferenceField()
     verification_reference = TransferReferenceField()

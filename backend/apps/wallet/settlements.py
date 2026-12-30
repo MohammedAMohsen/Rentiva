@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
-from apps.accounts.access import lock_access
+from apps.accounts.access import lock_access, refuse_own_account
 from apps.accounts.operating import lock_operating_state
 from apps.files.models import FileObject
 from apps.files.storage import private_storage
@@ -212,6 +212,7 @@ def publish_settlement(
     )
     owner_id = Booking.objects.filter(pk=booking_id).values_list("customer_id", flat=True).first()
     operation = _attempt(actor, "publish", key, values, owner_id=owner_id)
+    refuse_own_account(actor, owner_id)
     if operation.result_ref:
         return SettlementRevision.objects.get(pk=operation.result_ref)
     calendar_version = lock_operating_state(require_open=False)
@@ -338,6 +339,7 @@ def decide_settlement(
     )
     operation = _attempt(actor, "decide", key, values)
     case = _lock_case(actor, case_id)
+    refuse_own_account(actor, case.booking.customer_id)
     if operation.result_ref:
         return SettlementDecision.objects.get(pk=operation.result_ref)
     revision = _current(case, expected_revision)
