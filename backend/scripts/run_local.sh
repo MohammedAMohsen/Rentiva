@@ -70,6 +70,10 @@ if [[ $smtp == True ]]; then
   "$python" -c 'import sys, config.settings as s; sys.exit(not (s.EMAIL_HOST_USER and s.EMAIL_HOST_PASSWORD))' \
     || fail "--smtp needs EMAIL_USER and EMAIL_PASS in backend/.env."
 fi
+# The programs are not running yet, so uploads finish inside the command. Demo
+# people have no mailbox: their mail goes to files even with --smtp.
+DEMO_SMTP=False CELERY_ALWAYS_EAGER=True "$python" manage.py seed_demo \
+  || printf '\nSome demo data is missing (see above). Rentiva starts without it.\n' >&2
 
 pids=()
 cleanup() {

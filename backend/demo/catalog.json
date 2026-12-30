@@ -1,0 +1,4602 @@
+{
+ "sectors": [
+  {
+   "slug": "photography",
+   "labels": {
+    "ar": "التصوير",
+    "en": "Photography"
+   }
+  },
+  {
+   "slug": "tools",
+   "labels": {
+    "ar": "الأدوات",
+    "en": "Tools"
+   }
+  },
+  {
+   "slug": "audio-events",
+   "labels": {
+    "ar": "الصوت والفعاليات",
+    "en": "Audio & Events"
+   }
+  },
+  {
+   "slug": "trips",
+   "labels": {
+    "ar": "الرحلات",
+    "en": "Trips & Camping"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "slug": "cameras",
+   "sector": "photography",
+   "labels": {
+    "ar": "كاميرات",
+    "en": "Cameras"
+   },
+   "specifications": [
+    "resolution_mp",
+    "sensor",
+    "aperture",
+    "weight_kg",
+    "video"
+   ]
+  },
+  {
+   "slug": "drones",
+   "sector": "photography",
+   "labels": {
+    "ar": "تصوير جوي",
+    "en": "Drones"
+   },
+   "specifications": [
+    "resolution_mp",
+    "focal",
+    "runtime_min",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "video-cameras",
+   "sector": "photography",
+   "labels": {
+    "ar": "كاميرات فيديو",
+    "en": "Video cameras"
+   },
+   "specifications": [
+    "resolution_mp",
+    "sensor",
+    "video",
+    "aperture"
+   ]
+  },
+  {
+   "slug": "lenses",
+   "sector": "photography",
+   "labels": {
+    "ar": "عدسات",
+    "en": "Lenses"
+   },
+   "specifications": [
+    "aperture",
+    "mount",
+    "filter_mm",
+    "weight_kg",
+    "focal",
+    "macro_ratio"
+   ]
+  },
+  {
+   "slug": "lighting",
+   "sector": "photography",
+   "labels": {
+    "ar": "إضاءة",
+    "en": "Lighting"
+   },
+   "specifications": [
+    "mount",
+    "flashes",
+    "weight_kg",
+    "leds",
+    "color_temp",
+    "spot_deg",
+    "batteries"
+   ]
+  },
+  {
+   "slug": "action-cameras",
+   "sector": "photography",
+   "labels": {
+    "ar": "كاميرات صغيرة",
+    "en": "Small cameras"
+   },
+   "specifications": [
+    "sensor",
+    "video",
+    "axes",
+    "weight_kg",
+    "waterproof_m"
+   ]
+  },
+  {
+   "slug": "tripods",
+   "sector": "photography",
+   "labels": {
+    "ar": "حوامل",
+    "en": "Tripods"
+   },
+   "specifications": [
+    "load_kg"
+   ]
+  },
+  {
+   "slug": "drilling",
+   "sector": "tools",
+   "labels": {
+    "ar": "ثقب وتكسير",
+    "en": "Drilling & breaking"
+   },
+   "specifications": [
+    "power_w",
+    "impact_j",
+    "drill_concrete_mm",
+    "weight_kg",
+    "chuck",
+    "voltage_v",
+    "torque_nm"
+   ]
+  },
+  {
+   "slug": "cutting",
+   "sector": "tools",
+   "labels": {
+    "ar": "قص وتنعيم",
+    "en": "Cutting & grinding"
+   },
+   "specifications": [
+    "power_w",
+    "disc_mm",
+    "speed_rpm",
+    "weight_kg",
+    "voltage_v",
+    "cut_wood_mm",
+    "cut_metal_mm",
+    "depth_mm"
+   ]
+  },
+  {
+   "slug": "garden",
+   "sector": "tools",
+   "labels": {
+    "ar": "حدائق",
+    "en": "Garden"
+   },
+   "specifications": [
+    "displacement_cc",
+    "power_w",
+    "bar_cm",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "generators",
+   "sector": "tools",
+   "labels": {
+    "ar": "كهرباء ومولدات",
+    "en": "Generators"
+   },
+   "specifications": [
+    "power_w",
+    "tank_l",
+    "weight_kg",
+    "electric_start"
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "sector": "tools",
+   "labels": {
+    "ar": "تنظيف",
+    "en": "Cleaning"
+   },
+   "specifications": [
+    "pressure_bar",
+    "voltage_v",
+    "tank_l",
+    "power_w",
+    "hose_m"
+   ]
+  },
+  {
+   "slug": "welding",
+   "sector": "tools",
+   "labels": {
+    "ar": "لحام",
+    "en": "Welding"
+   },
+   "specifications": [
+    "current_a",
+    "process",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "finishing",
+   "sector": "tools",
+   "labels": {
+    "ar": "دهان وتشطيب",
+    "en": "Paint & finishing"
+   },
+   "specifications": [
+    "power_w",
+    "temp_c"
+   ]
+  },
+  {
+   "slug": "measuring",
+   "sector": "tools",
+   "labels": {
+    "ar": "قياس",
+    "en": "Measuring"
+   },
+   "specifications": [
+    "range_m",
+    "accuracy_mm",
+    "batteries"
+   ]
+  },
+  {
+   "slug": "microphones",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "ميكروفونات",
+    "en": "Microphones"
+   },
+   "specifications": [
+    "frequency",
+    "connector",
+    "weight_kg",
+    "patterns",
+    "phantom",
+    "length_cm",
+    "range_m",
+    "runtime_h",
+    "batteries",
+    "band"
+   ]
+  },
+  {
+   "slug": "mixers",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "مازجات",
+    "en": "Mixers"
+   },
+   "specifications": [
+    "mic_inputs",
+    "channels",
+    "power_w",
+    "phantom_supply",
+    "effects",
+    "usb"
+   ]
+  },
+  {
+   "slug": "recording",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "تسجيل",
+    "en": "Recording & monitoring"
+   },
+   "specifications": [
+    "channels",
+    "mic_inputs",
+    "connector",
+    "batteries",
+    "impedance_ohm",
+    "cable_m",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "speakers",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "سماعات",
+    "en": "Speakers"
+   },
+   "specifications": [
+    "woofer_in"
+   ]
+  },
+  {
+   "slug": "dj",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "دي جي",
+    "en": "DJ"
+   },
+   "specifications": [
+    "channels",
+    "usb",
+    "speeds",
+    "pitch_pct",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "projection",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "عرض",
+    "en": "Projection"
+   },
+   "specifications": [
+    "brightness_lm",
+    "native_res",
+    "hdmi",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "crew-radios",
+   "sector": "audio-events",
+   "labels": {
+    "ar": "تنظيم",
+    "en": "Crew radios"
+   },
+   "specifications": [
+    "band",
+    "channels"
+   ]
+  },
+  {
+   "slug": "tents",
+   "sector": "trips",
+   "labels": {
+    "ar": "خيام",
+    "en": "Tents"
+   },
+   "specifications": [
+    "people",
+    "seasons",
+    "sleeping_m2",
+    "height_cm",
+    "packed_kg"
+   ]
+  },
+  {
+   "slug": "navigation",
+   "sector": "trips",
+   "labels": {
+    "ar": "ملاحة واتصال",
+    "en": "Navigation & radios"
+   },
+   "specifications": [
+    "runtime_h",
+    "waterproof_rating",
+    "batteries",
+    "weight_kg",
+    "channels",
+    "range_m"
+   ]
+  },
+  {
+   "slug": "cooking",
+   "sector": "trips",
+   "labels": {
+    "ar": "طبخ",
+    "en": "Cooking"
+   },
+   "specifications": [
+    "power_w",
+    "boil_min",
+    "weight_kg",
+    "people",
+    "fuel"
+   ]
+  },
+  {
+   "slug": "water",
+   "sector": "trips",
+   "labels": {
+    "ar": "ماء",
+    "en": "Water"
+   },
+   "specifications": [
+    "pore_um",
+    "flow_lpm",
+    "weight_kg"
+   ]
+  },
+  {
+   "slug": "light-power",
+   "sector": "trips",
+   "labels": {
+    "ar": "إضاءة وطاقة",
+    "en": "Light & power"
+   },
+   "specifications": [
+    "batteries",
+    "weight_kg",
+    "capacity_wh",
+    "power_w"
+   ]
+  },
+  {
+   "slug": "bags-sleep",
+   "sector": "trips",
+   "labels": {
+    "ar": "حقائب ونوم",
+    "en": "Bags & sleep"
+   },
+   "specifications": [
+    "volume_l",
+    "load_kg",
+    "weight_kg",
+    "people"
+   ]
+  },
+  {
+   "slug": "stargazing",
+   "sector": "trips",
+   "labels": {
+    "ar": "رصد",
+    "en": "Stargazing"
+   },
+   "specifications": [
+    "aperture_mm",
+    "focal_mm"
+   ]
+  }
+ ],
+ "brands": [
+  {
+   "slug": "akg",
+   "name": "AKG"
+  },
+  {
+   "slug": "aputure",
+   "name": "Aputure"
+  },
+  {
+   "slug": "baofeng",
+   "name": "Baofeng"
+  },
+  {
+   "slug": "behringer",
+   "name": "Behringer"
+  },
+  {
+   "slug": "bosch",
+   "name": "Bosch"
+  },
+  {
+   "slug": "campingaz",
+   "name": "Campingaz"
+  },
+  {
+   "slug": "canon",
+   "name": "Canon"
+  },
+  {
+   "slug": "celestron",
+   "name": "Celestron"
+  },
+  {
+   "slug": "dji",
+   "name": "DJI"
+  },
+  {
+   "slug": "dewalt",
+   "name": "DeWalt"
+  },
+  {
+   "slug": "deuter",
+   "name": "Deuter"
+  },
+  {
+   "slug": "einhell",
+   "name": "Einhell"
+  },
+  {
+   "slug": "epson",
+   "name": "Epson"
+  },
+  {
+   "slug": "garmin",
+   "name": "Garmin"
+  },
+  {
+   "slug": "gopro",
+   "name": "GoPro"
+  },
+  {
+   "slug": "godox",
+   "name": "Godox"
+  },
+  {
+   "slug": "helinox",
+   "name": "Helinox"
+  },
+  {
+   "slug": "hilleberg",
+   "name": "Hilleberg"
+  },
+  {
+   "slug": "hilti",
+   "name": "Hilti"
+  },
+  {
+   "slug": "honda",
+   "name": "Honda"
+  },
+  {
+   "slug": "insta360",
+   "name": "Insta360"
+  },
+  {
+   "slug": "jbl",
+   "name": "JBL"
+  },
+  {
+   "slug": "jackery",
+   "name": "Jackery"
+  },
+  {
+   "slug": "katadyn",
+   "name": "Katadyn"
+  },
+  {
+   "slug": "karcher",
+   "name": "Kärcher"
+  },
+  {
+   "slug": "lincoln-electric",
+   "name": "Lincoln Electric"
+  },
+  {
+   "slug": "makita",
+   "name": "Makita"
+  },
+  {
+   "slug": "manfrotto",
+   "name": "Manfrotto"
+  },
+  {
+   "slug": "metabo",
+   "name": "Metabo"
+  },
+  {
+   "slug": "motorola",
+   "name": "Motorola"
+  },
+  {
+   "slug": "nikon",
+   "name": "Nikon"
+  },
+  {
+   "slug": "petzl",
+   "name": "Petzl"
+  },
+  {
+   "slug": "pioneer-dj",
+   "name": "Pioneer DJ"
+  },
+  {
+   "slug": "rode",
+   "name": "RØDE"
+  },
+  {
+   "slug": "sekonic",
+   "name": "Sekonic"
+  },
+  {
+   "slug": "sennheiser",
+   "name": "Sennheiser"
+  },
+  {
+   "slug": "shure",
+   "name": "Shure"
+  },
+  {
+   "slug": "sony",
+   "name": "Sony"
+  },
+  {
+   "slug": "stihl",
+   "name": "Stihl"
+  },
+  {
+   "slug": "technics",
+   "name": "Technics"
+  },
+  {
+   "slug": "therm-a-rest",
+   "name": "Therm-a-Rest"
+  },
+  {
+   "slug": "trangia",
+   "name": "Trangia"
+  },
+  {
+   "slug": "yamaha",
+   "name": "Yamaha"
+  },
+  {
+   "slug": "zoom",
+   "name": "Zoom"
+  }
+ ],
+ "specifications": {
+  "resolution_mp": {
+   "labels": {
+    "ar": "الدقة",
+    "en": "Resolution"
+   },
+   "kind": "decimal",
+   "unit": "MP",
+   "filterable": false
+  },
+  "sensor": {
+   "labels": {
+    "ar": "الحساس",
+    "en": "Sensor"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": true
+  },
+  "aperture": {
+   "labels": {
+    "ar": "فتحة العدسة",
+    "en": "Aperture"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "video": {
+   "labels": {
+    "ar": "الفيديو",
+    "en": "Video"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "focal": {
+   "labels": {
+    "ar": "البعد البؤري",
+    "en": "Focal length"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "mount": {
+   "labels": {
+    "ar": "قاعدة التركيب",
+    "en": "Mount"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": true
+  },
+  "filter_mm": {
+   "labels": {
+    "ar": "قطر المرشح",
+    "en": "Filter diameter"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "macro_ratio": {
+   "labels": {
+    "ar": "أقصى تكبير",
+    "en": "Maximum magnification"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "flashes": {
+   "labels": {
+    "ar": "الومضات بالشحنة",
+    "en": "Flashes per charge"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "leds": {
+   "labels": {
+    "ar": "عدد اللمبات",
+    "en": "LEDs"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "color_temp": {
+   "labels": {
+    "ar": "حرارة اللون",
+    "en": "Colour temperature"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "spot_deg": {
+   "labels": {
+    "ar": "زاوية بقعة القياس",
+    "en": "Spot angle"
+   },
+   "kind": "integer",
+   "unit": "°",
+   "filterable": false
+  },
+  "axes": {
+   "labels": {
+    "ar": "محاور التثبيت",
+    "en": "Stabiliser axes"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "waterproof_m": {
+   "labels": {
+    "ar": "مقاومة الماء حتى عمق",
+    "en": "Waterproof depth"
+   },
+   "kind": "integer",
+   "unit": "m",
+   "filterable": true
+  },
+  "waterproof_rating": {
+   "labels": {
+    "ar": "درجة مقاومة الماء",
+    "en": "Water resistance"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "weight_kg": {
+   "labels": {
+    "ar": "الوزن",
+    "en": "Weight"
+   },
+   "kind": "decimal",
+   "unit": "kg",
+   "filterable": true
+  },
+  "load_kg": {
+   "labels": {
+    "ar": "أقصى حمل",
+    "en": "Maximum load"
+   },
+   "kind": "decimal",
+   "unit": "kg",
+   "filterable": false
+  },
+  "power_w": {
+   "labels": {
+    "ar": "القدرة",
+    "en": "Power"
+   },
+   "kind": "integer",
+   "unit": "W",
+   "filterable": true
+  },
+  "voltage_v": {
+   "labels": {
+    "ar": "الجهد",
+    "en": "Voltage"
+   },
+   "kind": "integer",
+   "unit": "V",
+   "filterable": true
+  },
+  "impact_j": {
+   "labels": {
+    "ar": "طاقة الضربة",
+    "en": "Impact energy"
+   },
+   "kind": "decimal",
+   "unit": "J",
+   "filterable": false
+  },
+  "drill_concrete_mm": {
+   "labels": {
+    "ar": "أقصى ثقب في الخرسانة",
+    "en": "Maximum hole in concrete"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "chuck": {
+   "labels": {
+    "ar": "نوع الرأس",
+    "en": "Chuck"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "disc_mm": {
+   "labels": {
+    "ar": "قطر القرص",
+    "en": "Disc diameter"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "speed_rpm": {
+   "labels": {
+    "ar": "السرعة",
+    "en": "Speed"
+   },
+   "kind": "integer",
+   "unit": "rpm",
+   "filterable": false
+  },
+  "torque_nm": {
+   "labels": {
+    "ar": "العزم",
+    "en": "Torque"
+   },
+   "kind": "integer",
+   "unit": "Nm",
+   "filterable": false
+  },
+  "cut_wood_mm": {
+   "labels": {
+    "ar": "قص الخشب حتى",
+    "en": "Cuts wood up to"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "cut_metal_mm": {
+   "labels": {
+    "ar": "قص الحديد حتى",
+    "en": "Cuts steel up to"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "depth_mm": {
+   "labels": {
+    "ar": "أقصى عمق",
+    "en": "Maximum depth"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "displacement_cc": {
+   "labels": {
+    "ar": "سعة المحرك",
+    "en": "Engine size"
+   },
+   "kind": "decimal",
+   "unit": "cc",
+   "filterable": false
+  },
+  "bar_cm": {
+   "labels": {
+    "ar": "طول الشفرة (سم)",
+    "en": "Bar length (cm)"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "tank_l": {
+   "labels": {
+    "ar": "سعة الخزان",
+    "en": "Tank"
+   },
+   "kind": "decimal",
+   "unit": "L",
+   "filterable": false
+  },
+  "electric_start": {
+   "labels": {
+    "ar": "تشغيل كهربائي",
+    "en": "Electric start"
+   },
+   "kind": "boolean",
+   "unit": "",
+   "filterable": false
+  },
+  "pressure_bar": {
+   "labels": {
+    "ar": "الضغط",
+    "en": "Pressure"
+   },
+   "kind": "integer",
+   "unit": "bar",
+   "filterable": false
+  },
+  "hose_m": {
+   "labels": {
+    "ar": "طول الخرطوم",
+    "en": "Hose length"
+   },
+   "kind": "decimal",
+   "unit": "m",
+   "filterable": false
+  },
+  "current_a": {
+   "labels": {
+    "ar": "أقصى تيار",
+    "en": "Maximum current"
+   },
+   "kind": "integer",
+   "unit": "A",
+   "filterable": false
+  },
+  "process": {
+   "labels": {
+    "ar": "طريقة اللحام",
+    "en": "Process"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "temp_c": {
+   "labels": {
+    "ar": "الحرارة (مئوية)",
+    "en": "Temperature (°C)"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "range_m": {
+   "labels": {
+    "ar": "المدى",
+    "en": "Range"
+   },
+   "kind": "integer",
+   "unit": "m",
+   "filterable": false
+  },
+  "accuracy_mm": {
+   "labels": {
+    "ar": "الدقة",
+    "en": "Accuracy"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "batteries": {
+   "labels": {
+    "ar": "البطاريات",
+    "en": "Batteries"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "frequency": {
+   "labels": {
+    "ar": "مدى التردد",
+    "en": "Frequency range"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "connector": {
+   "labels": {
+    "ar": "التوصيل",
+    "en": "Connector"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": true
+  },
+  "patterns": {
+   "labels": {
+    "ar": "أنماط الالتقاط",
+    "en": "Pickup patterns"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "phantom": {
+   "labels": {
+    "ar": "يحتاج تغذية 48 فولت",
+    "en": "Needs 48 V power"
+   },
+   "kind": "boolean",
+   "unit": "",
+   "filterable": false
+  },
+  "phantom_supply": {
+   "labels": {
+    "ar": "يعطي تغذية 48 فولت",
+    "en": "Supplies 48 V power"
+   },
+   "kind": "boolean",
+   "unit": "",
+   "filterable": false
+  },
+  "length_cm": {
+   "labels": {
+    "ar": "الطول",
+    "en": "Length"
+   },
+   "kind": "integer",
+   "unit": "cm",
+   "filterable": false
+  },
+  "band": {
+   "labels": {
+    "ar": "النطاق",
+    "en": "Band"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "runtime_h": {
+   "labels": {
+    "ar": "مدة العمل",
+    "en": "Running time"
+   },
+   "kind": "decimal",
+   "unit": "h",
+   "filterable": false
+  },
+  "runtime_min": {
+   "labels": {
+    "ar": "مدة الطيران",
+    "en": "Flight time"
+   },
+   "kind": "integer",
+   "unit": "min",
+   "filterable": false
+  },
+  "mic_inputs": {
+   "labels": {
+    "ar": "مداخل الميكروفون",
+    "en": "Microphone inputs"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": true
+  },
+  "channels": {
+   "labels": {
+    "ar": "القنوات",
+    "en": "Channels"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "effects": {
+   "labels": {
+    "ar": "مؤثرات مدمجة",
+    "en": "Built-in effects"
+   },
+   "kind": "boolean",
+   "unit": "",
+   "filterable": false
+  },
+  "usb": {
+   "labels": {
+    "ar": "توصيل USB",
+    "en": "USB"
+   },
+   "kind": "boolean",
+   "unit": "",
+   "filterable": false
+  },
+  "woofer_in": {
+   "labels": {
+    "ar": "قطر المكبر",
+    "en": "Woofer"
+   },
+   "kind": "integer",
+   "unit": "in",
+   "filterable": false
+  },
+  "speeds": {
+   "labels": {
+    "ar": "السرعات",
+    "en": "Speeds"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "pitch_pct": {
+   "labels": {
+    "ar": "تعديل السرعة ±",
+    "en": "Pitch range ±"
+   },
+   "kind": "integer",
+   "unit": "%",
+   "filterable": false
+  },
+  "impedance_ohm": {
+   "labels": {
+    "ar": "الممانعة",
+    "en": "Impedance"
+   },
+   "kind": "integer",
+   "unit": "Ω",
+   "filterable": false
+  },
+  "cable_m": {
+   "labels": {
+    "ar": "طول الكابل",
+    "en": "Cable length"
+   },
+   "kind": "decimal",
+   "unit": "m",
+   "filterable": false
+  },
+  "brightness_lm": {
+   "labels": {
+    "ar": "السطوع",
+    "en": "Brightness"
+   },
+   "kind": "integer",
+   "unit": "lm",
+   "filterable": false
+  },
+  "native_res": {
+   "labels": {
+    "ar": "دقة العرض",
+    "en": "Native resolution"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "hdmi": {
+   "labels": {
+    "ar": "مداخل HDMI",
+    "en": "HDMI inputs"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": false
+  },
+  "people": {
+   "labels": {
+    "ar": "عدد الأشخاص",
+    "en": "People"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": true
+  },
+  "seasons": {
+   "labels": {
+    "ar": "عدد الفصول",
+    "en": "Seasons"
+   },
+   "kind": "integer",
+   "unit": "",
+   "filterable": true
+  },
+  "sleeping_m2": {
+   "labels": {
+    "ar": "مساحة النوم",
+    "en": "Sleeping area"
+   },
+   "kind": "decimal",
+   "unit": "m²",
+   "filterable": false
+  },
+  "height_cm": {
+   "labels": {
+    "ar": "الارتفاع",
+    "en": "Height"
+   },
+   "kind": "integer",
+   "unit": "cm",
+   "filterable": false
+  },
+  "packed_kg": {
+   "labels": {
+    "ar": "الوزن معبأة",
+    "en": "Packed weight"
+   },
+   "kind": "decimal",
+   "unit": "kg",
+   "filterable": false
+  },
+  "boil_min": {
+   "labels": {
+    "ar": "غلي لتر ماء",
+    "en": "Boils one litre in"
+   },
+   "kind": "decimal",
+   "unit": "min",
+   "filterable": false
+  },
+  "fuel": {
+   "labels": {
+    "ar": "الوقود",
+    "en": "Fuel"
+   },
+   "kind": "text",
+   "unit": "",
+   "filterable": false
+  },
+  "pore_um": {
+   "labels": {
+    "ar": "حجم المسام",
+    "en": "Pore size"
+   },
+   "kind": "decimal",
+   "unit": "µm",
+   "filterable": false
+  },
+  "flow_lpm": {
+   "labels": {
+    "ar": "التدفق",
+    "en": "Flow"
+   },
+   "kind": "decimal",
+   "unit": "L/min",
+   "filterable": false
+  },
+  "capacity_wh": {
+   "labels": {
+    "ar": "السعة",
+    "en": "Capacity"
+   },
+   "kind": "integer",
+   "unit": "Wh",
+   "filterable": false
+  },
+  "volume_l": {
+   "labels": {
+    "ar": "السعة",
+    "en": "Volume"
+   },
+   "kind": "integer",
+   "unit": "L",
+   "filterable": false
+  },
+  "aperture_mm": {
+   "labels": {
+    "ar": "قطر الفتحة",
+    "en": "Aperture"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  },
+  "focal_mm": {
+   "labels": {
+    "ar": "البعد البؤري",
+    "en": "Focal length"
+   },
+   "kind": "integer",
+   "unit": "mm",
+   "filterable": false
+  }
+ },
+ "items": [
+  {
+   "slug": "sony-a7-iv-kit",
+   "category": "cameras",
+   "brand": "sony",
+   "names": {
+    "ar": "كاميرا سوني ألفا 7 IV مع عدسة 24-105",
+    "en": "Sony α7 IV with FE 24-105mm F4 G OSS"
+   },
+   "daily_usd": 65,
+   "deposit_usd": 950,
+   "units": 3,
+   "description": {
+    "ar": "كاميرا كاملة الإطار تصلح للصور والفيديو معاً، ومعها عدسة واحدة تغطي من المشهد الواسع إلى الصورة الشخصية. اختيار عملي لمن يصوّر مناسبة أو مقابلة ولا يريد تبديل العدسات أثناء العمل.",
+    "en": "A full-frame camera that handles photos and video equally well, with one lens that covers everything from a wide scene to a portrait. A practical choice for events and interviews where you do not want to change lenses."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، وبطارية وشاحن، وحزام، وغطاء عدسة",
+    "en": "128 GB memory card, battery and charger, strap, lens cap"
+   },
+   "guide": {
+    "ar": "ابدأ بالوضع التلقائي الذكي، وفعّل تتبع العين للأشخاص. أغلق الكاميرا قبل فك العدسة.",
+    "en": "Start in Intelligent Auto and turn on eye tracking for people. Switch the camera off before you remove the lens."
+   },
+   "specifications": {
+    "resolution_mp": "33",
+    "sensor": "Full frame",
+    "aperture": "f/4",
+    "weight_kg": "1.32"
+   },
+   "aliases": {
+    "ar": [
+     "سوني a7 iv",
+     "سوني الفا ٧"
+    ],
+    "en": [
+     "ILCE-7M4",
+     "Sony Alpha 7 IV",
+     "a7iv"
+    ]
+   },
+   "accessories": [
+    "manfrotto-190xb",
+    "godox-v350c"
+   ],
+   "images": [
+    {
+     "file": "sony-a7-iv-kit.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "dji-mavic-3-pro",
+   "category": "drones",
+   "brand": "dji",
+   "names": {
+    "ar": "درون دي جي آي مافيك 3 برو",
+    "en": "DJI Mavic 3 Pro"
+   },
+   "daily_usd": 60,
+   "deposit_usd": 550,
+   "units": 2,
+   "description": {
+    "ar": "طائرة تصوير بثلاث كاميرات: واسعة للمشهد كله، ومتوسطة للمباني والأشخاص، ومقرّبة لما لا تستطيع الاقتراب منه. مدة الطيران الطويلة تعني توقفات أقل لتبديل البطارية.",
+    "en": "A filming drone with three cameras: wide for the whole scene, medium for buildings and people, and a long one for what you cannot approach. Long flights mean fewer stops to change the battery."
+   },
+   "included": {
+    "ar": "جهاز تحكم، وبطاقة ذاكرة 128 جيجابايت، وبطارية وشاحن، ومراوح احتياطية",
+    "en": "Remote controller, 128 GB memory card, battery and charger, spare propellers"
+   },
+   "guide": {
+    "ar": "افتح الأذرع الأمامية أولاً ثم الخلفية، وانزع حامي الكاميرات قبل التشغيل. اسأل عن تصريح الطيران في منطقتك.",
+    "en": "Unfold the front arms first, then the rear ones, and remove the gimbal cover before power-on. Ask about flight permits in your area."
+   },
+   "specifications": {
+    "resolution_mp": "20",
+    "focal": "24 / 70 / 166 mm",
+    "runtime_min": 43,
+    "weight_kg": "0.958"
+   },
+   "aliases": {
+    "ar": [
+     "مافيك ٣ برو",
+     "طائرة تصوير",
+     "درون DJI"
+    ],
+    "en": [
+     "Mavic 3 Pro",
+     "camera drone",
+     "quadcopter"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "dji-mavic-3-pro.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "canon-eos-r6-mark-ii-kit",
+   "category": "cameras",
+   "brand": "canon",
+   "names": {
+    "ar": "كاميرا كانون EOS R6 Mark II مع عدسة 24-70",
+    "en": "Canon EOS R6 Mark II with RF 24-70mm F2.8L IS USM"
+   },
+   "daily_usd": 85,
+   "deposit_usd": 1100,
+   "units": 2,
+   "description": {
+    "ar": "سريعة في الإضاءة الضعيفة ومع الحركة، لذلك يختارها مصوّرو الأفراح والرياضة. تتبع العين والوجه تلقائياً، فتركّز أنت على اللقطة. عدستها المضيئة تكفي القاعة كلها دون فلاش في معظم الأحيان.",
+    "en": "Fast in low light and with movement, which is why wedding and sports photographers choose it. It follows the eye and face by itself, so you can think about the shot. The bright lens usually covers a whole hall without flash."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، وبطاريتان وشاحن، وحزام، وأغطية العدسة",
+    "en": "128 GB memory card, two batteries and charger, strap, lens caps"
+   },
+   "guide": {
+    "ar": "ركّب العدسة والكاميرا مغلقة. ابدأ بالوضع Fv مع تتبع العين، وبدّل البطارية عند آخر شرطة.",
+    "en": "Mount the lens with the camera switched off. Begin in Fv mode with eye tracking, and change the battery at the last bar."
+   },
+   "specifications": {
+    "resolution_mp": "24",
+    "sensor": "Full frame",
+    "aperture": "f/2.8",
+    "video": "4K 60p"
+   },
+   "aliases": {
+    "ar": [
+     "كانون R6",
+     "كنون ار ٦"
+    ],
+    "en": [
+     "R6 II",
+     "Canon R6 II",
+     "R6 Mark 2",
+     "EOS R6"
+    ]
+   },
+   "accessories": [
+    "godox-v350c",
+    "manfrotto-190xb",
+    "canon-rf-100-macro"
+   ],
+   "images": [
+    {
+     "file": "canon-eos-r6-mark-ii-kit.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "nikon-z6-ii-kit",
+   "category": "cameras",
+   "brand": "nikon",
+   "names": {
+    "ar": "كاميرا نيكون Z6 II مع عدسة 24-70",
+    "en": "Nikon Z 6II with Nikkor Z 24-70mm f/4 S"
+   },
+   "daily_usd": 50,
+   "deposit_usd": 500,
+   "units": 2,
+   "description": {
+    "ar": "كاميرا متوازنة بين الصورة والفيديو، ومقبضها عميق يريح اليد في يوم طويل. تحفظ نسختين على بطاقتين، فلا تضيع صور المناسبة إن تلفت إحداهما. مناسبة لمن اعتاد أزرار نيكون.",
+    "en": "A balanced camera for photo and video with a deep grip that stays comfortable all day. It saves to two cards at once, so an event is safe if one card fails. A good fit if you already know Nikon controls."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، وبطارية وشاحن، وحزام، وأغطية العدسة",
+    "en": "128 GB memory card, battery and charger, strap, lens caps"
+   },
+   "guide": {
+    "ar": "اضبط البطاقة الثانية على النسخ الاحتياطي من القائمة قبل المناسبة. اسحب العدسة قليلاً لتفتحها قبل التصوير.",
+    "en": "Set the second card to Backup in the menu before the event. Twist the lens to extend it before shooting."
+   },
+   "specifications": {
+    "resolution_mp": "24.5",
+    "sensor": "Full frame",
+    "aperture": "f/4",
+    "video": "4K 60p"
+   },
+   "aliases": {
+    "ar": [
+     "نيكون زد ٦",
+     "نيكن z6"
+    ],
+    "en": [
+     "Z6 II",
+     "Nikon Z6II",
+     "Z6 2",
+     "Nikon mirrorless"
+    ]
+   },
+   "accessories": [
+    "manfrotto-190xb"
+   ],
+   "images": [
+    {
+     "file": "nikon-z6-ii-kit.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "sony-fx30-kit",
+   "category": "video-cameras",
+   "brand": "sony",
+   "names": {
+    "ar": "كاميرا سينما سوني FX30 مع عدسة 10-20",
+    "en": "Sony FX30 with E PZ 10-20mm F4 G"
+   },
+   "daily_usd": 60,
+   "deposit_usd": 600,
+   "units": 2,
+   "description": {
+    "ar": "كاميرا فيديو صغيرة تسجل ساعات دون أن تسخن. عدستها الواسعة تكفي للغرف الضيقة والجولات العقارية، وفتحات التثبيت على جسمها تغني عن القفص المعدني.",
+    "en": "A small video camera that records for hours without overheating. Its wide lens suits tight rooms and property tours, and the mounting points on the body replace a metal cage."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، وبطاريتان وشاحن، ومقبض علوي",
+    "en": "128 GB memory card, two batteries and charger, top handle"
+   },
+   "guide": {
+    "ar": "اختر S-Cinetone إن لم تكن ستلوّن الفيديو. زر التسجيل الثاني على المقبض للتصوير المنخفض.",
+    "en": "Pick S-Cinetone if you will not grade the footage. The second record button on the handle is for low angles."
+   },
+   "specifications": {
+    "resolution_mp": "26",
+    "sensor": "Super 35",
+    "video": "4K 120p",
+    "aperture": "f/4"
+   },
+   "aliases": {
+    "ar": [
+     "سوني FX30",
+     "اف اكس 30"
+    ],
+    "en": [
+     "Sony FX30",
+     "cinema camera",
+     "FX 30"
+    ]
+   },
+   "accessories": [
+    "manfrotto-190xb",
+    "sennheiser-mkh-416",
+    "aputure-hr672c"
+   ],
+   "images": [
+    {
+     "file": "sony-fx30-kit.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "sony-fe-24-70-gm-ii",
+   "category": "lenses",
+   "brand": "sony",
+   "names": {
+    "ar": "عدسة سوني 24-70 f/2.8 GM II",
+    "en": "Sony FE 24-70mm F2.8 GM II"
+   },
+   "daily_usd": 30,
+   "deposit_usd": 550,
+   "units": 2,
+   "description": {
+    "ar": "العدسة التي تبقى على الكاميرا طوال حفل كامل: واسعة للقاعة، وقريبة للوجوه، ومضيئة عند إطفاء الأنوار. تعمل على كاميرات سوني ذات القاعدة E فقط.",
+    "en": "The lens that stays on the camera for a whole event: wide enough for the hall, close enough for faces, and bright enough when the lights go down. It fits Sony E-mount cameras only."
+   },
+   "included": {
+    "ar": "غطاءان، وواقي شمس، وقماشة عدسات، وحقيبة",
+    "en": "Two caps, lens hood, lens cloth, case"
+   },
+   "guide": {
+    "ar": "نظّف الزجاج بقماشة العدسات المرفقة فقط، وأغلق زر الحلقة إن لم ترد تغيير الفتحة بالخطأ.",
+    "en": "Clean the glass with the supplied cloth only. Lock the aperture ring if you do not want to change it by accident."
+   },
+   "specifications": {
+    "aperture": "f/2.8",
+    "mount": "Sony E",
+    "filter_mm": 82,
+    "weight_kg": "0.695"
+   },
+   "aliases": {
+    "ar": [
+     "عدسة سوني 24 70",
+     "زوم سوني"
+    ],
+    "en": [
+     "GM2",
+     "Sony 24-70 GM2",
+     "24-70 2.8"
+    ]
+   },
+   "accessories": [
+    "sony-a7-iv-kit"
+   ],
+   "images": [
+    {
+     "file": "sony-fe-24-70-gm-ii.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "canon-rf-100-500",
+   "category": "lenses",
+   "brand": "canon",
+   "names": {
+    "ar": "عدسة كانون RF 100-500 مقرّبة",
+    "en": "Canon RF 100-500mm F4.5-7.1L IS USM"
+   },
+   "daily_usd": 40,
+   "deposit_usd": 650,
+   "units": 1,
+   "description": {
+    "ar": "للطيور والمباريات وما لا يمكن الاقتراب منه. خفيفة بما يكفي للحمل باليد نصف يوم، لكنها تحتاج ضوءاً جيداً لأن فتحتها ضيقة عند أقصى تقريب.",
+    "en": "For birds, matches and anything you cannot walk up to. Light enough to hold for half a day, but it needs good light because the aperture is narrow at full zoom."
+   },
+   "included": {
+    "ar": "غطاءان وواقي شمس وحلقة حامل",
+    "en": "Two caps, lens hood, tripod collar"
+   },
+   "guide": {
+    "ar": "استعمل سرعة 1/1000 أو أكثر للطيور الطائرة، وشغّل المثبت على الوضع 2 عند التتبع.",
+    "en": "Use 1/1000 s or faster for birds in flight, and stabiliser mode 2 when panning."
+   },
+   "specifications": {
+    "focal": "100-500 mm",
+    "mount": "Canon RF",
+    "aperture": "f/4.5-7.1",
+    "weight_kg": "1.37"
+   },
+   "aliases": {
+    "ar": [
+     "عدسة طيور",
+     "زوم كانون 500"
+    ],
+    "en": [
+     "100 500",
+     "Canon 100-500",
+     "wildlife lens",
+     "telephoto"
+    ]
+   },
+   "accessories": [
+    "canon-eos-r6-mark-ii-kit",
+    "manfrotto-190xb"
+   ],
+   "images": [
+    {
+     "file": "canon-rf-100-500.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "canon-rf-100-macro",
+   "category": "lenses",
+   "brand": "canon",
+   "names": {
+    "ar": "عدسة كانون RF 100 ماكرو",
+    "en": "Canon RF 100mm F2.8L Macro IS USM"
+   },
+   "daily_usd": 22,
+   "deposit_usd": 300,
+   "units": 2,
+   "description": {
+    "ar": "تظهر تفاصيل لا تراها العين: نقش الخاتم، ونسيج القماش، وعروق الورقة. تصلح أيضاً للصور الشخصية بخلفية ناعمة، فتخدم تصوير المنتجات والوجوه معاً.",
+    "en": "Shows what the eye misses: the engraving on a ring, the weave of a fabric, the veins of a leaf. It also makes portraits with a soft background, so it serves both products and people."
+   },
+   "included": {
+    "ar": "غطاءان وواقي شمس",
+    "en": "Two caps, lens hood"
+   },
+   "guide": {
+    "ar": "ثبّت الكاميرا على حامل في اللقطات القريبة جداً، واضبط الفتحة بين f/8 وf/11 ليتضح المنتج كله.",
+    "en": "Put the camera on a tripod for very close shots, and use f/8 to f/11 so the whole product is sharp."
+   },
+   "specifications": {
+    "macro_ratio": "1.4x",
+    "mount": "Canon RF",
+    "aperture": "f/2.8",
+    "weight_kg": "0.73"
+   },
+   "aliases": {
+    "ar": [
+     "عدسة ماكرو",
+     "مكرو كانون",
+     "عدسة منتجات"
+    ],
+    "en": [
+     "Canon macro",
+     "product lens",
+     "RF 100"
+    ]
+   },
+   "accessories": [
+    "canon-eos-r6-mark-ii-kit",
+    "manfrotto-190xb"
+   ],
+   "images": [
+    {
+     "file": "canon-rf-100-macro.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "godox-v350c",
+   "category": "lighting",
+   "brand": "godox",
+   "names": {
+    "ar": "فلاش جودكس V350C لكانون",
+    "en": "Godox V350C Flash for Canon"
+   },
+   "daily_usd": 8,
+   "deposit_usd": 35,
+   "units": 4,
+   "description": {
+    "ar": "فلاش خفيف يركّب على كاميرا كانون ويضبط قوته تلقائياً. خذ اثنين: واحد على الكاميرا يشغّل الثاني لاسلكياً من زاوية أخرى، دون جهاز إضافي. أضعف من فلاش الاستوديو، فلا يكفي ساحة واسعة تحت الشمس.",
+    "en": "A light flash that sits on a Canon camera and sets its own power. Take two: the one on the camera fires the other from a different angle, with no extra trigger. It is weaker than a studio flash and will not light a wide yard in full sun."
+   },
+   "included": {
+    "ar": "بطارية وشاحن USB، وموزّع ضوء، وقاعدة صغيرة، وحقيبة",
+    "en": "Battery and USB charger, diffuser, small stand, pouch"
+   },
+   "guide": {
+    "ar": "وجّهه إلى سقف أبيض ليصبح الضوء ناعماً. اختر القناة نفسها على الفلاشين.",
+    "en": "Point it at a white ceiling for soft light. Set both flashes to the same channel."
+   },
+   "specifications": {
+    "mount": "Canon E-TTL",
+    "flashes": 500,
+    "weight_kg": "0.28"
+   },
+   "aliases": {
+    "ar": [
+     "فلاش قودوكس",
+     "جودوكس",
+     "فلاش كانون"
+    ],
+    "en": [
+     "V350",
+     "Godox flash",
+     "speedlight",
+     "Canon flash"
+    ]
+   },
+   "accessories": [
+    "canon-eos-r6-mark-ii-kit"
+   ],
+   "images": [
+    {
+     "file": "godox-v350c.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "aputure-hr672c",
+   "category": "lighting",
+   "brand": "aputure",
+   "names": {
+    "ar": "لوح إضاءة أبوتشر HR672C",
+    "en": "Aputure Amaran HR672C LED Panel"
+   },
+   "daily_usd": 14,
+   "deposit_usd": 60,
+   "units": 4,
+   "description": {
+    "ar": "ضوء مستمر تراه كما سيظهر في الصورة، فيسهل ضبطه للمقابلات والبث. غيّر لونه من دافئ إلى نهاري ليطابق ضوء الغرفة بدل أن تتعارك معه.",
+    "en": "Continuous light: what you see is what the camera records, so interviews and streams are easy to set up. Change its colour from warm to daylight to match the room."
+   },
+   "included": {
+    "ar": "حامل ضوء لكل لوح، وبطاريتان، ومحوّل كهرباء، وجهاز تحكم",
+    "en": "Light stand for each panel, two batteries, mains adapter, remote control"
+   },
+   "guide": {
+    "ar": "ضعه أعلى من مستوى العين بقليل وعلى زاوية 45 درجة، وثبّت الحامل بكيس رمل في الخارج.",
+    "en": "Place it slightly above eye level at 45 degrees. Outdoors, weigh the stand down with a sandbag."
+   },
+   "specifications": {
+    "leds": 672,
+    "color_temp": "3200-5500 K"
+   },
+   "aliases": {
+    "ar": [
+     "ليد بانل",
+     "إضاءة مقابلات",
+     "اماران"
+    ],
+    "en": [
+     "LED panel",
+     "video light",
+     "Amaran"
+    ]
+   },
+   "accessories": [
+    "sony-fx30-kit"
+   ],
+   "images": [
+    {
+     "file": "aputure-hr672c.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "dji-osmo-pocket-3",
+   "category": "action-cameras",
+   "brand": "dji",
+   "names": {
+    "ar": "كاميرا دي جي آي أوزمو بوكيت 3",
+    "en": "DJI Osmo Pocket 3"
+   },
+   "daily_usd": 18,
+   "deposit_usd": 130,
+   "units": 4,
+   "description": {
+    "ar": "كاميرا بحجم الجيب لا تهتز صورتها وأنت تمشي. تلف وجهها نحوك وتتبعك وحدها، فتصلح لمن يصوّر نفسه في رحلة أو متجر دون مساعد.",
+    "en": "A pocket-sized camera whose picture stays steady while you walk. It turns towards you and follows you, which suits anyone filming themselves on a trip or in a shop."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، ومقبض بطارية، وغطاء واقٍ، وكابل شحن",
+    "en": "128 GB memory card, battery handle, protective cover, charging cable"
+   },
+   "guide": {
+    "ar": "أدر الشاشة لتشغيلها. أغلقها قبل وضعها في الجيب حتى يدخل الرأس في مكانه.",
+    "en": "Rotate the screen to switch it on. Close it before it goes in your pocket so the head parks itself."
+   },
+   "specifications": {
+    "sensor": "1 inch",
+    "video": "4K 120p",
+    "axes": 3,
+    "weight_kg": "0.179"
+   },
+   "aliases": {
+    "ar": [
+     "اوزمو بوكت",
+     "بوكيت ٣"
+    ],
+    "en": [
+     "pocket 3",
+     "Osmo Pocket 3",
+     "vlog camera",
+     "gimbal camera"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "dji-osmo-pocket-3.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "gopro-hero-9",
+   "category": "action-cameras",
+   "brand": "gopro",
+   "names": {
+    "ar": "كاميرا جو برو هيرو 9 بلاك",
+    "en": "GoPro HERO9 Black"
+   },
+   "daily_usd": 12,
+   "deposit_usd": 70,
+   "units": 5,
+   "description": {
+    "ar": "تُثبَّت على الخوذة أو الدراجة أو القارب وتتحمل السقوط والماء. لا تصلح للتصوير الليلي ولا للوجوه البعيدة، لكنها تذهب إلى حيث لا تجرؤ على حمل كاميرتك.",
+    "en": "Clips to a helmet, bike or boat and survives drops and water. It is not for night scenes or distant faces, but it goes where you would never take your main camera."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 64 جيجابايت، وبطاريتان، ومشبك ولاصقان، وحقيبة",
+    "en": "64 GB memory card, two batteries, clip and two adhesive mounts, pouch"
+   },
+   "guide": {
+    "ar": "تأكد أن باب البطارية مغلق تماماً قبل الماء، واشطفها بماء عذب بعد البحر.",
+    "en": "Check that the battery door is fully closed before water, and rinse it in fresh water after the sea."
+   },
+   "specifications": {
+    "video": "5K 30p",
+    "waterproof_m": 10,
+    "weight_kg": "0.158"
+   },
+   "aliases": {
+    "ar": [
+     "قو برو",
+     "غوبرو ٩",
+     "كاميرا أكشن"
+    ],
+    "en": [
+     "GoPro 9",
+     "action camera",
+     "Hero9"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "gopro-hero-9.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "insta360-x3",
+   "category": "action-cameras",
+   "brand": "insta360",
+   "names": {
+    "ar": "كاميرا إنستا 360 X3",
+    "en": "Insta360 X3"
+   },
+   "daily_usd": 16,
+   "deposit_usd": 110,
+   "units": 3,
+   "description": {
+    "ar": "تصوّر كل ما حولها دفعة واحدة، وتختار زاوية اللقطة لاحقاً من الهاتف. العصا تختفي من الصورة، فتبدو كأن طائرة تتبعك.",
+    "en": "Films everything around it at once, and you choose the angle later on your phone. The stick disappears from the picture, so it looks as if a drone were following you."
+   },
+   "included": {
+    "ar": "بطاقة ذاكرة 128 جيجابايت، وبطارية، وعصا قصيرة، وغطاء عدسات",
+    "en": "128 GB memory card, battery, short selfie stick, lens cover"
+   },
+   "guide": {
+    "ar": "لا تضعها على عدستها أبداً. اترك نصف متر على الأقل بين العدسة وأي شيء عند خط الالتقاء.",
+    "en": "Never rest it on its lens. Keep at least half a metre between the lens and anything on the stitch line."
+   },
+   "specifications": {
+    "video": "5.7K 360",
+    "waterproof_m": 10,
+    "weight_kg": "0.18"
+   },
+   "aliases": {
+    "ar": [
+     "كاميرا ٣٦٠",
+     "انستا360"
+    ],
+    "en": [
+     "x3",
+     "Insta360",
+     "360 camera"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "insta360-x3.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "manfrotto-190xb",
+   "category": "tripods",
+   "brand": "manfrotto",
+   "names": {
+    "ar": "حامل ثلاثي مانفروتو 190XB",
+    "en": "Manfrotto 190XB Tripod"
+   },
+   "daily_usd": 8,
+   "deposit_usd": 60,
+   "units": 5,
+   "description": {
+    "ar": "حامل ثابت للصور الطويلة والمنتجات والمقابلات. رأسه الكروي يُضبط بمفتاح واحد في أي اتجاه. للفيديو المتحرك اختر رأساً زيتياً بدلاً منه.",
+    "en": "A steady tripod for long exposures, products and interviews. Its ball head is set with one knob in any direction. For moving video shots choose a fluid head instead."
+   },
+   "included": {
+    "ar": "رأس كروي وقطعة تثبيت وحقيبة",
+    "en": "Ball head, quick-release plate, bag"
+   },
+   "guide": {
+    "ar": "افتح الأقسام السميكة أولاً، وتأكد من صوت القفل عند تركيب القاعدة السريعة.",
+    "en": "Open the thick leg sections first, and listen for the click when you fit the quick-release plate."
+   },
+   "specifications": {
+    "load_kg": "5"
+   },
+   "aliases": {
+    "ar": [
+     "ترايبود",
+     "حامل كاميرا",
+     "منفروتو"
+    ],
+    "en": [
+     "tripod",
+     "Manfrotto 190",
+     "camera stand"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "manfrotto-190xb.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "sekonic-l-858d",
+   "category": "lighting",
+   "brand": "sekonic",
+   "names": {
+    "ar": "مقياس ضوء سيكونيك L-858D",
+    "en": "Sekonic Speedmaster L-858D-U"
+   },
+   "daily_usd": 14,
+   "deposit_usd": 150,
+   "units": 1,
+   "description": {
+    "ar": "يخبرك بالتعريض الصحيح قبل أن تصوّر، ويقيس كل ضوء وحده. مفيد لمن يبني إضاءة من عدة فلاشات ويريد النتيجة نفسها في كل مرة.",
+    "en": "Tells you the right exposure before you shoot and measures each light on its own. Useful when you build a set with several flashes and want the same result every time."
+   },
+   "included": {
+    "ar": "حقيبة وحزام وبطاريتان",
+    "en": "Case, strap, two batteries"
+   },
+   "guide": {
+    "ar": "قس من مكان الشخص والقبة البيضاء نحو الكاميرا.",
+    "en": "Measure from where the person stands, with the white dome facing the camera."
+   },
+   "specifications": {
+    "spot_deg": 1,
+    "batteries": "2 x AA"
+   },
+   "aliases": {
+    "ar": [
+     "لايت ميتر",
+     "مقياس اضاءة"
+    ],
+    "en": [
+     "light meter",
+     "flash meter",
+     "Sekonic 858"
+    ]
+   },
+   "accessories": [
+    "godox-v350c"
+   ],
+   "images": [
+    {
+     "file": "sekonic-l-858d.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "bosch-gbh-2-26-dfr",
+   "category": "drilling",
+   "brand": "bosch",
+   "names": {
+    "ar": "مطرقة دوّارة بوش GBH 2-26 DFR",
+    "en": "Bosch Professional GBH 2-26 DFR Rotary Hammer"
+   },
+   "daily_usd": 12,
+   "deposit_usd": 50,
+   "units": 4,
+   "description": {
+    "ar": "للثقب في الخرسانة والطوب حين يعجز المثقاب العادي. فيها وضع تكسير خفيف لإزالة البلاط، ورأس يُبدَّل دون أدوات للانتقال إلى الخشب والمعدن.",
+    "en": "Drills concrete and brick when a normal drill gives up. A light chisel mode removes tiles, and the chuck changes without tools for wood and metal."
+   },
+   "included": {
+    "ar": "مقبض جانبي ومحدد عمق، ورأس SDS ورأس عادي، وثلاث ريش وإزميل، وحقيبة",
+    "en": "Side handle and depth stop, SDS chuck and keyless chuck, three drill bits and a chisel, case"
+   },
+   "guide": {
+    "ar": "اختر وضع الدق للخرسانة، والدوران فقط للخشب والمعدن. البس نظارة وواقي أذن.",
+    "en": "Use hammer mode for concrete, rotation only for wood and metal. Wear goggles and ear protection."
+   },
+   "specifications": {
+    "power_w": 800,
+    "impact_j": "2.7",
+    "drill_concrete_mm": 26,
+    "weight_kg": "3"
+   },
+   "aliases": {
+    "ar": [
+     "هيلتي بوش",
+     "دريل تخريم",
+     "شنيور هزاز"
+    ],
+    "en": [
+     "SDS",
+     "rotary hammer",
+     "SDS drill",
+     "Bosch hammer"
+    ]
+   },
+   "accessories": [
+    "karcher-wd-3"
+   ],
+   "images": [
+    {
+     "file": "bosch-gbh-2-26-dfr.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "metabo-wea-17-125-quick",
+   "category": "cutting",
+   "brand": "metabo",
+   "names": {
+    "ar": "صاروخ جلخ ميتابو WEA 17-125 كويك",
+    "en": "Metabo WEA 17-125 Quick Angle Grinder"
+   },
+   "daily_usd": 10,
+   "deposit_usd": 60,
+   "units": 4,
+   "description": {
+    "ar": "لقص الحديد وتنعيم اللحام وقص البلاط بقرص 125 مم. القرص يُبدَّل باليد دون مفتاح، والسرعة تبقى ثابتة تحت الضغط.",
+    "en": "Cuts steel, smooths welds and cuts tiles with a 125 mm disc. The disc changes by hand with no key, and the speed holds steady under load."
+   },
+   "included": {
+    "ar": "قرص قص وقرص جلخ، وواقي قرص، ومقبض جانبي، وصامولة سريعة",
+    "en": "Cutting disc and grinding disc, guard, side handle, quick nut"
+   },
+   "guide": {
+    "ar": "لا تنزع واقي القرص. دع القرص يتوقف تماماً قبل وضع الأداة على الأرض.",
+    "en": "Never remove the guard. Let the disc stop completely before you put the tool down."
+   },
+   "specifications": {
+    "power_w": 1700,
+    "disc_mm": 125,
+    "speed_rpm": 11000,
+    "weight_kg": "2.5"
+   },
+   "aliases": {
+    "ar": [
+     "صاروخ",
+     "جلاخة"
+    ],
+    "en": [
+     "grinder",
+     "angle grinder",
+     "Metabo grinder"
+    ]
+   },
+   "accessories": [
+    "karcher-wd-3"
+   ],
+   "images": [
+    {
+     "file": "metabo-wea-17-125-quick.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "makita-dga504",
+   "category": "cutting",
+   "brand": "makita",
+   "names": {
+    "ar": "صاروخ جلخ ماكيتا DGA504 بالبطارية",
+    "en": "Makita DGA504 18V Cordless Angle Grinder"
+   },
+   "daily_usd": 9,
+   "deposit_usd": 65,
+   "units": 3,
+   "description": {
+    "ar": "لقص مسمار أو ماسورة في مكان لا كهرباء فيه، أو فوق سلّم يعيقك عليه الكابل. البطارية تكفي أعمالاً قصيرة متفرقة. لجلخ اللحام ساعات طويلة اختر ميتابو السلكي.",
+    "en": "For cutting a bolt or a pipe where there is no socket, or on a ladder where a cable is in the way. The battery covers short jobs. For hours of weld grinding choose the corded Metabo."
+   },
+   "included": {
+    "ar": "بطاريتان وشاحن، وقرص قص وقرص جلخ، وواقي قرص، ومقبض جانبي",
+    "en": "Two batteries and charger, cutting disc and grinding disc, guard, side handle"
+   },
+   "guide": {
+    "ar": "انزع البطارية قبل تبديل القرص. لا تنزع الواقي، والبس نظارة.",
+    "en": "Remove the battery before changing the disc. Keep the guard on and wear goggles."
+   },
+   "specifications": {
+    "voltage_v": 18,
+    "disc_mm": 125,
+    "weight_kg": "2.5"
+   },
+   "aliases": {
+    "ar": [
+     "صاروخ شحن",
+     "جلاخة ماكيتا",
+     "صاروخ بطارية"
+    ],
+    "en": [
+     "cordless grinder",
+     "Makita grinder",
+     "DGA504"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "makita-dga504.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "hilti-te-70",
+   "category": "drilling",
+   "brand": "hilti",
+   "names": {
+    "ar": "مطرقة هيلتي TE 70-ATC",
+    "en": "Hilti TE 70-ATC Combihammer"
+   },
+   "daily_usd": 35,
+   "deposit_usd": 350,
+   "units": 2,
+   "description": {
+    "ar": "للخرسانة المسلحة والتمديدات الكبيرة، ثقباً وتكسيراً. إن علقت الريشة بالحديد يتوقف الجهاز قبل أن يلوي يدك. ثقيلة، فاستعملها للأرض والجدار لا للسقف.",
+    "en": "For reinforced concrete and large service holes, drilling and breaking. If the bit catches on steel, the tool stops before it twists your arm. It is heavy: use it on floors and walls, not ceilings."
+   },
+   "included": {
+    "ar": "مقبض جانبي، وريشتان وإزميلان SDS Max، وحقيبة",
+    "en": "Side handle, two SDS Max drill bits and two chisels, case"
+   },
+   "guide": {
+    "ar": "امسكها بيدين دائماً، والبس واقي الأذن والنظارة. دع وزنها يعمل ولا تضغط.",
+    "en": "Always hold it with both hands and wear ear protection and goggles. Let its weight do the work."
+   },
+   "specifications": {
+    "chuck": "SDS Max",
+    "drill_concrete_mm": 40,
+    "weight_kg": "9.5"
+   },
+   "aliases": {
+    "ar": [
+     "هلتي",
+     "كمبريسة كهرباء",
+     "دقاق"
+    ],
+    "en": [
+     "Hilti hammer",
+     "combihammer",
+     "breaker",
+     "TE70"
+    ]
+   },
+   "accessories": [
+    "karcher-wd-3",
+    "honda-eu3000is"
+   ],
+   "images": [
+    {
+     "file": "hilti-te-70.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "makita-djv181",
+   "category": "cutting",
+   "brand": "makita",
+   "names": {
+    "ar": "منشار أركت ماكيتا DJV181 بالبطارية",
+    "en": "Makita DJV181 18V Cordless Jigsaw"
+   },
+   "daily_usd": 9,
+   "deposit_usd": 70,
+   "units": 3,
+   "description": {
+    "ar": "للقص المنحني وفتحات المغاسل وأسطح المطابخ. مقبضه أسطواني قريب من الخشب، فتتحكم في الخط بدقة أكبر.",
+    "en": "For curved cuts, sink openings and worktops. The barrel grip keeps your hand close to the wood, so you follow the line more accurately."
+   },
+   "included": {
+    "ar": "بطاريتان وشاحن وخمس شفرات وحقيبة",
+    "en": "Two batteries and charger, five blades, case"
+   },
+   "guide": {
+    "ar": "اختر الشفرة حسب المادة، ودع القاعدة ملتصقة بالسطح طوال القص.",
+    "en": "Choose the blade for the material and keep the base flat on the surface for the whole cut."
+   },
+   "specifications": {
+    "voltage_v": 18,
+    "cut_wood_mm": 135,
+    "cut_metal_mm": 10,
+    "weight_kg": "2.6"
+   },
+   "aliases": {
+    "ar": [
+     "جيكسو",
+     "اركت",
+     "منشار ترددي"
+    ],
+    "en": [
+     "jigsaw",
+     "jig saw",
+     "cordless jigsaw",
+     "DJV181"
+    ]
+   },
+   "accessories": [
+    "karcher-wd-3"
+   ],
+   "images": [
+    {
+     "file": "makita-djv181.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "makita-ddf485",
+   "category": "drilling",
+   "brand": "makita",
+   "names": {
+    "ar": "مفك ومثقاب ماكيتا DDF485",
+    "en": "Makita DDF485 18V Drill Driver"
+   },
+   "daily_usd": 7,
+   "deposit_usd": 40,
+   "units": 4,
+   "description": {
+    "ar": "خفيف للعمل فوق الرأس وللنجارة وتركيب المطابخ. لا يدق، فلا تستعمله للطوب والخرسانة. اختره حين تهمك الخفة أكثر من القوة.",
+    "en": "Light for overhead work, joinery and fitting kitchens. It has no hammer mode, so do not use it on brick or concrete. Choose it when low weight matters more than power."
+   },
+   "included": {
+    "ar": "بطاريتان وشاحن، وطقم ريش خشب، وطقم رؤوس مفك",
+    "en": "Two batteries and charger, wood drill bit set, screwdriver bit set"
+   },
+   "guide": {
+    "ar": "السرعة 1 للبراغي والسرعة 2 للثقب. بدّل السرعة والجهاز متوقف.",
+    "en": "Gear 1 for screws, gear 2 for drilling. Change gear only when the tool has stopped."
+   },
+   "specifications": {
+    "voltage_v": 18,
+    "torque_nm": 50,
+    "weight_kg": "1.5"
+   },
+   "aliases": {
+    "ar": [
+     "شنيور ماكيتا",
+     "دريل شحن"
+    ],
+    "en": [
+     "cordless drill",
+     "drill driver",
+     "Makita drill"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "makita-ddf485.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "stihl-ms-192-c",
+   "category": "garden",
+   "brand": "stihl",
+   "names": {
+    "ar": "منشار أشجار ستيل MS 192 C",
+    "en": "Stihl MS 192 C-E Chainsaw"
+   },
+   "daily_usd": 16,
+   "deposit_usd": 90,
+   "units": 2,
+   "description": {
+    "ar": "لتقليم الأشجار وقطع حطب المدفأة. خفيف على الذراع وسهل التشغيل بسحبة هادئة. لا يناسب الجذوع التي يزيد قطرها على 30 سم.",
+    "en": "For pruning trees and cutting firewood. Light on the arms and easy to start with a gentle pull. Not for trunks thicker than 30 cm."
+   },
+   "included": {
+    "ar": "واقي شفرة ومفتاح ومبرد سلسلة",
+    "en": "Bar cover, wrench, chain file"
+   },
+   "guide": {
+    "ar": "وقود مخلوط 50:1 فقط. البس قفازات ونظارة وحذاءً متيناً، ولا تقطع فوق مستوى الكتف.",
+    "en": "Use 50:1 mixed fuel only. Wear gloves, goggles and solid shoes, and never cut above shoulder height."
+   },
+   "specifications": {
+    "displacement_cc": "30.1",
+    "power_w": 1300,
+    "bar_cm": "30-35",
+    "weight_kg": "3.3"
+   },
+   "aliases": {
+    "ar": [
+     "منشار شجر",
+     "شتيل",
+     "منشار بنزين"
+    ],
+    "en": [
+     "MS192",
+     "chainsaw",
+     "Stihl saw",
+     "petrol saw"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "stihl-ms-192-c.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "honda-eu2000i",
+   "category": "generators",
+   "brand": "honda",
+   "names": {
+    "ar": "مولد هوندا EU2000i الهادئ",
+    "en": "Honda EU2000i Inverter Generator"
+   },
+   "daily_usd": 28,
+   "deposit_usd": 280,
+   "units": 4,
+   "description": {
+    "ar": "مولد يحمله شخص واحد ويبقى الكلام مسموعاً بجانبه. يشغّل إضاءة وحواسيب ونظام صوت صغيراً. لا يكفي لمكيف كبير أو سخان.",
+    "en": "A generator one person can carry, quiet enough to talk beside. It runs lights, laptops and a small sound system, but not a large air conditioner or a heater."
+   },
+   "included": {
+    "ar": "كابل تمديد وقمع وقود وزيت احتياطي",
+    "en": "Extension lead, fuel funnel, spare oil"
+   },
+   "guide": {
+    "ar": "في الهواء الطلق فقط، بعيداً عن النوافذ. اتركه يبرد قبل إضافة الوقود.",
+    "en": "Outdoors only, away from windows. Let it cool before you add fuel."
+   },
+   "specifications": {
+    "power_w": 2000,
+    "tank_l": "3.6",
+    "weight_kg": "21"
+   },
+   "aliases": {
+    "ar": [
+     "ماطور هوندا",
+     "مولد صامت",
+     "جنريتر"
+    ],
+    "en": [
+     "Honda generator",
+     "silent generator",
+     "inverter generator"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "honda-eu2000i.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "honda-eu3000is",
+   "category": "generators",
+   "brand": "honda",
+   "names": {
+    "ar": "مولد هوندا EU3000iS",
+    "en": "Honda EU3000iS Inverter Generator"
+   },
+   "daily_usd": 45,
+   "deposit_usd": 550,
+   "units": 2,
+   "description": {
+    "ar": "لفعالية تمتد من العصر إلى منتصف الليل دون إعادة ملء. يشغّل نظام صوت وإضاءة مسرح صغيرة معاً. يحتاج شخصين للحمل، وسيارة فيها مكان.",
+    "en": "For an event that runs from afternoon to midnight without refuelling. It powers a sound system and small stage lighting together. It takes two people to lift and space in the car."
+   },
+   "included": {
+    "ar": "كابلا تمديد وقمع وقود",
+    "en": "Two extension leads, fuel funnel"
+   },
+   "guide": {
+    "ar": "انقله واقفاً، وثبّت عجلاته قبل التشغيل. افحص الزيت قبل كل يوم عمل.",
+    "en": "Move it upright and lock the wheels before starting. Check the oil at the start of each working day."
+   },
+   "specifications": {
+    "power_w": 3000,
+    "tank_l": "13",
+    "electric_start": true,
+    "weight_kg": "61"
+   },
+   "aliases": {
+    "ar": [
+     "مولد كبير",
+     "ماطور ٣ كيلو"
+    ],
+    "en": [
+     "Honda 3000",
+     "large generator",
+     "EU3000"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "honda-eu3000is.webp",
+     "cutout": true
+    },
+    {
+     "file": "honda-eu3000is-2.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "karcher-k5-smart-control",
+   "category": "cleaning",
+   "brand": "karcher",
+   "names": {
+    "ar": "غسالة ضغط كارشر K 5 سمارت كونترول",
+    "en": "Kärcher K 5 Smart Control Pressure Washer"
+   },
+   "daily_usd": 16,
+   "deposit_usd": 90,
+   "units": 3,
+   "description": {
+    "ar": "تزيل الطين والطحالب عن الأرصفة والواجهات والسيارات بماء أقل من الخرطوم العادي. لا توجّهها إلى الخشب القديم أو أختام النوافذ.",
+    "en": "Removes mud and algae from paving, walls and cars with less water than a garden hose. Keep it away from old wood and window seals."
+   },
+   "included": {
+    "ar": "خرطوم ضغط ورأسان ووصلة ماء",
+    "en": "High-pressure hose, two lances, water connector"
+   },
+   "guide": {
+    "ar": "افتح الماء قبل الكهرباء وأخرج الهواء من الخرطوم. ابقَ على بعد 30 سم على الأقل من السطح.",
+    "en": "Turn the water on before the power and let the air out of the hose. Stay at least 30 cm from the surface."
+   },
+   "specifications": {
+    "pressure_bar": 145,
+    "voltage_v": 230
+   },
+   "aliases": {
+    "ar": [
+     "كيرشر",
+     "مضخة غسيل",
+     "غسالة سيارات"
+    ],
+    "en": [
+     "K5",
+     "pressure washer",
+     "jet wash",
+     "Karcher K5"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "karcher-k5-smart-control.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "karcher-wd-3",
+   "category": "cleaning",
+   "brand": "karcher",
+   "names": {
+    "ar": "مكنسة ورشة كارشر WD 3",
+    "en": "Kärcher WD 3 Wet and Dry Vacuum"
+   },
+   "daily_usd": 6,
+   "deposit_usd": 25,
+   "units": 4,
+   "description": {
+    "ar": "تسحب نشارة الخشب والماء المنسكب معاً، وفيها فتحة نفخ لإخراج الأوراق من الزوايا. رفيقة جيدة لأي أداة قص في الورشة.",
+    "en": "Picks up sawdust and spilled water alike, and its blower port clears leaves out of corners. A good companion for any cutting tool."
+   },
+   "included": {
+    "ar": "كيس وفلتر وثلاثة رؤوس",
+    "en": "Bag, filter, three nozzles"
+   },
+   "guide": {
+    "ar": "انزع الكيس قبل شفط السوائل، وجفف الفلتر بعدها.",
+    "en": "Take the bag out before you pick up liquids, and dry the filter afterwards."
+   },
+   "specifications": {
+    "tank_l": "17",
+    "power_w": 1000,
+    "hose_m": "2"
+   },
+   "aliases": {
+    "ar": [
+     "شفاط غبار",
+     "مكنسة ماء",
+     "كيرشر WD3"
+    ],
+    "en": [
+     "workshop vacuum",
+     "wet dry vacuum",
+     "Karcher WD3"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "karcher-wd-3.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "lincoln-power-mig-211i",
+   "category": "welding",
+   "brand": "lincoln-electric",
+   "names": {
+    "ar": "ماكينة لحام لينكولن Power MIG 211i",
+    "en": "Lincoln Electric POWER MIG 211i"
+   },
+   "daily_usd": 32,
+   "deposit_usd": 370,
+   "units": 2,
+   "description": {
+    "ar": "للأبواب الحديد والدرابزين وهياكل المقطورات. تختار سماكة المعدن على الشاشة فتقترح عليك الإعداد. أسطوانة الغاز غير مشمولة.",
+    "en": "For steel doors, railings and trailer frames. Choose the metal thickness on the screen and it suggests the settings. The gas cylinder is not included."
+   },
+   "included": {
+    "ar": "مسدس لحام وكابل أرضي ومنظم غاز",
+    "en": "Welding gun, earth cable, gas regulator"
+   },
+   "guide": {
+    "ar": "ابدأ على قطعة تجريبية من السماكة نفسها. القناع والقفازات إلزاميان.",
+    "en": "Begin with a test piece of the same thickness. A mask and gloves are required."
+   },
+   "specifications": {
+    "current_a": 220,
+    "process": "MIG",
+    "weight_kg": "17"
+   },
+   "aliases": {
+    "ar": [
+     "مكنة لحام",
+     "لحام ميج",
+     "لنكولن"
+    ],
+    "en": [
+     "welder",
+     "MIG welder",
+     "welding machine"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "lincoln-power-mig-211i.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "einhell-th-ha-2000",
+   "category": "finishing",
+   "brand": "einhell",
+   "names": {
+    "ar": "مسدس هواء ساخن آينهيل TH-HA 2000",
+    "en": "Einhell TH-HA 2000 Heat Gun"
+   },
+   "daily_usd": 4,
+   "deposit_usd": 10,
+   "units": 4,
+   "description": {
+    "ar": "يليّن الدهان القديم والملصقات لتُكشط بسهولة، ويثني المواسير البلاستيكية ويشد الأنابيب الحرارية. أسخن من مجفف الشعر بكثير، فلا تجرّبه على الجلد.",
+    "en": "Softens old paint and stickers so they scrape off, bends plastic pipe and shrinks heat-shrink tubing. Far hotter than a hair dryer, so never test it on your skin."
+   },
+   "included": {
+    "ar": "أربع فوهات ومكشطة",
+    "en": "Four nozzles, scraper"
+   },
+   "guide": {
+    "ar": "أوقفه على قاعدته ليبرد عشر دقائق قبل وضعه في الصندوق.",
+    "en": "Stand it on its base for ten minutes to cool before you pack it."
+   },
+   "specifications": {
+    "power_w": 2000,
+    "temp_c": "350 / 550"
+   },
+   "aliases": {
+    "ar": [
+     "هيت قن",
+     "سشوار صناعي",
+     "ازالة دهان"
+    ],
+    "en": [
+     "heat gun",
+     "paint stripper",
+     "hot air gun"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "einhell-th-ha-2000.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "einhell-tc-ma-1300",
+   "category": "cutting",
+   "brand": "einhell",
+   "names": {
+    "ar": "حفّارة مجاري كهرباء آينهيل TC-MA 1300",
+    "en": "Einhell TC-MA 1300 Wall Chaser"
+   },
+   "daily_usd": 13,
+   "deposit_usd": 35,
+   "units": 2,
+   "description": {
+    "ar": "تفتح مجرى الكهرباء في الجدار بخطين متوازيين دفعة واحدة، ثم تزيل ما بينهما بالإزميل. أسرع وأنظف كثيراً من التكسير، خاصة مع شفاط غبار.",
+    "en": "Opens a cable channel in a wall with two parallel cuts at once; you then remove the strip with the chisel. Much faster and cleaner than breaking, especially with a dust extractor."
+   },
+   "included": {
+    "ar": "قرصان ماسيان وإزميل يدوي",
+    "en": "Two diamond discs, hand chisel"
+   },
+   "guide": {
+    "ar": "تأكد من مسار الأسلاك والمواسير قبل القص، وادفع الأداة عكس اتجاه دوران القرص.",
+    "en": "Check where cables and pipes run before you cut, and push against the direction of the disc."
+   },
+   "specifications": {
+    "power_w": 1320,
+    "depth_mm": 30
+   },
+   "aliases": {
+    "ar": [
+     "صاروخ مجاري",
+     "تكسير تمديدات",
+     "حفارة جدران"
+    ],
+    "en": [
+     "wall chaser",
+     "wall liner",
+     "chasing machine"
+    ]
+   },
+   "accessories": [
+    "karcher-wd-3"
+   ],
+   "images": [
+    {
+     "file": "einhell-tc-ma-1300.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "dewalt-dw030p",
+   "category": "measuring",
+   "brand": "dewalt",
+   "names": {
+    "ar": "متر ليزر ديوالت DW030P",
+    "en": "DeWalt DW030P Laser Distance Measurer"
+   },
+   "daily_usd": 4,
+   "deposit_usd": 20,
+   "units": 5,
+   "description": {
+    "ar": "تقيس غرفة كاملة وحدك دون من يمسك طرف المتر. يجمع القياسات ويحسب المساحة، فتخرج من المعاينة بأرقام جاهزة لعرض السعر.",
+    "en": "Measure a whole room on your own with nobody holding the end of the tape. It adds up measurements and works out areas, so you leave the visit with figures ready for a quote."
+   },
+   "included": {
+    "ar": "حقيبة وبطاريتان",
+    "en": "Pouch, two batteries"
+   },
+   "guide": {
+    "ar": "ثبّت أسفله على الجدار ووجّهه إلى سطح غير لامع. لا تنظر إلى الشعاع.",
+    "en": "Rest its base on the wall and aim at a surface that does not shine. Do not look into the beam."
+   },
+   "specifications": {
+    "range_m": 30,
+    "accuracy_mm": 3,
+    "batteries": "2 x AAA"
+   },
+   "aliases": {
+    "ar": [
+     "متر ليزر",
+     "قياس مسافات",
+     "ليزر ديولت"
+    ],
+    "en": [
+     "laser measure",
+     "distance meter",
+     "laser tape"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "dewalt-dw030p.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "shure-sm58",
+   "category": "microphones",
+   "brand": "shure",
+   "names": {
+    "ar": "ميكروفون شور SM58",
+    "en": "Shure SM58 Vocal Microphone"
+   },
+   "daily_usd": 5,
+   "deposit_usd": 25,
+   "units": 12,
+   "description": {
+    "ar": "ميكروفون يد للغناء والخطابة. يلتقط الصوت من أمامه ويهمل ما حوله، فيقل الصفير قرب السماعات. يحتاج سلكاً ومازجاً أو سماعة فيها مدخل ميكروفون.",
+    "en": "A handheld microphone for singing and speeches. It picks up what is in front of it and ignores the rest, so there is less feedback near speakers. It needs a mixer or a speaker with a microphone input."
+   },
+   "included": {
+    "ar": "مشبك للحامل، وكابل XLR طوله 5 م، وحقيبة صغيرة",
+    "en": "Stand clip, 5 m XLR cable, small pouch"
+   },
+   "guide": {
+    "ar": "قرّبه من الفم بمسافة إصبعين، ولا تغطّ شبكته بيدك.",
+    "en": "Hold it two fingers from the mouth and never cover the grille with your hand."
+   },
+   "specifications": {
+    "frequency": "50-15,000 Hz",
+    "connector": "XLR",
+    "weight_kg": "0.33"
+   },
+   "aliases": {
+    "ar": [
+     "مايك شور",
+     "مايكروفون SM58",
+     "شور ٥٨"
+    ],
+    "en": [
+     "vocal microphone",
+     "SM 58",
+     "Shure mic"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb",
+    "jbl-eon-1500"
+   ],
+   "images": [
+    {
+     "file": "shure-sm58.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "behringer-x32",
+   "category": "mixers",
+   "brand": "behringer",
+   "names": {
+    "ar": "مازج صوت رقمي بهرنجر X32",
+    "en": "Behringer X32 Digital Mixer"
+   },
+   "daily_usd": 75,
+   "deposit_usd": 500,
+   "units": 1,
+   "description": {
+    "ar": "مازج كامل لحفل أو مؤتمر: يستقبل 32 ميكروفوناً أو آلة، ويحفظ إعدادات كل فقرة لتعود إليها بضغطة. يحتاج شخصاً يعرف المازجات الرقمية.",
+    "en": "A complete mixer for a concert or conference. It takes 32 microphones or instruments and saves the settings of each act, so they return at one press. It needs someone who knows digital mixers."
+   },
+   "included": {
+    "ar": "كابل كهرباء وصندوق نقل",
+    "en": "Power cable, flight case"
+   },
+   "guide": {
+    "ar": "شغّله قبل السماعات وأطفئه بعدها. احفظ المشهد قبل تغيير أي إعداد.",
+    "en": "Switch it on before the speakers and off after them. Save the scene before you change anything."
+   },
+   "specifications": {
+    "mic_inputs": 32,
+    "channels": 32,
+    "power_w": 120
+   },
+   "aliases": {
+    "ar": [
+     "مكسر X32",
+     "ميكسر بهرنجر"
+    ],
+    "en": [
+     "mixer",
+     "digital mixer",
+     "X32",
+     "sound desk"
+    ]
+   },
+   "accessories": [
+    "jbl-eon-1500",
+    "shure-sm58"
+   ],
+   "images": [
+    {
+     "file": "behringer-x32.webp",
+     "cutout": false
+    },
+    {
+     "file": "behringer-x32-2.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "shure-sm57",
+   "category": "microphones",
+   "brand": "shure",
+   "names": {
+    "ar": "ميكروفون آلات شور SM57",
+    "en": "Shure SM57 Instrument Microphone"
+   },
+   "daily_usd": 5,
+   "deposit_usd": 25,
+   "units": 8,
+   "description": {
+    "ar": "للطبول ومكبرات الغيتار والآلات الشعبية. يتحمل الصوت العالي والضربات، ويوضع قريباً جداً من مصدر الصوت. للغناء اختر SM58.",
+    "en": "For drums, guitar amps and folk instruments. It takes loud sound and knocks, and sits very close to the source. For singing choose the SM58."
+   },
+   "included": {
+    "ar": "حامل أرضي قصير، ومشبك، وكابل XLR طوله 5 م، وحقيبة صغيرة",
+    "en": "Short floor stand, clip, 5 m XLR cable, small pouch"
+   },
+   "guide": {
+    "ar": "ضعه على بعد 3 إلى 5 سم من الطبل، موجهاً إلى موضع الضربة لا إلى الحافة.",
+    "en": "Place it 3 to 5 cm from the drum, aimed at where the stick lands rather than the rim."
+   },
+   "specifications": {
+    "frequency": "40-15,000 Hz",
+    "connector": "XLR",
+    "weight_kg": "0.284"
+   },
+   "aliases": {
+    "ar": [
+     "مايك طبل",
+     "شور ٥٧"
+    ],
+    "en": [
+     "SM 57",
+     "instrument microphone",
+     "drum mic"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb"
+   ],
+   "images": [
+    {
+     "file": "shure-sm57.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "shure-beta-58a",
+   "category": "microphones",
+   "brand": "shure",
+   "names": {
+    "ar": "ميكروفون شور Beta 58A",
+    "en": "Shure Beta 58A Vocal Microphone"
+   },
+   "daily_usd": 7,
+   "deposit_usd": 40,
+   "units": 6,
+   "description": {
+    "ar": "أوضح من SM58 وأقل التقاطاً لما حوله، فيناسب مسرحاً صاخباً ومغنياً يقف قرب السماعات. يتطلب أن يبقى الفم أمامه مباشرة.",
+    "en": "Clearer than the SM58 and less sensitive to what surrounds it, so it suits a loud stage and a singer close to the speakers. The mouth must stay directly in front of it."
+   },
+   "included": {
+    "ar": "مشبك للحامل، وكابل XLR طوله 5 م، وحقيبة صغيرة",
+    "en": "Stand clip, 5 m XLR cable, small pouch"
+   },
+   "guide": {
+    "ar": "ضع سماعات المراقبة على جانبي المغني لا خلف الميكروفون مباشرة.",
+    "en": "Place monitor speakers to the sides of the singer, not straight behind the microphone."
+   },
+   "specifications": {
+    "frequency": "50-16,000 Hz",
+    "connector": "XLR",
+    "weight_kg": "0.278"
+   },
+   "aliases": {
+    "ar": [
+     "بيتا ٥٨",
+     "مايك غناء",
+     "شور بيتا"
+    ],
+    "en": [
+     "Beta 58",
+     "vocal mic",
+     "Shure Beta"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb",
+    "jbl-eon-1500"
+   ],
+   "images": [
+    {
+     "file": "shure-beta-58a.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "shure-sm7",
+   "category": "microphones",
+   "brand": "shure",
+   "names": {
+    "ar": "ميكروفون بث شور SM7",
+    "en": "Shure SM7 Broadcast Microphone"
+   },
+   "daily_usd": 15,
+   "deposit_usd": 100,
+   "units": 4,
+   "description": {
+    "ar": "صوت الإذاعة المعروف في البودكاست. لا يلتقط ضجيج الغرفة، فيناسب من يسجل في مكتب عادي. صوته منخفض، فيلزمه مازج أو واجهة صوت بتضخيم جيد.",
+    "en": "The radio sound you know from podcasts. It ignores room noise, so it suits recording in an ordinary office. Its output is low, so it needs a mixer or interface with strong gain."
+   },
+   "included": {
+    "ar": "ذراع مكتبية لكل ميكروفون، وواقي هواء، وكابل XLR طوله 5 م",
+    "en": "Desk arm for each microphone, windscreen, 5 m XLR cable"
+   },
+   "guide": {
+    "ar": "تكلم على بعد قبضة يد منه، وارفع التضخيم حتى يقترب المؤشر من الأصفر.",
+    "en": "Speak a fist away from it, and raise the gain until the meter nears yellow."
+   },
+   "specifications": {
+    "frequency": "50-20,000 Hz",
+    "connector": "XLR"
+   },
+   "aliases": {
+    "ar": [
+     "مايك بودكاست",
+     "شور ٧"
+    ],
+    "en": [
+     "SM7B",
+     "podcast microphone",
+     "broadcast mic"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb",
+    "sennheiser-hd-200-pro"
+   ],
+   "images": [
+    {
+     "file": "shure-sm7.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "akg-c414",
+   "category": "microphones",
+   "brand": "akg",
+   "names": {
+    "ar": "ميكروفون استوديو AKG C414 B-XL II",
+    "en": "AKG C414 B-XL II Studio Microphone"
+   },
+   "daily_usd": 25,
+   "deposit_usd": 250,
+   "units": 2,
+   "description": {
+    "ar": "يلتقط أدق تفاصيل العود والكمان والصوت المنفرد. حساس جداً، فيسمع المكيف والشارع أيضاً. مكانه غرفة هادئة لا مسرح مفتوح.",
+    "en": "Captures the finest detail of an oud, a violin or a solo voice. It is so sensitive that it hears the air conditioner and the street too. It belongs in a quiet room, not on an open stage."
+   },
+   "included": {
+    "ar": "حامل أرضي، وحامل مانع للاهتزاز، وواقي هواء، وكابل XLR طوله 5 م، وصندوق",
+    "en": "Floor stand, shock mount, windscreen, 5 m XLR cable, case"
+   },
+   "guide": {
+    "ar": "شغّل تغذية 48 فولت بعد التوصيل، وأطفئها قبل الفصل بدقيقة.",
+    "en": "Turn on 48 V power after you connect it, and turn it off a minute before you unplug it."
+   },
+   "specifications": {
+    "patterns": 5,
+    "phantom": true,
+    "connector": "XLR"
+   },
+   "aliases": {
+    "ar": [
+     "سي ٤١٤",
+     "مايك ستوديو",
+     "اي كي جي"
+    ],
+    "en": [
+     "studio microphone",
+     "condenser mic",
+     "C414"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb"
+   ],
+   "images": [
+    {
+     "file": "akg-c414.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "sennheiser-mkh-416",
+   "category": "microphones",
+   "brand": "sennheiser",
+   "names": {
+    "ar": "ميكروفون بندقية سنهايزر MKH 416",
+    "en": "Sennheiser MKH 416 Shotgun Microphone"
+   },
+   "daily_usd": 22,
+   "deposit_usd": 250,
+   "units": 2,
+   "description": {
+    "ar": "يلتقط كلام الممثل من خارج إطار الصورة ويهمل ما على الجانبين. رفيق التصوير الخارجي والمقابلات حين لا تريد ميكروفوناً ظاهراً.",
+    "en": "Picks up an actor from outside the frame and ignores what is to the sides. The companion for outdoor filming and interviews when no microphone should be seen."
+   },
+   "included": {
+    "ar": "حامل أرضي بذراع طويلة، وحامل مانع للاهتزاز، وواقي هواء، وكابل XLR طوله 5 م",
+    "en": "Floor stand with a long boom arm, shock mount, windscreen, 5 m XLR cable"
+   },
+   "guide": {
+    "ar": "وجّهه إلى صدر المتكلم من الأعلى على بعد 50 سم. استعمل واقي الهواء في الخارج.",
+    "en": "Aim it at the speaker's chest from above, about 50 cm away. Use the windscreen outdoors."
+   },
+   "specifications": {
+    "phantom": true,
+    "connector": "XLR",
+    "length_cm": 25
+   },
+   "aliases": {
+    "ar": [
+     "شوتجن",
+     "بوم مايك"
+    ],
+    "en": [
+     "416",
+     "shotgun mic",
+     "boom mic",
+     "MKH416"
+    ]
+   },
+   "accessories": [
+    "zoom-h5"
+   ],
+   "images": [
+    {
+     "file": "sennheiser-mkh-416.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "rode-nt-usb",
+   "category": "microphones",
+   "brand": "rode",
+   "names": {
+    "ar": "ميكروفون رود NT-USB",
+    "en": "RØDE NT-USB Microphone"
+   },
+   "daily_usd": 8,
+   "deposit_usd": 45,
+   "units": 5,
+   "description": {
+    "ar": "وصّله بالحاسوب وابدأ التسجيل، دون مازج ولا كابلات خاصة. للدروس المسجلة والاجتماعات والتعليق الصوتي لشخص واحد.",
+    "en": "Plug it into the computer and record, with no mixer and no special cables. For recorded lessons, meetings and voice-over by one person."
+   },
+   "included": {
+    "ar": "حامل مكتب وفلتر وكابل USB",
+    "en": "Desk stand, pop filter, USB cable"
+   },
+   "guide": {
+    "ar": "تكلم من الجهة التي عليها الشعار، ووصّل سماعتك بالميكروفون نفسه لتسمع دون تأخير.",
+    "en": "Speak into the side with the logo. Plug your headphones into the microphone itself to hear without delay."
+   },
+   "specifications": {
+    "connector": "USB",
+    "frequency": "20-20,000 Hz"
+   },
+   "aliases": {
+    "ar": [
+     "مايك يو اس بي",
+     "رود",
+     "مايك دروس"
+    ],
+    "en": [
+     "USB microphone",
+     "Rode NT USB",
+     "voice-over mic"
+    ]
+   },
+   "accessories": [
+    "sennheiser-hd-200-pro"
+   ],
+   "images": [
+    {
+     "file": "rode-nt-usb.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "sennheiser-ew-100-g3",
+   "category": "microphones",
+   "brand": "sennheiser",
+   "names": {
+    "ar": "نظام لاسلكي سنهايزر EW 100 G3",
+    "en": "Sennheiser EW 100 G3 Wireless System"
+   },
+   "daily_usd": 20,
+   "deposit_usd": 150,
+   "units": 4,
+   "description": {
+    "ar": "صوت واضح للمتحدث وهو يتحرك، يصل إلى الكاميرا أو المازج مباشرة. اختر ميكروفون الياقة للمقابلات، أو ميكروفون اليد للأسئلة والكلمات. المستقبل واحد، فيعمل أحدهما في كل مرة.",
+    "en": "Clear sound from a speaker on the move, straight into the camera or mixer. Use the lapel microphone for interviews and the handheld one for questions and speeches. There is one receiver, so one microphone works at a time."
+   },
+   "included": {
+    "ar": "مستقبل، ومرسل جيب مع ميكروفون ياقة، وميكروفون يد مع مرسله، وكابل XLR، وبطاريات جديدة",
+    "en": "Receiver, bodypack transmitter with lapel microphone, handheld microphone with its transmitter, XLR cable, new batteries"
+   },
+   "guide": {
+    "ar": "زامن القطعتين على التردد نفسه قبل الحفل، وابدأ ببطاريات جديدة.",
+    "en": "Match both units to the same frequency before the event, and start with fresh batteries."
+   },
+   "specifications": {
+    "range_m": 100,
+    "runtime_h": "8",
+    "batteries": "2 x AA",
+    "band": "UHF"
+   },
+   "aliases": {
+    "ar": [
+     "مايك لاسلكي",
+     "وايرلس",
+     "لافالير"
+    ],
+    "en": [
+     "wireless microphone",
+     "lavalier",
+     "EW100",
+     "lapel mic"
+    ]
+   },
+   "accessories": [
+    "sony-fx30-kit",
+    "behringer-xenyx-qx1202usb"
+   ],
+   "images": [
+    {
+     "file": "sennheiser-ew-100-g3.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "zoom-h5",
+   "category": "recording",
+   "brand": "zoom",
+   "names": {
+    "ar": "مسجل صوت زوم H5",
+    "en": "Zoom H5 Handy Recorder"
+   },
+   "daily_usd": 12,
+   "deposit_usd": 70,
+   "units": 4,
+   "description": {
+    "ar": "مسجل مستقل للمقابلات والأفلام القصيرة، تضعه قرب المتحدث أو توصل به ميكروفونين. جودة صوته تتفوق كثيراً على ميكروفون الكاميرا.",
+    "en": "A separate recorder for interviews and short films. Put it near the speaker or connect two microphones to it. It sounds far better than the camera's own microphone."
+   },
+   "included": {
+    "ar": "بطاقة 32 جيجابايت وبطاريتان وحقيبة",
+    "en": "32 GB card, two batteries, case"
+   },
+   "guide": {
+    "ar": "اجعل أعلى الصوت عند -12 على المؤشر، وصفّق مرة أمام الكاميرا لتسهيل المزامنة.",
+    "en": "Keep the loudest sound at -12 on the meter, and clap once in front of the camera to help you sync later."
+   },
+   "specifications": {
+    "channels": 4,
+    "mic_inputs": 2,
+    "connector": "XLR",
+    "batteries": "2 x AA"
+   },
+   "aliases": {
+    "ar": [
+     "ريكوردر",
+     "زووم"
+    ],
+    "en": [
+     "H5",
+     "audio recorder",
+     "field recorder",
+     "Zoom H 5"
+    ]
+   },
+   "accessories": [
+    "sennheiser-mkh-416",
+    "sennheiser-hd-200-pro"
+   ],
+   "images": [
+    {
+     "file": "zoom-h5.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "behringer-xenyx-qx1202usb",
+   "category": "mixers",
+   "brand": "behringer",
+   "names": {
+    "ar": "مازج بهرنجر Xenyx QX1202USB",
+    "en": "Behringer Xenyx QX1202USB Mixer"
+   },
+   "daily_usd": 9,
+   "deposit_usd": 40,
+   "units": 4,
+   "description": {
+    "ar": "مازج صغير لندوة أو درس أو فرقة من ثلاثة أشخاص. مفاتيحه كلها أمامك دون قوائم، ويسجل على الحاسوب عبر USB.",
+    "en": "A small mixer for a seminar, a lesson or a three-piece band. Every control is in front of you with no menus, and it records to a computer over USB."
+   },
+   "included": {
+    "ar": "محوّل كهرباء، وكابل USB، وموزّع سماعات بأربعة مخارج",
+    "en": "Mains adapter, USB cable, four-way headphone splitter"
+   },
+   "guide": {
+    "ar": "أنزل كل المنزلقات قبل التشغيل، وشغّل السماعات آخراً وأطفئها أولاً.",
+    "en": "Pull all faders down before switching on. Turn the speakers on last and off first."
+   },
+   "specifications": {
+    "channels": 12,
+    "mic_inputs": 4,
+    "phantom_supply": true,
+    "effects": true,
+    "usb": true
+   },
+   "aliases": {
+    "ar": [
+     "مكسر صغير",
+     "ميكسر ١٢ قناة",
+     "زينكس"
+    ],
+    "en": [
+     "small mixer",
+     "audio mixer",
+     "Xenyx 1202"
+    ]
+   },
+   "accessories": [
+    "shure-sm58",
+    "jbl-eon-1500",
+    "sennheiser-hd-200-pro"
+   ],
+   "images": [
+    {
+     "file": "behringer-xenyx-qx1202usb.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "yamaha-mg10-2",
+   "category": "mixers",
+   "brand": "yamaha",
+   "names": {
+    "ar": "مازج ياماها MG10/2",
+    "en": "Yamaha MG10/2 Mixing Console"
+   },
+   "daily_usd": 7,
+   "deposit_usd": 30,
+   "units": 3,
+   "description": {
+    "ar": "أبسط مازج عندنا: لمتحدثين أو ثلاثة وموسيقى من الهاتف. لا قوائم ولا مؤثرات، فيتعلمه المتطوع في عشر دقائق. إن أردت صدى أو تسجيلاً على الحاسوب فاختر بهرنجر Xenyx.",
+    "en": "Our simplest mixer: two or three speakers plus music from a phone. No menus and no effects, so a volunteer learns it in ten minutes. For echo or recording to a computer choose the Behringer Xenyx."
+   },
+   "included": {
+    "ar": "محوّل كهرباء",
+    "en": "Mains adapter"
+   },
+   "guide": {
+    "ar": "اكتب اسم كل قناة على شريط لاصق قبل الحفل. اضبط التضخيم أولاً ثم المنزلق.",
+    "en": "Write each channel's name on a strip of tape before the event. Set the gain first, then the fader."
+   },
+   "specifications": {
+    "channels": 10,
+    "mic_inputs": 4,
+    "phantom_supply": true,
+    "effects": false,
+    "usb": false
+   },
+   "aliases": {
+    "ar": [
+     "مكسر ياماها",
+     "ميكسر ١٠ قنوات",
+     "يماها"
+    ],
+    "en": [
+     "Yamaha mixer",
+     "MG10",
+     "analog mixer"
+    ]
+   },
+   "accessories": [
+    "shure-sm58",
+    "jbl-eon-1500"
+   ],
+   "images": [
+    {
+     "file": "yamaha-mg10-2.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "jbl-eon-1500",
+   "category": "speakers",
+   "brand": "jbl",
+   "names": {
+    "ar": "سماعة حفلات JBL EON 1500",
+    "en": "JBL EON 1500 PA Speaker"
+   },
+   "daily_usd": 22,
+   "deposit_usd": 130,
+   "units": 4,
+   "description": {
+    "ar": "سماعة واحدة تكفي كلمة في قاعة مدرسة، واثنتان لحفلة نحو 150 شخصاً. ضعها على حامل بمستوى رؤوس الجالسين ليصل الصوت إلى الصف الأخير.",
+    "en": "One is enough for a speech in a school hall, and two for a party of about 150. Put it on its stand at the height of seated heads so the back row hears too."
+   },
+   "included": {
+    "ar": "حامل أرضي لكل سماعة، وكابل كهرباء، وكابل صوت طوله 10 م، وغطاء",
+    "en": "Floor stand for each speaker, power cable, 10 m audio cable, cover"
+   },
+   "guide": {
+    "ar": "ضعها أمام الميكروفونات لا خلفها حتى لا يصفر الصوت.",
+    "en": "Place it in front of the microphones, never behind them, to avoid feedback."
+   },
+   "specifications": {
+    "woofer_in": 15
+   },
+   "aliases": {
+    "ar": [
+     "سبيكر",
+     "سماعة ساحة",
+     "جي بي ال"
+    ],
+    "en": [
+     "PA speaker",
+     "loudspeaker",
+     "JBL EON",
+     "party speaker"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb",
+    "honda-eu2000i"
+   ],
+   "images": [
+    {
+     "file": "jbl-eon-1500.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "pioneer-cdj-2000nxs2-pair",
+   "category": "dj",
+   "brand": "pioneer-dj",
+   "names": {
+    "ar": "مشغلا دي جي بايونير CDJ-2000NXS2 مع مازج",
+    "en": "Pioneer CDJ-2000NXS2 Pair with DJM-900NXS2"
+   },
+   "daily_usd": 130,
+   "deposit_usd": 1500,
+   "units": 1,
+   "description": {
+    "ar": "طاولة كاملة كما في النوادي الكبيرة: تأتي ومعك ذاكرة USB فقط. اطلبها حين يشترطها منسق الأغاني في عقده.",
+    "en": "A full booth like the ones in big clubs: arrive with nothing but a USB stick. Ask for it when the DJ's contract requires it."
+   },
+   "included": {
+    "ar": "مشغلان ومازج وكابلات وصندوقان",
+    "en": "Two players, mixer, cables, two cases"
+   },
+   "guide": {
+    "ar": "اربط المشغلين بكابل الشبكة لتقرأ القطعتان ذاكرة واحدة.",
+    "en": "Link both players with the network cable so they read one USB stick."
+   },
+   "specifications": {
+    "channels": 4,
+    "usb": true
+   },
+   "aliases": {
+    "ar": [
+     "سي دي جي",
+     "طاولة دي جي"
+    ],
+    "en": [
+     "CDJ",
+     "DJ set",
+     "CDJ 2000",
+     "DJ booth",
+     "Pioneer DJ"
+    ]
+   },
+   "accessories": [
+    "jbl-eon-1500"
+   ],
+   "images": [
+    {
+     "file": "pioneer-cdj-2000nxs2-pair.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "technics-sl-1200mk2",
+   "category": "dj",
+   "brand": "technics",
+   "names": {
+    "ar": "مشغل أسطوانات تكنيكس SL-1200MK2",
+    "en": "Technics SL-1200MK2 Turntable"
+   },
+   "daily_usd": 20,
+   "deposit_usd": 170,
+   "units": 2,
+   "description": {
+    "ar": "مشغل الأسطوانات الأشهر عند منسقي الأغاني، يصل إلى سرعته فوراً ولا يتأثر باللمس. لسهرات الأسطوانات والمعارض والتسجيل من المجموعات القديمة.",
+    "en": "The best-known turntable among DJs. It reaches speed at once and shrugs off a touch. For vinyl nights, exhibitions and digitising old collections."
+   },
+   "included": {
+    "ar": "غطاء ورأس مع إبرة وكابل أرضي",
+    "en": "Cover, headshell with stylus, earth cable"
+   },
+   "guide": {
+    "ar": "انقله والذراع مقفلة، واضبط الثقل قبل أول أسطوانة. يحتاج مدخل PHONO.",
+    "en": "Move it with the arm locked, and set the counterweight before the first record. It needs a PHONO input."
+   },
+   "specifications": {
+    "speeds": "33 / 45 rpm",
+    "pitch_pct": 8,
+    "weight_kg": "12"
+   },
+   "aliases": {
+    "ar": [
+     "بيك أب",
+     "فونوغراف",
+     "جرامافون",
+     "تكنكس"
+    ],
+    "en": [
+     "turntable",
+     "record player",
+     "vinyl player",
+     "Technics 1200"
+    ]
+   },
+   "accessories": [
+    "behringer-xenyx-qx1202usb"
+   ],
+   "images": [
+    {
+     "file": "technics-sl-1200mk2.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "sennheiser-hd-200-pro",
+   "category": "recording",
+   "brand": "sennheiser",
+   "names": {
+    "ar": "سماعة رأس سنهايزر HD 200 PRO",
+    "en": "Sennheiser HD 200 PRO Headphones"
+   },
+   "daily_usd": 3,
+   "deposit_usd": 18,
+   "units": 6,
+   "description": {
+    "ar": "لمراقبة الصوت أثناء التسجيل في مكان صاخب. تغطي الأذن كلها وتبقى مريحة في جلسة طويلة، وتعمل مع المازج والكاميرا والهاتف.",
+    "en": "For monitoring a recording in a noisy place. They cover the whole ear, stay comfortable in a long session, and work with a mixer, camera or phone."
+   },
+   "included": {
+    "ar": "وصلة 6.3 مم وحقيبة",
+    "en": "6.3 mm adapter, pouch"
+   },
+   "guide": {
+    "ar": "ابدأ بصوت منخفض وارفعه ببطء. استعمل الوصلة الكبيرة مع المازج.",
+    "en": "Start quiet and raise the volume slowly. Use the large adapter with a mixer."
+   },
+   "specifications": {
+    "impedance_ohm": 32,
+    "cable_m": "2",
+    "weight_kg": "0.184"
+   },
+   "aliases": {
+    "ar": [
+     "هيدفون",
+     "سماعة مراقبة",
+     "سنهيزر"
+    ],
+    "en": [
+     "headphones",
+     "monitoring headphones",
+     "HD200"
+    ]
+   },
+   "accessories": [
+    "zoom-h5"
+   ],
+   "images": [
+    {
+     "file": "sennheiser-hd-200-pro.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "epson-eb-u04",
+   "category": "projection",
+   "brand": "epson",
+   "names": {
+    "ar": "جهاز عرض إبسون EB-U04",
+    "en": "Epson EB-U04 Full HD Projector"
+   },
+   "daily_usd": 22,
+   "deposit_usd": 160,
+   "units": 3,
+   "description": {
+    "ar": "يعرض العروض التقديمية والمباريات بوضوح في غرفة خافتة الضوء. للساحات المفتوحة انتظر حتى المغرب، فضوء الشمس أقوى من أي جهاز بهذا الحجم.",
+    "en": "Shows presentations and matches clearly in a dim room. Outdoors, wait until sunset: daylight beats any projector of this size."
+   },
+   "included": {
+    "ar": "كابل HDMI وجهاز تحكم وحقيبة",
+    "en": "HDMI cable, remote control, bag"
+   },
+   "guide": {
+    "ar": "ضعه على بعد نحو 2.5 م لصورة بعرض 1.8 م، واتركه يبرد قبل فصل الكهرباء.",
+    "en": "Place it about 2.5 m away for a picture 1.8 m wide, and let it cool before you unplug it."
+   },
+   "specifications": {
+    "brightness_lm": 3000,
+    "native_res": "1920 x 1200",
+    "hdmi": 2,
+    "weight_kg": "2.7"
+   },
+   "aliases": {
+    "ar": [
+     "بروجكتر",
+     "داتا شو",
+     "ابسون"
+    ],
+    "en": [
+     "projector",
+     "data show",
+     "Epson projector"
+    ]
+   },
+   "accessories": [
+    "jbl-eon-1500"
+   ],
+   "images": [
+    {
+     "file": "epson-eb-u04.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "baofeng-uv-5r",
+   "category": "crew-radios",
+   "brand": "baofeng",
+   "names": {
+    "ar": "جهاز لاسلكي باوفينغ UV-5R",
+    "en": "Baofeng UV-5R Two-Way Radio"
+   },
+   "daily_usd": 3,
+   "deposit_usd": 8,
+   "units": 12,
+   "description": {
+    "ar": "لتنسيق فريق الفعالية بين الباب والمسرح والمواقف. نبرمج القنوات قبل التسليم. استعمال اللاسلكي قد يحتاج ترخيصاً محلياً، فاسأل قبل الحجز.",
+    "en": "Keeps an event team in touch between the door, the stage and the car park. We program the channels before handover. Radios may need a local permit, so ask before you book."
+   },
+   "included": {
+    "ar": "شاحن وسماعة أذن ومشبك حزام",
+    "en": "Charger, earpiece, belt clip"
+   },
+   "guide": {
+    "ar": "اضغط، وانتظر ثانية، ثم تكلم. لا تغيّر التردد المبرمج.",
+    "en": "Press, wait a second, then speak. Do not change the programmed frequency."
+   },
+   "specifications": {
+    "band": "VHF / UHF",
+    "channels": 128
+   },
+   "aliases": {
+    "ar": [
+     "ووكي توكي",
+     "لاسلكي",
+     "بوفنج"
+    ],
+    "en": [
+     "walkie talkie",
+     "two-way radio",
+     "UV5R"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "baofeng-uv-5r.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "hilleberg-nammatj-2",
+   "category": "tents",
+   "brand": "hilleberg",
+   "names": {
+    "ar": "خيمة هيلبيرغ ناماتج 2 لشخصين",
+    "en": "Hilleberg Nammatj 2 Tent"
+   },
+   "daily_usd": 25,
+   "deposit_usd": 270,
+   "units": 5,
+   "description": {
+    "ar": "خيمة لشخصين تتحمل الريح والمطر والبرد في كل الفصول. تُنصب من الخارج مع الغرفة الداخلية معاً، فلا يبتل الداخل إن بدأ المطر أثناء النصب.",
+    "en": "A two-person tent for wind, rain and cold in every season. Outer and inner go up together, so the inside stays dry if it starts to rain while you pitch."
+   },
+   "included": {
+    "ar": "أعمدة و18 وتداً وأكياس حمل",
+    "en": "Poles, 18 pegs, stuff sacks"
+   },
+   "guide": {
+    "ar": "ثبّت الطرف المواجه للريح أولاً، ثم اسحب الخيمة وشد الحبال. جففها قبل الإرجاع.",
+    "en": "Peg the windward end first, then pull the tent out and tighten the guy lines. Dry it before you return it."
+   },
+   "specifications": {
+    "people": 2,
+    "seasons": 4,
+    "sleeping_m2": "2.8",
+    "height_cm": 95,
+    "packed_kg": "3"
+   },
+   "aliases": {
+    "ar": [
+     "خيمة شخصين",
+     "هيلبرج"
+    ],
+    "en": [
+     "Nammatj",
+     "two-person tent",
+     "4 season tent",
+     "Hilleberg"
+    ]
+   },
+   "accessories": [
+    "therm-a-rest-mattress",
+    "petzl-tikka"
+   ],
+   "images": [
+    {
+     "file": "hilleberg-nammatj-2.webp",
+     "cutout": false
+    },
+    {
+     "file": "hilleberg-nammatj-2-2.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "garmin-gpsmap-65s",
+   "category": "navigation",
+   "brand": "garmin",
+   "names": {
+    "ar": "جهاز ملاحة غارمن GPSMAP 65s",
+    "en": "Garmin GPSMAP 65s Handheld GPS"
+   },
+   "daily_usd": 10,
+   "deposit_usd": 100,
+   "units": 4,
+   "description": {
+    "ar": "جهاز ملاحة باليد يعمل دون شبكة هاتف. أزراره تُستعمل بالقفازات، وبطارياته من النوع العادي الذي تجده في أي دكان.",
+    "en": "A handheld navigator that works without a phone signal. Its buttons work with gloves on, and it uses ordinary batteries you find in any shop."
+   },
+   "included": {
+    "ar": "كابل USB وحلقة تعليق وبطاريتان",
+    "en": "USB cable, carabiner, two batteries"
+   },
+   "guide": {
+    "ar": "احفظ نقطة البداية قبل المشي، وعاير البوصلة بعد تبديل البطاريتين.",
+    "en": "Save your starting point before you walk, and calibrate the compass after changing batteries."
+   },
+   "specifications": {
+    "runtime_h": "16",
+    "waterproof_rating": "IPX7",
+    "batteries": "2 x AA"
+   },
+   "aliases": {
+    "ar": [
+     "جي بي اس",
+     "GPS رحلات",
+     "جارمن 65"
+    ],
+    "en": [
+     "GPS",
+     "handheld GPS",
+     "Garmin 65"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "garmin-gpsmap-65s.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "hilleberg-anaris",
+   "category": "tents",
+   "brand": "hilleberg",
+   "names": {
+    "ar": "خيمة هيلبيرغ أناريس الخفيفة",
+    "en": "Hilleberg Anaris Tent"
+   },
+   "daily_usd": 20,
+   "deposit_usd": 220,
+   "units": 3,
+   "description": {
+    "ar": "لمن يمشي عدة أيام ويحسب كل غرام. تقف على عصي المشي بدل الأعمدة، ولكل شخص بابه. ليست للثلج ولا للرياح الشديدة.",
+    "en": "For people who walk for days and count every gram. It stands on trekking poles instead of tent poles, and each person has their own door. Not for snow or severe wind."
+   },
+   "included": {
+    "ar": "عصوا مشي بطول 120 سم، وأوتاد وحبال، وكيس حمل",
+    "en": "Two 120 cm trekking poles, pegs and guy lines, stuff sack"
+   },
+   "guide": {
+    "ar": "تحتاج عصوي مشي بطول 120 سم. اغرس الأوتاد الأربعة أولاً ثم ارفع الطرفين.",
+    "en": "Set the two poles to 120 cm. Fix the four corner pegs first, then raise both ends."
+   },
+   "specifications": {
+    "people": 2,
+    "seasons": 3,
+    "packed_kg": "1.4"
+   },
+   "aliases": {
+    "ar": [
+     "خيمة خفيفة",
+     "خيمة مشي"
+    ],
+    "en": [
+     "Anaris",
+     "ultralight tent",
+     "ridge tent"
+    ]
+   },
+   "accessories": [
+    "therm-a-rest-mattress"
+   ],
+   "images": [
+    {
+     "file": "hilleberg-anaris.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "garmin-etrex-30",
+   "category": "navigation",
+   "brand": "garmin",
+   "names": {
+    "ar": "جهاز ملاحة غارمن eTrex 30",
+    "en": "Garmin eTrex 30 Handheld GPS"
+   },
+   "daily_usd": 6,
+   "deposit_usd": 45,
+   "units": 6,
+   "description": {
+    "ar": "جهاز ملاحة صغير يحفظ نقطة البداية ويعيدك إليها، وشاشته الملونة واضحة تحت الشمس. أرخص وأخف من GPSMAP 65s، ويكفي معظم رحلات اليوم الواحد.",
+    "en": "A small navigator that saves your starting point and brings you back to it, with a colour screen you can read in the sun. Cheaper and lighter than the GPSMAP 65s, and enough for most day trips."
+   },
+   "included": {
+    "ar": "بطاريتان وكابل USB",
+    "en": "Two batteries, USB cable"
+   },
+   "guide": {
+    "ar": "احفظ نقطة السيارة قبل أن تبدأ المشي، وانتظر إشارة الأقمار في مكان مفتوح.",
+    "en": "Save the car's position before you set off, and wait for the satellites in an open spot."
+   },
+   "specifications": {
+    "runtime_h": "25",
+    "waterproof_rating": "IPX7",
+    "batteries": "2 x AA",
+    "weight_kg": "0.142"
+   },
+   "aliases": {
+    "ar": [
+     "جي بي اس صغير",
+     "ايتركس",
+     "جارمن 30"
+    ],
+    "en": [
+     "eTrex",
+     "small GPS",
+     "Garmin 30"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "garmin-etrex-30.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "motorola-tlkr-t40",
+   "category": "navigation",
+   "brand": "motorola",
+   "names": {
+    "ar": "جهازا لاسلكي موتورولا TLKR T40",
+    "en": "Motorola TLKR T40 Two-Way Radio Pair"
+   },
+   "daily_usd": 4,
+   "deposit_usd": 10,
+   "units": 6,
+   "description": {
+    "ar": "لتبقى العائلة على اتصال بين المخيم والوادي حيث لا شبكة هاتف. زر واحد للكلام، فيستعمله الأطفال أيضاً. المدى يقصر كثيراً بين التلال.",
+    "en": "Keeps a family in touch between camp and valley where there is no phone signal. One button to talk, so children can use it too. Range drops a lot between hills."
+   },
+   "included": {
+    "ar": "جهازان وبطاريات ومشبكا حزام",
+    "en": "Two radios, batteries, two belt clips"
+   },
+   "guide": {
+    "ar": "اختر القناة نفسها على الجهازين، وجرّبهما قبل أن تفترقوا.",
+    "en": "Choose the same channel on both radios and test them before you part."
+   },
+   "specifications": {
+    "channels": 8,
+    "range_m": 4000,
+    "batteries": "3 x AAA"
+   },
+   "aliases": {
+    "ar": [
+     "ووكي توكي عائلي",
+     "موترولا",
+     "لاسلكي رحلات"
+    ],
+    "en": [
+     "walkie talkie",
+     "family radio",
+     "T40"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "motorola-tlkr-t40.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "campingaz-bleuet-micro-plus",
+   "category": "cooking",
+   "brand": "campingaz",
+   "names": {
+    "ar": "موقد غاز كامبينغاز بلويه مايكرو بلس",
+    "en": "Campingaz Bleuet Micro Plus Stove"
+   },
+   "daily_usd": 3,
+   "deposit_usd": 10,
+   "units": 6,
+   "description": {
+    "ar": "موقد صغير يُضغط على أسطوانة الغاز ويُلف ليثبت، ويمكن فكه قبل أن تفرغ. أذرعه العريضة تحمل قدراً لشخصين. الأسطوانة تُشترى منفصلة، وتأكد أنها من نظام CV.",
+    "en": "A small stove that presses onto the gas cartridge and twists to lock, and comes off before the cartridge is empty. Its wide arms hold a pot for two. The cartridge is bought separately; check that it is the CV type."
+   },
+   "included": {
+    "ar": "علبة حماية",
+    "en": "Protective box"
+   },
+   "guide": {
+    "ar": "ركّبه على أرض مستوية بعيداً عن الخيمة، ولا تستعمله داخلها أبداً.",
+    "en": "Use it on level ground away from the tent, and never inside it."
+   },
+   "specifications": {
+    "power_w": 1230,
+    "boil_min": "6",
+    "weight_kg": "0.18"
+   },
+   "aliases": {
+    "ar": [
+     "بوتاجاز رحلات",
+     "موقد صغير",
+     "كامبنجاز",
+     "غاز تخييم"
+    ],
+    "en": [
+     "camping stove",
+     "gas burner",
+     "Campingaz stove"
+    ]
+   },
+   "accessories": [
+    "trangia-stove-set"
+   ],
+   "images": [
+    {
+     "file": "campingaz-bleuet-micro-plus.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "trangia-stove-set",
+   "category": "cooking",
+   "brand": "trangia",
+   "names": {
+    "ar": "طقم طبخ ترانجيا 27 بالكحول",
+    "en": "Trangia 27 Stove Set"
+   },
+   "daily_usd": 6,
+   "deposit_usd": 25,
+   "units": 4,
+   "description": {
+    "ar": "طقم كامل يطبخ وجبة حقيقية لشخصين حتى في الريح. أبطأ من الغاز، لكنه هادئ ولا يتعطل، ووقوده من أي صيدلية.",
+    "en": "A full set that cooks a real meal for two even in wind. Slower than gas, but silent, with nothing to break, and any pharmacy sells its fuel."
+   },
+   "included": {
+    "ar": "قدران ومقلاة ومقبض وموقد",
+    "en": "Two pots, frying pan, handle, burner"
+   },
+   "guide": {
+    "ar": "لا تضف الكحول والموقد ساخن. أطفئه بالغطاء لا بالنفخ.",
+    "en": "Do not add alcohol while the burner is hot. Put it out with the lid, never by blowing."
+   },
+   "specifications": {
+    "people": 2,
+    "fuel": "Alcohol"
+   },
+   "aliases": {
+    "ar": [
+     "ترانجيا",
+     "طقم قدور",
+     "موقد سبيرتو"
+    ],
+    "en": [
+     "camping cookset",
+     "spirit stove",
+     "alcohol stove"
+    ]
+   },
+   "accessories": [
+    "katadyn-hiker-pro"
+   ],
+   "images": [
+    {
+     "file": "trangia-stove-set.webp",
+     "cutout": false
+    },
+    {
+     "file": "trangia-stove-set-2.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "katadyn-hiker-pro",
+   "category": "water",
+   "brand": "katadyn",
+   "names": {
+    "ar": "فلتر ماء كاتادين هايكر برو",
+    "en": "Katadyn Hiker Pro Water Filter"
+   },
+   "daily_usd": 6,
+   "deposit_usd": 20,
+   "units": 4,
+   "description": {
+    "ar": "يحوّل ماء الجدول إلى ماء صالح للشرب بمضخة يدوية، ويحجز البكتيريا والطفيليات. لا يزيل الأملاح ولا المواد الكيميائية.",
+    "en": "Turns stream water into drinking water with a hand pump, holding back bacteria and parasites. It does not remove salt or chemicals."
+   },
+   "included": {
+    "ar": "خرطومان ومصفاة أولية وكيس",
+    "en": "Two hoses, pre-filter, pouch"
+   },
+   "guide": {
+    "ar": "اختر ماءً جارياً صافياً، ولا تخلط خرطوم الماء النقي بالآخر. نبدّل الفلتر بين كل مستأجر وآخر.",
+    "en": "Choose clear running water and keep the clean hose apart from the other. We change the filter between customers."
+   },
+   "specifications": {
+    "pore_um": "0.2",
+    "flow_lpm": "1",
+    "weight_kg": "0.31"
+   },
+   "aliases": {
+    "ar": [
+     "فلتر مي",
+     "تنقية ماء",
+     "كتادين"
+    ],
+    "en": [
+     "water filter",
+     "water purifier",
+     "Katadyn"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "katadyn-hiker-pro.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "petzl-tikka",
+   "category": "light-power",
+   "brand": "petzl",
+   "names": {
+    "ar": "كشاف رأس بتزل تيكا XP",
+    "en": "Petzl Tikka XP Headlamp"
+   },
+   "daily_usd": 2,
+   "deposit_usd": 10,
+   "units": 10,
+   "description": {
+    "ar": "يترك يديك حرتين لنصب الخيمة أو الطبخ ليلاً. ضوء واسع لما بين يديك، وضوء مركز للطريق. خذ واحداً لكل شخص.",
+    "en": "Leaves both hands free to pitch a tent or cook at night. A wide beam for what is in your hands and a focused one for the path. Take one for each person."
+   },
+   "included": {
+    "ar": "بطاريات جديدة",
+    "en": "New batteries"
+   },
+   "guide": {
+    "ar": "اخفض الضوء عند الكلام مع أحد حتى لا تبهر عينيه.",
+    "en": "Dim it when you talk to someone so you do not dazzle them."
+   },
+   "specifications": {
+    "batteries": "3 x AAA",
+    "weight_kg": "0.095"
+   },
+   "aliases": {
+    "ar": [
+     "لمبة راس",
+     "هيدلامب",
+     "بيتزل"
+    ],
+    "en": [
+     "headlamp",
+     "head torch",
+     "Tikka"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "petzl-tikka.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "jackery-explorer-1000",
+   "category": "light-power",
+   "brand": "jackery",
+   "names": {
+    "ar": "محطة طاقة جاكري إكسبلورر 1000",
+    "en": "Jackery Explorer 1000 (JE-1000D)"
+   },
+   "daily_usd": 25,
+   "deposit_usd": 200,
+   "units": 3,
+   "description": {
+    "ar": "كهرباء صامتة داخل الخيمة: تشحن الهواتف والكاميرات أياماً، وتشغّل ثلاجة سيارة ليلة كاملة. تُشحن من البيت أو السيارة أو لوح شمسي.",
+    "en": "Silent power inside the tent: it charges phones and cameras for days and runs a car fridge through the night. Charge it at home, in the car or from a solar panel."
+   },
+   "included": {
+    "ar": "كابل شحن حائط وكابل سيارة",
+    "en": "Wall charging cable, car charging cable"
+   },
+   "guide": {
+    "ar": "اشحنها كاملة في الليلة السابقة، وأبقها في الظل.",
+    "en": "Charge it fully the night before and keep it in the shade."
+   },
+   "specifications": {
+    "capacity_wh": 1070,
+    "power_w": 1500,
+    "weight_kg": "10.8"
+   },
+   "aliases": {
+    "ar": [
+     "بطارية رحلات",
+     "باور ستيشن",
+     "جكري"
+    ],
+    "en": [
+     "power station",
+     "portable battery",
+     "Jackery"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "jackery-explorer-1000.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "deuter-futura-21-sl",
+   "category": "bags-sleep",
+   "brand": "deuter",
+   "names": {
+    "ar": "حقيبة ظهر دويتر فيوتشرا 21 SL",
+    "en": "Deuter Futura 21 SL Backpack"
+   },
+   "daily_usd": 5,
+   "deposit_usd": 35,
+   "units": 4,
+   "description": {
+    "ar": "لرحلة يوم كامل: ماء وغداء وسترة. ظهرها الشبكي يبعد القماش عن جسمك فلا تتعرق كثيراً. قياسها SL مصمم للظهر القصير والأكتاف الضيقة.",
+    "en": "For a day out: water, lunch and a jacket. The mesh back keeps the fabric off you, so you sweat less. The SL size is made for shorter backs and narrower shoulders."
+   },
+   "included": {
+    "ar": "غطاء مطر",
+    "en": "Rain cover"
+   },
+   "guide": {
+    "ar": "اشدد حزام الخصر أولاً ثم الكتفين، وضع الأثقل قرب الظهر.",
+    "en": "Tighten the hip belt first, then the shoulders, and pack the heaviest things near your back."
+   },
+   "specifications": {
+    "volume_l": 21
+   },
+   "aliases": {
+    "ar": [
+     "شنطة ظهر",
+     "حقيبة هايكنج",
+     "دوتر"
+    ],
+    "en": [
+     "backpack",
+     "hiking bag",
+     "daypack",
+     "Deuter"
+    ]
+   },
+   "accessories": [
+    "garmin-etrex-30"
+   ],
+   "images": [
+    {
+     "file": "deuter-futura-21-sl.webp",
+     "cutout": true
+    }
+   ]
+  },
+  {
+   "slug": "helinox-ground-chair",
+   "category": "bags-sleep",
+   "brand": "helinox",
+   "names": {
+    "ar": "كرسي أرضي هيلينوكس",
+    "en": "Helinox Ground Chair"
+   },
+   "daily_usd": 4,
+   "deposit_usd": 30,
+   "units": 8,
+   "description": {
+    "ar": "كرسي منخفض للشاطئ والسهرة حول النار، يختفي في الحقيبة. الجلوس قريب من الأرض، فقد لا يناسب من يتعب من النهوض.",
+    "en": "A low chair for the beach or an evening by the fire that vanishes into your bag. It sits close to the ground, so it may not suit someone who finds it hard to stand up."
+   },
+   "included": {
+    "ar": "كيس حمل",
+    "en": "Carry bag"
+   },
+   "guide": {
+    "ar": "ركّب الهيكل أولاً ثم الزوايا الخلفية للقماش قبل الأمامية.",
+    "en": "Assemble the frame first, then the rear corners of the fabric before the front ones."
+   },
+   "specifications": {
+    "load_kg": "120",
+    "weight_kg": "0.65"
+   },
+   "aliases": {
+    "ar": [
+     "كرسي رحلات",
+     "كرسي بحر",
+     "هلينوكس"
+    ],
+    "en": [
+     "camping chair",
+     "beach chair",
+     "folding chair"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "helinox-ground-chair.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "therm-a-rest-mattress",
+   "category": "bags-sleep",
+   "brand": "therm-a-rest",
+   "names": {
+    "ar": "فرشة نوم ثيرم أ ريست",
+    "en": "Therm-a-Rest Self-Inflating Mattress"
+   },
+   "daily_usd": 4,
+   "deposit_usd": 25,
+   "units": 8,
+   "description": {
+    "ar": "الفرق بين ليلة نوم وليلة تقلّب. تفصلك عن حجارة الأرض وبردها. افتح الصمام عند الوصول واتركها تنتفخ وأنت تنصب الخيمة.",
+    "en": "The difference between sleep and a night of turning over. It keeps you off the stones and the cold ground. Open the valve on arrival and let it fill while you pitch the tent."
+   },
+   "included": {
+    "ar": "كيس حمل ورقعة إصلاح",
+    "en": "Stuff sack, repair patch"
+   },
+   "guide": {
+    "ar": "أكمل النفخ بثلاث نفخات، وأبعدها عن النار والأشواك.",
+    "en": "Finish it with three breaths, and keep it away from fire and thorns."
+   },
+   "specifications": {
+    "people": 1
+   },
+   "aliases": {
+    "ar": [
+     "فراش تخييم",
+     "مرتبة هوائية",
+     "ثرمارست"
+    ],
+    "en": [
+     "sleeping pad",
+     "camping mattress",
+     "Thermarest"
+    ]
+   },
+   "accessories": [],
+   "images": [
+    {
+     "file": "therm-a-rest-mattress.webp",
+     "cutout": false
+    }
+   ]
+  },
+  {
+   "slug": "celestron-c8",
+   "category": "stargazing",
+   "brand": "celestron",
+   "names": {
+    "ar": "تلسكوب سيليسترون C8",
+    "en": "Celestron C8 Telescope"
+   },
+   "daily_usd": 35,
+   "deposit_usd": 350,
+   "units": 1,
+   "description": {
+    "ar": "ترى به حلقات زحل وأقمار المشتري بوضوح. يناسب ليلة رصد لمجموعة أو مدرسة، بشرط سماء صافية بعيدة عن أضواء المدينة.",
+    "en": "Shows Saturn's rings and Jupiter's moons clearly. Right for an observing night with a group or a school, given a clear sky away from city lights."
+   },
+   "included": {
+    "ar": "عدسة عينية وحامل ثلاثي",
+    "en": "Eyepiece, tripod"
+   },
+   "guide": {
+    "ar": "أخرجه قبل الرصد بساعة ليتأقلم مع حرارة الجو. لا توجّهه إلى الشمس أبداً.",
+    "en": "Take it outside an hour early so it reaches the air temperature. Never point it at the sun."
+   },
+   "specifications": {
+    "aperture_mm": 203,
+    "focal_mm": 2032
+   },
+   "aliases": {
+    "ar": [
+     "تليسكوب",
+     "منظار نجوم",
+     "سلسترون"
+    ],
+    "en": [
+     "telescope",
+     "stargazing",
+     "Celestron 8"
+    ]
+   },
+   "accessories": [
+    "petzl-tikka",
+    "helinox-ground-chair"
+   ],
+   "images": [
+    {
+     "file": "celestron-c8.webp",
+     "cutout": true
+    }
+   ]
+  }
+ ],
+ "packages": [
+  {
+   "slug": "two-person-interview",
+   "labels": {
+    "ar": "تصوير مقابلة لشخصين",
+    "en": "Two-Person Interview"
+   },
+   "description": {
+    "ar": "كل ما تحتاجه لمقابلة نظيفة الصوت والصورة: كاميرا فيديو على حامل، وضوءان على حاملين، وميكروفون بذراع يُعلّق فوق المتحدثين، ومسجل صوت. أضف جهازين لاسلكيين إن كانا سيتحركان.",
+    "en": "Everything for an interview with clean sound and picture: a video camera on a tripod, two lights on stands, a boom microphone hung above the speakers, and an audio recorder. Add two wireless sets if they will be moving."
+   },
+   "essential": {
+    "sony-fx30-kit": 1,
+    "manfrotto-190xb": 1,
+    "aputure-hr672c": 2,
+    "sennheiser-mkh-416": 1,
+    "zoom-h5": 1
+   },
+   "optional": {
+    "sennheiser-ew-100-g3": 2,
+    "sennheiser-hd-200-pro": 1
+   }
+  },
+  {
+   "slug": "wedding-photography",
+   "labels": {
+    "ar": "تصوير فرح",
+    "en": "Wedding Photography"
+   },
+   "description": {
+    "ar": "كاميرا سريعة للقاعة المظلمة، وعدسة تظهر تفاصيل الخواتم، وفلاشان: واحد على الكاميرا يشغّل الثاني لاسلكياً دون كابلات بين الناس. أضف الحامل للصور الجماعية.",
+    "en": "A fast camera for a dark hall, a lens that shows the detail on the rings, and two flashes: the one on the camera fires the other wirelessly, with no cables among the guests. Add the tripod for group photos."
+   },
+   "essential": {
+    "canon-eos-r6-mark-ii-kit": 1,
+    "canon-rf-100-macro": 1,
+    "godox-v350c": 2
+   },
+   "optional": {
+    "manfrotto-190xb": 1
+   }
+  },
+  {
+   "slug": "property-video-tour",
+   "labels": {
+    "ar": "جولة عقار بالفيديو",
+    "en": "Property Video Tour"
+   },
+   "description": {
+    "ar": "عدسة واسعة للغرف، وطائرة للواجهة والموقع من الأعلى. أضف كاميرا الجيب لجولة سريعة بين الغرف دون حامل، ومتر الليزر لقياس الغرف.",
+    "en": "A wide lens for the rooms and a drone for the front and the plot from above. Add the pocket camera for a quick walk between rooms with no tripod, and the laser measure for room sizes."
+   },
+   "essential": {
+    "sony-fx30-kit": 1,
+    "dji-mavic-3-pro": 1,
+    "manfrotto-190xb": 1
+   },
+   "optional": {
+    "dji-osmo-pocket-3": 1,
+    "dewalt-dw030p": 1
+   }
+  },
+  {
+   "slug": "podcast-for-four",
+   "labels": {
+    "ar": "تسجيل بودكاست لأربعة",
+    "en": "Podcast for Four"
+   },
+   "description": {
+    "ar": "أربعة ميكروفونات بث على أذرع مكتبية، ومازج يسجل على حاسوبك، وسماعة لكل متحدث مع موزّع لها. أضف المسجل المنفصل نسخةً احتياطية إن توقف الحاسوب.",
+    "en": "Four broadcast microphones on desk arms, a mixer that records to your computer, and headphones for each speaker with a splitter. Add the separate recorder as a backup in case the computer stops."
+   },
+   "essential": {
+    "shure-sm7": 4,
+    "behringer-xenyx-qx1202usb": 1,
+    "sennheiser-hd-200-pro": 4
+   },
+   "optional": {
+    "zoom-h5": 1
+   }
+  },
+  {
+   "slug": "hall-seminar",
+   "labels": {
+    "ar": "ندوة أو كلمة في قاعة",
+    "en": "Hall Seminar"
+   },
+   "description": {
+    "ar": "لقاعة حتى 150 شخصاً: سماعتان على حاملين، ومازج، وميكروفونان بكابلاتهما، وجهاز عرض. شاشة العرض غير مشمولة، ويكفي جدار أبيض. أضف الميكروفون اللاسلكي لمن يحب أن يمشي وهو يتكلم.",
+    "en": "For a hall of up to 150 people: two speakers on stands, a mixer, two microphones with their cables, and a projector. A screen is not included; a white wall will do. Add the wireless microphone for someone who likes to walk while talking."
+   },
+   "essential": {
+    "jbl-eon-1500": 2,
+    "behringer-xenyx-qx1202usb": 1,
+    "shure-sm58": 2,
+    "epson-eb-u04": 1
+   },
+   "optional": {
+    "sennheiser-ew-100-g3": 1
+   }
+  },
+  {
+   "slug": "garden-party",
+   "labels": {
+    "ar": "حفلة في حديقة",
+    "en": "Garden Party"
+   },
+   "description": {
+    "ar": "سماعتان ومازج وميكروفونان في مكان لا كهرباء فيه، مع مولد هادئ لا يغطي على الموسيقى. أضف أجهزة اللاسلكي لتنسيق الضيافة والمواقف، والمولد الأكبر لسهرة طويلة.",
+    "en": "Two speakers, a mixer and two microphones where there is no mains power, with a quiet generator that does not drown the music. Add the radios to coordinate catering and parking, and the larger generator for a long evening."
+   },
+   "essential": {
+    "jbl-eon-1500": 2,
+    "behringer-xenyx-qx1202usb": 1,
+    "shure-sm58": 2,
+    "honda-eu2000i": 1
+   },
+   "optional": {
+    "baofeng-uv-5r": 4,
+    "honda-eu3000is": 1
+   }
+  },
+  {
+   "slug": "room-renovation",
+   "labels": {
+    "ar": "تجديد غرفة",
+    "en": "Room Renovation"
+   },
+   "description": {
+    "ar": "مطرقة بإزميل للبلاط القديم، ومسدس حراري للدهان، وحفّارة لمجاري الكهرباء، ومكنسة للغبار. أضف الصاروخ لقص الحديد والبلاط.",
+    "en": "A hammer with a chisel for old tiles, a heat gun for paint, a chaser for cable channels, and a vacuum for the dust. Add the grinder for cutting steel and tiles."
+   },
+   "essential": {
+    "bosch-gbh-2-26-dfr": 1,
+    "einhell-tc-ma-1300": 1,
+    "einhell-th-ha-2000": 1,
+    "karcher-wd-3": 1
+   },
+   "optional": {
+    "metabo-wea-17-125-quick": 1,
+    "dewalt-dw030p": 1
+   }
+  },
+  {
+   "slug": "kitchen-fitting",
+   "labels": {
+    "ar": "تركيب مطبخ وخزائن",
+    "en": "Kitchen and Cabinet Fitting"
+   },
+   "description": {
+    "ar": "منشار أركت لفتحة المغسلة، ومفك خفيف للتجميع، ومتر ليزر للقياس، ومكنسة للنشارة. ألواح الخشب والبراغي عليك.",
+    "en": "A jigsaw for the sink opening, a light drill driver for assembly, a laser measure, and a vacuum for sawdust. You supply the panels and screws."
+   },
+   "essential": {
+    "makita-djv181": 1,
+    "makita-ddf485": 1,
+    "karcher-wd-3": 1,
+    "dewalt-dw030p": 1
+   },
+   "optional": {
+    "makita-dga504": 1
+   }
+  },
+  {
+   "slug": "camping-for-two",
+   "labels": {
+    "ar": "تخييم لشخصين",
+    "en": "Camping for Two"
+   },
+   "description": {
+    "ar": "تصل وتنصب وتطبخ وتنام: خيمة وفرشتان وكرسيان وطقم طبخ وكشاف لكل منكما. أكياس النوم ووقود الموقد غير مشمولة.",
+    "en": "Arrive, pitch, cook and sleep: a tent, two mattresses, two chairs, a cookset and a headlamp for each of you. Sleeping bags and stove fuel are not included."
+   },
+   "essential": {
+    "hilleberg-nammatj-2": 1,
+    "therm-a-rest-mattress": 2,
+    "helinox-ground-chair": 2,
+    "trangia-stove-set": 1,
+    "petzl-tikka": 2
+   },
+   "optional": {
+    "jackery-explorer-1000": 1,
+    "katadyn-hiker-pro": 1
+   }
+  },
+  {
+   "slug": "stargazing-night",
+   "labels": {
+    "ar": "ليلة رصد نجوم",
+    "en": "Stargazing Night"
+   },
+   "description": {
+    "ar": "تلسكوب كبير لمجموعة صغيرة، وأربعة كراسٍ منخفضة وأربعة كشافات. أضف محطة الطاقة لشحن هواتف المجموعة.",
+    "en": "A large telescope for a small group, four low chairs and four headlamps. Add the power station to charge the group's phones."
+   },
+   "essential": {
+    "celestron-c8": 1,
+    "helinox-ground-chair": 4,
+    "petzl-tikka": 4
+   },
+   "optional": {
+    "jackery-explorer-1000": 1
+   }
+  }
+ ]
+}

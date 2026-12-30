@@ -80,39 +80,55 @@ def demo_account(name):
     )
 
 
-@transaction.atomic
-def ensure_demo_accounts():
-    """Create the missing accounts and return the rows of the logins file.
+def ensure_account(name, rows, **fields):
+    """Create the account if it is missing and return its row of the logins file.
 
     An account whose password is not in the logins file gets a new one, so losing
     the file or using a second clone never locks the developer out.
     """
-    database = settings.DATABASES["default"]["NAME"]
+    user = demo_account(name)
+    key = (settings.DATABASES["default"]["NAME"], user.email if user else demo_email(name))
+    saved = user and rows.get(key)
+    password = saved or token_urlsafe(12)
+    if user is None:
+        User.objects.create_user(
+            username=f"demo-{name}", email=demo_email(name), password=password, **fields
+        )
+    elif not saved:
+        user.set_password(password)
+        user.save(update_fields=["password"])
+    return {key: password}
+
+
+@transaction.atomic
+def ensure_demo_accounts():
+    """Create the missing accounts and return the rows of the logins file."""
     rows = saved_logins()
     current = {}
     for name, is_admin, grants in DEMO_ACCOUNTS:
-        user = demo_account(name)
-        saved = user and rows.get((database, user.email))
-        password = saved or token_urlsafe(12)
-        if user is None:
-            user = User.objects.create_user(
-                username=f"demo-{name}",
-                email=demo_email(name),
-                password=password,
-                first_name="Demo",
-                last_name=name.capitalize(),
-                is_staff=is_admin,
-                is_superuser=is_admin,
+        is_new = demo_account(name) is None
+        current |= ensure_account(
+            name,
+            rows,
+            first_name="Demo",
+            last_name=name.capitalize(),
+            is_staff=is_admin,
+            is_superuser=is_admin,
+        )
+        if is_new and grants:
+            StaffAccess.objects.update_or_create(
+                user=demo_account(name), defaults={"grants": sorted(grants)}
             )
-            if grants:
-                StaffAccess.objects.update_or_create(user=user, defaults={"grants": sorted(grants)})
-        elif not saved:
-            user.set_password(password)
-            user.save(update_fields=["password"])
-        current[database, user.email] = password
-    # Rows of other databases stay; closed or renamed accounts of this one go.
-    others = {key: value for key, value in rows.items() if key[0] != database}
-    return {**others, **current}
+    return {**current_logins(rows), **current}
+
+
+def current_logins(rows):
+    """Drop closed or renamed accounts of this database; other databases stay."""
+    database = settings.DATABASES["default"]["NAME"]
+    emails = set(
+        User.objects.filter(username__startswith="demo-").values_list("email", flat=True)
+    )
+    return {key: value for key, value in rows.items() if key[0] != database or key[1] in emails}
 
 
 def saved_logins():
