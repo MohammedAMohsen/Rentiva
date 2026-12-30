@@ -7,7 +7,7 @@ token their own Google app issued. email_verified is the second gate.
 """
 
 from django.conf import settings
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from google.auth.exceptions import GoogleAuthError, TransportError
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
@@ -64,49 +64,60 @@ def verify_google_token(token):
     return payload
 
 
-def get_or_create_user_from_google(payload):
-    """An existing account signs in; a new address becomes an account.
+def create_google_user(email, payload):
+    """A new account for an address Google has already verified.
 
-    is_active=True with no activation mail: Google has already proved the
-    person controls the address, which is all activation checks.
-
-    set_unusable_password() means no password at all, not a blank one. The
-    owner can add one through set-new-password, and has_usable_password on
-    /auth/users/me/ tells the interface to offer that.
+    is_active=True with no activation mail: that mail checks only that the
+    person controls the address. set_unusable_password() means no password at
+    all, not a blank one; the owner can add one through set-new-password, and
+    has_usable_password on /auth/users/me/ tells the interface to offer that.
     """
+    # One transaction: a failure between the insert and the password write
+    # leaves a password of '', which Django reads as *usable* — so the owner
+    # is refused set-new-password and can never set one.
+    with transaction.atomic():
+        user = create_user_with_unique_username(
+            email,
+            first_name=payload.get("given_name", ""),
+            last_name=payload.get("family_name", ""),
+            is_active=True,
+        )
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+    return user
+
+
+def get_or_create_user_from_google(payload):
+    """An existing account signs in; a new address becomes an account."""
     # Google can return mixed case; without this the same person would get a
     # second, duplicate account.
     email = payload["email"].lower()
-    try:
-        user = User.objects.get(email=email)
-    except User.DoesNotExist:
-        # One transaction: a failure between the insert and the password
-        # write leaves a password of '', which Django reads as *usable* — so
-        # the owner is refused set-new-password and can never set one.
-        with transaction.atomic():
-            user = create_user_with_unique_username(
-                email,
-                first_name=payload.get("given_name", ""),
-                last_name=payload.get("family_name", ""),
-                is_active=True,
-            )
-            user.set_unusable_password()
-            user.save(update_fields=["password"])
-        return user
-
-    if user.is_banned or user.closed_at:
-        return user
-
-    # Signed up the ordinary way, never opened the activation mail, now
-    # arriving through Google. `last_login is None` narrows this to an account
-    # never used; one signed into before was switched off deliberately.
-    if not user.is_active and user.last_login is None:
-        # The password goes, and this is the part that matters: an attacker
-        # can register with somebody else's address and their own password,
-        # and the account sits inactive because the mail went to the victim.
-        # Keeping that password would hand the attacker a working key the
-        # moment the victim signed in with Google.
-        user.is_active = True
-        user.set_unusable_password()
-        user.save(update_fields=["is_active", "password"])
+    if not User.objects.filter(email=email).exists():
+        try:
+            return create_google_user(email, payload)
+        except IntegrityError:
+            # A parallel sign-in created it first; continue with that account.
+            pass
+    with transaction.atomic():
+        # Locked, so a ban saved meanwhile is not overwritten by activation.
+        user = User.objects.select_for_update(no_key=True).get(email=email)
+        activate_unused_account(user)
     return user
+
+
+def activate_unused_account(user):
+    """Activate a signup whose owner never opened the activation mail.
+
+    `last_login is None` narrows this to an account never used; one signed
+    into before was switched off deliberately.
+    """
+    if user.is_active or user.is_banned or user.closed_at or user.last_login is not None:
+        return
+    # The password goes, and this is the part that matters: an attacker can
+    # register with somebody else's address and their own password, and the
+    # account sits inactive because the mail went to the victim. Keeping that
+    # password would hand the attacker a working key the moment the victim
+    # signed in with Google.
+    user.is_active = True
+    user.set_unusable_password()
+    user.save(update_fields=["is_active", "password"])

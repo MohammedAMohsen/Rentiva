@@ -312,8 +312,8 @@ SERVE_SPA = env_bool('SERVE_SPA', False)
 
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # above this, stream to disk
 FILE_UPLOAD_PERMISSIONS = 0o644
-# A larger body is refused before any view runs. 12 MB leaves room over the
-# 10 MB image ceiling for multipart overhead.
+# A larger JSON or form body is refused before any view runs. Files are not
+# counted here: apps/files checks them, and Nginx caps the whole request.
 DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 

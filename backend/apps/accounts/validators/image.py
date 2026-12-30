@@ -7,6 +7,7 @@ coordinates — is dropped.
 """
 
 import os
+import struct
 from io import BytesIO
 
 from django.core.files.base import ContentFile
@@ -15,8 +16,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from PIL.Image import DecompressionBombError
 from rest_framework import serializers
 
-# At or below DATA_UPLOAD_MAX_MEMORY_SIZE, which refuses an oversized body
-# before a view runs. That is the real defence; this gives the message.
+# DATA_UPLOAD_MAX_MEMORY_SIZE does not count multipart files, so this check and
+# client_max_body_size in deploy/nginx/ are the two limits on a picture.
 MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -74,12 +75,22 @@ def decode_image(file, *, max_pixels=None, static_only=False):
     return image
 
 
+def decode_upright(file, **limits):
+    """Decode, then apply the orientation the phone recorded.
+
+    Pillow reports damaged metadata with several exception types, some of them
+    only here. One that escapes leaves the upload pending, and the scanner then
+    retries it every minute.
+    """
+    try:
+        return ImageOps.exif_transpose(decode_image(file, **limits))
+    except (OSError, SyntaxError, ValueError, TypeError, struct.error):
+        raise serializers.ValidationError("The file is not a readable image.") from None
+
+
 def shrink(file, max_side):
     """Return `file` straightened, no larger than `max_side`, as WebP."""
-    image = decode_image(file)
-
-    # Apply the orientation the phone recorded, then forget the EXIF.
-    image = ImageOps.exif_transpose(image)
+    image = decode_upright(file)
     # WebP keeps transparency, so only exotic modes (CMYK, palettes) convert.
     if image.mode not in ("RGB", "RGBA"):
         image = image.convert("RGBA" if "A" in image.mode else "RGB")

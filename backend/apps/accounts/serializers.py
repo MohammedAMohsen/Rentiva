@@ -120,7 +120,11 @@ class CustomUserSerializer(UserSerializer):
         return validate_name(value)
 
     def validate_username(self, value):
-        return validate_username(value)
+        value = validate_username(value)
+        # DRF's uniqueness check ran before the value was lowercased.
+        if User.objects.filter(username=value).exclude(pk=self.instance.pk).exists():
+            raise serializers.ValidationError("A user with that username already exists.")
+        return value
 
 
 class ActivationSerializer(UidAndTokenSerializer):
@@ -245,6 +249,9 @@ class ConfirmEmailChangeSerializer(serializers.Serializer):
             self.fail("user_not_found")
         # The email-change generator, not the default one — see tokens.py.
         if not email_change_token.check_token(user, attrs["token"]):
+            self.fail("invalid_link")
+        # Moving the address would free the banned one for a new signup.
+        if user.is_banned or user.closed_at:
             self.fail("invalid_link")
         if not user.pending_email:
             self.fail("no_pending_email")

@@ -112,12 +112,15 @@ def revoke_all_tokens(user):
 def confirm_user_email(user):
     """Apply a pending address, if it is still free.
 
-    Checked again here because days can pass between asking and clicking.
+    Days can pass between asking and clicking. The unique constraint decides,
+    so a signup at the same moment gives this error too and not a 500.
     """
-    if User.objects.filter(email=user.pending_email).exclude(pk=user.pk).exists():
-        raise serializers.ValidationError("Email already exists.")
     user.email = user.pending_email
     user.pending_email = None
     user.pending_email_set_at = None
-    user.save(update_fields=["email", "pending_email", "pending_email_set_at"])
+    try:
+        with transaction.atomic():
+            user.save(update_fields=["email", "pending_email", "pending_email_set_at"])
+    except IntegrityError:
+        raise serializers.ValidationError("Email already exists.") from None
     revoke_all_tokens(user)

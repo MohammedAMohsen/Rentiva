@@ -31,6 +31,7 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenVerifyView
 
 from apps.accounts.views import (
     CookieTokenRefreshView,
@@ -46,13 +47,14 @@ from config.readiness import ready
 router = DefaultRouter()
 router.register("users", CustomUserViewSet, basename="user")
 
-# Before djoser's include, so it wins the match — swapped, the rate limit on
-# sign-in silently stops applying.
+# djoser.urls.jwt is not included: its patterns have no end anchor, so
+# `jwt/create` without the slash reached a sign-in with no CSRF check and no
+# tight rate limit.
 auth_patterns = [
     path("jwt/create/", ThrottledTokenObtainPairView.as_view(), name="jwt-create"),
     path("jwt/refresh/", CookieTokenRefreshView.as_view(), name="jwt-refresh"),
     path("csrf/", CsrfBootstrapView.as_view(), name="csrf-bootstrap"),
-    path("", include("djoser.urls.jwt")),
+    path("jwt/verify/", TokenVerifyView.as_view(), name="jwt-verify"),
     path("", include(router.urls)),
 ]
 

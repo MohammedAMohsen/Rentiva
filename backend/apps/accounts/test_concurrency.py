@@ -3,6 +3,7 @@ import tempfile
 import threading
 import time
 from datetime import timedelta
+from unittest.mock import patch
 
 from django.db import close_old_connections, connection, connections, transaction
 from django.test import TransactionTestCase, override_settings
@@ -13,6 +14,7 @@ from apps.files.models import FileObject
 from apps.files.services import cleanup_file, update_profile
 
 from .access import MANAGER_GRANTS, lock_access
+from .google_auth import get_or_create_user_from_google
 from .models import OperatingState, OperatingVersion, StaffAccess, User
 from .operating import CommercialOperationsDisabled, lock_operating_state
 from .staff_services import set_staff_grants
@@ -148,3 +150,32 @@ class AccessAndFileConcurrencyTests(TransactionTestCase):
         self.assertIsInstance(self.finish_thread(thread, result), NotFound)
         self.employee.profile.refresh_from_db()
         self.assertIsNone(self.employee.profile.avatar_file_id)
+
+    def test_a_ban_during_google_activation_is_not_undone(self):
+        waiting = User.objects.create_user(
+            username="waiting", email="waiting@gmail.com", is_active=False
+        )
+        read, resume = threading.Event(), threading.Event()
+        original = User.set_unusable_password
+
+        def pause(user):
+            read.set()
+            resume.wait(timeout=3)
+            original(user)
+
+        with patch.object(User, "set_unusable_password", pause):
+            thread, _, result = self.start_thread(
+                lambda: get_or_create_user_from_google({"email": waiting.email})
+            )
+            self.assertTrue(read.wait(timeout=5))
+            ban, _, banned = self.start_thread(
+                lambda: User.objects.filter(pk=waiting.pk).update(is_banned=True, is_active=False)
+            )
+            # Unlocked, the ban commits here and activation then overwrites it.
+            time.sleep(0.3)
+            resume.set()
+            self.finish_thread(thread, result)
+            self.assertEqual(self.finish_thread(ban, banned), 1)
+        waiting.refresh_from_db()
+        self.assertTrue(waiting.is_banned)
+        self.assertFalse(waiting.is_active)
