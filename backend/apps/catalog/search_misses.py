@@ -24,19 +24,19 @@ MAX_PHRASES = 2000
 NARROWING = (
     "sector", "category", "brand", "tag", "spec_key", "price_min", "price_max", "available_only",
 )
-# A phone number typed in the wrong field. Model numbers have fewer digits.
-PRIVATE_DIGITS = 7
+# The usual forms of a mail address or a phone number typed in the wrong field. A phone
+# number is seven digits with nothing but separators between them: "70-200mm f2.8" is a lens.
 PRIVATE_TEXT = re.compile(
-    r"@|[(\[]\s*at\s*[)\]]|gmail|hotmail|outlook|yahoo|icloud|proton"
+    r"@|[(\[]\s*at\s*[)\]]|gmail|hotmail|outlook|yahoo|icloud|protonmail"
     r"|\.(com|net|org|edu|gov|info|io|me|co|ps)\b"
-    r"|\b0[0-9]{5}"
+    r"|\b0[0-9]{5}|[0-9]([\s().+-]*[0-9]){6}"
 )
 # One new phrase is added at a time, or two requests would both see room for theirs.
 NEW_PHRASE_LOCK = 0x52454E54
 
 
 def is_private(key):
-    return bool(PRIVATE_TEXT.search(key)) or sum(map(str.isdigit, key)) >= PRIVATE_DIGITS
+    return bool(PRIVATE_TEXT.search(key))
 
 
 def note_search(filters, quality):

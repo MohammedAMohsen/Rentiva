@@ -82,8 +82,11 @@ class SearchMissTests(TestCase):
         ):
             self.search(words)
         self.assertFalse(SearchMiss.objects.exists())
-        self.search("te 71")
-        self.assertEqual(SearchMiss.objects.get().phrase, "te 71")
+        # Names with many digits are still names.
+        names = {"te 71", "sigma 70-200 f2.8", "tamron 150-600 f5", "canon 24-105 f4 r6"}
+        for words in names:
+            self.search(words)
+        self.assertEqual(set(SearchMiss.objects.values_list("phrase", flat=True)), names)
 
     def test_a_failed_count_never_fails_the_search(self):
         broken = patch.object(search_misses, "count_phrase", side_effect=DatabaseError("شادر"))
