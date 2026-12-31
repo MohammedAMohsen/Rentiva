@@ -12,6 +12,8 @@ from .models import CatalogPhoto, PhotoRendition
 from .storage import private_storage
 
 SIDES = {PhotoRendition.Size.LARGE: 1200, PhotoRendition.Size.SMALL: 512}
+# Larger than any finished copy, so nothing is enlarged from a small one.
+WORKING_SIDE = 3000
 # Below this share of see-through pixels the picture is an ordinary photo, such as
 # a screenshot with rounded corners.
 TRANSPARENT_SHARE = 0.05
@@ -20,13 +22,29 @@ TRANSPARENT_SHARE = 0.05
 def open_photo(file):
     """Decode an upload into plain RGB, or RGBA when its background is already removed."""
     image = decode_upright(file)
+    if image.mode in ("RGB", "RGBA"):
+        # A 48-megapixel picture takes several times its size to convert.
+        image.thumbnail((WORKING_SIDE, WORKING_SIDE))
+    if image.mode.startswith("I"):
+        # 16-bit grey: without scaling, everything but black turns white.
+        image = image.convert("I").point(lambda value: value * (1 / 256)).convert("L")
     if image.has_transparency_data:
-        image = image.convert("RGBA")
+        image = with_alpha(image)
         if not is_transparent(image):
             background = Image.new("RGBA", image.size, "white")
             image = Image.alpha_composite(background, image).convert("RGB")
         return image
     return to_srgb(image)
+
+
+def with_alpha(image):
+    profile = image.info.get("icc_profile")
+    image = image.convert("RGBA")
+    colours = image.convert("RGB")
+    colours.info["icc_profile"] = profile
+    colours = to_srgb(colours)
+    colours.putalpha(image.getchannel("A"))
+    return colours
 
 
 def is_transparent(image):

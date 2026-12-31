@@ -23,7 +23,7 @@ from PIL import Image
 
 from . import cutout_process
 from .models import CatalogPhoto, FileObject
-from .photos import is_transparent, open_photo, save_renditions
+from .photos import WORKING_SIDE, is_transparent, open_photo, save_renditions
 from .storage import private_storage
 
 logger = logging.getLogger(__name__)
@@ -37,8 +37,6 @@ PROCESS_SECONDS = 90
 MAX_ATTEMPTS = 3
 MIN_FREE_MEMORY_MB = 1000
 MEMORY_PATIENCE = timedelta(hours=1)
-# Larger than the finished canvas, so the item is never enlarged from a small copy.
-WORKING_SIDE = 3000
 # Above either limit the cutout is shown with a warning and never recommended.
 MAX_HOLES_PERCENT = 2
 MAX_SOFT_EDGES_PERCENT = 12
@@ -103,10 +101,7 @@ def prepare_cutout(photo):
         finish(photo.pk, State.UNAVAILABLE, reason)
         return True
     if free_memory_mb() < MIN_FREE_MEMORY_MB:
-        if photo.requested_at < timezone.now() - MEMORY_PATIENCE:
-            finish(photo.pk, State.UNAVAILABLE, "low_memory")
-            return True
-        return False
+        return give_up_after_an_hour(photo)
     # Counted before the work, so a photo that kills the worker is not tried for ever.
     CatalogPhoto.objects.filter(pk=photo.pk).update(attempts=F("attempts") + 1)
     if photo.attempts >= MAX_ATTEMPTS:
@@ -125,6 +120,19 @@ def prepare_cutout(photo):
         if photo.attempts + 1 >= MAX_ATTEMPTS:
             finish(photo.pk, State.FAILED, "stopped")
     return True
+
+
+def give_up_after_an_hour(photo):
+    """Count from the first shortage, not from the upload: the queue may be long."""
+    if photo.cutout_reason == "low_memory":
+        if photo.updated_at < timezone.now() - MEMORY_PATIENCE:
+            finish(photo.pk, State.UNAVAILABLE, "low_memory")
+            return True
+        return False
+    CatalogPhoto.objects.filter(cutout_state=State.PENDING).exclude(
+        cutout_reason="low_memory"
+    ).update(cutout_reason="low_memory", updated_at=timezone.now())
+    return False
 
 
 def run_process(photo, folder):

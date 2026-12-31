@@ -14,7 +14,8 @@ import secrets
 import socket
 import sys
 import tempfile
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parent.parent
@@ -82,6 +83,8 @@ def try_photo(content):
 
 class Handler(BaseHTTPRequestHandler):
     prefix = "/"
+    # Browsers keep spare connections open, so each has a thread; the model runs once at a time.
+    model = threading.Lock()
 
     def do_GET(self):
         if self.path != self.prefix:
@@ -91,11 +94,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != f"{self.prefix}photo":
             return self.send_error(404)
-        size = int(self.headers.get("Content-Length") or 0)
+        length = self.headers.get("Content-Length", "")
+        size = int(length) if length.isdecimal() else 0
         try:
             if not 0 < size <= MAX_UPLOAD_SIZE:
                 raise ValidationError("size")
-            code, result = 200, try_photo(self.rfile.read(size))
+            content = self.rfile.read(size)
+            with self.model:
+                code, result = 200, try_photo(content)
         except ValidationError:
             code, result = 400, {"message": UNREADABLE}
             self.close_connection = True
@@ -131,7 +137,7 @@ def main():
         # Others on the Wi-Fi reach this port too, so the address holds a secret.
         Handler.prefix = f"/{secrets.token_urlsafe(6)}/"
     host = "0.0.0.0" if options.lan else "127.0.0.1"
-    server = HTTPServer((host, options.port), Handler)
+    server = ThreadingHTTPServer((host, options.port), Handler)
     print(f"On this computer:  http://127.0.0.1:{options.port}{Handler.prefix}")
     if options.lan:
         print(f"On your phone:     http://{local_address()}:{options.port}{Handler.prefix}")

@@ -7,8 +7,10 @@ Usage: python -m apps.files.cutout_process MODEL.onnx SOURCE.png RESULT.png
 Colours stay as photographed. Items are scaled to a similar visible area, not a similar width.
 """
 
+import ctypes
 import json
 import os
+import signal
 import sys
 from pathlib import Path
 
@@ -17,10 +19,17 @@ WIDTH, HEIGHT = 1200, 900
 VISIBLE_AREA = 0.30 * WIDTH * HEIGHT
 MAX_WIDTH, MAX_HEIGHT = 0.86 * WIDTH, 0.80 * HEIGHT
 MODEL_SIDE = 1024
+PR_SET_PDEATHSIG = 1  # From <linux/prctl.h>.
 
 
 def yield_to_other_programs():
     os.nice(10)
+    # The database frees the "one at a time" lock when the worker dies, so this process
+    # must end with it. Otherwise the next worker would start a second model beside it.
+    try:
+        ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGKILL)
+    except (OSError, AttributeError):
+        pass  # Not Linux: the time limit still ends it.
     # If memory runs out, the kernel stops this process and not the database.
     try:
         Path("/proc/self/oom_score_adj").write_text("1000")

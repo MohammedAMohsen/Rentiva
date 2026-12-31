@@ -151,7 +151,10 @@ def photo_details(photo, viewer, request):
         "recommended": Version.CUTOUT if photo.cutout_state == State.READY else Version.ORIGINAL,
         "cutout_state": photo.cutout_state,
         "cutout_reason": photo.cutout_reason,
-        "cutout_message": MESSAGES.get(photo.cutout_reason),
+        # A photo still waiting has a reason only for the worker.
+        "cutout_message": (
+            None if photo.cutout_state == State.PENDING else MESSAGES.get(photo.cutout_reason)
+        ),
         "versions": versions,
         "guidance": GUIDANCE,
     }

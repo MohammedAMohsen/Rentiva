@@ -2,13 +2,16 @@
 
 import json
 import subprocess
+import sys
 import tempfile
+import time
 from datetime import timedelta
 from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.management import CommandError, call_command
 from django.db import IntegrityError, connections, transaction
@@ -58,11 +61,11 @@ class PhotoCase:
         self.addCleanup(folder.cleanup)
         self.model = Path(folder.name) / "model.onnx"
         self.model.write_bytes(b"not a model")
-        settings = override_settings(
+        change = override_settings(
             PRIVATE_MEDIA_ROOT=folder.name, CUTOUT_MODEL_PATH=str(self.model),
         )
-        settings.enable()
-        self.addCleanup(settings.disable)
+        change.enable()
+        self.addCleanup(change.disable)
         self.editor = User.objects.create_user(username="editor", email="editor@example.test")
         StaffAccess.objects.filter(user=self.editor).update(grants=["catalog.manage"])
 
@@ -142,6 +145,27 @@ class PhotoProcessingTests(PhotoCase, TestCase):
             self.assertEqual(opened.mode, "RGB")
             self.assertGreater(opened.getpixel((30, 30))[0], 245)
 
+    def test_a_profile_is_applied_to_a_picture_without_background_too(self):
+        def swap(image, *args):
+            red, green, blue = image.split()
+            return Image.merge("RGB", (blue, green, red))
+
+        image = Image.new("RGBA", (100, 100), (200, 10, 20, 255))
+        image.paste((0, 0, 0, 0), (0, 0, 100, 50))
+        profile = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+        buffer = BytesIO()
+        image.save(buffer, format="PNG", icc_profile=profile)
+        with patch("apps.files.photos.ImageCms.profileToProfile", side_effect=swap):
+            opened = open_photo(ContentFile(buffer.getvalue(), name="cut.png"))
+        self.assertEqual(opened.getpixel((50, 80)), (20, 10, 200, 255))
+        self.assertEqual(opened.getpixel((50, 10))[3], 0)
+
+    def test_sixteen_bit_grey_is_not_washed_out(self):
+        buffer = BytesIO()
+        Image.new("I;16", (40, 40), 30000).save(buffer, format="PNG")
+        opened = open_photo(ContentFile(buffer.getvalue(), name="grey.png"))
+        self.assertAlmostEqual(opened.getpixel((5, 5))[0], 117, delta=2)
+
     def test_a_good_cutout_waits_for_a_choice(self):
         with fake_process():
             item = self.upload()
@@ -199,13 +223,26 @@ class PhotoProcessingTests(PhotoCase, TestCase):
         with patch("apps.files.cutouts.free_memory_mb", return_value=400), fake_process() as run:
             item = self.upload()
             self.assertEqual(item.photo.cutout_state, State.PENDING)
-            CatalogPhoto.objects.update(requested_at=timezone.now() - timedelta(minutes=61))
+            # A long wait in the queue does not count, only the shortage itself.
+            CatalogPhoto.objects.update(requested_at=timezone.now() - timedelta(days=1))
+            cutouts.prepare_waiting_cutouts()
+            item.photo.refresh_from_db()
+            self.assertEqual(item.photo.cutout_state, State.PENDING)
+            CatalogPhoto.objects.update(updated_at=timezone.now() - timedelta(minutes=61))
             cutouts.prepare_waiting_cutouts()
             run.assert_not_called()
         item.photo.refresh_from_db()
         self.assertEqual(
             (item.photo.cutout_state, item.photo.cutout_reason), ("unavailable", "low_memory")
         )
+
+    def test_a_cutout_after_a_shortage_keeps_no_reason(self):
+        with fake_process():
+            with patch("apps.files.cutouts.free_memory_mb", return_value=400):
+                item = self.upload()
+            cutouts.prepare_waiting_cutouts()
+        item.photo.refresh_from_db()
+        self.assertEqual((item.photo.cutout_state, item.photo.cutout_reason), ("ready", ""))
 
     def test_a_missing_model_file_is_reported(self):
         self.model.unlink()
@@ -361,6 +398,32 @@ class CutoutProcessTests(SimpleTestCase):
                 with self.assertRaises(cutouts.CutoutStopped) as stopped:
                     cutouts.cut_out_file("source", "result")
                 self.assertEqual(stopped.exception.reason, reason)
+
+    def test_the_process_ends_with_the_worker_that_started_it(self):
+        # The parent starts a child that has done the real setup, then is killed.
+        child = (
+            "import time; from apps.files import cutout_process as c;"
+            "c.yield_to_other_programs(); print('up', flush=True); time.sleep(60)"
+        )
+        parent = (
+            "import subprocess, sys;"
+            f"p = subprocess.Popen([sys.executable, '-c', {child!r}]);"
+            "print(p.pid, flush=True); p.wait()"
+        )
+        worker = subprocess.Popen(
+            [sys.executable, "-c", parent], cwd=settings.BASE_DIR, stdout=subprocess.PIPE,
+        )
+        self.addCleanup(worker.stdout.close)
+        pid = int(worker.stdout.readline())
+        self.assertEqual(worker.stdout.readline(), b"up\n")
+        worker.kill()
+        worker.wait()
+        status = Path(f"/proc/{pid}/stat")
+        for _ in range(50):
+            if not status.exists() or " Z " in status.read_text():
+                return
+            time.sleep(0.1)
+        self.fail("The model process outlived its worker.")
 
     def test_the_process_does_not_receive_our_keys(self):
         answer = subprocess.CompletedProcess([], 0, stdout=json.dumps({"holes": 0}))

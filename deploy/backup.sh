@@ -27,7 +27,8 @@ KEEP_WEEKLY=4
 
 # Not `source`d: the file holds values such as `Rentiva <hello@…>` that bash
 # would read as a redirection.
-env_value() { grep -E "^$1=" "$APP/backend/.env" | tail -n 1 | cut -d= -f2-; }
+# A missing name gives an empty value, so the defaults below apply.
+env_value() { grep -E "^$1=" "$APP/backend/.env" | tail -n 1 | cut -d= -f2- || true; }
 
 DB_NAME=$(env_value DB_NAME)
 DB_USER=$(env_value DB_USER)

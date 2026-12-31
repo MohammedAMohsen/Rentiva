@@ -348,7 +348,7 @@ sudo systemctl restart rentiva-web rentiva-worker
 ```
 
 The worker handles one photo at a time, waits while less than 1000 MB (swap included) is
-free, and after an hour gives up on that photo and keeps the original. If memory runs out
+free, and after an hour of that gives up on the photo and keeps the original. If memory runs out
 anyway, the kernel stops the photo's own process first, not the database. Copy the new
 `rentiva-worker.service` to a server installed earlier: its `OOMPolicy` keeps the worker up.
 

@@ -142,7 +142,7 @@ Steps 3 to 5 work in any order after step 2. **A cutout is never published witho
 | `ready` | Good. `recommended` is `cutout` | Both side by side, cutout suggested |
 | `suspect` | Parts may be missing. `recommended` is `original` | Both side by side with `cutout_message`; choosing it is allowed |
 | `failed` | No usable cutout | `cutout_message`, and "try again" (`POST .../cutout/`) |
-| `unavailable` | The server has no model, or no memory for it | `cutout_message` |
+| `unavailable` | The server has no model, or had no memory for it | `cutout_message`, and "try again": it works once the model is installed or memory is free |
 | `not_needed` | The upload had no background already | Nothing to choose |
 
 - `versions.original.preview` and `versions.cutout.preview` carry `url`,
