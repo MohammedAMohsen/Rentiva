@@ -1672,8 +1672,8 @@ msgstr "فحص متأخر"
 msgid "A booking may not get its equipment"
 msgstr "حجز قد لا تتوفر معداته"
 
-msgid "Urgent: a booking within a day is at risk"
-msgstr "عاجل: حجز خلال يوم معداته مهددة"
+msgid "A booking within a day needs your attention"
+msgstr "حجز موعده خلال يوم يحتاج تدخلك"
 
 msgid "A conversation has no agent"
 msgstr "محادثة بلا موظف"

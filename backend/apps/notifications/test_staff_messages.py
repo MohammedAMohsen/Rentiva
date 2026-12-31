@@ -319,8 +319,8 @@ class OperationsNoticeTests(StaffCase):
         self.assert_says(
             messages,
             both=["09:00", f"/staff/bookings/{revision.booking_id}"],
-            ar=["عاجل"],
-            en=["Urgent"],
+            ar=["حجز موعده خلال يوم يحتاج تدخلك"],
+            en=["A booking within a day needs your attention"],
         )
         self.assertEqual(self.send(delivery).to, [self.ops.email])
         # The customer is not worried: the shop may still solve it.

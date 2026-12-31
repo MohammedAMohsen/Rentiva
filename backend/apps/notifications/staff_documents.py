@@ -21,7 +21,7 @@ TITLES = {
     "staff.booking_late": gettext_lazy("Equipment is late"),
     "staff.inspection_overdue": gettext_lazy("An inspection is overdue"),
     "staff.booking_at_risk": gettext_lazy("A booking may not get its equipment"),
-    "staff.booking_at_risk_urgent": gettext_lazy("Urgent: a booking within a day is at risk"),
+    "staff.booking_at_risk_urgent": gettext_lazy("A booking within a day needs your attention"),
     "staff.support_new": gettext_lazy("A conversation has no agent"),
     "staff.support_message": gettext_lazy("A customer is waiting for your reply"),
     "staff.mail_review": gettext_lazy("Mail needs review"),
