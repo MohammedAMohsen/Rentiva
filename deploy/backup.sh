@@ -36,6 +36,7 @@ DB_HOST=$(env_value DB_HOST); DB_HOST=${DB_HOST:-localhost}
 DB_PORT=$(env_value DB_PORT); DB_PORT=${DB_PORT:-5432}
 MEDIA_ROOT=$(env_value MEDIA_ROOT); MEDIA_ROOT=${MEDIA_ROOT:-$APP/backend/media}
 PRIVATE_MEDIA_ROOT=$(env_value PRIVATE_MEDIA_ROOT); PRIVATE_MEDIA_ROOT=${PRIVATE_MEDIA_ROOT:-$APP/private-media}
+: "${DB_NAME:?is missing from backend/.env}" "${DB_USER:?is missing from backend/.env}"
 export PGPASSWORD; PGPASSWORD=$(env_value DB_PASSWORD)
 
 mkdir -p "$BACKUPS"

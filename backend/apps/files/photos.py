@@ -22,7 +22,7 @@ TRANSPARENT_SHARE = 0.05
 def open_photo(file):
     """Decode an upload into plain RGB, or RGBA when its background is already removed."""
     image = decode_upright(file)
-    if image.mode in ("RGB", "RGBA"):
+    if image.mode in ("RGB", "RGBA", "L", "LA"):
         # A 48-megapixel picture takes several times its size to convert.
         image.thumbnail((WORKING_SIDE, WORKING_SIDE))
     if image.mode.startswith("I"):

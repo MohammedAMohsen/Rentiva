@@ -3,7 +3,7 @@
 The model needs about 800 MB. A separate process gives all of it back when it ends, and
 a crash or a kill here never touches the worker. It loads no Django and no settings.
 
-Usage: python -m apps.files.cutout_process MODEL.onnx SOURCE.png RESULT.png
+Usage: python -m apps.files.cutout_process MODEL.onnx SOURCE.png RESULT.png [WORKER_PID]
 Colours stay as photographed. Items are scaled to a similar visible area, not a similar width.
 """
 
@@ -101,8 +101,10 @@ def measure(canvas):
     return round(100 * holes / silhouette, 2), round(100 * soft / silhouette, 2)
 
 
-def main(model, source, result):
+def main(model, source, result, worker=None):
     yield_to_other_programs()
+    if worker and os.getppid() != int(worker):
+        return 1  # The worker died while this process was starting.
     from PIL import Image
 
     try:

@@ -244,6 +244,25 @@ class PhotoProcessingTests(PhotoCase, TestCase):
         item.photo.refresh_from_db()
         self.assertEqual((item.photo.cutout_state, item.photo.cutout_reason), ("ready", ""))
 
+    def test_each_shortage_starts_its_own_hour(self):
+        hour_ago = timezone.now() - timedelta(minutes=61)
+        with patch("apps.files.cutouts.free_memory_mb", return_value=400):
+            first, second = self.upload(), self.upload()
+        CatalogPhoto.objects.update(updated_at=hour_ago)
+        # Memory returns for one photo, then runs out again.
+        with fake_process(), patch(
+            "apps.files.cutouts.free_memory_mb", side_effect=[4000, 400]
+        ):
+            cutouts.prepare_waiting_cutouts()
+        states = {photo.file_id: photo.cutout_state for photo in CatalogPhoto.objects.all()}
+        self.assertEqual(states, {first.pk: "ready", second.pk: "pending"})
+
+        # A photo that arrives late gets its hour from the next check, not after the others.
+        with patch("apps.files.cutouts.free_memory_mb", return_value=400):
+            late = self.upload_waiting()
+            cutouts.prepare_waiting_cutouts()
+        self.assertEqual(CatalogPhoto.objects.get(file=late).cutout_reason, "low_memory")
+
     def test_a_missing_model_file_is_reported(self):
         self.model.unlink()
         self.assertEqual(self.upload().photo.cutout_reason, "model_missing")
@@ -424,6 +443,13 @@ class CutoutProcessTests(SimpleTestCase):
                 return
             time.sleep(0.1)
         self.fail("The model process outlived its worker.")
+
+    def test_a_process_whose_worker_is_already_gone_does_nothing(self):
+        done = subprocess.run(
+            [sys.executable, "-m", "apps.files.cutout_process", "model", "source", "result", "1"],
+            cwd=settings.BASE_DIR, capture_output=True,
+        )
+        self.assertEqual((done.returncode, done.stdout), (1, b""))
 
     def test_the_process_does_not_receive_our_keys(self):
         answer = subprocess.CompletedProcess([], 0, stdout=json.dumps({"holes": 0}))

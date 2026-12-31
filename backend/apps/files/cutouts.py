@@ -102,6 +102,9 @@ def prepare_cutout(photo):
         return True
     if free_memory_mb() < MIN_FREE_MEMORY_MB:
         return give_up_after_an_hour(photo)
+    if photo.cutout_reason:
+        # The shortage is over: the next one starts a new hour for every photo.
+        CatalogPhoto.objects.filter(cutout_state=State.PENDING).update(cutout_reason="")
     # Counted before the work, so a photo that kills the worker is not tried for ever.
     CatalogPhoto.objects.filter(pk=photo.pk).update(attempts=F("attempts") + 1)
     if photo.attempts >= MAX_ATTEMPTS:
@@ -124,14 +127,14 @@ def prepare_cutout(photo):
 
 def give_up_after_an_hour(photo):
     """Count from the first shortage, not from the upload: the queue may be long."""
-    if photo.cutout_reason == "low_memory":
-        if photo.updated_at < timezone.now() - MEMORY_PATIENCE:
-            finish(photo.pk, State.UNAVAILABLE, "low_memory")
-            return True
-        return False
+    # Every waiting photo starts its hour now, including one uploaded since the last check.
     CatalogPhoto.objects.filter(cutout_state=State.PENDING).exclude(
         cutout_reason="low_memory"
     ).update(cutout_reason="low_memory", updated_at=timezone.now())
+    first_shortage = photo.updated_at if photo.cutout_reason == "low_memory" else timezone.now()
+    if first_shortage < timezone.now() - MEMORY_PATIENCE:
+        finish(photo.pk, State.UNAVAILABLE, "low_memory")
+        return True
     return False
 
 
@@ -163,7 +166,7 @@ def cut_out_file(source, result):
     try:
         process = subprocess.run(
             [sys.executable, "-m", "apps.files.cutout_process",
-             str(settings.CUTOUT_MODEL_PATH), str(source), str(result)],
+             str(settings.CUTOUT_MODEL_PATH), str(source), str(result), str(os.getpid())],
             cwd=settings.BASE_DIR,
             # The keys in this process's environment are none of its business.
             env={"PATH": os.environ.get("PATH", "")},
