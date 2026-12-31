@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 from django.utils.translation import get_language, gettext, gettext_lazy
 
-from .formatting import fact_money, local_time, localized
+from .formatting import fact_money, local_deadline, local_time, localized
 from .kinds import BOOKING_RECEIPTS
 
 
@@ -188,7 +188,9 @@ RECEIPT_SUMMARIES = {
     "booking.confirmed": gettext_lazy("Your equipment is reserved. The receipt has the details."),
     "booking.changed": gettext_lazy("The new details and their effect on your wallet are ready."),
     "booking.extended": gettext_lazy("The new return deadline is saved in your booking."),
-    "booking.cancelled": gettext_lazy("You no longer need to pick up the equipment."),
+    "booking.cancelled": gettext_lazy(
+        "It was cancelled at your request. See what was returned to you."
+    ),
     "booking.company_inability": gettext_lazy(
         "We could not provide part of your booking. See what changed and what was returned to you."
     ),
@@ -199,7 +201,11 @@ RECEIPT_SUMMARIES = {
 
 
 def booking_document(kind, facts, title):
-    return Document(title, str(RECEIPT_SUMMARIES[kind]), balance_rows(facts))
+    summary = str(RECEIPT_SUMMARIES[kind])
+    if kind == "booking.company_inability" and facts.get("whole"):
+        title = gettext("We could not provide your booking")
+        summary = gettext("We cancelled it without a fee. See what was returned to you.")
+    return Document(title, summary, balance_rows(facts))
 
 
 def handover_document(kind, facts, title):
@@ -328,10 +334,10 @@ def claim_line(line, facts):
 
 def published_claim_document(kind, facts, title):
     total = fact_money(facts, "total_minor")
-    deadline = local_time(facts["deadline"], facts["zone"])
+    deadline = local_deadline(facts["deadline"], facts["zone"])
     document = Document(
         gettext("The claim on your booking was updated") if facts["revised"] else title,
-        gettext("The claim for %(name)s is %(amount)s. You can object before %(time)s.")
+        gettext("The claim for %(name)s is %(amount)s. You can object until %(time)s.")
         % {"name": name(facts), "amount": total, "time": deadline},
         [
             (gettext("Equipment"), name(facts)),
@@ -339,7 +345,7 @@ def published_claim_document(kind, facts, title):
             *amount_row(gettext("Kept from the deposit until a decision"), facts, "held_minor"),
             *amount_row(gettext("Above the deposit"), facts, "independent_minor"),
             *amount_row(gettext("Deposit released"), facts, "released_minor"),
-            (gettext("You can object before"), deadline),
+            (gettext("You can object until"), deadline),
             *balance_rows(facts),
         ],
         [claim_line(line, facts) for line in facts["lines"]],
@@ -422,16 +428,16 @@ def return_reminder_document(kind, facts, title):
 
 
 def objection_reminder_document(kind, facts, title):
-    deadline = local_time(facts["deadline"], facts["zone"])
+    deadline = local_deadline(facts["deadline"], facts["zone"])
     total = fact_money(facts, "total_minor")
     return Document(
         title,
-        gettext("You can object to the claim of %(amount)s before %(time)s.")
+        gettext("You can object to the claim of %(amount)s until %(time)s.")
         % {"amount": total, "time": deadline},
         [
             (gettext("Equipment"), name(facts)),
             (gettext("Claim total"), total),
-            (gettext("You can object before"), deadline),
+            (gettext("You can object until"), deadline),
         ],
         button=gettext("Review the claim"),
     )

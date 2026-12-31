@@ -9,14 +9,14 @@
 {% endif %}{% if previous_items %}{% translate "Previous equipment" %}
 {% for line in previous_items %}• {{ line.name }}{% if line.package %} ({{ line.package }}){% endif %} × {{ line.quantity }}
 {% endfor %}{% endif %}{% endif %}
-{% if cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}
+{% if no_show %}{% translate "Rental period that was reserved" %}{% elif cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}
 {% if extended %}{% translate "Original pickup window" %}{% else %}{% translate "Pickup window" %}{% endif %} · {{ pickup_date }} · {{ pickup_time }}
 {% translate "Return deadline" %} · {{ return_date }} · {{ return_time }}
 {% translate "Times are local to the rental location." %}
 {% if grace_end %}{% translate "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies." %}
 {{ grace_end }}{% endif %}
 
-{% if cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}
+{% if no_show %}{% translate "Equipment that was reserved" %}{% elif cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}
 {% for item in items %}• {{ item.name }}{% if item.package %} ({{ item.package }}){% endif %} · {% translate "Qty" %} {{ item.quantity }} · {{ item.rent }}
 {% endfor %}
 {% if updated %}{% translate "Revised rent" %} · {{ rent }}

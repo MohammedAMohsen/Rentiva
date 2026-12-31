@@ -1224,9 +1224,6 @@ msgstr "رابط التأكيد غير صالح."
 msgid "Your booking was cancelled"
 msgstr "تم إلغاء حجزك"
 
-msgid "The equipment below was cancelled. You no longer need to pick it up."
-msgstr "ألغينا حجز المعدات الموضحة أدناه. يمكنك مراجعة المبالغ التي عادت إلى محفظتك في هذا الإيصال."
-
 msgid "Your rental was extended"
 msgstr "تم تمديد فترة التأجير"
 
@@ -1425,9 +1422,6 @@ msgstr "التفاصيل الجديدة وأثرها على محفظتك جاه�
 msgid "The new return deadline is saved in your booking."
 msgstr "حُفظ موعد الإرجاع الجديد في حجزك."
 
-msgid "You no longer need to pick up the equipment."
-msgstr "لم تعد بحاجة إلى استلام المعدات."
-
 msgid "We could not provide part of your booking. See what changed and what was returned to you."
 msgstr "تعذّر علينا توفير جزء من حجزك. راجع ما تغيّر وما أُعيد إليك."
 
@@ -1525,10 +1519,6 @@ msgstr "كان موعد إرجاع %(name)s في %(time)s. أرجعها أو م�
 msgid "The claim on your booking was updated"
 msgstr "حُدّثت المطالبة على حجزك"
 
-#, python-format
-msgid "The claim for %(name)s is %(amount)s. You can object before %(time)s."
-msgstr "قيمة المطالبة عن %(name)s هي %(amount)s. يمكنك الاعتراض قبل %(time)s."
-
 msgid "Review the claim"
 msgstr "راجع المطالبة"
 
@@ -1552,10 +1542,6 @@ msgstr "لا يُسحب المبلغ المتبقي عليك من محفظتك. 
 #, python-format
 msgid "Pick up your equipment from %(start)s."
 msgstr "استلم معداتك ابتداءً من %(start)s."
-
-#, python-format
-msgid "You can object to the claim of %(amount)s before %(time)s."
-msgstr "يمكنك الاعتراض على مطالبة قيمتها %(amount)s قبل %(time)s."
 
 msgid "Taken back"
 msgstr "المبلغ المسحوب"
@@ -1587,9 +1573,6 @@ msgstr "أيام التأخر: %(days)s · الرسم اليومي: %(amount)s"
 
 msgid "Claim total"
 msgstr "إجمالي المطالبة"
-
-msgid "You can object before"
-msgstr "يمكنك الاعتراض قبل"
 
 msgid "Nothing is charged before the objection period ends and a person decides."
 msgstr "لا يُخصم شيء قبل انتهاء مهلة الاعتراض وصدور قرار من موظف."
@@ -1711,9 +1694,6 @@ msgstr "عُدّل. الاستلام: %(time)s."
 #, python-format
 msgid "Extended. Return: %(due)s."
 msgstr "مُدّد. الإرجاع: %(due)s."
-
-msgid "Cancelled."
-msgstr "أُلغي."
 
 msgid "Closed because it was not picked up."
 msgstr "أُغلق لعدم الاستلام."
@@ -1864,3 +1844,45 @@ msgstr "أُغلق حسابك في {site} بناءً على طلبك. أُزيل
 
 msgid "Receipt number"
 msgstr "رقم الإيصال"
+
+#, python-format
+msgid "the end of %(day)s"
+msgstr "نهاية يوم %(day)s"
+
+#, python-format
+msgid "The claim for %(name)s is %(amount)s. You can object until %(time)s."
+msgstr "قيمة المطالبة عن %(name)s هي %(amount)s. يمكنك الاعتراض حتى %(time)s."
+
+#, python-format
+msgid "You can object to the claim of %(amount)s until %(time)s."
+msgstr "يمكنك الاعتراض على مطالبة قيمتها %(amount)s حتى %(time)s."
+
+msgid "You can object until"
+msgstr "يمكنك الاعتراض حتى"
+
+msgid "We could not provide your booking"
+msgstr "تعذّر علينا توفير حجزك"
+
+msgid "We cancelled it without a fee. See what was returned to you."
+msgstr "ألغيناه دون أي رسوم. راجع ما أُعيد إليك."
+
+msgid "It was cancelled at your request. See what was returned to you."
+msgstr "أُلغي بناءً على طلبك. راجع ما أُعيد إليك."
+
+msgid "The customer cancelled it."
+msgstr "ألغاه العميل."
+
+msgid "We are sorry. We could not provide the equipment below, so we cancelled the booking without a fee."
+msgstr "نعتذر منك. تعذّر علينا توفير المعدات أدناه، فألغينا الحجز دون أي رسوم."
+
+msgid "The equipment below was cancelled at your request. This receipt shows what was returned to your wallet."
+msgstr "أُلغي حجز المعدات أدناه بناءً على طلبك. يوضح هذا الإيصال ما عاد إلى محفظتك."
+
+msgid "Fee for not picking up"
+msgstr "رسوم عدم الاستلام"
+
+msgid "Rental period that was reserved"
+msgstr "الفترة التي كانت محجوزة"
+
+msgid "Equipment that was reserved"
+msgstr "المعدات التي كانت محجوزة"

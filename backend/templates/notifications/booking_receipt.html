@@ -14,7 +14,7 @@
 
 {% if previous_period or previous_items %}
 <p style="margin:15px 0 0;font-size:13px;">
-  {% if previous_period %}{% translate "Previous rental period" %}<br><span dir="ltr">{{ previous_period }}</span>{% endif %}
+  {% if previous_period %}{% translate "Previous rental period" %}<br><bdi>{{ previous_period }}</bdi>{% endif %}
   {% if previous_items %}
     {% if previous_period %}<br>{% endif %}
     {% translate "Previous equipment" %}
@@ -22,9 +22,9 @@
   {% endif %}
 </p>
 {% endif %}
-<h2 class="mail-title" style="margin:24px 0 5px;color:#19243b;font-size:17px;line-height:1.5;">{% if cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}</h2>
+<h2 class="mail-title" style="margin:24px 0 5px;color:#19243b;font-size:17px;line-height:1.5;">{% if no_show %}{% translate "Rental period that was reserved" %}{% elif cancelled %}{% translate "Cancelled rental period" %}{% else %}{% translate "Pickup and return" %}{% endif %}</h2>
 <p style="margin:0 0 9px;font-size:13px;">{% translate "Times are local to the rental location." %}</p>
-{% if grace_end %}<p style="margin:12px 0;font-size:14px;">{% translate "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies." %}<br><strong dir="ltr">{{ grace_end }}</strong></p>{% endif %}
+{% if grace_end %}<p style="margin:12px 0;font-size:14px;">{% translate "Full cancellation grace period ends at the following local time. Changes do not restart it. The standard refund policy also applies." %}<br><strong><bdi>{{ grace_end }}</bdi></strong></p>{% endif %}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.55;">
   <tr>
     <td width="50%" align="{{ align }}" valign="top" style="padding:8px 6px;border-top:1px solid #d8e1ee;">
@@ -36,7 +36,7 @@
   </tr>
 </table>
 
-<h2 class="mail-title" style="margin:20px 0 8px;color:#19243b;font-size:17px;line-height:1.5;">{% if cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}</h2>
+<h2 class="mail-title" style="margin:20px 0 8px;color:#19243b;font-size:17px;line-height:1.5;">{% if no_show %}{% translate "Equipment that was reserved" %}{% elif cancelled %}{% translate "Cancelled equipment" %}{% else %}{% translate "Reserved equipment" %}{% endif %}</h2>
 <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:1.55;table-layout:fixed;">
   <thead><tr>
     <th scope="col" width="50%" align="{{ align }}" style="padding:8px 4px;border-bottom:1px solid #d8e1ee;">{% translate "Equipment" %}</th>

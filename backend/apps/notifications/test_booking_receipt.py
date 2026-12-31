@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 from django.core import mail
 from django.test import TestCase, override_settings
-from django.utils import timezone
+from django.utils import formats, timezone, translation
 
 from apps.accounts.models import Profile
 from apps.rentals.booking import confirm_booking
@@ -97,7 +97,10 @@ class BookingReceiptTests(TestCase):
         local = cutoff.astimezone(ZoneInfo(revision.agreement["timezone"]))
         for body in (message.body, message.alternatives[0].content):
             self.assertIn("مهلة إلغاء الحجز", body)
-            self.assertIn(f"{local:%Y-%m-%d %H:%M:%S}", body)
+            # The same shape as every other time in the message, and no seconds.
+            with translation.override("ar"):
+                self.assertIn(formats.date_format(local, "j F Y") + f" · {local:%H:%M}", body)
+            self.assertNotIn(f"{local:%H:%M:%S}", body)
         self.assertIn("16:00", message.body)
         for value in ("2.00 USD", "9.00 USD", "11.00 USD"):
             self.assertIn(value, message.body)
@@ -213,7 +216,8 @@ class BookingReceiptTests(TestCase):
         dispatch_delivery(delivery.pk)
         message, = mail.outbox
         self.assertEqual(message.to, [self.customer.email])
-        self.assertIn("Your booking was cancelled", message.subject)
+        self.assertIn("We could not provide your booking", message.subject)
+        self.assertNotIn("at your request", message.body)
         self.assertIn("Net credited to available balance · 11.00 USD", message.body)
         self.assertNotIn("Private dispatch note", message.body)
         self.assertNotIn("Private dispatch note", message.alternatives[0].content)

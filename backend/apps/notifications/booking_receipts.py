@@ -10,7 +10,7 @@ from apps.rentals.cancellation import grace_deadline
 from apps.rentals.models import BookingChange, Revision
 
 from .branding import email_logo_url
-from .formatting import fact_money
+from .formatting import fact_money, local_deadline, local_time
 from .formatting import money as format_money
 from .kinds import BOOKING_CHANGES, BOOKING_CONFIRMED
 from .links import page_path, site_url
@@ -49,9 +49,16 @@ def receipt_heading(revision):
             gettext("The pickup window passed. The equipment below is no longer reserved."),
         )
     if not revision.agreement["items"]:
+        if revision.change.kind == BookingChange.Kind.COMPANY_INABILITY:
+            return (
+                gettext("We could not provide your booking"),
+                gettext("We are sorry. We could not provide the equipment below, so we cancelled "
+                        "the booking without a fee."),
+            )
         return (
             gettext("Your booking was cancelled"),
-            gettext("The equipment below was cancelled. You no longer need to pick it up."),
+            gettext("The equipment below was cancelled at your request. "
+                    "This receipt shows what was returned to your wallet."),
         )
     if revision.change.kind == BookingChange.Kind.COMPANY_INABILITY:
         return (
@@ -84,7 +91,12 @@ def wallet_rows(revision):
     movements = (
         ("new_rent_minor", gettext("Additional rent")),
         ("new_deposit_minor", gettext("Additional deposit held")),
-        ("fee_minor", gettext("Cancellation fee retained")),
+        (
+            "fee_minor",
+            gettext("Fee for not picking up")
+            if revision.change.kind == BookingChange.Kind.NO_SHOW
+            else gettext("Cancellation fee retained"),
+        ),
         ("rent_refund_minor", gettext("Rent refunded")),
         ("deposit_release_minor", gettext("Deposit released")),
     )
@@ -143,8 +155,7 @@ def previous_details(revision, zone, language):
     period = ""
     if previous.pickup_at != revision.pickup_at or previous.due_at != revision.due_at:
         period = (
-            f"{previous.pickup_at.astimezone(zone):%Y-%m-%d %H:%M} – "
-            f"{previous.due_at.astimezone(zone):%Y-%m-%d %H:%M}"
+            f"{local_time(previous.pickup_at, zone.key)} – {local_time(previous.due_at, zone.key)}"
         )
     return {
         "previous_period": period,
@@ -186,7 +197,10 @@ def render_booking_receipt(delivery, language):
     updated = bool(revision.change_id and not cancelled)
     schedule = revision.change.base if cancelled else revision
     zone = ZoneInfo(schedule.agreement["timezone"])
-    grace_end = grace_deadline(revision) if not cancelled else None
+    extended = bool(revision.change_id and revision.change.kind == BookingChange.Kind.EXTEND)
+    no_show = bool(revision.change_id and revision.change.kind == BookingChange.Kind.NO_SHOW)
+    # Equipment already handed over cannot be cancelled, so an extension has no such deadline.
+    grace_end = grace_deadline(revision) if not (cancelled or extended) else None
     title, introduction = receipt_heading(revision)
     event = delivery.notification.event
     rows = wallet_rows(revision)
@@ -206,11 +220,10 @@ def render_booking_receipt(delivery, language):
         "wallet_rows": rows,
         "receipt_number": receipt.number if receipt else "",
         "updated": updated,
-        "extended": bool(
-            revision.change_id and revision.change.kind == BookingChange.Kind.EXTEND
-        ),
+        "extended": extended,
+        "no_show": no_show,
         "reference": revision.booking_id,
-        "grace_end": grace_end.astimezone(zone).strftime("%Y-%m-%d %H:%M:%S") if grace_end else "",
+        "grace_end": local_deadline(grace_end, zone.key) if grace_end else "",
         "items": equipment_rows(revision, schedule.agreement["items"], language),
         "rent": money(revision, revision.rent_minor),
         "deposit": money(revision, revision.deposit_minor),

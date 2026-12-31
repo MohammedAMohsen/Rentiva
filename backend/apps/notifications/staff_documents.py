@@ -58,7 +58,7 @@ TIME_SUMMARIES = {
 CHANGES = {
     "booking.changed": gettext_lazy("Changed. Pickup: %(time)s."),
     "booking.extended": gettext_lazy("Extended. Return: %(due)s."),
-    "booking.cancelled": gettext_lazy("Cancelled."),
+    "booking.cancelled": gettext_lazy("The customer cancelled it."),
     "booking.no_show": gettext_lazy("Closed because it was not picked up."),
 }
 SENTENCES = {

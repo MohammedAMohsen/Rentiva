@@ -11,6 +11,7 @@ from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.utils import timezone
+from django.utils.html import strip_tags
 
 from apps.rentals.booking import confirm_booking
 from apps.rentals.booking_fixtures import (
@@ -82,6 +83,9 @@ class MessageCase(TestCase):
             self.assertIn(f'lang="{language}" dir="{direction}"', html)
             self.assertNotIn("/api/", message.body + html)
             self.assertNotIn("%(", message.body + html)
+            # Dates are words, never 2027-01-04, and times have no seconds.
+            for text in (message.body, strip_tags(html)):
+                self.assertNotRegex(text, r"\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}:\d{2}\b")
             save_sample(label or kind, language, message)
             messages[language] = message
         self.assertNotEqual(messages["ar"].subject, messages["en"].subject)

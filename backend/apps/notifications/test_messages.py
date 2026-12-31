@@ -28,7 +28,7 @@ from apps.wallet.services import correct_topup
 from apps.wallet.settlements import decide_settlement, dispute_settlement, publish_settlement
 from apps.wallet.test_fixtures import account
 
-from .formatting import local_time
+from .formatting import local_deadline
 from .message_fixtures import MessageCase, minutes
 from .models import Delivery, Event, Notification, Receipt, Reminder, SecurityMessage
 from .reminders import emit_reminder
@@ -142,8 +142,8 @@ class BookingMessageTests(MessageCase):
         self.assert_says(
             messages,
             both=["11.00 USD", "50.00 USD", receipt_number("booking.cancelled")],
-            ar=["تم إلغاء حجزك"],
-            en=["Your booking was cancelled"],
+            ar=["تم إلغاء حجزك", "بناءً على طلبك"],
+            en=["Your booking was cancelled", "at your request"],
         )
 
     def test_a_no_show_is_a_receipt_with_the_fee(self):
@@ -160,6 +160,10 @@ class BookingMessageTests(MessageCase):
             ar=["أُغلق حجزك لعدم الاستلام"],
             en=["Your booking was closed because it was not picked up"],
         )
+        # Nobody cancelled it, so the receipt must not say so.
+        self.assertNotIn("الملغاة", messages["ar"].body)
+        self.assertNotIn("الإلغاء", messages["ar"].body)
+        self.assertNotIn("ancel", messages["en"].body)
         self.assertEqual(self.send(delivery).to, [self.owner.email])
 
     def test_a_company_cancellation_returns_everything(self):
@@ -173,7 +177,13 @@ class BookingMessageTests(MessageCase):
             uuid4().hex,
         )
         messages = self.read(self.delivery("booking.company_inability"))
-        self.assert_says(messages, both=["11.00 USD", "50.00 USD"])
+        self.assert_says(
+            messages,
+            both=["11.00 USD", "50.00 USD"],
+            ar=["تعذّر علينا توفير حجزك", "نعتذر منك"],
+            en=["We could not provide your booking"],
+        )
+        self.assertNotIn("بناءً على طلبك", messages["ar"].body)
         self.assertNotIn("Private dispatch note", messages["en"].body)
 
     def test_an_extension_shows_the_added_rent(self):
@@ -185,6 +195,8 @@ class BookingMessageTests(MessageCase):
         self.assert_says(
             messages, both=[f"{added:.2f} USD", receipt_number("booking.extended")]
         )
+        # Equipment already handed over cannot be cancelled for free.
+        self.assertNotIn("مهلة إلغاء", messages["ar"].body)
 
 
 class HandoverMessageTests(MessageCase):
@@ -337,8 +349,11 @@ class ClaimMessageTests(MessageCase):
         for language, message in messages.items():
             with translation.override(language):
                 self.assertIn(
-                    local_time(claim.deadline_exclusive_at, claim.timezone), message.body
+                    local_deadline(claim.deadline_exclusive_at, claim.timezone), message.body
                 )
+            self.assertNotIn("00:00", message.body)
+        self.assertIn("حتى نهاية يوم", messages["ar"].body)
+        self.assertIn("until the end of", messages["en"].body)
         self.assertEqual(self.send(delivery).to, [self.owner.email])
 
     def test_an_objection_shows_the_amount_and_what_was_released(self):
@@ -372,8 +387,12 @@ class ClaimMessageTests(MessageCase):
             emit_reminder(reminder.pk)
         messages = self.read(self.delivery("reminder.objection"))
         self.assert_says(
-            messages, both=["12.00 USD", f"/account/bookings/{claim.case.booking_id}"]
+            messages,
+            both=["12.00 USD", f"/account/bookings/{claim.case.booking_id}"],
+            ar=["حتى نهاية يوم"],
+            en=["until the end of"],
         )
+        self.assertNotIn("00:00", messages["ar"].body + messages["en"].body)
 
 
 class RefundMessageTests(MessageCase):

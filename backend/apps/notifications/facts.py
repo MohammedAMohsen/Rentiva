@@ -149,7 +149,12 @@ def refund_plan_facts(kind, resource, occurrence):
 
 def booking_receipt_facts(kind, resource, occurrence):
     booking = find_booking(resource)
-    return booking_facts(booking) if booking else {}
+    if booking is None:
+        return {}
+    facts = booking_facts(booking)
+    if kind == "booking.company_inability":
+        facts["whole"] = not booking.current_revision.agreement["items"]
+    return facts
 
 
 def handover_facts(kind, resource, occurrence):
