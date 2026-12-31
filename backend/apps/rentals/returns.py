@@ -149,8 +149,9 @@ def update_issues(booking, allocation, returned, previous, result, now):
 
 
 def unit_state_after(unit, allocation, previous, result):
-    # After a repair, correcting the old record no longer describes the unit itself.
-    if unit.repairs.filter(inspection__allocation=allocation).exists():
+    # Once this damage was repaired, correcting its record no longer describes the unit.
+    repairs = unit.repairs.filter(inspection__allocation=allocation)
+    if repairs.exclude(inspection__result=Inspection.Result.CLEAR).exists():
         return unit.physical_state
     if result != Inspection.Result.CLEAR:
         retired = unit.physical_state == Unit.State.RETIRED

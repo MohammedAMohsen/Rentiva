@@ -1,9 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from unittest.mock import patch
 
 from django.core.cache import cache
-from django.db import DatabaseError, connection
-from django.test import TestCase
+from django.db import DatabaseError, connection, connections
+from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -76,7 +77,8 @@ class SearchMissTests(TestCase):
     def test_what_looks_private_is_not_saved(self):
         for words in (
             "0599123456", "٠٥٩٩ ١٢٣ ٤٥٦", "+970-599-123-456", "sami@example.com",
-            "sami＠example.com", "sami gmail com", "7",
+            "sami＠example.com", "sami gmail com", "7", "samigmail.com", "sami_yahoo",
+            "sami(at)company", "sami [at] company", "sami at company.ps", "059912",
         ):
             self.search(words)
         self.assertFalse(SearchMiss.objects.exists())
@@ -150,3 +152,20 @@ class SearchMissTests(TestCase):
     def collect(self, execute, sql, params, many, context):
         self.statements.append(sql)
         return execute(sql, params, many, context)
+
+
+class ConcurrentSearchTests(TransactionTestCase):
+    def note(self, words):
+        try:
+            # Waiting is right here: this test is about the count, not the time limit.
+            with patch.object(search_misses, "LOCK_WAIT", "20s"):
+                search_misses.note_search({"q": words}, "none")
+        finally:
+            connections.close_all()
+
+    def test_simultaneous_searches_keep_the_limit_and_every_count(self):
+        with patch.object(search_misses, "MAX_PHRASES", 10), ThreadPoolExecutor(6) as pool:
+            list(pool.map(self.note, [f"word {number}x" for number in range(60)]))
+            self.assertEqual(SearchMiss.objects.count(), 10)
+            list(pool.map(self.note, ["qqaa"] * 12))
+        self.assertEqual(SearchMiss.objects.get(phrase="qqaa").count, 12)

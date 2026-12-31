@@ -103,6 +103,13 @@ class RepairTests(APITestCase):
         self.correct("clear", second)
         self.assertEqual(self.state(), Unit.State.MAINTENANCE)
 
+    def test_damage_found_after_an_unrelated_repair_takes_the_unit_out(self):
+        clear = self.correct("clear")
+        update_unit(self.ops, self.unit.pk, {"physical_state": "maintenance"})
+        self.assertEqual(self.repair("Cleaned").status_code, 201)
+        self.correct("damaged", clear)
+        self.assertEqual(self.state(), Unit.State.MAINTENANCE)
+
     def test_a_correction_without_a_repair_still_decides_the_state(self):
         second = self.correct("missing")
         self.assertEqual(self.state(), Unit.State.MAINTENANCE)

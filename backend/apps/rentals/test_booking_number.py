@@ -68,7 +68,8 @@ class BookingNumberTests(APITestCase):
         Booking.objects.filter(pk=self.booking.pk).update(number="RN-482731")
         book(self.owner, self.ops, self.model, next_rental_day())
         self.client.force_authenticate(self.ops)
-        for said in ("RN-482731", "rn 482731", "482731", " rn482731 ", "٤٨٢٧٣١"):
+        for said in ("RN-482731", "rn 482731", "482731", " rn482731 ", "٤٨٢٧٣١", "#RN-482731",
+                     "RN\u2011482731", "RN–482731", "\u200fRN-482731", "482 731"):
             data = self.client.get("/api/v1/staff/bookings/", {"number": said}).data
             self.assertEqual([row["booking_number"] for row in data["results"]], ["RN-482731"])
         data = self.client.get("/api/v1/staff/bookings/", {"number": "RN-000001"}).data

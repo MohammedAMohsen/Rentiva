@@ -233,7 +233,8 @@ class BookingSearchSerializer(serializers.Serializer):
     )
 
     def validate_number(self, value):
-        digits = re.fullmatch(r"(?:rn)?[\s-]*([0-9]{6})", search_key(value))
+        # Copied text can carry another dash, a "#" or a hidden direction mark.
+        digits = re.fullmatch(r"(?:rn)?([0-9]{6})", re.sub(r"[\W_]+", "", search_key(value)))
         if not digits:
             raise serializers.ValidationError("A booking number is RN- and six digits.")
         return f"RN-{digits[1]}"

@@ -151,8 +151,8 @@ responses. Show it wherever a person reads or says the booking. Keep `booking_id
 addresses and requests: the number opens nothing. Render it left to right.
 
 `GET /api/v1/staff/bookings/?number=` finds one booking for the team. It accepts what a
-customer says (`RN-482731`, `rn 482731`, `482731`, Arabic digits) and answers 400 for
-anything that is not six digits.
+customer says (`RN-482731`, `rn 482731`, `482 731`, Arabic digits) and answers 400 for
+anything that is not six digits. An empty value is no search and returns the usual list.
 
 ## Emergency closures and repairs (staff)
 
