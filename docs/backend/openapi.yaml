@@ -3311,6 +3311,14 @@ paths:
     get:
       operationId: staff_bookings_list
       parameters:
+      - in: query
+        name: number
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 20
+        description: 'A booking number as the customer says it: RN-482731, rn 482731
+          or 482731.'
       - name: page
         required: false
         in: query
@@ -4789,6 +4797,27 @@ paths:
                 $ref: '#/components/schemas/DeliveryStatus'
           description: ''
   /api/v1/staff/emergency-closures/:
+    get:
+      operationId: staff_emergency_closures_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClosureList'
+          description: ''
     post:
       operationId: staff_emergency_closures_create
       tags:
@@ -4810,6 +4839,42 @@ paths:
       - jwtAuth: []
       responses:
         '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Closure'
+          description: ''
+  /api/v1/staff/emergency-closures/{closure_id}/cancel/:
+    post:
+      operationId: staff_emergency_closures_cancel_create
+      description: Withdraw a closure recorded by mistake, until the time it was to
+        end. New bookings and handovers no longer see it. Hours that already passed
+        stay closed for late fees and no-show. A closure that ended answers 409 closure_ended.
+      parameters:
+      - in: path
+        name: closure_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClosureCancelRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClosureCancelRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClosureCancelRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
           content:
             application/json:
               schema:
@@ -5248,6 +5313,60 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/staff/search-misses/:
+    get:
+      operationId: staff_search_misses_list
+      description: Words searched without filters that found nothing (none) or only
+        a guess (weak), the most frequent first. Add the missing name as an alias
+        of the equipment, then remove the row. Who searched is never saved.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      - in: query
+        name: quality
+        schema:
+          enum:
+          - none
+          - weak
+          type: string
+          minLength: 1
+        description: |-
+          * `none` - None
+          * `weak` - Weak
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSearchMissList'
+          description: ''
+  /api/v1/staff/search-misses/{id}/:
+    delete:
+      operationId: staff_search_misses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,18}$
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/staff/settings/:
     get:
       operationId: staff_settings_retrieve
@@ -6158,6 +6277,70 @@ paths:
               schema:
                 $ref: '#/components/schemas/Block'
           description: ''
+  /api/v1/staff/units/{id}/repairs/:
+    get:
+      operationId: staff_units_repairs_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: رقم الصفحة ضمن النتائج المقسمة.
+        schema:
+          type: integer
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRepairList'
+          description: ''
+    post:
+      operationId: staff_units_repairs_create
+      description: 'Return a unit in maintenance to service. The return inspection,
+        the deposit and any claim do not change. 409 codes: unit_out, inspection_required,
+        unit_not_in_maintenance.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9]{1,19}$
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RepairWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RepairWriteRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+          description: ''
   /api/v1/staff/verification/:
     get:
       operationId: staff_verification_retrieve
@@ -7028,6 +7211,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -7077,6 +7263,7 @@ components:
       - agreement
       - available_actions
       - booking_id
+      - booking_number
       - created_at
       - currency
       - currency_exponent
@@ -7181,6 +7368,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -7230,6 +7420,7 @@ components:
       - agreement
       - available_actions
       - booking_id
+      - booking_number
       - created_at
       - currency
       - currency_exponent
@@ -7289,6 +7480,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -7322,6 +7516,7 @@ components:
       required:
       - available_actions
       - booking_id
+      - booking_number
       - created_at
       - currency
       - currency_exponent
@@ -8228,19 +8423,60 @@ components:
         ends_at:
           type: string
           format: date-time
+          description: When a closure is cancelled after it began, this is the cancellation
+            time.
+        planned_ends_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: The end first announced, when a closure that had begun was
+            cancelled.
         reason:
           type: string
-          maxLength: 500
+          readOnly: true
         recorded_at:
           type: string
           format: date-time
           readOnly: true
+        recorded_by:
+          type: string
+          readOnly: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        cancelled_by:
+          type: string
+          nullable: true
+          readOnly: true
+        cancel_reason:
+          type: string
+          readOnly: true
+        can_cancel:
+          type: boolean
+          readOnly: true
       required:
+      - can_cancel
+      - cancel_reason
+      - cancelled_at
+      - cancelled_by
       - ends_at
       - id
+      - planned_ends_at
       - reason
       - recorded_at
+      - recorded_by
       - starts_at
+    ClosureCancelRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - reason
     ClosureWriteRequest:
       type: object
       properties:
@@ -8286,12 +8522,16 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         difference:
           $ref: '#/components/schemas/ChangeTotals'
       required:
       - booking_id
+      - booking_number
       - difference
       - revision
     Conversation:
@@ -8308,6 +8548,10 @@ components:
         booking_id:
           type: string
           format: uuid
+          readOnly: true
+          nullable: true
+        booking_number:
+          type: string
           readOnly: true
           nullable: true
         booking_state:
@@ -8333,6 +8577,7 @@ components:
           readOnly: true
       required:
       - booking_id
+      - booking_number
       - booking_state
       - created_at
       - id
@@ -9937,6 +10182,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -9960,6 +10208,7 @@ components:
       required:
       - allocations
       - booking_id
+      - booking_number
       - due_at
       - pickup_at
       - prepared_at
@@ -10227,6 +10476,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Category'
+    PaginatedClosureList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Closure'
     PaginatedConversationList:
       type: object
       required:
@@ -10549,6 +10821,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RefundSource'
+    PaginatedRepairList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Repair'
+    PaginatedSearchMissList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchMiss'
     PaginatedSectorList:
       type: object
       required:
@@ -11731,6 +12049,14 @@ components:
         * `transfer_proof` - Transfer Proof
         * `inspection_photo` - Inspection Photo
         * `support_image` - Support Image
+    QualityEnum:
+      enum:
+      - none
+      - weak
+      type: string
+      description: |-
+        * `none` - None
+        * `weak` - Weak
     Queue:
       type: object
       properties:
@@ -12512,6 +12838,43 @@ components:
           type: integer
         currency:
           type: string
+    Repair:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        inspection_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        note:
+          type: string
+          readOnly: true
+        repaired_at:
+          type: string
+          format: date-time
+          readOnly: true
+        recorded_by:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - inspection_id
+      - note
+      - recorded_by
+      - repaired_at
+    RepairWriteRequest:
+      type: object
+      properties:
+        note:
+          type: string
+          minLength: 1
+          description: What was repaired or found.
+          maxLength: 500
+      required:
+      - note
     ReportPage:
       type: object
       properties:
@@ -12764,6 +13127,32 @@ components:
       - price_version
       - quantity
       - start_date
+    SearchMiss:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        phrase:
+          type: string
+          readOnly: true
+        quality:
+          allOf:
+          - $ref: '#/components/schemas/QualityEnum'
+          readOnly: true
+        count:
+          type: integer
+          readOnly: true
+        last_searched_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - count
+      - id
+      - last_searched_at
+      - phrase
+      - quality
     Sector:
       type: object
       properties:
@@ -12881,6 +13270,9 @@ components:
           type: string
           format: uuid
           readOnly: true
+        booking_number:
+          type: string
+          readOnly: true
         allocation_id:
           type: integer
           readOnly: true
@@ -12975,6 +13367,7 @@ components:
       required:
       - allocation_id
       - booking_id
+      - booking_number
       - case_id
       - collected_minor
       - currency
@@ -13121,6 +13514,9 @@ components:
           type: string
           format: uuid
           readOnly: true
+        booking_number:
+          type: string
+          readOnly: true
         allocation_id:
           type: integer
           readOnly: true
@@ -13172,6 +13568,7 @@ components:
       required:
       - allocation_id
       - booking_id
+      - booking_number
       - case_id
       - currency
       - currency_exponent
@@ -13374,6 +13771,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -13389,6 +13789,7 @@ components:
       required:
       - at_risk
       - booking_id
+      - booking_number
       - due_at
       - pickup_at
       - revision
@@ -13642,6 +14043,9 @@ components:
         booking_id:
           type: string
           format: uuid
+        booking_number:
+          type: string
+          readOnly: true
         revision:
           type: integer
         state:
@@ -13677,6 +14081,7 @@ components:
       required:
       - allocations
       - booking_id
+      - booking_number
       - due_at
       - items
       - pickup_at

@@ -117,6 +117,25 @@ class ModelAlias(models.Model):
         ]
 
 
+class SearchMiss(models.Model):
+    """Words that found nothing, or only a guess. Who searched is never saved."""
+
+    class Quality(models.TextChoices):
+        NONE = "none"
+        WEAK = "weak"
+
+    # The words with letters unified, so one word spelled two ways is one row.
+    key = models.CharField(max_length=600, unique=True)
+    phrase = models.CharField(max_length=150)
+    quality = models.CharField(max_length=4, choices=Quality)
+    count = models.PositiveIntegerField(default=1)
+    last_searched_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-count", "-last_searched_at", "-pk"]
+        indexes = [models.Index(fields=["last_searched_at"])]
+
+
 class ModelPriceVersion(models.Model):
     model = models.ForeignKey(EquipmentModel, on_delete=models.PROTECT, related_name="prices")
     version = models.PositiveIntegerField()

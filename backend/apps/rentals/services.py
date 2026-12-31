@@ -9,7 +9,8 @@ from apps.accounts.access import lock_access
 from apps.accounts.models import AuditEvent
 from apps.catalog.models import CatalogStatus, EquipmentModel
 
-from .models import Inspection, ReturnRecord, Unit, UnitBlock
+from .booking import BookingConflict
+from .models import Allocation, Inspection, ReturnRecord, Unit, UnitBlock, UnitRepair
 
 
 def lock_unit(pk):
@@ -62,8 +63,12 @@ def update_unit(actor, pk, values):
                 pk=item.latest_return_inspection_id,
                 result=Inspection.Result.CLEAR,
             ).exists()
-            if uninspected.exists() or not latest_clear:
+            if uninspected.exists():
                 raise ValidationError({"physical_state": "Complete the latest return inspection."})
+            if not latest_clear:
+                raise ValidationError(
+                    {"physical_state": "Record the repair to return this unit to service."}
+                )
     old_state = item.physical_state
     if any(getattr(item, field) != value for field, value in values.items()):
         item.condition_version = uuid4()
@@ -78,6 +83,45 @@ def update_unit(actor, pk, values):
             changes={"from": old_state, "to": item.physical_state},
         )
     return item
+
+
+@transaction.atomic
+def record_repair(actor, pk, note):
+    """Return a unit to service after a repair, or after what was missing is back.
+
+    The inspection, the customer's history, the deposit and any claim stay as they are.
+    """
+    lock_access(actor, "operations")
+    if not note.strip():
+        raise ValidationError({"note": "Say what was repaired or found."})
+    unit = lock_unit(pk)
+    if Allocation.objects.filter(unit=unit, active=True, handed_over_at__isnull=False).exists():
+        raise BookingConflict("unit_out", "This unit is with a customer.")
+    waiting = ReturnRecord.objects.filter(allocation__unit=unit).exclude(
+        allocation__inspections__kind=Inspection.Kind.RETURN
+    )
+    if unit.physical_state == Unit.State.INSPECTION or waiting.exists():
+        raise BookingConflict("inspection_required", "Inspect the returned unit first.")
+    if unit.physical_state != Unit.State.MAINTENANCE:
+        raise BookingConflict("unit_not_in_maintenance", "This unit is not in maintenance.")
+    repair = UnitRepair.objects.create(
+        unit=unit,
+        inspection_id=unit.latest_return_inspection_id,
+        actor=actor,
+        note=note,
+        repaired_at=timezone.now(),
+    )
+    unit.physical_state = Unit.State.READY
+    # A preparation reviewed before the repair must be reviewed again.
+    unit.condition_version = uuid4()
+    unit.save(update_fields=["physical_state", "condition_version"])
+    AuditEvent.objects.create(
+        actor=actor,
+        action="inventory.unit_repaired",
+        object_ref=f"unit:{unit.pk}",
+        changes={"repair": repair.pk},
+    )
+    return unit
 
 
 @transaction.atomic

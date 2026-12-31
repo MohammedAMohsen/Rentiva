@@ -15,6 +15,9 @@ from apps.files.serializers import CatalogPreviewSerializer
 from .calendar import RentalCalendar
 from .changes import EXTENDABLE_BOOKINGS, OPEN_BOOKINGS
 from .closures import (
+    cancel_emergency_closure,
+    closed_periods,
+    current_closures,
     overlaps_saved_pickup,
     overlaps_saved_return,
     record_emergency_closure,
@@ -23,7 +26,9 @@ from .closures import (
 from .inspection_photos import download_inspection_photo, inspection_photo_descriptor
 from .models import Allocation, Booking, CapacityDemand, EmergencyClosure, OperationalIssue, Unit
 from .operation_serializers import (
+    BookingSearchSerializer,
     CalendarQuerySerializer,
+    ClosureCancelSerializer,
     ClosureSerializer,
     ClosureWriteSerializer,
     HandoverSerializer,
@@ -99,7 +104,7 @@ def threatened_bookings(now):
 
 def closed_at_pickup():
     # The uncorrelated guard is explained in scheduled_bookings.
-    return Exists(EmergencyClosure.objects.all()) & overlaps_saved_pickup()
+    return Exists(current_closures()) & overlaps_saved_pickup(current_closures())
 
 
 def threatened_pickups(now):
@@ -117,8 +122,8 @@ def scheduled_bookings(now):
     issues = OperationalIssue.objects.filter(closed_at__isnull=True).order_by().values("booking_id")
     # An uncorrelated guard avoids checking an empty closure table for every booking.
     # Keep it in the same SQL statement so a new closure is never hidden by a cached read.
-    closure_risk = Exists(EmergencyClosure.objects.all()) & (
-        (Q(state__in=OPEN_BOOKINGS) & overlaps_saved_pickup())
+    closure_risk = Exists(closed_periods()) & (
+        (Q(state__in=OPEN_BOOKINGS) & overlaps_saved_pickup(closed_periods()))
         | (Q(state__in=(*OPEN_BOOKINGS, *EXTENDABLE_BOOKINGS)) & overlaps_saved_return())
     )
     return (
@@ -152,9 +157,15 @@ class StaffBookingViewSet(
         return StaffOperationalBookingSerializer
 
     def get_queryset(self):
-        if self.action == "list":
-            return scheduled_bookings(timezone.now())
-        return super().get_queryset()
+        if self.action != "list":
+            return super().get_queryset()
+        search = BookingSearchSerializer(data=self.request.query_params)
+        search.is_valid(raise_exception=True)
+        return scheduled_bookings(timezone.now()).filter(**search.validated_data)
+
+    @extend_schema(parameters=[BookingSearchSerializer])
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
 
     @extend_schema(request=PrepareSerializer, responses=StaffOperationalBookingSerializer)
     @action(detail=True, methods=["post"])
@@ -271,16 +282,39 @@ class StaffCalendarView(generics.ListAPIView):
         )
 
 
-class EmergencyClosureView(generics.GenericAPIView):
+class EmergencyClosureView(generics.ListAPIView):
     permission_classes = [IsAuthenticated, CanCloseEmergency]
-    serializer_class = ClosureWriteSerializer
+    serializer_class = ClosureSerializer
+    queryset = EmergencyClosure.objects.select_related("actor", "cancelled_by")
 
-    @extend_schema(responses={201: ClosureSerializer})
+    @extend_schema(request=ClosureWriteSerializer, responses={201: ClosureSerializer})
     def post(self, request, **kwargs):
-        serializer = self.get_serializer(data=request.data)
+        serializer = ClosureWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         closure = record_emergency_closure(request.user, **serializer.validated_data)
         return Response(ClosureSerializer(closure).data, status=201)
+
+
+class EmergencyClosureCancelView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated, CanCloseEmergency]
+    serializer_class = ClosureCancelSerializer
+
+    @extend_schema(
+        responses=ClosureSerializer,
+        description=(
+            "Withdraw a closure recorded by mistake, until the time it was to end. New "
+            "bookings and handovers no longer see it. Hours that already passed stay "
+            "closed for late fees and no-show. A closure that ended answers 409 "
+            "closure_ended."
+        ),
+    )
+    def post(self, request, closure_id, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        closure = cancel_emergency_closure(
+            request.user, closure_id, serializer.validated_data["reason"]
+        )
+        return Response(ClosureSerializer(closure).data)
 
 
 class InspectionPhotoReferenceView(generics.GenericAPIView):

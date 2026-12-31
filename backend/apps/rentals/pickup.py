@@ -14,7 +14,8 @@ from apps.notifications.services import record_result
 from apps.wallet.ledger import LedgerBalanceError, adjust_refundable_rent, lock_booking_wallet
 
 from .booking import BookingConflict
-from .models import Booking, EmergencyClosure, PickupCode
+from .closures import current_closures
+from .models import Booking, PickupCode
 from .operations import (
     active_allocations,
     lock_operation_booking,
@@ -136,7 +137,7 @@ def handover_booking(actor, booking_id, sequence, code, recipient_name, identity
             raise BookingConflict(
                 "pickup_unavailable", "Pickup is outside its saved operating window."
             )
-        if EmergencyClosure.objects.filter(period__contains=now).exists():
+        if current_closures().filter(period__contains=now).exists():
             raise BookingConflict("pickup_closed", "The headquarters is closed for pickup.")
         credential, failure = _check_credential(booking, code, recipient_name, now)
         if not failure:

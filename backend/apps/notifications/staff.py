@@ -73,13 +73,14 @@ def notify_staff(
 
 
 def money_facts(facts, *keys):
-    kept = ("currency", "exponent", *keys)
+    kept = ("booking_number", "currency", "exponent", *keys)
     return {key: facts[key] for key in kept if key in facts}
 
 
 def booking_times(booking):
     revision = booking.current_revision
     return {
+        "booking_number": booking.number,
         "zone": revision.agreement["timezone"],
         "pickup_at": revision.pickup_at.isoformat(),
         "due_at": revision.due_at.isoformat(),
@@ -388,6 +389,7 @@ def summary_section(bookings, moment):
     rows = [
         {
             "booking": str(booking.pk),
+            "booking_number": booking.number,
             "time": getattr(booking.current_revision, moment).isoformat(),
         }
         for booking in bookings

@@ -47,6 +47,7 @@ def booking_facts(booking):
     revision = booking.current_revision
     facts = {
         "booking": str(booking.pk),
+        "booking_number": booking.number,
         "zone": revision.agreement["timezone"],
         "currency": revision.currency,
         "exponent": revision.currency_exponent,

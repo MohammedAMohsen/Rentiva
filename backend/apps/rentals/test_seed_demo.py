@@ -14,7 +14,7 @@ from apps.accounts.models import AuditEvent, StaffAccess, User
 from apps.accounts.operating import current_operating_version, operating_status
 from apps.accounts.staff_services import set_staff_grants
 from apps.catalog.images import unlink_model_image
-from apps.catalog.models import EquipmentModel, ModelImage, Package
+from apps.catalog.models import EquipmentModel, ModelImage, Package, SearchMiss
 from apps.files.models import FileObject
 from apps.support.models import Conversation, Message
 from apps.wallet.models import Dispute, LedgerEntry, RefundRequest, TopUpRequest, Wallet
@@ -26,8 +26,9 @@ from .changes import commit_change, preview_change
 from .demo import demo_account
 from .demo_catalog import DEMO_DATA, read_demo
 from .demo_clock import at
+from .demo_daily import SEARCHES
 from .demo_story import SCENES
-from .models import Booking, Unit
+from .models import Booking, EmergencyClosure, Unit, UnitRepair
 
 STATES = {scene.state for scene in SCENES}
 
@@ -139,6 +140,7 @@ class SeedDemoTests(TransactionTestCase):
         models = (
             User, EquipmentModel, Unit, ModelImage, Package, Booking, LedgerEntry, TopUpRequest,
             RefundRequest, Dispute, Conversation, Message, FileObject, AuditEvent,
+            EmergencyClosure, UnitRepair, SearchMiss,
         )
         return {model.__name__: model.objects.count() for model in models}
 
@@ -149,6 +151,7 @@ class SeedDemoTests(TransactionTestCase):
         self.check_rentals()
         self.check_money()
         self.check_support()
+        self.check_daily_records()
         self.check_repeating()
         self.check_later_days()
 
@@ -209,6 +212,12 @@ class SeedDemoTests(TransactionTestCase):
     def check_support(self):
         self.assertEqual(Conversation.objects.filter(assigned_to=None).count(), 1)
         self.assertEqual(Message.objects.filter(internal=True).count(), 1)
+
+    def check_daily_records(self):
+        closure = EmergencyClosure.objects.get()
+        self.assertIsNotNone(closure.cancelled_at)
+        self.assertEqual(UnitRepair.objects.get().unit.physical_state, Unit.State.READY)
+        self.assertEqual(SearchMiss.objects.count(), len(SEARCHES))
 
     def check_repeating(self):
         rows, logins = self.rows(), self.logins.read_text()

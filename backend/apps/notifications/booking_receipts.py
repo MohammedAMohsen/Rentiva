@@ -191,7 +191,7 @@ def page_details(language):
 
 
 def render_booking_receipt(delivery, language):
-    revision = receipt_revisions(delivery).select_related("change__base").get()
+    revision = receipt_revisions(delivery).select_related("booking", "change__base").get()
     # A cancelled agreement is empty, so its receipt lists what was cancelled.
     cancelled = not revision.agreement["items"]
     updated = bool(revision.change_id and not cancelled)
@@ -222,7 +222,7 @@ def render_booking_receipt(delivery, language):
         "updated": updated,
         "extended": extended,
         "no_show": no_show,
-        "reference": revision.booking_id,
+        "reference": revision.booking.number,
         "grace_end": local_deadline(grace_end, zone.key) if grace_end else "",
         "items": equipment_rows(revision, schedule.agreement["items"], language),
         "rent": money(revision, revision.rent_minor),

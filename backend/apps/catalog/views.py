@@ -22,6 +22,7 @@ from .models import Brand, Category, EquipmentModel, Sector, SpecDefinition, Tag
 from .pagination import CatalogSearchPagination
 from .queries import model_cards, model_details, published_models, published_packages
 from .search import search_catalog
+from .search_misses import note_search
 from .serializers import (
     AvailabilityOptionsSerializer,
     BrandSerializer,
@@ -124,12 +125,15 @@ class CatalogListView(generics.ListAPIView):
         filters = CatalogQuerySerializer(data=request.query_params)
         filters.is_valid(raise_exception=True)
         values = filters.validated_data
-        queryset, self.paginator.match_quality = search_catalog(model_cards(), values)
+        queryset, quality = search_catalog(model_cards(), values)
+        self.paginator.match_quality = quality
         if values["available_only"]:
             page = self.paginate_queryset(available_models(queryset, values))
         else:
             page = self.paginate_queryset(queryset)
             check_catalog_dates(page, values)
+        if self.paginator.page.number == 1:
+            note_search(values, quality)
         return self.get_paginated_response(self.get_serializer(page, many=True).data)
 
 

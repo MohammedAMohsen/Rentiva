@@ -12,6 +12,7 @@ from .models import (
     ModelPriceVersion,
     Package,
     PackageComponent,
+    SearchMiss,
     SpecValue,
     Tag,
 )
@@ -114,6 +115,17 @@ class StaffModelSerializer(ModelWriteSerializer):
     class Meta(ModelWriteSerializer.Meta):
         fields = ("id", "status") + ModelWriteSerializer.Meta.fields + ("images",)
         read_only_fields = fields
+
+
+class SearchMissSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SearchMiss
+        fields = ("id", "phrase", "quality", "count", "last_searched_at")
+        read_only_fields = fields
+
+
+class SearchMissQuerySerializer(serializers.Serializer):
+    quality = serializers.ChoiceField(choices=SearchMiss.Quality.choices, required=False)
 
 
 class PackageComponentWriteSerializer(serializers.ModelSerializer):

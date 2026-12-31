@@ -48,6 +48,7 @@ def exercise_postman(port, owner, other, ops, revision, units, check):
     from PIL import Image
     from rest_framework_simplejwt.tokens import AccessToken
 
+    from apps.accounts.models import StaffAccess
     from apps.rentals.booking_fixtures import next_rental_day
 
     variables = {
@@ -61,7 +62,13 @@ def exercise_postman(port, owner, other, ops, revision, units, check):
         "operations_recipient": revision.agreement["contact"]["name"],
         "operations_extension_day": str(next_rental_day(5)),
         "operations_extension_key": "handover-extension",
+        "operations_booking_number": revision.booking.number,
+        "closure_starts_at": f"{next_rental_day(30)}T09:00:00Z",
+        "closure_ends_at": f"{next_rental_day(30)}T12:00:00Z",
     }
+    StaffAccess.objects.filter(user=ops).update(
+        grants=["operations", "operations.emergency_close"]
+    )
     collection = BACKEND.parent / "postman" / "Rentiva.postman_collection.json"
     folder = next(
         row
@@ -113,6 +120,8 @@ def exercise_postman(port, owner, other, ops, revision, units, check):
                 variables["operations_extension_preview"] = data["preview_id"]
                 check("extension adds rent", int(data["difference"]["new_rent_minor"]) > 0, True)
                 check("extension adds no deposit", data["difference"]["new_deposit_minor"], "0")
+            if number == 21:
+                variables["closure_id"] = str(data["id"])
             if number == 18:
                 variables["inspection_photo_reference"] = data["download_reference"]
             if number == 19:

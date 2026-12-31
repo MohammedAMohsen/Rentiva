@@ -4,7 +4,8 @@ from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from rest_framework.exceptions import ValidationError
 
 from apps.rentals.calendar import RentalCalendar
-from apps.rentals.models import EmergencyClosure, PriceSegment
+from apps.rentals.closures import closed_periods
+from apps.rentals.models import PriceSegment
 
 
 def dispute_deadline(version, published_at):
@@ -21,7 +22,7 @@ def late_assessment(allocation, returned):
     due, end = returned.due_at, returned.returned_at
     intervals = (
         list(
-            EmergencyClosure.objects.filter(
+            closed_periods().filter(
                 period__overlap=DateTimeTZRange(due, max(due, end), "[)")
             )
             .order_by("period")

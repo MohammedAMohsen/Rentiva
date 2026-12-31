@@ -213,7 +213,10 @@ def seed_capacity_benchmark(first):
     customer = User.objects.create(
         username="capacity-fixture", email="capacity-fixture@example.test"
     )
-    bookings = Booking.objects.bulk_create(Booking(customer=customer) for _ in range(5000))
+    # Outside the range of real numbers. Random ones would repeat inside one batch.
+    bookings = Booking.objects.bulk_create(
+        Booking(customer=customer, number=f"RN-{index:06d}") for index in range(5000)
+    )
     CapacityDemand.objects.bulk_create(
         CapacityDemand(
             model_id=models[number % 300],

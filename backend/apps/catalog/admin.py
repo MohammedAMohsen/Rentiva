@@ -13,6 +13,7 @@ from .models import (
     Package,
     PackageComponent,
     PackageVersion,
+    SearchMiss,
     Sector,
     SpecDefinition,
     SpecValue,
@@ -22,7 +23,7 @@ from .models import (
 
 @admin.register(
     Brand, Category, EquipmentModel, ModelPriceVersion, Package,
-    PackageVersion, Sector, SpecDefinition, Tag,
+    PackageVersion, SearchMiss, Sector, SpecDefinition, Tag,
 )
 class CatalogAdmin(ReadOnlyInspectionAdmin):
     view_grant = "catalog.manage"

@@ -24,10 +24,11 @@ from .models import (
     Revision,
     Unit,
     UnitBlock,
+    UnitRepair,
 )
 
 
-@admin.register(Unit, UnitBlock)
+@admin.register(Unit, UnitBlock, UnitRepair)
 class InventoryAdmin(ReadOnlyInspectionAdmin):
     view_grant = "operations"
     inspection_note = "Read-only here. Use Operations to change inventory or availability."
@@ -44,9 +45,9 @@ class RentalHistoryAdmin(ReadOnlyInspectionAdmin):
 
 @admin.register(Booking)
 class BookingAdmin(RentalHistoryAdmin):
-    list_display = ("pk", "customer", "state", "created_at")
+    list_display = ("number", "customer", "state", "created_at")
     list_filter = ("state",)
-    search_fields = ("id", "customer__email")
+    search_fields = ("number", "id", "customer__email")
     list_select_related = ("customer",)
 
 

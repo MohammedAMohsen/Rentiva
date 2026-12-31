@@ -154,5 +154,6 @@ class ChangeConflictSerializer(serializers.Serializer):
 
 class CompanyInabilityResultSerializer(serializers.Serializer):
     booking_id = serializers.UUIDField()
+    booking_number = serializers.CharField(source="booking.number", read_only=True)
     revision = serializers.IntegerField(source="sequence")
     difference = ChangeTotalsSerializer(source="change.difference")

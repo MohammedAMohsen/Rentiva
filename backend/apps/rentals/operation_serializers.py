@@ -1,11 +1,16 @@
+import re
 from datetime import date
 
 from django.db.models import Prefetch, Q
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from apps.catalog.validation import search_key
+
 from .inspection_photos import PHOTO_LIMIT
 from .models import Allocation, Booking, EmergencyClosure, Inspection, PriceSegment, ReturnRecord
+from .serializers import staff_name
 
 MAX_ASSET_ID = 2**63 - 1
 
@@ -139,6 +144,7 @@ class BookingSlotSerializer(serializers.Serializer):
 
 class OperationalBookingSerializer(serializers.ModelSerializer):
     booking_id = serializers.UUIDField(source="id")
+    booking_number = serializers.CharField(source="number", read_only=True)
     revision = serializers.IntegerField(source="current_revision.sequence")
     pickup_at = serializers.DateTimeField(source="current_revision.pickup_at")
     due_at = serializers.DateTimeField(source="current_revision.due_at")
@@ -152,6 +158,7 @@ class OperationalBookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = (
             "booking_id",
+            "booking_number",
             "revision",
             "state",
             "pickup_at",
@@ -205,6 +212,7 @@ class StaffOperationalBookingSerializer(OperationalBookingSerializer):
 
 class StaffBookingListSerializer(serializers.ModelSerializer):
     booking_id = serializers.UUIDField(source="id")
+    booking_number = serializers.CharField(source="number", read_only=True)
     revision = serializers.IntegerField(source="current_revision.sequence")
     pickup_at = serializers.DateTimeField(source="current_revision.pickup_at")
     due_at = serializers.DateTimeField(source="current_revision.due_at")
@@ -212,7 +220,23 @@ class StaffBookingListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Booking
-        fields = ("booking_id", "revision", "state", "pickup_at", "due_at", "at_risk")
+        fields = (
+            "booking_id", "booking_number", "revision", "state", "pickup_at", "due_at", "at_risk",
+        )
+
+
+class BookingSearchSerializer(serializers.Serializer):
+    number = serializers.CharField(
+        max_length=20,
+        required=False,
+        help_text="A booking number as the customer says it: RN-482731, rn 482731 or 482731.",
+    )
+
+    def validate_number(self, value):
+        digits = re.fullmatch(r"(?:rn)?[\s-]*([0-9]{6})", search_key(value))
+        if not digits:
+            raise serializers.ValidationError("A booking number is RN- and six digits.")
+        return f"RN-{digits[1]}"
 
 
 class CalendarQuerySerializer(serializers.Serializer):
@@ -241,10 +265,38 @@ class ClosureWriteSerializer(serializers.Serializer):
         return values
 
 
+class ClosureCancelSerializer(serializers.Serializer):
+    reason = serializers.CharField(max_length=500)
+
+
 class ClosureSerializer(serializers.ModelSerializer):
     starts_at = serializers.DateTimeField(source="period.lower")
-    ends_at = serializers.DateTimeField(source="period.upper")
+    ends_at = serializers.DateTimeField(
+        source="period.upper",
+        help_text="When a closure is cancelled after it began, this is the cancellation time.",
+    )
+    planned_ends_at = serializers.DateTimeField(
+        source="planned_end",
+        allow_null=True,
+        help_text="The end first announced, when a closure that had begun was cancelled.",
+    )
+    recorded_by = serializers.SerializerMethodField()
+    cancelled_by = serializers.SerializerMethodField()
+    can_cancel = serializers.SerializerMethodField()
+
+    def get_recorded_by(self, closure) -> str:
+        return staff_name(closure.actor)
+
+    def get_cancelled_by(self, closure) -> str | None:
+        return staff_name(closure.cancelled_by) if closure.cancelled_by_id else None
+
+    def get_can_cancel(self, closure) -> bool:
+        return closure.cancelled_at is None and closure.period.upper > timezone.now()
 
     class Meta:
         model = EmergencyClosure
-        fields = ("id", "starts_at", "ends_at", "reason", "recorded_at")
+        fields = (
+            "id", "starts_at", "ends_at", "planned_ends_at", "reason", "recorded_at",
+            "recorded_by", "cancelled_at", "cancelled_by", "cancel_reason", "can_cancel",
+        )
+        read_only_fields = fields

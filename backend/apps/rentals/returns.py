@@ -148,7 +148,10 @@ def update_issues(booking, allocation, returned, previous, result, now):
         open_issue(booking, allocation, result, now)
 
 
-def unit_state_after(unit, previous, result):
+def unit_state_after(unit, allocation, previous, result):
+    # After a repair, correcting the old record no longer describes the unit itself.
+    if unit.repairs.filter(inspection__allocation=allocation).exists():
+        return unit.physical_state
     if result != Inspection.Result.CLEAR:
         retired = unit.physical_state == Unit.State.RETIRED
         return unit.physical_state if retired else Unit.State.MAINTENANCE
@@ -215,7 +218,7 @@ def inspect_return(actor, booking_id, allocation_id, values):
     update_issues(booking, allocation, returned, previous, result, now)
     if result == Inspection.Result.CLEAR:
         release_clear_deposit(actor, booking, allocation, inspected)
-    unit.physical_state = unit_state_after(unit, previous, result)
+    unit.physical_state = unit_state_after(unit, allocation, previous, result)
     unit.latest_return_inspection = inspected
     unit.condition_version = uuid4()
     unit.save(update_fields=["physical_state", "latest_return_inspection", "condition_version"])

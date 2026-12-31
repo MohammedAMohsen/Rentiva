@@ -106,7 +106,9 @@ class PortalTests(APITestCase):
             return len(queries)
 
         small = count()
-        Booking.objects.bulk_create([Booking(customer=self.other) for _ in range(100)])
+        Booking.objects.bulk_create(
+            Booking(customer=self.other, number=f"RN-{index:06d}") for index in range(100)
+        )
         self.assertEqual(count(), small)
         self.assertLessEqual(small, 12)
 

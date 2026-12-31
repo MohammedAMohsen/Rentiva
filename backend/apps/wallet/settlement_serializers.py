@@ -123,6 +123,7 @@ class SettlementSummarySerializer(serializers.ModelSerializer):
     revision = serializers.IntegerField(source="sequence", read_only=True)
     current_revision = serializers.UUIDField(source="case.current_revision_id", read_only=True)
     booking_id = serializers.UUIDField(source="case.booking_id", read_only=True)
+    booking_number = serializers.CharField(source="case.booking.number", read_only=True)
     allocation_id = serializers.IntegerField(source="case.allocation_id", read_only=True)
     currency = serializers.CharField(
         source="case.booking.current_revision.currency", read_only=True
@@ -140,6 +141,7 @@ class SettlementSummarySerializer(serializers.ModelSerializer):
             "id",
             "case_id",
             "booking_id",
+            "booking_number",
             "allocation_id",
             "revision",
             "current_revision",

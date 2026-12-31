@@ -4,7 +4,7 @@ from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from .changes import OPEN_BOOKINGS, mark_no_show
-from .closures import overlaps_saved_pickup, saved_pickup_window
+from .closures import closed_periods, overlaps_saved_pickup, saved_pickup_window
 from .models import (
     Allocation,
     Booking,
@@ -43,7 +43,7 @@ def scan_booking_no_shows():
             no_show_at__lte=timezone.now(),
         )
         .alias(saved_pickup_window=saved_pickup_window())
-        .filter(~overlaps_saved_pickup())
+        .filter(~overlaps_saved_pickup(closed_periods()))
         .order_by("no_show_at", "pk")
         .values_list("pk", "current_revision__sequence")[:100]
     )

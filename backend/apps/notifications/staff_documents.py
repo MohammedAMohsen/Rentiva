@@ -187,7 +187,16 @@ def summary_document(event, title):
         document.rows.append((str(label), str(section["count"])))
         document.items += [
             {
-                "title": f"{label} · {local_time(row['time'], facts['zone'])}",
+                "title": " · ".join(
+                    filter(
+                        None,
+                        (
+                            str(label),
+                            row.get("booking_number"),
+                            local_time(row["time"], facts["zone"]),
+                        ),
+                    )
+                ),
                 "lines": [],
                 "path": f"/staff/bookings/{row['booking']}",
             }
@@ -207,7 +216,10 @@ FULL_DOCUMENTS = {
 def staff_document(event):
     title = str(TITLES[event.kind])
     writer = FULL_DOCUMENTS.get(event.kind)
-    return writer(event, title) if writer else Document(title, summary_for(event))
+    if writer:
+        return writer(event, title)
+    number = event.facts.get("booking_number")
+    return Document(title, f"{number} · {summary_for(event)}" if number else summary_for(event))
 
 
 def digest_document(events):

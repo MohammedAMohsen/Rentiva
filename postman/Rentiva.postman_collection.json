@@ -2462,6 +2462,93 @@
           ]
         },
         {
+          "name": "15c Search a name the catalog does not know",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/?q=%D8%B4%D8%A7%D8%AF%D8%B1",
+            "description": "A search without filters that finds nothing is counted, without who searched."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/?q=%D8%B4%D8%A7%D8%AF%D8%B1",
+                "description": "A search without filters that finds nothing is counted, without who searched."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"count\": 0, \"match_quality\": \"none\"}"
+            }
+          ]
+        },
+        {
+          "name": "15d List searches without a result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/search-misses/?quality=none",
+            "description": "Most frequent first. Needs catalog.manage."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/search-misses/?quality=none",
+                "description": "Most frequent first. Needs catalog.manage."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "15e Remove a handled phrase",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/search-misses/{{search_miss_id}}/",
+            "description": "After adding the missing name as an alias. Searched again without a result, it returns."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/search-misses/{{search_miss_id}}/",
+                "description": "After adding the missing name as an alias. Searched again without a result, it returns."
+              },
+              "status": "204",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            }
+          ]
+        },
+        {
           "name": "16 Create package",
           "request": {
             "method": "POST",
@@ -2902,6 +2989,189 @@
                 }
               ],
               "body": "{\n  \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "23a Send the unit to maintenance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/",
+            "description": "The unit cannot be assigned until its repair is recorded.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"physical_state\": \"maintenance\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/",
+                "description": "The unit cannot be assigned until its repair is recorded.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"physical_state\": \"maintenance\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"physical_state\": \"maintenance\"}"
+            }
+          ]
+        },
+        {
+          "name": "23b Record the repair",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/repairs/",
+            "description": "Returns the unit to service. No inspection, deposit or claim changes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Battery door replaced\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/repairs/",
+                "description": "Returns the unit to service. No inspection, deposit or claim changes.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Battery door replaced\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"physical_state\": \"ready\"}"
+            }
+          ]
+        },
+        {
+          "name": "23c Read the repairs of the unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/repairs/",
+            "description": "Newest first."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/units/{{unit_id}}/repairs/",
+                "description": "Newest first."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"count\": 1}"
             }
           ]
         },
@@ -12404,6 +12674,238 @@
                 }
               ],
               "body": null
+            }
+          ]
+        },
+        {
+          "name": "20 Find the booking by its number",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/bookings/?number={{operations_booking_number}}",
+            "description": "RN-482731, rn 482731 and 482731 find the same booking."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/bookings/?number={{operations_booking_number}}",
+                "description": "RN-482731, rn 482731 and 482731 find the same booking."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"count\": 1}"
+            }
+          ]
+        },
+        {
+          "name": "21 Record an emergency closure",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/emergency-closures/",
+            "description": "Needs operations.emergency_close.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"starts_at\": \"{{closure_starts_at}}\",\n  \"ends_at\": \"{{closure_ends_at}}\",\n  \"reason\": \"Power failure\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/emergency-closures/",
+                "description": "Needs operations.emergency_close.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"starts_at\": \"{{closure_starts_at}}\",\n  \"ends_at\": \"{{closure_ends_at}}\",\n  \"reason\": \"Power failure\"\n}"
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"can_cancel\": true, \"cancelled_at\": null}"
+            }
+          ]
+        },
+        {
+          "name": "22 Cancel a closure recorded by mistake",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/emergency-closures/{{closure_id}}/cancel/",
+            "description": "Possible until the closure ends. The record stays.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Recorded for the wrong day\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/emergency-closures/{{closure_id}}/cancel/",
+                "description": "Possible until the closure ends. The record stays.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Recorded for the wrong day\"\n}"
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"can_cancel\": false, \"cancel_reason\": \"Recorded for the wrong day\", \"planned_ends_at\": null}"
+            }
+          ]
+        },
+        {
+          "name": "23 List emergency closures",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{booking_operations_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/emergency-closures/",
+            "description": "Current and cancelled closures, newest first."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{booking_operations_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/emergency-closures/",
+                "description": "Current and cancelled closures, newest first."
+              },
+              "status": "200",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
             }
           ]
         }

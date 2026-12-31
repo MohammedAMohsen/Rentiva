@@ -102,7 +102,7 @@ msgstr "تم تأكيد حجزك"
 msgid "This receipt records your booking at confirmation. Open your booking for the latest details."
 msgstr "يوثّق هذا الإيصال تفاصيل حجزك وقت التأكيد. افتح الحجز للاطلاع على أحدث التفاصيل."
 
-msgid "Booking reference"
+msgid "Booking number"
 msgstr "رقم الحجز"
 
 msgid "Pickup and return"

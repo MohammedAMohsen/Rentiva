@@ -1,7 +1,7 @@
 {% load i18n %}{% autoescape off %}{{ title }}
 {{ introduction }}
 
-{% translate "Booking reference" %} · {{ reference }}
+{% translate "Booking number" %} · {{ reference }}
 {% translate "Booking version" %} · {{ version }}
 {% if receipt_number %}{% translate "Receipt number" %} · {{ receipt_number }}
 {% endif %}

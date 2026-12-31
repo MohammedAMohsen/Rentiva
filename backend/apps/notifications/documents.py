@@ -91,6 +91,13 @@ def amount_row(label, facts, key):
     return [(label, fact_money(facts, key))] if facts.get(key) else []
 
 
+def with_booking_number(document, facts):
+    """An event saved before booking numbers existed has none to show."""
+    if facts.get("booking_number"):
+        document.rows = [(gettext("Booking number"), facts["booking_number"]), *document.rows]
+    return document
+
+
 def topup_document(kind, facts, title):
     amount = fact_money(facts, "amount_minor")
     rows = [(gettext("Top-up amount"), amount)]
@@ -300,7 +307,7 @@ def unit_group_document(events):
         for event in events
     ]
     if len(documents) == 1:
-        return documents[0]
+        return with_booking_number(documents[0], events[0].facts)
     items = {}
     for event, document in zip(events, documents, strict=True):
         key = event.facts["allocation"]
@@ -312,12 +319,13 @@ def unit_group_document(events):
     else:
         title = gettext("News about the equipment in your booking")
     released = [document for document in documents if document.rows]
-    return Document(
+    document = Document(
         title,
         gettext("The details of each item are below."),
         released[-1].rows if released else [],
         list(items.values()),
     )
+    return with_booking_number(document, events[0].facts)
 
 
 def claim_line(line, facts):
@@ -476,7 +484,7 @@ def customer_document(event):
     title = event_title(event.kind)
     writer = WRITERS.get(event.kind)
     if writer and event.facts:
-        return writer(event.kind, event.facts, title)
+        return with_booking_number(writer(event.kind, event.facts, title), event.facts)
     # An event saved before facts existed can still name itself and open its page.
     sentence = SENTENCES.get(event.kind, gettext_lazy("Open your account for the details."))
     return Document(title, str(sentence))

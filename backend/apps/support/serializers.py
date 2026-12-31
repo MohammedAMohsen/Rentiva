@@ -10,6 +10,9 @@ class ConversationCreateSerializer(serializers.Serializer):
 
 class ConversationSerializer(serializers.ModelSerializer):
     booking_id = serializers.UUIDField(read_only=True, allow_null=True)
+    booking_number = serializers.CharField(
+        source="booking.number", read_only=True, allow_null=True
+    )
     topup_id = serializers.UUIDField(source="topup.public_id", read_only=True, allow_null=True)
     booking_state = serializers.CharField(source="booking.state", read_only=True, allow_null=True)
     topup_state = serializers.CharField(source="topup.state", read_only=True, allow_null=True)
@@ -20,6 +23,7 @@ class ConversationSerializer(serializers.ModelSerializer):
             "id",
             "state",
             "booking_id",
+            "booking_number",
             "booking_state",
             "topup_id",
             "topup_state",

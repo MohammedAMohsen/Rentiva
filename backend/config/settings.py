@@ -721,6 +721,11 @@ CELERY_BEAT_SCHEDULE["check-wallet-balances"] = {
     "task": "apps.wallet.tasks.check_wallet_balances", "schedule": crontab(hour=5, minute=0),
 }
 
+# Words searched without a result are kept 90 days after they were last searched.
+CELERY_BEAT_SCHEDULE["forget-old-searches"] = {
+    "task": "apps.catalog.tasks.forget_old_searches", "schedule": crontab(hour=5, minute=15),
+}
+
 CELERY_BEAT_SCHEDULE["purge-local-assistant-data"] = {
     "task": "apps.assistant.tasks.purge_assistant_data",
     "schedule": 600.0,

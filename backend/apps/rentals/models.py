@@ -1,4 +1,5 @@
 import uuid
+from secrets import randbelow
 
 from django.conf import settings
 from django.contrib.postgres.constraints import ExclusionConstraint
@@ -258,6 +259,15 @@ class Quote(models.Model):
     phone_lines = models.JSONField(default=list, editable=False)
 
 
+def new_booking_number():
+    """A short number to say on the phone. It is random, so it does not reveal sales."""
+    while True:
+        number = f"RN-{100_000 + randbelow(900_000)}"
+        # The unique constraint still decides if two bookings pick it at the same moment.
+        if not Booking.objects.filter(number=number).exists():
+            return number
+
+
 class Booking(models.Model):
     class State(models.TextChoices):
         CONFIRMED = "confirmed"
@@ -270,6 +280,9 @@ class Booking(models.Model):
         NO_SHOW = "no_show"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    number = models.CharField(
+        max_length=9, unique=True, default=new_booking_number, editable=False
+    )
     customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     current_revision = models.ForeignKey(
         "Revision", null=True, related_name="+", on_delete=models.PROTECT
@@ -433,6 +446,22 @@ class PickupCode(models.Model):
     failures = models.PositiveSmallIntegerField(default=0)
 
 
+class UnitRepair(models.Model):
+    """A unit went back into service. The inspection that took it out is not changed."""
+
+    unit = models.ForeignKey(Unit, on_delete=models.PROTECT, related_name="repairs")
+    # Empty when the team sent the unit to maintenance without a return inspection.
+    inspection = models.ForeignKey(
+        "Inspection", null=True, on_delete=models.PROTECT, related_name="repairs"
+    )
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    note = models.CharField(max_length=500)
+    repaired_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-repaired_at", "-pk"]
+
+
 class ReturnRecord(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     allocation = models.OneToOneField(
@@ -512,8 +541,20 @@ class EmergencyClosure(models.Model):
     reason = models.CharField(max_length=500)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     recorded_at = models.DateTimeField(auto_now_add=True)
+    cancelled_at = models.DateTimeField(null=True, editable=False)
+    cancelled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        editable=False,
+        on_delete=models.PROTECT,
+        related_name="+",
+    )
+    cancel_reason = models.CharField(max_length=500, blank=True, editable=False)
+    # The end announced at first, when a closure that had begun was cancelled.
+    planned_end = models.DateTimeField(null=True, editable=False)
 
     class Meta:
+        ordering = ["-recorded_at", "-pk"]
         indexes = [GistIndex(fields=["period"], name="emergency_closure_period_idx")]
         constraints = [
             models.CheckConstraint(
@@ -525,5 +566,15 @@ class EmergencyClosure(models.Model):
                     period__upper_inc=False,
                 ),
                 name="emergency_closure_bounded_range",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(cancelled_at__isnull=True, cancelled_by__isnull=True, cancel_reason="")
+                    | (
+                        Q(cancelled_at__isnull=False, cancelled_by__isnull=False)
+                        & ~Q(cancel_reason="")
+                    )
+                ),
+                name="emergency_closure_cancel_complete",
             ),
         ]

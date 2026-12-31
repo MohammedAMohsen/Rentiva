@@ -17,6 +17,7 @@ from .change_views import (
     CopyBookingView,
 )
 from .operation_views import (
+    EmergencyClosureCancelView,
     EmergencyClosureView,
     InspectionPhotoDownloadView,
     InspectionPhotoReferenceView,
@@ -52,6 +53,11 @@ urlpatterns = [
     path("staff/today/", StaffTodayView.as_view(), name="staff-today"),
     path("staff/calendar/", StaffCalendarView.as_view(), name="staff-calendar"),
     path("staff/emergency-closures/", EmergencyClosureView.as_view(), name="emergency-closure"),
+    path(
+        "staff/emergency-closures/<int:closure_id>/cancel/",
+        EmergencyClosureCancelView.as_view(),
+        name="emergency-closure-cancel",
+    ),
     path(
         "files/<uuid:file_id>/inspection-reference/", InspectionPhotoReferenceView.as_view(),
         name="inspection-photo-reference",

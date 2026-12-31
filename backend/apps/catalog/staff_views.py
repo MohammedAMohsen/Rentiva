@@ -14,10 +14,12 @@ from .models import (
     EquipmentModel,
     ModelImage,
     Package,
+    SearchMiss,
     Sector,
     SpecDefinition,
     Tag,
 )
+from .search_misses import dismiss_miss
 from .serializers import (
     BrandSerializer,
     CategorySerializer,
@@ -42,10 +44,42 @@ from .staff_serializers import (
     ModelWriteSerializer,
     PackageWriteSerializer,
     PriceVersionSerializer,
+    SearchMissQuerySerializer,
+    SearchMissSerializer,
     StaffImageSerializer,
     StaffModelSerializer,
     StaffPackageSerializer,
 )
+
+
+class SearchMissViewSet(
+    mixins.ListModelMixin, mixins.DestroyModelMixin, viewsets.GenericViewSet
+):
+    permission_classes = [IsAuthenticated, CanManageCatalog]
+    serializer_class = SearchMissSerializer
+    queryset = SearchMiss.objects.all()
+    lookup_value_regex = r"[0-9]{1,18}"
+
+    @extend_schema(
+        parameters=[SearchMissQuerySerializer],
+        description=(
+            "Words searched without filters that found nothing (none) or only a guess "
+            "(weak), the most frequent first. Add the missing name as an alias of the "
+            "equipment, then remove the row. Who searched is never saved."
+        ),
+    )
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
+
+    def filter_queryset(self, queryset):
+        if self.action != "list":
+            return queryset
+        filters = SearchMissQuerySerializer(data=self.request.query_params)
+        filters.is_valid(raise_exception=True)
+        return queryset.filter(**filters.validated_data)
+
+    def perform_destroy(self, instance):
+        dismiss_miss(self.request.user, instance.pk)
 
 
 class SectorViewSet(viewsets.ModelViewSet):

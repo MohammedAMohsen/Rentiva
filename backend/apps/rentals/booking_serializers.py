@@ -33,6 +33,7 @@ class BookingConfirmSerializer(serializers.Serializer):
 
 class BookingSummarySerializer(serializers.Serializer):
     booking_id = serializers.UUIDField()
+    booking_number = serializers.CharField(source="booking.number", read_only=True)
     revision = serializers.IntegerField(source="sequence")
     state = serializers.ChoiceField(choices=Booking.State.choices, source="booking.state")
     created_at = serializers.DateTimeField(source="booking.created_at")

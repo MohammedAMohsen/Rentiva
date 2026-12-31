@@ -88,3 +88,14 @@ def fund_wallet(customer, finance, amount):
     )
     credit_transfer(wallet, finance, transfer)
     return wallet
+
+
+def book(owner, ops, model, day, quantity=1):
+    """Confirm a one-day phone booking the way a customer does."""
+    from .booking import confirm_booking
+    from .quotes import create_phone_quote
+
+    quote = create_phone_quote(
+        ops, owner.pk, day, day, [{"model": model.slug, "quantity": quantity}], {"kind": "personal"}
+    )
+    return confirm_booking(owner, quote.public_id, quote.revision, uuid4().hex)[0]

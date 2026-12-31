@@ -74,12 +74,14 @@ def main():
 
     django.setup()
     from django.conf import settings
+    from django.db import transaction
     from django.test import Client
 
     settings.ALLOWED_HOSTS = ["testserver"]
     report, times = {}, []
     # Hundreds of searches in a row are this script's job, not abuse.
-    with patch("rest_framework.throttling.SimpleRateThrottle.allow_request", return_value=True):
+    with patch("rest_framework.throttling.SimpleRateThrottle.allow_request", return_value=True), \
+            transaction.atomic():
         client = Client()
         ask(client, "warm up")
         for name in ("main", "needs", "absent", "holdout"):
@@ -89,6 +91,8 @@ def main():
             # The control set stays sealed: only its totals are shown or saved.
             if name != "holdout":
                 report[name]["rows"] = rows
+        # The search counts words without a result. That cost is measured, then undone.
+        transaction.set_rollback(True)
     times.sort()
     report["milliseconds"] = {
         "requests": len(times),

@@ -13,6 +13,7 @@ from .staff_views import (
     CategoryViewSet,
     ModelViewSet,
     PackageViewSet,
+    SearchMissViewSet,
     SectorViewSet,
     SpecificationViewSet,
     TagViewSet,
@@ -41,6 +42,7 @@ staff.register("staff/catalog/brands", BrandViewSet)
 staff.register("staff/catalog/tags", TagViewSet)
 staff.register("staff/catalog/specifications", SpecificationViewSet)
 staff.register("staff/catalog/packages", PackageViewSet)
+staff.register("staff/search-misses", SearchMissViewSet)
 staff.register("staff/catalog", ModelViewSet, basename="staff-model")
 
 urlpatterns = [

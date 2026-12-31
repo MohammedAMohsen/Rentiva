@@ -10,11 +10,13 @@ from .models import Unit
 from .serializers import (
     BlockSerializer,
     BlockWriteSerializer,
+    RepairSerializer,
+    RepairWriteSerializer,
     UnitCreateSerializer,
     UnitSerializer,
     UnitUpdateSerializer,
 )
-from .services import cancel_block, create_block, create_unit, update_unit
+from .services import cancel_block, create_block, create_unit, record_repair, update_unit
 
 
 class UnitViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
@@ -36,6 +38,28 @@ class UnitViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.Gen
         serializer.is_valid(raise_exception=True)
         item = update_unit(request.user, self.get_object().pk, serializer.validated_data)
         return Response(self.get_serializer(item).data)
+
+    @extend_schema(responses=RepairSerializer(many=True))
+    @action(detail=True, methods=["get"])
+    def repairs(self, request, **kwargs):
+        page = self.paginate_queryset(self.get_object().repairs.select_related("actor"))
+        return self.get_paginated_response(RepairSerializer(page, many=True).data)
+
+    @extend_schema(
+        request=RepairWriteSerializer,
+        responses={201: UnitSerializer},
+        description=(
+            "Return a unit in maintenance to service. The return inspection, the deposit "
+            "and any claim do not change. 409 codes: unit_out, inspection_required, "
+            "unit_not_in_maintenance."
+        ),
+    )
+    @repairs.mapping.post
+    def add_repair(self, request, **kwargs):
+        serializer = RepairWriteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        unit = record_repair(request.user, self.get_object().pk, **serializer.validated_data)
+        return Response(self.get_serializer(unit).data, status=status.HTTP_201_CREATED)
 
     @extend_schema(responses=BlockSerializer(many=True))
     @action(detail=True, methods=["get"])

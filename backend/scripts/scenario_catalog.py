@@ -136,6 +136,8 @@ def verify_postman(proxy_port, manager, check):
                 )
             if title in CAPTURE_IDS:
                 variables[CAPTURE_IDS[title]] = decoded["id"]
+            if title == "List searches without a result":
+                variables["search_miss_id"] = decoded["results"][0]["id"]
             if title == "Poll ready catalog image":
                 variables["catalog_preview_reference"] = decoded["preview"]["download_reference"]
             if title == "Read card image from catalog list":

@@ -24,6 +24,11 @@ from .changes import commit_change, mark_no_show, preview_change
 from .demo import demo_account
 from .demo_catalog import DEMO_DATA, upload
 from .demo_clock import WorkingDays, at
+from .demo_daily import (
+    ensure_cancelled_closure,
+    ensure_repaired_unit,
+    ensure_unanswered_searches,
+)
 from .demo_money import (
     ensure_complete_refund,
     ensure_pending_topup,
@@ -34,16 +39,16 @@ from .demo_money import (
 from .models import (
     Allocation,
     Booking,
-    Inspection,
     OperationIntent,
     PriceSegment,
     ReturnRecord,
     Unit,
 )
-from .operations import latest_inspections, prepare_booking
+from .operations import prepare_booking
 from .pickup import handover_booking, issue_pickup_code
 from .quotes import create_phone_quote
 from .returns import inspect_return, receive_unit
+from .services import record_repair
 
 State = Booking.State
 UNINSPECTED_DAYS = 7
@@ -113,6 +118,9 @@ def tell_story(data):
         ("completed refund", lambda: ensure_complete_refund(nour, finance, days)),
         ("waiting refund", lambda: ensure_waiting_refund(nour, finance, days)),
         ("support", story.talk_to_support),
+        ("withdrawn closure", lambda: ensure_cancelled_closure(story.operator, days)),
+        ("repaired unit", lambda: ensure_repaired_unit(story.operator, days)),
+        ("unanswered searches", lambda: ensure_unanswered_searches(days)),
     ]
     problems = []
     for name, step in steps:
@@ -379,32 +387,13 @@ class Story:
                 )
 
     def repair_returned_units(self, bookings):
-        """Correct the inspection after the repair, or each replay would use up a unit."""
-        for booking in bookings:
-            for inspection in Inspection.objects.filter(
-                allocation__demand__booking=booking,
-                kind=Inspection.Kind.RETURN,
-                result=Inspection.Result.DAMAGED,
-                inspection__isnull=True,
-                allocation__unit__physical_state=Unit.State.MAINTENANCE,
-            ):
-                inspect_return(
-                    self.operator,
-                    booking.pk,
-                    inspection.allocation_id,
-                    {
-                        "result": "clear",
-                        "accessories": self.accessories_at_handover(inspection.allocation_id),
-                        "condition": "بُدّلت القاعدة، والقص مستقيم.",
-                        "supersedes": inspection.pk,
-                        "correction_reason": "انتهى الإصلاح بعد حسم المطالبة.",
-                    },
-                )
-
-    def accessories_at_handover(self, allocation_id):
-        return latest_inspections([allocation_id], Inspection.Kind.HANDOVER)[
-            allocation_id
-        ].accessories
+        """Record the repair once the claim is decided, or each replay would use up a unit."""
+        damaged = Unit.objects.filter(
+            physical_state=Unit.State.MAINTENANCE,
+            latest_return_inspection__allocation__demand__booking__in=bookings,
+        )
+        for unit in damaged:
+            record_repair(self.operator, unit.pk, "بُدّلت القاعدة، والقص مستقيم.")
 
     # Support
 

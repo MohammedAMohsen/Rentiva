@@ -93,8 +93,9 @@
 | العرض الهاتفي | ق | `operations` | يجهّزه الموظف ويؤكده العميل من حسابه | `staff/quotes` |
 | التجهيز والتسليم | ج | `operations` | اختيار الوحدات، ورمز الاستلام، وتوثيق الحالة | `prepare`, `handover` |
 | الإرجاع والفحص | ج | `operations` | لكل قطعة وحدها، مع صور | `return`, `inspect`, `files` |
-| الوحدات والصيانة | ج | `operations` | وحدات، وفترات عدم إتاحة | `staff/units`, `blocks` |
-| الإغلاق الطارئ | ج | `operations.emergency_close` | | `staff/emergency-closures` |
+| الوحدات والصيانة | ج | `operations` | وحدات، وفترات عدم إتاحة، وتسجيل الإصلاح | `staff/units`, `blocks`, `repairs` |
+| الإغلاق الطارئ | ج | `operations.emergency_close` | تسجيل، وقائمة، وإلغاء بسبب | `staff/emergency-closures` |
+| عبارات بلا نتيجة | ج | `catalog.manage` | أسماء بديلة ناقصة | `staff/search-misses` |
 | الكتالوج | ج | `catalog.manage` | معدات، وأسعار، وصور، وتصنيفات، وعلامات، ووسوم، ومواصفات، وحزم | `staff/catalog/*` |
 | التعبئات | ق | `finance` | مطابقة، واعتماد، ورفض، وتصحيح بمعاينة | `staff/topups/*` |
 | الاستردادات ومصادرها | ق | `finance` | بدء، وإبلاغ، ومطابقة، ورفض | `staff/refunds`, `refund-parts`, `refund-sources` |

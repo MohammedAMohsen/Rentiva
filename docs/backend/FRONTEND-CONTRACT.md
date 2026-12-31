@@ -135,6 +135,38 @@ Every page of one search carries the same value. When opening the assistant, pas
 the text the customer already typed. Numbers are never guessed: `te 71` does not turn
 into TE 70 silently, it returns `weak`.
 
+### Searches without a result (staff)
+
+`GET /api/v1/staff/search-misses/` needs `catalog.manage` and lists words that found
+nothing (`none`) or only a guess (`weak`), the most frequent first, with `count` and
+`last_searched_at`. `?quality=` keeps one kind. Searches with a filter are not counted,
+and nothing says who searched. After adding the missing name as an alias, send
+`DELETE /staff/search-misses/<id>/`. A phrase searched again without a result returns.
+
+## Booking number
+
+Every booking has a `booking_number` such as `RN-482731`, next to `booking_id`, in the
+booking list, detail, result, operations, dashboard, conversation and settlement
+responses. Show it wherever a person reads or says the booking. Keep `booking_id` in
+addresses and requests: the number opens nothing. Render it left to right.
+
+`GET /api/v1/staff/bookings/?number=` finds one booking for the team. It accepts what a
+customer says (`RN-482731`, `rn 482731`, `482731`, Arabic digits) and answers 400 for
+anything that is not six digits.
+
+## Emergency closures and repairs (staff)
+
+`GET /api/v1/staff/emergency-closures/` lists closures, newest first. Offer the cancel
+button only when `can_cancel` is true. `POST .../<id>/cancel/` needs a `reason`. A closure
+cancelled after it began answers with `ends_at` set to that moment and the first end in
+`planned_ends_at`: those hours stay closed for late fees and no-show. After the end it
+answers 409 `closure_ended`.
+
+A unit in `maintenance` returns with `POST /api/v1/staff/units/<id>/repairs/` and a `note`.
+Do not correct the return inspection for this: a correction changes the customer's record
+and can release the deposit. 409 codes: `unit_out`, `inspection_required`,
+`unit_not_in_maintenance`. `GET` on the same address lists the repairs.
+
 ## Other options for an unavailable item
 
 `GET /api/v1/catalog/<slug>/availability/?start_date=&end_date=&quantity=` needs both

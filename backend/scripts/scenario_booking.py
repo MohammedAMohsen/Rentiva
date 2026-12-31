@@ -174,7 +174,10 @@ def seed_booking_history(customer, template, models, first):
         )
         for _ in range(5000)
     )
-    bookings = Booking.objects.bulk_create(Booking(customer=customer) for _ in quotes)
+    # Outside the range of real numbers. Random ones would repeat inside one batch.
+    bookings = Booking.objects.bulk_create(
+        Booking(customer=customer, number=f"RN-{index:06d}") for index in range(len(quotes))
+    )
     start = datetime.fromisoformat(template.agreement["pickup_starts_at"])
     due = datetime.fromisoformat(template.agreement["return_due_at"])
     revisions = Revision.objects.bulk_create(
