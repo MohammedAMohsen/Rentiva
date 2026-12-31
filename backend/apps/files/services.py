@@ -17,7 +17,8 @@ from apps.accounts.access import has_grant, lock_access
 from apps.accounts.models import Profile, User
 from apps.accounts.validators.image import MAX_UPLOAD_SIZE, shrink
 
-from .models import FileObject
+from .models import CatalogPhoto, FileObject
+from .photos import delete_renditions, open_photo, save_photo
 from .storage import private_storage
 from .transfer_images import MAX_PROOF_BYTES, normalize_transfer_image
 
@@ -119,6 +120,9 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
     evidence = purpose in EVIDENCE_PURPOSES
     # The browser's filename and MIME type never become a private storage key.
     identifier = uuid.uuid4()
+    # An equipment photo keeps its original; every other upload waits only to be checked.
+    keeps_source = purpose == FileObject.Purpose.CATALOG_IMAGE
+    source_directory = "catalog-originals" if keeps_source else "quarantine"
     with transaction.atomic():
         if booking_id is not None:
             from apps.rentals.inspection_photos import lock_photo_booking
@@ -132,7 +136,7 @@ def create_upload(owner, upload, purpose, *, booking_id=None):
             owner=owner,
             public_id=identifier,
             purpose=purpose,
-            source_key=f"quarantine/{identifier}.upload",
+            source_key=f"{source_directory}/{identifier}.upload",
             storage_key=f"{DIRECTORIES[purpose]}/{identifier}." + ("png" if evidence else "webp"),
             expires_at=timezone.now() + timedelta(hours=24) if evidence else grace_deadline(),
         )
@@ -178,6 +182,9 @@ def process_file(file_id):
         return
     storage = private_storage()
     evidence = item.purpose in EVIDENCE_PURPOSES
+    if item.purpose == FileObject.Purpose.CATALOG_IMAGE:
+        process_catalog_photo(item, storage)
+        return
     try:
         # Read storage before decoding: an I/O failure is retryable; invalid
         # bytes decoded from memory are a content rejection.
@@ -185,9 +192,7 @@ def process_file(file_id):
         # Both restrict the actual decoder before loading any pixels.
         image = normalize_transfer_image(contents) if evidence else shrink(contents, 512)
     except ValidationError:
-        item.state = FileObject.State.REJECTED
-        item.error_code = "file_invalid"
-        item.save(update_fields=["state", "error_code", "updated_at"])
+        reject_file(item)
         return
     except OSError:
         raise OSError("Private source storage is unavailable.") from None
@@ -210,6 +215,38 @@ def process_file(file_id):
     item.save(update_fields=["bytes", "checksum", "verified_type", "state", "updated_at"])
     # Delete raw EXIF-bearing bytes only after the ready derivative commits.
     transaction.on_commit(lambda: discard_source(item.pk, item.source_key))
+
+
+def reject_file(item):
+    item.state = FileObject.State.REJECTED
+    item.error_code = "file_invalid"
+    item.save(update_fields=["state", "error_code", "updated_at"])
+
+
+def process_catalog_photo(item, storage):
+    """Make both sizes and keep the upload. The background is removed later, on its own."""
+    from .tasks import enqueue_cutouts
+
+    try:
+        contents = read_source(storage, item)
+        image = open_photo(contents)
+    except ValidationError:
+        reject_file(item)
+        return
+    except OSError:
+        raise OSError("Private source storage is unavailable.") from None
+    contents.seek(0)
+    source_checksum = hashlib.sha256(contents.read()).hexdigest()
+    try:
+        small = save_photo(item, image, source_checksum)
+    except OSError:
+        raise OSError("Private derivative storage is unavailable.") from None
+    item.bytes, item.checksum = small.bytes, small.checksum
+    item.verified_type = "image/webp"
+    item.state = FileObject.State.READY
+    item.save(update_fields=["bytes", "checksum", "verified_type", "state", "updated_at"])
+    if small.photo.cutout_state == CatalogPhoto.CutoutState.PENDING:
+        transaction.on_commit(enqueue_cutouts)
 
 
 def discard_source(file_id, key):
@@ -359,17 +396,19 @@ def open_download(owner, identifier, reference):
 
 
 def open_verified_image(item):
+    """Open a file, or one size of a photo, after checking its bytes are the ones stored."""
+    is_proof = getattr(item, "purpose", None) == FileObject.Purpose.TRANSFER_PROOF
     try:
         handle = private_storage().open(item.storage_key, "rb")
     except OSError:
-        if item.purpose == FileObject.Purpose.TRANSFER_PROOF:
+        if is_proof:
             logger.warning("Transfer proof %s could not be opened.", item.public_id)
         raise StorageUnavailable() from None
     try:
         checksum = hashlib.file_digest(handle, "sha256").hexdigest()
         if handle.size != item.bytes or not hmac.compare_digest(checksum, item.checksum):
             handle.close()
-            if item.purpose == FileObject.Purpose.TRANSFER_PROOF:
+            if is_proof:
                 logger.warning("Transfer proof %s failed integrity verification.", item.public_id)
             raise StorageUnavailable()
         handle.seek(0)
@@ -381,7 +420,10 @@ def open_verified_image(item):
 
 def verified_image_response(item, *, filename):
     response = FileResponse(
-        open_verified_image(item), content_type=item.verified_type, filename=filename,
+        open_verified_image(item),
+        # Every size of a photo is WebP; other files record their own type.
+        content_type=getattr(item, "verified_type", "image/webp"),
+        filename=filename,
     )
     response["X-Content-Type-Options"] = "nosniff"
     return response
@@ -442,9 +484,9 @@ def cleanup_file(file_id):
         return False
     # Linking takes this same file lock before committing its reference. Never
     # delete on an earlier "unreferenced" check outside the lock.
-    if item.avatar_profiles.exists() or (
-        item.purpose == FileObject.Purpose.CATALOG_IMAGE and hasattr(item, "modelimage")
-    ):
+    if item.purpose == FileObject.Purpose.CATALOG_IMAGE and hasattr(item, "modelimage"):
+        return False
+    if item.avatar_profiles.exists():
         if item.purpose in FileObject.Purpose.values and item.state == FileObject.State.READY:
             storage = private_storage()
             storage.delete(item.source_key)
@@ -454,6 +496,8 @@ def cleanup_file(file_id):
     storage = private_storage()
     storage.delete(item.source_key)
     storage.delete(item.storage_key)
+    if item.purpose == FileObject.Purpose.CATALOG_IMAGE:
+        delete_renditions(item)
     item.delete()
     return True
 

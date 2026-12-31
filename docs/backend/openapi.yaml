@@ -1835,6 +1835,32 @@ paths:
           description: ''
         '304':
           description: No response body
+  /api/v1/catalog/images/{file_id}/large/:
+    get:
+      operationId: catalog_images_large_retrieve
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - catalog
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '304':
+          description: No response body
   /api/v1/catalog/packages/:
     get:
       operationId: catalog_packages_list
@@ -4204,6 +4230,120 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StaffPackage'
+          description: ''
+  /api/v1/staff/catalog/photos/{file_id}/:
+    get:
+      operationId: staff_catalog_photos_retrieve
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+    patch:
+      operationId: staff_catalog_photos_partial_update
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPhotoVersionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPhotoVersionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPhotoVersionRequest'
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+        '409':
+          description: 'cutout_not_ready: there is no cutout to choose.'
+  /api/v1/staff/catalog/photos/{file_id}/{photo_version}/preview/:
+    get:
+      operationId: staff_catalog_photos_preview_retrieve
+      parameters:
+      - in: header
+        name: X-File-Reference
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: photo_version
+        schema:
+          type: string
+          enum:
+          - cutout
+          - original
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/staff/catalog/photos/{file_id}/cutout/:
+    post:
+      operationId: staff_catalog_photos_cutout_create
+      parameters:
+      - in: path
+        name: file_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff
+      security:
+      - bearerAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
           description: ''
   /api/v1/staff/catalog/sectors/:
     get:
@@ -7758,10 +7898,27 @@ components:
         labels: {}
         url:
           type: string
-          description: Same-origin public catalog image path.
+          description: Same-origin public catalog image path, small copy.
+        transparent:
+          type: boolean
+          readOnly: true
+          nullable: true
+        small:
+          allOf:
+          - $ref: '#/components/schemas/ImageCopy'
+          readOnly: true
+          nullable: true
+        large:
+          allOf:
+          - $ref: '#/components/schemas/ImageCopy'
+          readOnly: true
+          nullable: true
       required:
       - labels
+      - large
       - position
+      - small
+      - transparent
       - url
     CartLine:
       type: object
@@ -9450,6 +9607,22 @@ components:
       - configured
       - next_opening
       - open
+    ImageCopy:
+      type: object
+      properties:
+        url:
+          type: string
+          readOnly: true
+        width:
+          type: integer
+          readOnly: true
+        height:
+          type: integer
+          readOnly: true
+      required:
+      - height
+      - url
+      - width
     ImportanceEnum:
       enum:
       - normal
@@ -11304,6 +11477,11 @@ components:
           type: boolean
         staff_digest_email:
           type: boolean
+    PatchedPhotoVersionRequest:
+      type: object
+      properties:
+        version:
+          $ref: '#/components/schemas/PhotoVersion'
     PatchedPrivateProfileRequest:
       type: object
       description: Only the authenticated owner's rental contact details and preferences.
@@ -11442,6 +11620,120 @@ components:
       - expires_at
       - quote_id
       - revision
+    Photo:
+      type: object
+      properties:
+        file_id:
+          type: string
+          format: uuid
+          readOnly: true
+        version:
+          allOf:
+          - $ref: '#/components/schemas/PhotoVersion'
+          readOnly: true
+          description: |-
+            The version in use.
+
+            * `original` - Original
+            * `cutout` - Cutout
+        recommended:
+          allOf:
+          - $ref: '#/components/schemas/PhotoVersion'
+          readOnly: true
+        cutout_state:
+          allOf:
+          - $ref: '#/components/schemas/PhotoCutoutState'
+          readOnly: true
+        cutout_reason:
+          type: string
+          readOnly: true
+        cutout_message:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+          nullable: true
+          description: Why, in Arabic and English. Null when there is nothing to explain.
+        versions:
+          allOf:
+          - $ref: '#/components/schemas/PhotoVersions'
+          readOnly: true
+        guidance:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: string
+          readOnly: true
+      required:
+      - cutout_message
+      - cutout_reason
+      - cutout_state
+      - file_id
+      - guidance
+      - recommended
+      - version
+      - versions
+    PhotoCopy:
+      type: object
+      properties:
+        width:
+          type: integer
+          readOnly: true
+        height:
+          type: integer
+          readOnly: true
+        transparent:
+          type: boolean
+          readOnly: true
+        preview:
+          allOf:
+          - $ref: '#/components/schemas/CatalogPreview'
+          readOnly: true
+      required:
+      - height
+      - preview
+      - transparent
+      - width
+    PhotoCutoutState:
+      enum:
+      - pending
+      - ready
+      - suspect
+      - failed
+      - unavailable
+      - not_needed
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `ready` - Ready
+        * `suspect` - Suspect
+        * `failed` - Failed
+        * `unavailable` - Unavailable
+        * `not_needed` - Not Needed
+    PhotoVersion:
+      enum:
+      - original
+      - cutout
+      type: string
+      description: |-
+        * `original` - Original
+        * `cutout` - Cutout
+    PhotoVersions:
+      type: object
+      properties:
+        original:
+          allOf:
+          - $ref: '#/components/schemas/PhotoCopy'
+          readOnly: true
+        cutout:
+          allOf:
+          - $ref: '#/components/schemas/PhotoCopy'
+          readOnly: true
+          nullable: true
+      required:
+      - cutout
+      - original
     PhysicalStateEnum:
       enum:
       - ready
@@ -11888,11 +12180,30 @@ components:
           readOnly: true
         url:
           type: string
-          format: uri
           readOnly: true
+          description: The small copy, for lists and cards.
+        transparent:
+          type: boolean
+          readOnly: true
+          nullable: true
+          description: True when the background is removed. Null for a picture without
+            sizes.
+        small:
+          allOf:
+          - $ref: '#/components/schemas/ImageCopy'
+          readOnly: true
+          nullable: true
+        large:
+          allOf:
+          - $ref: '#/components/schemas/ImageCopy'
+          readOnly: true
+          nullable: true
       required:
       - labels
+      - large
       - position
+      - small
+      - transparent
       - url
     PublicPackageComponent:
       type: object
@@ -13907,11 +14218,25 @@ components:
           allOf:
           - $ref: '#/components/schemas/PrivateFileState'
           readOnly: true
+        version:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/PhotoVersion'
+          - $ref: '#/components/schemas/NullEnum'
+        cutout_state:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/PhotoCutoutState'
+          - $ref: '#/components/schemas/NullEnum'
       required:
+      - cutout_state
       - file_id
       - labels
       - position
       - state
+      - version
     StaffInspection:
       type: object
       properties:

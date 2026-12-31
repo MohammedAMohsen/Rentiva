@@ -309,6 +309,7 @@ class CatalogTests(TestCase):
         expected = {
             "position": 7, "labels": first.labels,
             "url": f"http://testserver{CATALOG}images/{first.file.public_id}/",
+            "transparent": None, "small": None, "large": None,
         }
         self.assertEqual(card["card_image"], expected)
         self.assertIn("no-store", response["Cache-Control"])

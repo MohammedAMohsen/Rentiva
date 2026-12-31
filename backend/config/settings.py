@@ -303,6 +303,9 @@ PRIVATE_MEDIA_ROOT = validate_media_roots(
     MEDIA_ROOT, os.getenv('PRIVATE_MEDIA_ROOT', BASE_DIR.parent / 'private-media'),
     BASE_DIR.parent, production=not DEBUG and not TESTING,
 )
+# The model that removes a photo's background. Empty switches the feature off, and
+# originals are used. `manage.py fetch_cutout_model` puts the file here.
+CUTOUT_MODEL_PATH = os.getenv('CUTOUT_MODEL_PATH', '')
 PRIVATE_FILE_UPLOAD_PERMISSIONS = 0o600
 PRIVATE_MEDIA_DIR_PERMISSIONS = 0o700
 
@@ -422,6 +425,8 @@ SPECTACULAR_SETTINGS = {
             'needs_review', 'ready', 'balance_changed', 'destination_changed', 'refund_requested',
         ],
         'TopUpState': 'apps.wallet.models.TopUpRequest.State',
+        'PhotoVersion': 'apps.files.models.CatalogPhoto.Version',
+        'PhotoCutoutState': 'apps.files.models.CatalogPhoto.CutoutState',
         'PrivateFileState': 'apps.files.models.FileObject.State',
         'PreferredLanguageEnum': [('ar', 'Arabic'), ('en', 'English')],
         'CatalogStatus': [
@@ -624,6 +629,7 @@ CELERY_BEAT_SCHEDULE.update({
     'scan-operational-issues': {'task': 'apps.rentals.tasks.scan_operational_issues', 'schedule': 60.0},
     'cleanup-change-previews': {'task': 'apps.rentals.tasks.cleanup_change_previews', 'schedule': 3600.0},
     'resume-private-files': {'task': 'apps.files.tasks.resume_pending_files', 'schedule': 60.0},
+    'prepare-cutouts': {'task': 'apps.files.tasks.prepare_cutouts', 'schedule': 60.0},
     'cleanup-private-files': {'task': 'apps.files.tasks.cleanup_private_files', 'schedule': 3600.0},
     'resume-staff-invitations': {'task': 'apps.accounts.staff_tasks.resume_staff_invitations', 'schedule': 60.0},
 })
@@ -702,6 +708,9 @@ if TESTING:
     # PBKDF2 is deliberately slow, which is waste in a suite that creates a
     # user per test.
     PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
+
+    # Tests never need the 179 MB model; those about cutouts supply their own process.
+    CUTOUT_MODEL_PATH = ''
 
     CELERY_TASK_ALWAYS_EAGER = True
     CELERY_TASK_EAGER_PROPAGATES = True

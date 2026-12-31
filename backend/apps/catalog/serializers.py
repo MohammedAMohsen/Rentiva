@@ -1,6 +1,4 @@
-from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
-from rest_framework.reverse import reverse
 
 from apps.accounts.staff_serializers import PolicySerializer
 from apps.wallet.serializers import MinorUnitsField
@@ -16,6 +14,7 @@ from .models import (
     SpecDefinition,
     Tag,
 )
+from .queries import card_image_snapshot
 from .validation import search_key
 
 
@@ -152,17 +151,26 @@ class PriceSerializer(serializers.Serializer):
     )
 
 
+class ImageCopySerializer(serializers.Serializer):
+    url = serializers.CharField(read_only=True)
+    width = serializers.IntegerField(read_only=True)
+    height = serializers.IntegerField(read_only=True)
+
+
 class PublicImageSerializer(serializers.Serializer):
     position = serializers.IntegerField(read_only=True)
     labels = serializers.JSONField(read_only=True)
-    url = serializers.SerializerMethodField()
+    url = serializers.CharField(read_only=True, help_text="The small copy, for lists and cards.")
+    transparent = serializers.BooleanField(
+        read_only=True, allow_null=True, default=None,
+        help_text="True when the background is removed. Null for a picture without sizes.",
+    )
+    small = ImageCopySerializer(read_only=True, allow_null=True, default=None)
+    large = ImageCopySerializer(read_only=True, allow_null=True, default=None)
 
-    @extend_schema_field(serializers.URLField)
-    def get_url(self, instance):
-        return reverse(
-            "catalog-image",
-            kwargs={"file_id": instance["file_id"]},
-            request=self.context["request"],
+    def to_representation(self, instance):
+        return super().to_representation(
+            card_image_snapshot(instance, self.context["request"])
         )
 
 

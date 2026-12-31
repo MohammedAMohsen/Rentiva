@@ -3463,6 +3463,212 @@
           ]
         },
         {
+          "name": "29a Compare the two versions of a photo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+            "description": "Uploader, or any catalog.manage holder once an item uses the photo. Poll while cutout_state is pending. This example is from a server without the background removal model: the original stays usable."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+                "description": "Uploader, or any catalog.manage holder once an item uses the photo. Poll while cutout_state is pending. This example is from a server without the background removal model: the original stays usable."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": \"original\",\n  \"recommended\": \"original\",\n  \"cutout_state\": \"unavailable\",\n  \"cutout_reason\": \"switched_off\",\n  \"versions\": {\n    \"original\": {\n      \"width\": 800,\n      \"height\": 400,\n      \"transparent\": false\n    },\n    \"cutout\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "29b Preview one version privately",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-File-Reference",
+                "value": "{{photo_preview_reference}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/original/preview/",
+            "description": "Send versions.original.preview.download_reference from 29a. It lasts five minutes and works for this version and this member only."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-File-Reference",
+                    "value": "{{photo_preview_reference}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/original/preview/",
+                "description": "Send versions.original.preview.download_reference from 29a. It lasts five minutes and works for this version and this member only."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "29c Ask for the cutout again",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/cutout/",
+            "description": "After failed or unavailable. Any other state, or a server without the model, returns the photo unchanged."
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/cutout/",
+                "description": "After failed or unavailable. Any other state, or a server without the model, returns the photo unchanged."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": \"original\",\n  \"cutout_state\": \"unavailable\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "29d Refuse a cutout that does not exist",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+            "description": "cutout can be chosen only while cutout_state is ready or suspect.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"cutout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+                "description": "cutout can be chosen only while cutout_state is ready or suspect.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"version\": \"cutout\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"cutout_not_ready\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "29e Choose the original photo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+            "description": "Changes the published picture at once, at the same address. It can be changed again at any time.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"original\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/v1/staff/catalog/photos/{{catalog_image_id}}/",
+                "description": "Changes the published picture at once, at the same address. It can be changed again at any time.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"version\": \"original\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"version\": \"original\"\n}"
+            }
+          ]
+        },
+        {
           "name": "30 Link verified image",
           "request": {
             "method": "PUT",
@@ -3515,7 +3721,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"position\": 1,\n  \"state\": \"ready\"\n}"
+              "body": "{\n  \"position\": 1,\n  \"state\": \"ready\",\n  \"version\": \"original\",\n  \"cutout_state\": \"unavailable\"\n}"
             }
           ]
         },
@@ -3550,7 +3756,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\",\n      \"card_image\": {\n        \"position\": 1,\n        \"labels\": {\n          \"ar\": \"منظر أمامي\",\n          \"en\": \"Front view\"\n        },\n        \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n      }\n    },\n    {\n      \"slug\": \"alpha-70\",\n      \"card_image\": null\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 2,\n  \"results\": [\n    {\n      \"slug\": \"alpha-7\",\n      \"card_image\": {\n        \"position\": 1,\n        \"labels\": {\n          \"ar\": \"منظر أمامي\",\n          \"en\": \"Front view\"\n        },\n        \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n        \"transparent\": false,\n        \"small\": {\n          \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n          \"width\": 512,\n          \"height\": 256\n        },\n        \"large\": {\n          \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/large/\",\n          \"width\": 800,\n          \"height\": 400\n        }\n      }\n    },\n    {\n      \"slug\": \"alpha-70\",\n      \"card_image\": null\n    }\n  ]\n}"
             }
           ]
         },
@@ -3585,7 +3791,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"slug\": \"alpha-7\",\n  \"card_image\": {\n    \"position\": 1,\n    \"labels\": {\n      \"ar\": \"منظر أمامي\",\n      \"en\": \"Front view\"\n    },\n    \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n  },\n  \"images\": [\n    {\n      \"position\": 1,\n      \"labels\": {\n        \"ar\": \"منظر أمامي\",\n        \"en\": \"Front view\"\n      },\n      \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\"\n    }\n  ]\n}"
+              "body": "{\n  \"slug\": \"alpha-7\",\n  \"card_image\": {\n    \"position\": 1,\n    \"labels\": {\n      \"ar\": \"منظر أمامي\",\n      \"en\": \"Front view\"\n    },\n    \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n    \"transparent\": false,\n    \"small\": {\n      \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n      \"width\": 512,\n      \"height\": 256\n    },\n    \"large\": {\n      \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/large/\",\n      \"width\": 800,\n      \"height\": 400\n    }\n  },\n  \"images\": [\n    {\n      \"position\": 1,\n      \"labels\": {\n        \"ar\": \"منظر أمامي\",\n        \"en\": \"Front view\"\n      },\n      \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n      \"transparent\": false,\n      \"small\": {\n        \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/\",\n        \"width\": 512,\n        \"height\": 256\n      },\n      \"large\": {\n        \"url\": \"{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/large/\",\n        \"width\": 800,\n        \"height\": 400\n      }\n    }\n  ]\n}"
             }
           ]
         },
@@ -3608,6 +3814,36 @@
                 "header": [],
                 "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/",
                 "description": "Anonymous. Expect image/webp and Cache-Control requiring revalidation.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "31a Download the large copy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/large/",
+            "description": "Anonymous. Use it on the equipment page only; lists use the small copy.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Expected result",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/v1/catalog/images/{{catalog_image_id}}/large/",
+                "description": "Anonymous. Use it on the equipment page only; lists use the small copy.",
                 "auth": {
                   "type": "noauth"
                 }

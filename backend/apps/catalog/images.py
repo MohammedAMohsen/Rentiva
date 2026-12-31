@@ -6,7 +6,7 @@ from django.utils.cache import get_conditional_response
 from rest_framework.exceptions import NotFound, ValidationError
 
 from apps.accounts.access import lock_access
-from apps.files.models import FileObject
+from apps.files.models import FileObject, PhotoRendition
 from apps.files.services import FileNotReady, grace_deadline, open_verified_image
 
 from .models import CatalogStatus, EquipmentModel, ModelImage
@@ -72,16 +72,27 @@ def unlink_model_image(actor, model_id, position):
         record_change(actor, "catalog.image_unlinked", model, position=position)
 
 
-def open_model_image(request, file_id):
+def published_copy(item, size):
+    """Return the chosen version. A picture stored before versions existed has one small copy."""
+    photo = getattr(item, "photo", None)
+    if photo is None:
+        if size == PhotoRendition.Size.SMALL:
+            return item
+        raise NotFound()
+    return get_object_or_404(photo.renditions, version=photo.version, size=size)
+
+
+def open_model_image(request, file_id, size=PhotoRendition.Size.SMALL):
     link = get_object_or_404(
-        ModelImage.objects.select_related("file"),
+        ModelImage.objects.select_related("file__photo"),
         model__in=published_models().order_by(),
         file__public_id=file_id,
         file__purpose=FileObject.Purpose.CATALOG_IMAGE,
         file__state=FileObject.State.READY,
     )
-    handle = open_verified_image(link.file)
-    etag = f'"{link.file.checksum}"'
+    image = published_copy(link.file, size)
+    handle = open_verified_image(image)
+    etag = f'"{image.checksum}"'
     response = get_conditional_response(request, etag=etag)
     if response is None:
         response = FileResponse(handle, content_type="image/webp", filename="equipment.webp")

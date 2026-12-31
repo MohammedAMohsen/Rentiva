@@ -1,6 +1,8 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
+from apps.files.models import PhotoRendition
+
 from .content_views import (
     HeadquartersView,
     PublicCatalogSnapshotView,
@@ -8,6 +10,7 @@ from .content_views import (
     PublicPageDetailView,
     PublicPageListView,
 )
+from .photo_views import PhotoCutoutView, PhotoPreviewView, PhotoView
 from .staff_views import (
     BrandViewSet,
     CategoryViewSet,
@@ -65,6 +68,24 @@ urlpatterns = [
         "catalog/packages/<slug:slug>/", CatalogPackageDetailView.as_view(), name="catalog-package"
     ),
     path("catalog/images/<uuid:file_id>/", CatalogImageView.as_view(), name="catalog-image"),
+    path(
+        "catalog/images/<uuid:file_id>/large/",
+        CatalogImageView.as_view(size=PhotoRendition.Size.LARGE),
+        name="catalog-image-large",
+    ),
+    path(
+        "staff/catalog/photos/<uuid:file_id>/", PhotoView.as_view(), name="staff-photo",
+    ),
+    path(
+        "staff/catalog/photos/<uuid:file_id>/cutout/",
+        PhotoCutoutView.as_view(),
+        name="staff-photo-cutout",
+    ),
+    path(
+        "staff/catalog/photos/<uuid:file_id>/<str:photo_version>/preview/",
+        PhotoPreviewView.as_view(),
+        name="staff-photo-preview",
+    ),
     path("catalog/<slug:slug>/", CatalogDetailView.as_view(), name="catalog-detail"),
     path(
         "catalog/<slug:slug>/availability/",

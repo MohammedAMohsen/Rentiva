@@ -9,7 +9,7 @@ from django.db.models.functions import Concat, JSONObject, Replace
 from django.urls import reverse
 
 from apps.accounts.models import OperatingState
-from apps.files.models import FileObject
+from apps.files.models import FileObject, PhotoRendition
 
 from .models import (
     CatalogStatus,
@@ -56,21 +56,47 @@ def model_image_data():
             file_id=F("file__public_id"),
             position=F("position"),
             labels=F("labels"),
+            small=Subquery(chosen_copy(PhotoRendition.Size.SMALL)),
+            large=Subquery(chosen_copy(PhotoRendition.Size.LARGE)),
         )
     )
 
 
-def card_image_snapshot(image):
+def chosen_copy(size):
+    return PhotoRendition.objects.filter(
+        photo__file=OuterRef("file"), version=F("photo__version"), size=size,
+    ).values(
+        data=JSONObject(width=F("width"), height=F("height"), transparent=F("transparent"))
+    )
+
+
+def card_image_snapshot(image, request=None):
+    """Describe a published picture. With a request the links carry the host name."""
     if not image:
         return None
+    small_url = image_url("catalog-image", image["file_id"], request)
+    large_url = image_url("catalog-image-large", image["file_id"], request)
+    small, large = image["small"], image["large"]
     return {
         "position": image["position"],
         "labels": image["labels"],
-        "url": reverse("catalog-image", kwargs={
-            "version": settings.REST_FRAMEWORK["DEFAULT_VERSION"],
-            "file_id": image["file_id"],
-        }),
+        "url": small_url,
+        "transparent": small["transparent"] if small else None,
+        "small": copy_size(small, small_url),
+        "large": copy_size(large, large_url),
     }
+
+
+def copy_size(copy, url):
+    return {"url": url, "width": copy["width"], "height": copy["height"]} if copy else None
+
+
+def image_url(name, file_id, request):
+    kwargs = {
+        "version": settings.REST_FRAMEWORK["DEFAULT_VERSION"], "file_id": file_id,
+    }
+    path = reverse(name, kwargs=kwargs)
+    return request.build_absolute_uri(path) if request else path
 
 
 def model_cards():

@@ -326,6 +326,38 @@ will not know about a 500 until a user complains.
 The worker resumes them every minute. To do it at once, or while the worker is
 down, run `python manage.py process_pending_files`.
 
+### Background removal
+
+Optional. Without it every equipment photo keeps its background, and nothing else changes.
+One photo needs about 850 MB for a few seconds, so give a 2 GB server swap first:
+
+```bash
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
+sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+Set `CUTOUT_MODEL_PATH=/srv/rentiva/models/isnet-general-use.onnx` in `backend/.env`, then
+download the model once (179 MB). The command checks it and accepts no other file:
+
+```bash
+sudo -u rentiva mkdir -p /srv/rentiva/models
+cd /srv/rentiva/app/backend
+sudo -u rentiva .venv/bin/python manage.py fetch_cutout_model
+sudo systemctl restart rentiva-web rentiva-worker
+```
+
+The worker handles one photo at a time, waits while less than 1000 MB (swap included) is
+free, and after an hour gives up on that photo and keeps the original. If memory runs out
+anyway, the kernel stops the photo's own process first, not the database. Copy the new
+`rentiva-worker.service` to a server installed earlier: its `OOMPolicy` keeps the worker up.
+
+### What the backup leaves out
+
+`backup.sh` copies the database, the equipment photos and their originals. Transfer proofs,
+inspection photos, support attachments and profile pictures are **not** copied. This needs a
+decision before launch: docs/backend/ARCHITECTURE.md, section 5.
+
 ### Notification scanner
 
 `deploy/systemd/rentiva-notifications.service` and `.timer` are unactivated

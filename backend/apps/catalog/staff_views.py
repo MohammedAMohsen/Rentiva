@@ -182,7 +182,7 @@ class ModelViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.Ge
         "aliases",
         "specifications",
         "accessories",
-        Prefetch("images", queryset=ModelImage.objects.select_related("file")),
+        Prefetch("images", queryset=ModelImage.objects.select_related("file__photo")),
     )
     http_method_names = ["get", "post", "patch", "put", "delete", "head", "options"]
     lookup_value_regex = r"[0-9]{1,19}"

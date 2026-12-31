@@ -13,6 +13,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from apps.accounts.operating import current_operating_version
+from apps.files.models import PhotoRendition
 from apps.rentals.calendar import RentalSettingsUnavailable
 from apps.rentals.quotes import date_availability
 
@@ -320,9 +321,11 @@ class CatalogPackageDetailView(generics.RetrieveAPIView):
 class CatalogImageView(generics.GenericAPIView):
     permission_classes = [AllowAny]
 
+    size = PhotoRendition.Size.SMALL
+
     @extend_schema(responses={(200, "image/webp"): bytes, 304: None})
     def get(self, request, file_id, **kwargs):
-        return open_model_image(request, file_id)
+        return open_model_image(request, file_id, self.size)
 
 
 class CurrentPolicyView(generics.GenericAPIView):

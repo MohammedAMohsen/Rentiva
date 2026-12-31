@@ -140,6 +140,10 @@ def verify_postman(proxy_port, manager, check):
                 variables["search_miss_id"] = decoded["results"][0]["id"]
             if title == "Poll ready catalog image":
                 variables["catalog_preview_reference"] = decoded["preview"]["download_reference"]
+            if title == "Compare the two versions of a photo":
+                variables["photo_preview_reference"] = (
+                    decoded["versions"]["original"]["preview"]["download_reference"]
+                )
             if title == "Read card image from catalog list":
                 code, content = curl_postman(
                     {
@@ -155,7 +159,10 @@ def verify_postman(proxy_port, manager, check):
                 check(
                     "Returned card image URL is normalized WebP", content.startswith(b"RIFF"), True
                 )
-            if title in ("Preview verified image privately", "Download published WebP"):
+            if title in (
+                "Preview verified image privately", "Preview one version privately",
+                "Download published WebP", "Download the large copy",
+            ):
                 check(f"{title} returns normalized WebP", content.startswith(b"RIFF"), True)
 
 

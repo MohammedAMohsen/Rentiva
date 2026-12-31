@@ -32,7 +32,9 @@ class NoIndexApiMiddleware:
                 )
             published_image = (
                 request.resolver_match is not None
-                and request.resolver_match.url_name in {"catalog-image", "public-catalog-snapshot"}
+                and request.resolver_match.url_name in {
+                    "catalog-image", "catalog-image-large", "public-catalog-snapshot",
+                }
                 and response.status_code in (200, 304)
                 and response.get("Cache-Control") == "public, max-age=0, must-revalidate"
             )

@@ -1,5 +1,6 @@
 """Demo equipment, packages and public pages, entered through the staff services."""
 
+import hashlib
 import json
 
 from django.conf import settings
@@ -17,6 +18,7 @@ from apps.catalog.models import (
     Sector,
     SpecDefinition,
 )
+from apps.catalog.photos import choose_version, request_cutout
 from apps.catalog.services import (
     publish_price,
     save_category,
@@ -27,7 +29,7 @@ from apps.catalog.services import (
     set_model_status,
     set_package_status,
 )
-from apps.files.models import FileObject
+from apps.files.models import CatalogPhoto, FileObject
 from apps.files.services import create_upload
 
 from .demo import DEMO_TERMS, open_demo_operations
@@ -158,15 +160,50 @@ def finish_item(editor, row, models):
     save_equipment(editor, {"accessories": entries}, item.pk)
     linked = set(item.images.values_list("position", flat=True))
     for position, image in enumerate(row["images"]):
-        if position in linked:
-            continue
-        file = upload(
-            editor,
-            (DEMO_DATA / "images" / image["file"]).read_bytes(),
-            FileObject.Purpose.CATALOG_IMAGE,
-        )
-        link_model_image(editor, item.pk, position, file.public_id, row["names"])
+        if position not in linked:
+            put_image(editor, item, position, image, row)
     set_model_status(editor, item.pk, CatalogStatus.PUBLISHED)
+
+
+def put_image(editor, item, position, image, row):
+    """Upload one picture of the demo catalog and use it. Return False if it is there already."""
+    content = (DEMO_DATA / "images" / image["file"]).read_bytes()
+    link = item.images.select_related("file__photo").filter(position=position).first()
+    current = getattr(link.file, "photo", None) if link else None
+    changed = not current or current.source_checksum != hashlib.sha256(content).hexdigest()
+    if changed:
+        file = upload(editor, content, FileObject.Purpose.CATALOG_IMAGE)
+        labels = image.get("labels", row["names"])
+        link_model_image(editor, item.pk, position, file.public_id, labels)
+        current = file.photo
+    if image.get("choose_cutout"):
+        changed |= show_cutout(editor, current)
+    return changed
+
+
+def show_cutout(editor, photo):
+    """Choose the cutout as the shop owner would. Without the model the original stays."""
+    if photo.version == CatalogPhoto.Version.CUTOUT:
+        return False
+    photo = request_cutout(editor, photo.file.public_id)
+    photo.refresh_from_db()
+    if photo.cutout_state != CatalogPhoto.CutoutState.READY:
+        return False
+    choose_version(editor, photo.file.public_id, CatalogPhoto.Version.CUTOUT)
+    return True
+
+
+def refresh_images(editor, data):
+    """Upload again every demo picture that differs from the one in backend/demo/images."""
+    changed = 0
+    models = EquipmentModel.objects.exclude(status=CatalogStatus.ARCHIVED).in_bulk(
+        field_name="slug"
+    )
+    for row in data["items"]:
+        if row["slug"] in models:
+            for position, image in enumerate(row["images"]):
+                changed += put_image(editor, models[row["slug"]], position, image, row)
+    return changed
 
 
 def upload(owner, content, purpose, **context):

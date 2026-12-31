@@ -90,33 +90,73 @@ Gmail or Google Workspace addresses can establish address ownership in this
 flow. For Google accounts with other email hosts, the API returns
 `google_email_not_authoritative` and the storefront offers email sign-in.
 
-## Catalog card image
+## Equipment pictures
 
-`GET /api/v1/catalog/` (home/search/category filters) adds required read-only
-`card_image`: either `null` or `{ "position": 1, "labels": { "ar": "منظر أمامي",
-"en": "Front view" }, "url": "https://<api-host>/api/v1/catalog/images/<uuid>/" }`.
-The shape reuses the existing detail `images[]` projection. The first linked
-READY catalog-purpose image by ascending position, then link id, is selected;
-other states/purposes and unlinked files are excluded. Gaps in positions are valid.
-No usable image means explicit null, not an omitted field or a placeholder URL.
-Detail and comparison inherit the additive field; their gallery remains unchanged
-and `card_image == images[0]` when the gallery is nonempty. Snapshot stays unchanged.
+`card_image` (lists, search, comparison, cart, quote, booking, assistant) and each entry
+of `images[]` on the equipment page have one shape. `card_image` is `null` when there is
+no usable picture, and equals `images[0]` when there is.
 
-Metadata is selected with the parent's publication query: unpublished/suspended/
-archived models, archived categories and unpublished sectors stay hidden even to
-staff using the public API. The URL is the existing anonymous normalized WebP
-route, with current publication/link/purpose/state and verified-byte checks on
-every request. No private preview, download token, original file or storage key
-is exposed. Old URLs become404 after unpublishing/unlinking, including requests
-with an old ETag; authorized storage failures retain the existing503 behavior.
-List/detail/comparison JSON remains no-store; image200/304 remains public,
-max-age=0,must-revalidate. Do not fetch one detail resource per card.
+```json
+{
+  "position": 0,
+  "labels": {"ar": "منظر أمامي", "en": "Front view"},
+  "url": ".../api/v1/catalog/images/<uuid>/",
+  "transparent": true,
+  "small": {"url": ".../catalog/images/<uuid>/", "width": 512, "height": 384},
+  "large": {"url": ".../catalog/images/<uuid>/large/", "width": 1200, "height": 900}
+}
+```
 
-UX/UI uses the field for home/search/category cards, treats bilingual labels as
-plain text, and plans a bundled image fallback for null and failed image loading.
-It does not infer stock/price from an image or cached content. No dimensions,
-thumbnail variants, campaign ranking or new cover-management control is added;
-existing editor image order controls selection. Postman requests 30a, 30b and 33a show it.
+- **Lists and cards load `small`.** `large` is for the equipment page only. `url` equals
+  `small.url` and stays for older clients.
+- `width` and `height` are real. A small upload is never enlarged, so `large` can be
+  smaller than 1200. Set both on the `<img>` so the page does not jump.
+- `transparent: true` means the background was removed: show it whole on the frame colour.
+  `false` is an ordinary photo: show it in the same 4:3 frame with a 7% margin.
+- `transparent`, `small` and `large` are `null` together for a picture stored before sizes
+  existed. Use `url` then.
+- The address does not change when the staff choose the other version. Keep the
+  revalidation the server asks for (`max-age=0, must-revalidate`, `ETag`).
+- Catalog links are absolute; cart, quote, booking and assistant links start with `/`.
+
+The first ready picture by position is the card. Pictures of unpublished, suspended or
+archived equipment return 404, even with an old `ETag` and even to staff on the public
+API. Storage trouble returns 503. Treat labels as plain text, and keep a bundled
+placeholder for `null` and for a picture that fails to load.
+
+### Staff: from upload to choice (`catalog.manage`)
+
+| Step | Request | What to show |
+|---|---|---|
+| 1 | `POST /files/` with `purpose=catalog_image` | Upload progress. JPEG, PNG or WebP, up to 10 MB |
+| 2 | `GET /files/{id}/` until `ready` or `rejected` (422) | The photo can be used from here on |
+| 3 | `PUT /staff/catalog/{model}/images/{position}/` | Linked. The public sees the original |
+| 4 | `GET /staff/catalog/photos/{id}/` while `cutout_state` is `pending` | "Removing the background". About five seconds, longer in a queue |
+| 5 | `PATCH /staff/catalog/photos/{id}/` with `{"version": "cutout"}` or `"original"` | Changes the published picture at once; can be undone at any time |
+
+Steps 3 to 5 work in any order after step 2. **A cutout is never published without step 5.**
+
+| `cutout_state` | Meaning | What the page does |
+|---|---|---|
+| `pending` | Waiting or in progress | Let the person leave; the original is live |
+| `ready` | Good. `recommended` is `cutout` | Both side by side, cutout suggested |
+| `suspect` | Parts may be missing. `recommended` is `original` | Both side by side with `cutout_message`; choosing it is allowed |
+| `failed` | No usable cutout | `cutout_message`, and "try again" (`POST .../cutout/`) |
+| `unavailable` | The server has no model, or no memory for it | `cutout_message` |
+| `not_needed` | The upload had no background already | Nothing to choose |
+
+- `versions.original.preview` and `versions.cutout.preview` carry `url`,
+  `download_reference` and `expires_at`. Send the reference as `X-File-Reference`. It lasts
+  five minutes, for that version and that member only.
+- `guidance` has two bilingual texts: what to photograph, and when to keep the original.
+- Choosing a cutout that does not exist returns 409 `cutout_not_ready`. Archived equipment
+  refuses changes with 400.
+- Before an item uses a photo only its uploader sees it (404 for colleagues). Afterwards
+  every `catalog.manage` holder can compare and choose.
+- The uploaded file itself is kept on the server and has no address: it may carry the
+  place where it was taken.
+
+Postman requests 27 to 33a show all of it.
 
 ## Catalog search and match quality
 
@@ -365,7 +405,8 @@ the server preview and remain observations at `checked_at`.
 
 Cart reads, writes, and revision conflicts include nullable `card_image` on
 equipment lines and pinned package components. It contains `position`, `labels`,
-and a same-origin `url` for the first ready published catalog image. Missing
+a same-origin `url` for the first ready published catalog image, and the sizes
+described in "Equipment pictures". Missing
 images and unpublished equipment return `null`. Package lines use the image of
 an essential component in the storefront when one exists. This also applies to
 the line and component representations in pending guest carts.

@@ -25,6 +25,7 @@ example files on purpose.
 | `ADMIN_URL` | `admin/` | a private word | `/admin/` is the first path scanners try. **Change it in `deploy/nginx/*.conf` too**, or the panel disappears with no error |
 | `SERVE_SPA` | `False` | `True` | Django serves the built front end |
 | `PRIVATE_MEDIA_ROOT` | optional: `private-media/` beside `backend/` | `/srv/rentiva/private` | Private files. Outside the code and never under a public alias |
+| `CUTOUT_MODEL_PATH` | optional: empty | `/srv/rentiva/models/isnet-general-use.onnx` | The model that removes a photo's background. Empty switches it off and photos stay original. `manage.py fetch_cutout_model` puts the file there |
 | `MEDIA_ROOT` | optional: `backend/media/` | `/srv/rentiva/media` | A deploy replaces the code; `git clean -fd` inside it would delete uploads |
 | `SPA_INDEX` | optional: `frontend/dist/index.html` | — | The built front end's page |
 

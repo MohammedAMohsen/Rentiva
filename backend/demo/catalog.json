@@ -3000,6 +3000,15 @@
     {
      "file": "shure-sm57.webp",
      "cutout": true
+    },
+    {
+     "file": "shure-sm57-2.jpg",
+     "cutout": false,
+     "choose_cutout": true,
+     "labels": {
+      "ar": "ميكروفون شور SM57 مع واقي هواء (غير مشمول)",
+      "en": "Shure SM57 with a windscreen (not included)"
+     }
     }
    ]
   },

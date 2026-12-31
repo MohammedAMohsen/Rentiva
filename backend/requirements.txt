@@ -30,6 +30,9 @@ packaging==26.3
 
 # Files
 pillow==13.0.0               # decoder/EXIF security fixes; retain upload guards
+# Background removal of equipment photos (apps/files/cutout_process.py).
+onnxruntime==1.32.0          # runs the model on the CPU; brings flatbuffers and protobuf
+numpy==2.6.0                 # required by onnxruntime; measures the finished cutout
 django-cleanup==9.0.0        # deletes the old file when an upload is replaced
 
 # Development

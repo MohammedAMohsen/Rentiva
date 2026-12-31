@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة صورة معدة</title>
+<style>
+  :root { --page: #f6f3ec; --ink: #23302b; --line: #cfc8b8; --frame: #e9e2d2; --accent: #1f6b52; }
+  body.dark { --frame: #26302c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.7 "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 72rem; margin: auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  p { margin: .25rem 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+  label.button, button { min-height: 2.75rem; padding: .5rem 1.25rem; border: 1px solid var(--accent); border-radius: .4rem; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+  label.button { background: var(--accent); color: #fff; }
+  label.button:focus-within, button:focus-visible { outline: 3px solid #d89a2b; outline-offset: 2px; }
+  input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #status { min-height: 1.7rem; font-weight: 600; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  figure { margin: 0; min-width: 0; }
+  .frame { aspect-ratio: 4 / 3; background: var(--frame); border: 1px solid var(--line); position: relative; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .frame.original img { padding: 7%; }
+  figcaption { padding: .5rem 0; }
+  figcaption small { display: block; opacity: .75; }
+  @media (max-width: 34rem) { .pair { gap: .5rem; } figcaption { font-size: .9rem; } }
+</style>
+<main>
+  <h1>تجربة صورة معدة</h1>
+  <p>صوّر المعدة كاملة، بإضاءة عادية، وأمام جدار فاتح. الصورة تبقى على هذا الجهاز ولا تُحفظ.</p>
+  <div class="controls">
+    <label class="button">اختر صورة<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <button id="shade" type="button">خلفية داكنة</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="pair" id="pair" hidden>
+    <figure><div class="frame original"><img id="original" alt="الصورة الأصلية"></div><figcaption id="original-text"></figcaption></figure>
+    <figure><div class="frame"><img id="cutout" alt="الصورة بلا خلفية"></div><figcaption id="cutout-text"></figcaption></figure>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id)
+  $('shade').onclick = () => {
+    const dark = document.body.classList.toggle('dark')
+    $('shade').textContent = dark ? 'خلفية فاتحة' : 'خلفية داكنة'
+  }
+  function show(name, title, copy) {
+    $(name).hidden = !copy
+    if (copy) $(name).src = copy.image
+    else $(name).removeAttribute('src')
+    const text = $(name + '-text')
+    text.textContent = title
+    if (copy) {
+      const size = document.createElement('small')
+      size.textContent = `\u2066${copy.width}×${copy.height}\u2069، ${copy.kilobytes} كيلوبايت. نسخة القوائم ${copy.small_kilobytes} كيلوبايت`
+      text.append(size)
+    }
+  }
+  $('file').onchange = async event => {
+    const file = event.target.files[0]
+    if (!file) return
+    $('pair').hidden = true
+    if (file.size > 10 * 1024 * 1024) {
+      $('status').textContent = 'الصورة أكبر من 10 ميجابايت.'
+      event.target.value = ''
+      return
+    }
+    $('status').textContent = 'جارٍ تجهيز الصورة، نحو خمس ثوانٍ…'
+    try {
+      const response = await fetch(location.pathname + 'photo', { method: 'POST', body: file })
+      const result = await response.json()
+      $('status').textContent = result.message
+      if (response.ok) {
+        show('original', 'الأصلية', result.original)
+        show('cutout', result.cutout ? 'بلا خلفية' : 'لا توجد نسخة بلا خلفية', result.cutout)
+        $('pair').hidden = false
+      }
+    } catch {
+      $('status').textContent = 'توقف البرنامج أو انقطع الاتصال. شغّله وأعد المحاولة.'
+    }
+    event.target.value = ''
+  }
+</script>
+</html>

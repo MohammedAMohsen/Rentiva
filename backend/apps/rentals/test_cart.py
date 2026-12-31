@@ -219,6 +219,7 @@ class CartTests(TestCase):
         expected = {
             "position": 2, "labels": {"en": "Camera view"},
             "url": f"/api/v1/catalog/images/{file.public_id}/",
+            "transparent": None, "small": None, "large": None,
         }
         lines = [{"model": "camera", "quantity": 1}, {"package": "kit", "quantity": 1}]
         written = self.edit(self.browser, lines=lines, start=None, end=None, **self.csrf())

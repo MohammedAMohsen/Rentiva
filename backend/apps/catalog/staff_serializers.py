@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from apps.files.models import FileObject
+from apps.files.models import CatalogPhoto, FileObject
+from apps.files.serializers import CatalogPreviewSerializer
 from apps.wallet.serializers import MinorUnitsField
 
 from .models import (
@@ -70,10 +71,56 @@ class StaffImageSerializer(serializers.ModelSerializer):
         source="file.state", choices=FileObject.State.choices, read_only=True
     )
 
+    # Null for a picture stored before versions existed.
+    version = serializers.ChoiceField(
+        source="file.photo.version", choices=CatalogPhoto.Version.choices,
+        read_only=True, allow_null=True, default=None,
+    )
+    cutout_state = serializers.ChoiceField(
+        source="file.photo.cutout_state", choices=CatalogPhoto.CutoutState.choices,
+        read_only=True, allow_null=True, default=None,
+    )
+
     class Meta:
         model = ModelImage
-        fields = ("file_id", "position", "labels", "state")
+        fields = ("file_id", "position", "labels", "state", "version", "cutout_state")
         read_only_fields = fields
+
+
+class PhotoVersionSerializer(serializers.Serializer):
+    version = serializers.ChoiceField(choices=CatalogPhoto.Version.choices)
+
+
+class PhotoCopySerializer(serializers.Serializer):
+    width = serializers.IntegerField(read_only=True)
+    height = serializers.IntegerField(read_only=True)
+    transparent = serializers.BooleanField(read_only=True)
+    preview = CatalogPreviewSerializer(read_only=True)
+
+
+class PhotoVersionsSerializer(serializers.Serializer):
+    original = PhotoCopySerializer(read_only=True)
+    cutout = PhotoCopySerializer(read_only=True, allow_null=True)
+
+
+class PhotoSerializer(serializers.Serializer):
+    file_id = serializers.UUIDField(read_only=True)
+    version = serializers.ChoiceField(
+        choices=CatalogPhoto.Version.choices, read_only=True, help_text="The version in use.",
+    )
+    recommended = serializers.ChoiceField(choices=CatalogPhoto.Version.choices, read_only=True)
+    cutout_state = serializers.ChoiceField(
+        choices=CatalogPhoto.CutoutState.choices, read_only=True
+    )
+    cutout_reason = serializers.CharField(read_only=True)
+    cutout_message = serializers.DictField(
+        child=serializers.CharField(), read_only=True, allow_null=True,
+        help_text="Why, in Arabic and English. Null when there is nothing to explain.",
+    )
+    versions = PhotoVersionsSerializer(read_only=True)
+    guidance = serializers.DictField(
+        child=serializers.DictField(child=serializers.CharField()), read_only=True,
+    )
 
 
 class ModelWriteSerializer(serializers.ModelSerializer):

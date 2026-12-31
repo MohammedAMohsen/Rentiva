@@ -2,7 +2,8 @@
 # Nightly backup. Run as the service user by rentiva-backup.timer; by hand:
 #   sudo systemctl start rentiva-backup.service && journalctl -u rentiva-backup -n 3
 #
-# Two things here are worth anything: the database and the uploads. The
+# Two things here are worth anything: the database and the uploads (customer files
+# excepted, see the end). The
 # database is dumped in the custom format, so one table can be restored on its
 # own, and 7 nightly + 4 weekly dumps are kept. The uploads are not copied on
 # this disk — a nightly tarball of a growing media folder is how a disk fills.
@@ -33,6 +34,7 @@ DB_USER=$(env_value DB_USER)
 DB_HOST=$(env_value DB_HOST); DB_HOST=${DB_HOST:-localhost}
 DB_PORT=$(env_value DB_PORT); DB_PORT=${DB_PORT:-5432}
 MEDIA_ROOT=$(env_value MEDIA_ROOT); MEDIA_ROOT=${MEDIA_ROOT:-$APP/backend/media}
+PRIVATE_MEDIA_ROOT=$(env_value PRIVATE_MEDIA_ROOT); PRIVATE_MEDIA_ROOT=${PRIVATE_MEDIA_ROOT:-$APP/private-media}
 export PGPASSWORD; PGPASSWORD=$(env_value DB_PASSWORD)
 
 mkdir -p "$BACKUPS"
@@ -65,5 +67,12 @@ prune 'weekly-*.dump' "$KEEP_WEEKLY"
 # above bounds it too.
 rclone sync "$BACKUPS" "$REMOTE/db" --quiet
 rclone sync "$MEDIA_ROOT" "$REMOTE/media" --quiet
+# Equipment photos and their originals only. Transfer proofs and other customer
+# files stay out until the owner decides (docs/backend/ARCHITECTURE.md, section 5).
+for folder in catalog-originals catalog-derivatives; do
+    if [ -d "$PRIVATE_MEDIA_ROOT/$folder" ]; then
+        rclone sync "$PRIVATE_MEDIA_ROOT/$folder" "$REMOTE/private/$folder" --quiet
+    fi
+done
 
 echo "✓ backup $stamp: db $(du -h "$dump" | cut -f1), media $(find "$MEDIA_ROOT" -type f | wc -l) files, $(ls "$BACKUPS" | wc -l) dumps kept"

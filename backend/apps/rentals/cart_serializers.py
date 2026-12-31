@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from apps.accounts.models import Profile
 from apps.catalog.queries import card_image_snapshot, model_cards
+from apps.catalog.serializers import ImageCopySerializer
 
 from .cart import MAX_CART_LINES, MAX_CART_QUANTITY
 
@@ -53,7 +54,10 @@ class CartWriteSerializer(serializers.Serializer):
 class CartImageSerializer(serializers.Serializer):
     position = serializers.IntegerField()
     labels = serializers.JSONField()
-    url = serializers.CharField(help_text="Same-origin public catalog image path.")
+    url = serializers.CharField(help_text="Same-origin public catalog image path, small copy.")
+    transparent = serializers.BooleanField(read_only=True, allow_null=True, default=None)
+    small = ImageCopySerializer(read_only=True, allow_null=True, default=None)
+    large = ImageCopySerializer(read_only=True, allow_null=True, default=None)
 
 
 class CartComponentSerializer(serializers.Serializer):

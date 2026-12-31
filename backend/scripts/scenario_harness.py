@@ -151,6 +151,8 @@ def run(output, *, name, scenario, functional_only=False):
             "REDIS_URL": f"redis://127.0.0.1:{redis_port}",
             "MEDIA_ROOT": str(scratch / "public"),
             "PRIVATE_MEDIA_ROOT": str(scratch / "private"),
+            # The scenarios pass on a machine without the model, such as CI.
+            "CUTOUT_MODEL_PATH": "",
             "PYTHONPATH": str(scratch) + os.pathsep + str(BACKEND),
         }
         (scratch / "scenario_settings.py").write_text(

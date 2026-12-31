@@ -14,6 +14,9 @@ ExecStart=/srv/rentiva/app/backend/.venv/bin/celery -A config worker -B \
     --loglevel=info \
     --concurrency=2 \
     --schedule=/srv/rentiva/celerybeat-schedule
+# Background removal runs in a child process. If memory runs out the kernel stops
+# that child; without this line systemd would then stop the whole worker.
+OOMPolicy=continue
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
